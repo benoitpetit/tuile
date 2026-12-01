@@ -14,6 +14,33 @@ const mdOutput = $('markdown-output');
 const htmlOutput = $('html-output');
 const shareUrl = $('share-url');
 
+let zoom = 1;
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 3;
+const ZOOM_STEP = .25;
+
+function applyZoom() {
+  const svg = preview.querySelector('svg');
+  if (svg) svg.style.transform = `scale(${zoom})`;
+  const mobileImg = $('mobile-preview-img');
+  if (mobileImg) mobileImg.style.transform = `scale(${zoom})`;
+  ['zoom-label', 'mobile-zoom-label'].forEach((id) => {
+    const el = $(id);
+    if (el) el.textContent = Math.round(zoom * 100) + '%';
+  });
+  document.querySelectorAll('[data-zoom]').forEach((btn) => {
+    btn.disabled = btn.dataset.zoom === 'out' ? zoom <= ZOOM_MIN : zoom >= ZOOM_MAX;
+  });
+}
+
+document.querySelectorAll('[data-zoom]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const delta = btn.dataset.zoom === 'in' ? ZOOM_STEP : -ZOOM_STEP;
+    zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, Math.round((zoom + delta) * 100) / 100));
+    applyZoom();
+  });
+});
+
 const TILE_ANIMATIONS = [
   ['shimmer', 'Shimmer'], ['pulse', 'Pulse'], ['float', 'Float'],
   ['orbit', 'Orbit'], ['scan', 'Scan line'], ['blink', 'Cursor blink']
@@ -194,6 +221,7 @@ function update() {
   const url = PUBLIC_BASE + 'configurator.html' + (mode === 'badge' ? '?mode=badge' : '') + hash;
   shareUrl.value = url;
   history.replaceState(null, '', (mode === 'badge' ? '?mode=badge' : location.pathname) + hash);
+  applyZoom();
 }
 
 /* ---------- Événements ---------- */
@@ -254,4 +282,5 @@ const initialMode = (shared && typeof shared.label === 'string') || queryMode ==
 setMode(initialMode, false);
 writeConfig(shared || (initialMode === 'badge' ? BADGE_DEFAULTS : DEFAULTS));
 update();
+applyZoom();
 if (shared) toast('Configuration loaded from link');

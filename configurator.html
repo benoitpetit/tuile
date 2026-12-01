@@ -88,7 +88,15 @@
 
   <div class="config-layout">
     <div class="mobile-preview">
-      <div class="mobile-preview-head"><span>Live preview</span><span id="mobile-size">880 × 180 px</span></div>
+      <div class="mobile-preview-head">
+        <span>Live preview</span>
+        <span class="zoom-controls">
+          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+          <span id="mobile-zoom-label">100%</span>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
+        <span id="mobile-size">880 × 180 px</span>
+      </div>
       <div class="mobile-preview-frame">
         <img id="mobile-preview-img" alt="Live preview of your tile">
       </div>
@@ -205,7 +213,15 @@
 
     <!-- Preview & export -->
     <div class="panel preview-panel">
-      <div class="panel-head"><span>Live preview</span><span id="size-label" style="color:var(--muted);font-family:var(--mono);font-size:.75rem;font-weight:500">880 × 180</span></div>
+      <div class="panel-head">
+        <span>Live preview</span>
+        <span class="zoom-controls">
+          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+          <span id="zoom-label">100%</span>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
+        <span id="size-label" style="color:var(--muted);font-family:var(--mono);font-size:.75rem;font-weight:500">880 × 180</span>
+      </div>
       <div class="preview-stage" id="preview"></div>
       <div class="tabs" role="tablist">
         <button role="tab" data-tab="svg" aria-selected="true">SVG</button>
