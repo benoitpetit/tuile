@@ -120,6 +120,15 @@ button { cursor: pointer; }
 .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
+.nav-backdrop {
+  display: none;
+  position: fixed;
+  top: 62px; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, .28);
+  z-index: 40;
+}
+.nav-backdrop.show { display: block; }
+
 /* ---------- Hero ---------- */
 
 .hero { padding: 74px 0 60px; }

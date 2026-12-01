@@ -41,11 +41,18 @@ document.querySelectorAll('[data-copy-code]').forEach((btn) => {
 const navToggle = document.querySelector('.nav-toggle');
 const siteNav = document.getElementById('site-nav');
 if (navToggle && siteNav) {
+  const backdrop = document.createElement('div');
+  backdrop.className = 'nav-backdrop';
+  document.body.appendChild(backdrop);
+
   const setMenu = (open) => {
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     siteNav.classList.toggle('open', open);
+    backdrop.classList.toggle('show', open);
   };
+
+  backdrop.addEventListener('click', () => setMenu(false));
   navToggle.addEventListener('click', () => setMenu(navToggle.getAttribute('aria-expanded') !== 'true'));
   siteNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
