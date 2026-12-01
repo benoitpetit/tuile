@@ -6,14 +6,14 @@
 </p>
 
 <p align="center">
-  <img src="https://benoitpetit.github.io/tuile/readme/typescript-dark.svg" alt="TypeScript">
-  <img src="https://benoitpetit.github.io/tuile/readme/go-dark.svg" alt="Go">
-  <img src="https://benoitpetit.github.io/tuile/readme/react-dark.svg" alt="React">
-  <img src="https://benoitpetit.github.io/tuile/readme/docker-dark.svg" alt="Docker">
-  <img src="https://benoitpetit.github.io/tuile/readme/git-dark.svg" alt="Git">
-  <img src="https://benoitpetit.github.io/tuile/readme/build-dark.svg" alt="Build passing">
-  <img src="https://benoitpetit.github.io/tuile/readme/open-source-dark.svg" alt="Open Source">
-  <img src="https://benoitpetit.github.io/tuile/readme/mit-dark.svg" alt="MIT license">
+  <img src="https://benoitpetit.github.io/tuile/badges/typescript-chip-static-dark.svg" alt="TypeScript">
+  <img src="https://benoitpetit.github.io/tuile/badges/go-chip-static-dark.svg" alt="Go">
+  <img src="https://benoitpetit.github.io/tuile/badges/react-chip-static-dark.svg" alt="React">
+  <img src="https://benoitpetit.github.io/tuile/badges/docker-chip-static-dark.svg" alt="Docker">
+  <img src="https://benoitpetit.github.io/tuile/badges/git-chip-static-dark.svg" alt="Git">
+  <img src="https://benoitpetit.github.io/tuile/badges/build-passing-chip-static-dark.svg" alt="Build passing">
+  <img src="https://benoitpetit.github.io/tuile/badges/open-source-chip-static-dark.svg" alt="Open Source">
+  <img src="https://benoitpetit.github.io/tuile/badges/mit-chip-static-dark.svg" alt="MIT license">
 </p>
 
 # tuile
@@ -94,7 +94,6 @@ scripts/generate-icons.mjs Extract simple-icons paths
 scripts/generate-presets.mjs  Generate static SVGs
 badges/                    Public badges + manifest.json
 tiles/                     Public headers + manifest.json
-readme/                    Static badges used by this README
 .github/workflows/         Pages deployment
 ```
 

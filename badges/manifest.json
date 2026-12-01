@@ -1342,5 +1342,133 @@
       "style": "outline",
       "animation": "float"
     }
+  },
+  {
+    "id": "typescript-chip-static",
+    "name": "TypeScript",
+    "category": "Static",
+    "kind": "badge",
+    "description": "chip · typescript",
+    "dark": "typescript-chip-static-dark.svg",
+    "light": "typescript-chip-static-light.svg",
+    "config": {
+      "label": "TypeScript",
+      "icon": "typescript",
+      "accent": "#3178c6",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "go-chip-static",
+    "name": "Go",
+    "category": "Static",
+    "kind": "badge",
+    "description": "chip · go",
+    "dark": "go-chip-static-dark.svg",
+    "light": "go-chip-static-light.svg",
+    "config": {
+      "label": "Go",
+      "icon": "go",
+      "accent": "#00add8",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "react-chip-static",
+    "name": "React",
+    "category": "Static",
+    "kind": "badge",
+    "description": "chip · react",
+    "dark": "react-chip-static-dark.svg",
+    "light": "react-chip-static-light.svg",
+    "config": {
+      "label": "React",
+      "icon": "react",
+      "accent": "#61dafb",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "docker-chip-static",
+    "name": "Docker",
+    "category": "Static",
+    "kind": "badge",
+    "description": "chip · docker",
+    "dark": "docker-chip-static-dark.svg",
+    "light": "docker-chip-static-light.svg",
+    "config": {
+      "label": "Docker",
+      "icon": "docker",
+      "accent": "#2496ed",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "git-chip-static",
+    "name": "Git",
+    "category": "Static",
+    "kind": "badge",
+    "description": "chip · git",
+    "dark": "git-chip-static-dark.svg",
+    "light": "git-chip-static-light.svg",
+    "config": {
+      "label": "Git",
+      "icon": "git",
+      "accent": "#f05033",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "build-passing-chip-static",
+    "name": "Build passing",
+    "category": "Static",
+    "kind": "badge",
+    "description": "chip · shield",
+    "dark": "build-passing-chip-static-dark.svg",
+    "light": "build-passing-chip-static-light.svg",
+    "config": {
+      "label": "Build passing",
+      "icon": "shield",
+      "accent": "#22c55e",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "open-source-chip-static",
+    "name": "Open Source",
+    "category": "Static",
+    "kind": "badge",
+    "description": "chip · heart",
+    "dark": "open-source-chip-static-dark.svg",
+    "light": "open-source-chip-static-light.svg",
+    "config": {
+      "label": "Open Source",
+      "icon": "heart",
+      "accent": "#ec4899",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "mit-chip-static",
+    "name": "MIT",
+    "category": "Static",
+    "kind": "badge",
+    "description": "chip · book",
+    "dark": "mit-chip-static-dark.svg",
+    "light": "mit-chip-static-light.svg",
+    "config": {
+      "label": "MIT",
+      "icon": "book",
+      "accent": "#c2663f",
+      "style": "chip",
+      "animation": "none"
+    }
   }
 ]

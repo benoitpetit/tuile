@@ -1,11 +1,11 @@
 /**
  * Catalogue public des vignettes techniques (petits badges de README).
  *
- * Format : [catégorie, libellé, icône, couleur, style, animation]
+ * Format : [catégorie, libellé, icône, couleur, style, animation, suffixe?]
  * Chaque vignette est générée en clair et en sombre dans badges/.
  */
 
-export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'Status', 'Licenses', 'Community'];
+export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'Status', 'Licenses', 'Community', 'Static'];
 
 const RAW = [
   // ---------------- Langages ----------------
@@ -102,13 +102,23 @@ const RAW = [
   ['Community', 'Sponsor', 'heart', '#ec4899', 'soft', 'shimmer'],
   ['Community', 'Newsletter', 'music', '#a855f7', 'outline', 'wobble'],
   ['Community', 'Changelog', 'code', '#64748b', 'chip', 'spin'],
-  ['Community', 'Roadmap', 'chart', '#f59e0b', 'outline', 'float']
+  ['Community', 'Roadmap', 'chart', '#f59e0b', 'outline', 'float'],
+
+  // ---------------- Statiques (liens README) ----------------
+  ['Static', 'TypeScript', 'typescript', '#3178c6', 'chip', 'none', 'static'],
+  ['Static', 'Go', 'go', '#00add8', 'chip', 'none', 'static'],
+  ['Static', 'React', 'react', '#61dafb', 'chip', 'none', 'static'],
+  ['Static', 'Docker', 'docker', '#2496ed', 'chip', 'none', 'static'],
+  ['Static', 'Git', 'git', '#f05033', 'chip', 'none', 'static'],
+  ['Static', 'Build passing', 'shield', '#22c55e', 'chip', 'none', 'static'],
+  ['Static', 'Open Source', 'heart', '#ec4899', 'chip', 'none', 'static'],
+  ['Static', 'MIT', 'book', '#c2663f', 'chip', 'none', 'static']
 ];
 
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const BADGES = RAW.map(([category, label, icon, accent, style, animation]) => ({
-  id: `${slug(label)}-${style}`,
+export const BADGES = RAW.map(([category, label, icon, accent, style, animation, suffix = '']) => ({
+  id: `${slug(label)}-${style}${suffix ? '-' + suffix : ''}`,
   label,
   category,
   config: { label, icon, accent, style, animation }
