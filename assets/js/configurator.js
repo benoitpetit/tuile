@@ -179,6 +179,10 @@ function update() {
   const svg = mode === 'badge' ? renderBadge(current) : renderTile(current);
   preview.innerHTML = svg;
   svgOutput.value = svg;
+  const mobileImg = document.getElementById('mobile-preview-img');
+  if (mobileImg) mobileImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  const mobileSize = document.getElementById('mobile-size');
+  if (mobileSize) mobileSize.textContent = document.getElementById('size-label').textContent;
 
   const name = slug(current.label || current.title);
   const alt = (current.label || current.title).replace(/"/g, '&quot;');

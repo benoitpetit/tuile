@@ -405,6 +405,8 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 
 /* ---------- Configurateur ---------- */
 
+.mobile-preview { display: none; }
+
 .mode-switch { display: flex; gap: 0; padding: 12px 12px 0; }
 .mode-switch button {
   flex: 1; height: 34px;
@@ -511,10 +513,31 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 /* ---------- Adaptatif ---------- */
 
 @media (max-width: 900px) {
-  .hero-grid, .deploy, .config-layout { grid-template-columns: 1fr; gap: 28px; }
+  .hero-grid, .deploy, .config-layout { grid-template-columns: 1fr; gap: 20px; }
   .hero { padding-top: 52px; }
   .preview-panel { position: static; }
   .steps { grid-template-columns: 1fr; }
+
+  .mobile-preview {
+    display: block;
+    position: sticky;
+    top: 62px;
+    z-index: 30;
+    padding: 8px 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .mobile-preview-head {
+    display: flex; justify-content: space-between; gap: 10px;
+    margin-bottom: 6px;
+    color: var(--muted); font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .mobile-preview img {
+    display: block; max-width: 100%; max-height: 84px; margin: 0 auto;
+    object-fit: contain;
+  }
+  .preview-stage { display: none; }
+  .config-layout > .panel { order: 1; }
 }
 
 @media (max-width: 640px) {
