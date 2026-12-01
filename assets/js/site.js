@@ -4,13 +4,12 @@
 export const PUBLIC_BASE = 'https://benoitpetit.github.io/tuile/';
 
 const root = document.documentElement;
+const systemTheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+const storedTheme = localStorage.getItem('tuile-theme');
 
-const stored = localStorage.getItem('tuile-theme');
-if (stored) root.dataset.theme = stored;
-
-export function setTheme(theme) {
+export function setTheme(theme, persist = true) {
   root.dataset.theme = theme;
-  localStorage.setItem('tuile-theme', theme);
+  if (persist) localStorage.setItem('tuile-theme', theme);
   syncThemeImages(theme);
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
@@ -20,7 +19,12 @@ export function setTheme(theme) {
   });
 }
 
-setTheme(root.dataset.theme || 'light');
+const initialTheme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : systemTheme();
+setTheme(initialTheme, false);
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (!localStorage.getItem('tuile-theme')) setTheme(systemTheme(), false);
+});
 
 document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
   btn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
