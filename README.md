@@ -6,14 +6,14 @@
 </p>
 
 <p align="center">
-  <img src="https://benoitpetit.github.io/tuile/readme/typescript-dark.svg" alt="TypeScript">
-  <img src="https://benoitpetit.github.io/tuile/readme/go-dark.svg" alt="Go">
-  <img src="https://benoitpetit.github.io/tuile/readme/react-dark.svg" alt="React">
-  <img src="https://benoitpetit.github.io/tuile/readme/docker-dark.svg" alt="Docker">
-  <img src="https://benoitpetit.github.io/tuile/readme/git-dark.svg" alt="Git">
-  <img src="https://benoitpetit.github.io/tuile/readme/build-dark.svg" alt="Build passing">
-  <img src="https://benoitpetit.github.io/tuile/readme/open-source-dark.svg" alt="Open Source">
-  <img src="https://benoitpetit.github.io/tuile/readme/mit-dark.svg" alt="MIT license">
+  <img height="28" src="https://benoitpetit.github.io/tuile/readme/typescript-dark.svg" alt="TypeScript">
+  <img height="28" src="https://benoitpetit.github.io/tuile/readme/go-dark.svg" alt="Go">
+  <img height="28" src="https://benoitpetit.github.io/tuile/readme/react-dark.svg" alt="React">
+  <img height="28" src="https://benoitpetit.github.io/tuile/readme/docker-dark.svg" alt="Docker">
+  <img height="28" src="https://benoitpetit.github.io/tuile/readme/git-dark.svg" alt="Git">
+  <img height="28" src="https://benoitpetit.github.io/tuile/readme/build-dark.svg" alt="Build passing">
+  <img height="28" src="https://benoitpetit.github.io/tuile/readme/open-source-dark.svg" alt="Open Source">
+  <img height="28" src="https://benoitpetit.github.io/tuile/readme/mit-dark.svg" alt="MIT license">
 </p>
 
 # tuile
