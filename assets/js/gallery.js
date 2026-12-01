@@ -1,0 +1,131 @@
+import './site.js';
+import { copy, PUBLIC_BASE } from './site.js';
+import { CATEGORIES } from './presets.js';
+import { BADGE_CATEGORIES } from './badges.js';
+import { configToHash } from './tile-engine.js';
+
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function pictureMarkdown(item, folder) {
+  const base = PUBLIC_BASE + folder + '/';
+  const alt = escapeHtml(item.name);
+  return `<picture>\n  <source media="(prefers-color-scheme: light)" srcset="${base}${item.light}">\n  <img src="${base}${item.dark}" alt="${alt}">\n</picture>`;
+}
+
+function setup({ target, containerId, filtersId, searchId, categories, url, folder, card, searchable = false }) {
+  const container = document.getElementById(containerId);
+  const filtersEl = document.getElementById(filtersId);
+  const searchEl = searchId ? document.getElementById(searchId) : null;
+  const toggles = document.querySelectorAll(`[data-preview-target="${target}"]`);
+
+  let items = [];
+  let category = 'Tous';
+  let query = '';
+  let theme = 'dark';
+
+  for (const cat of categories) {
+    const btn = document.createElement('button');
+    btn.className = 'filter';
+    btn.textContent = cat;
+    btn.setAttribute('aria-pressed', String(cat === category));
+    btn.addEventListener('click', () => {
+      category = cat;
+      filtersEl.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
+    filtersEl.appendChild(btn);
+  }
+
+  toggles.forEach((btn) => btn.addEventListener('click', () => {
+    theme = btn.dataset.previewTheme;
+    toggles.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    render();
+  }));
+
+  if (searchEl) searchEl.addEventListener('input', () => { query = searchEl.value.trim().toLowerCase(); render(); });
+
+  function render() {
+    const list = items.filter((item) => {
+      const inCat = category === 'Tous' || item.category === category;
+      const text = `${item.name} ${item.description || ''} ${item.id} ${(item.tags || []).join(' ')}`.toLowerCase();
+      return inCat && (!searchable || text.includes(query));
+    });
+
+    if (!list.length) {
+      container.innerHTML = '<div class="empty">No results for this search.</div>';
+      return;
+    }
+
+    container.innerHTML = list.map((item) => card(item, theme, PUBLIC_BASE + folder + '/')).join('');
+
+    container.querySelectorAll('[data-copy-md]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = items.find((x) => x.id === btn.dataset.copyMd);
+        copy(pictureMarkdown(item, folder), 'Markdown copied!');
+      });
+    });
+    container.querySelectorAll('[data-copy-url]').forEach((btn) => {
+      btn.addEventListener('click', () => copy(btn.previousElementSibling.value, 'Public link copied!'));
+    });
+  }
+
+  fetch(url).then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+    .then((data) => { items = data; render(); })
+    .catch(() => { container.innerHTML = '<div class="empty">Unable to load the catalog. Serve the site over HTTP (<code>npm run dev</code>).</div>'; });
+}
+
+setup({
+  target: 'badge',
+  containerId: 'badge-gallery',
+  filtersId: 'badge-filters',
+  searchId: 'badge-search',
+  categories: BADGE_CATEGORIES,
+  url: 'badges/manifest.json',
+  folder: 'badges',
+  searchable: true,
+  card: (item, theme, base) => {
+    const src = theme === 'light' ? item.light : item.dark;
+    const publicUrl = base + item.dark;
+    return `<article class="badge-card">
+      <div class="preview"><img src="badges/${src}" alt="${escapeHtml(item.name)}" loading="lazy"></div>
+      <div class="meta"><h3>${escapeHtml(item.name)}</h3><span class="cat">${escapeHtml(item.category)}</span></div>
+      <div class="link-row">
+        <input readonly value="${escapeHtml(publicUrl)}" aria-label="Lien public de ${escapeHtml(item.name)}">
+        <button type="button" data-copy-url>Copy</button>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" data-copy-md="${item.id}">Copy Markdown</button>
+        <a class="btn btn-ghost" href="configurator.html?mode=badge#c=${configToHash(item.config)}">Customize</a>
+      </div>
+    </article>`;
+  }
+});
+
+setup({
+  target: 'tile',
+  containerId: 'tile-gallery',
+  filtersId: 'tile-filters',
+  categories: CATEGORIES,
+  url: 'tiles/manifest.json',
+  folder: 'tiles',
+  card: (item, theme, base) => {
+    const src = theme === 'light' ? item.light : item.dark;
+    const publicUrl = base + item.dark;
+    return `<article class="card">
+      <div class="card-preview"><img src="tiles/${src}" alt="Aperçu ${escapeHtml(item.name)}" loading="lazy"></div>
+      <div class="card-body">
+        <div class="card-top"><h3>${escapeHtml(item.name)}</h3><span class="tag">${escapeHtml(item.category)}</span></div>
+        <p>${escapeHtml(item.description)}</p>
+        <div class="link-row">
+          <input readonly value="${escapeHtml(publicUrl)}" aria-label="Lien public de ${escapeHtml(item.name)}">
+          <button type="button" data-copy-url>Copy</button>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-primary" data-copy-md="${item.id}">Copy Markdown</button>
+          <a class="btn btn-ghost" href="configurator.html#c=${configToHash(item.config)}">Customize</a>
+        </div>
+      </div>
+    </article>`;
+  }
+});
+

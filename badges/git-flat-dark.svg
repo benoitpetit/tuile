@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="73" height="40" viewBox="0 0 73 40" role="img" aria-labelledby="b5bccic-t">
+<title id="b5bccic-t">Git</title>
+<defs><clipPath id="b5bccic-clip"><rect width="73" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes b5bccic-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b5bccic-breath{animation:b5bccic-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b5bccic-anim{animation:none!important}}</style>
+<g clip-path="url(#b5bccic-clip)">
+  <rect width="73" height="40" fill="#f05033"/>
+  
+    <g class="b5bccic-breath b5bccic-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#d23215"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#ffffff"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#ffffff">Git</text>
+</g>
+<rect x=".5" y=".5" width="72" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

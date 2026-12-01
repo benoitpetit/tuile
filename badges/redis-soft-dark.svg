@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="91" height="40" viewBox="0 0 91 40" role="img" aria-labelledby="b1f1ydfk-t">
+<title id="b1f1ydfk-t">Redis</title>
+<defs><clipPath id="b1f1ydfk-clip"><rect width="91" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes b1f1ydfk-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1f1ydfk-breath{animation:b1f1ydfk-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1f1ydfk-anim{animation:none!important}}</style>
+<g clip-path="url(#b1f1ydfk-clip)">
+  <rect width="91" height="40" fill="#222b39"/>
+  
+    <g class="b1f1ydfk-breath b1f1ydfk-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#dc382d26"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#dc382d"><path d="M22.71 13.145c-1.66 2.092-3.452 4.483-7.038 4.483-3.203 0-4.397-2.825-4.48-5.12.701 1.484 2.073 2.685 4.214 2.63 4.117-.133 6.94-3.852 6.94-7.239 0-4.05-3.022-6.972-8.268-6.972-3.752 0-8.4 1.428-11.455 3.685C2.59 6.937 3.885 9.958 4.35 9.626c2.648-1.904 4.748-3.13 6.784-3.744C8.12 9.244.886 17.05 0 18.425c.1 1.261 1.66 4.648 2.424 4.648.232 0 .431-.133.664-.365a100.49 100.49 0 0 0 5.54-6.765c.222 3.104 1.748 6.898 6.014 6.898 3.819 0 7.604-2.756 9.33-8.965.2-.764-.73-1.361-1.261-.73zm-4.349-5.013c0 1.959-1.926 2.922-3.685 2.922-.941 0-1.664-.247-2.235-.568 1.051-1.592 2.092-3.225 3.21-4.973 1.972.334 2.71 1.43 2.71 2.619z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Redis</text>
+</g>
+<rect x=".5" y=".5" width="90" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

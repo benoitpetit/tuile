@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1axfl0l-title t1axfl0l-desc">
+<title id="t1axfl0l-title">Contribute</title>
+<desc id="t1axfl0l-desc">Contribute — PRs are welcome</desc>
+<defs><linearGradient id="t1axfl0l-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient></defs>
+<style>@keyframes t1axfl0l-spin{to{transform:rotate(360deg)}}.t1axfl0l-spin{animation:t1axfl0l-spin 9s linear infinite;transform-origin:86px 90px}@media(prefers-reduced-motion:reduce){.t1axfl0l-anim{animation:none!important}}</style>
+<clipPath id="t1axfl0l-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#t1axfl0l-clip)">
+    <rect width="880" height="180" fill="#161c26"/>
+    <circle cx="86" cy="90" r="72" fill="none" stroke="#2c3748" stroke-dasharray="3 6"/>
+    <g class="t1axfl0l-spin t1axfl0l-anim"><circle cx="160" cy="90" r="6" fill="#c4b5fd"/><circle cx="49" cy="154.09" r="4" fill="#7c3aed"/><circle cx="49" cy="25.91" r="4" fill="#7c3aed"/></g>
+    <circle cx="86" cy="90" r="43" fill="url(#t1axfl0l-bg)" class=""/>
+    <g transform="translate(73 77) scale(1.08)" fill="none" stroke="#17100c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><path d="M7 8v8M9.5 6.7c3.5.6 5 1.1 5 1.3"/></g>
+    <text x="182" y="88" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Contribute</text>
+    <text x="182" y="117" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">PRs are welcome</text></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

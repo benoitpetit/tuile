@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="83" height="40" viewBox="0 0 83 40" role="img" aria-labelledby="b1l8ye80-t">
+<title id="b1l8ye80-t">npm</title>
+<defs><clipPath id="b1l8ye80-clip"><rect width="83" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes b1l8ye80-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1l8ye80-breath{animation:b1l8ye80-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1l8ye80-anim{animation:none!important}}</style>
+<g clip-path="url(#b1l8ye80-clip)">
+  <rect width="83" height="40" fill="#ffffff"/>
+  
+    <g class="b1l8ye80-breath b1l8ye80-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#cb3837"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#ffffff"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#1d1b19">npm</text>
+</g>
+<rect x=".5" y=".5" width="82" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

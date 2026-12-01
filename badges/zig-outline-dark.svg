@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="40" viewBox="0 0 75 40" role="img" aria-labelledby="bng3h21-t">
+<title id="bng3h21-t">Zig</title>
+<defs><clipPath id="bng3h21-clip"><rect width="75" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes bng3h21-spin{to{transform:rotate(360deg)}}.bng3h21-spin{animation:bng3h21-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bng3h21-anim{animation:none!important}}</style>
+<g clip-path="url(#bng3h21-clip)">
+  <rect width="75" height="40" fill="#151b25"/>
+  
+    <g class="bng3h21-spin bng3h21-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#f7a41d1f"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#f7a41d"><path d="m23.53 1.02-7.686 3.45h-7.06l-2.98 3.452h7.173L.47 22.98l7.681-3.607h7.065v-.002l2.978-3.45-7.148-.001 12.482-14.9zM0 4.47v14.901h1.883l2.98-3.45H3.451v-8h.942l2.824-3.45H0zm22.117 0-2.98 3.608h1.412v7.844h-.942l-2.98 3.45H24V4.47h-1.883z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#f7a41d">Zig</text>
+</g>
+<rect x=".5" y=".5" width="74" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

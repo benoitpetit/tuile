@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="131" height="40" viewBox="0 0 131 40" role="img" aria-labelledby="b2jtlge-t">
+<title id="b2jtlge-t">Apache 2.0</title>
+<defs><clipPath id="b2jtlge-clip"><rect width="131" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes b2jtlge-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-338}}.b2jtlge-trace{stroke-dasharray:56 282;animation:b2jtlge-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b2jtlge-anim{animation:none!important}}</style>
+<g clip-path="url(#b2jtlge-clip)">
+  <rect width="131" height="40" fill="#d22128"/>
+  
+    <g>
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#b4030a"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#ffffff">Apache 2.0</text>
+</g>
+<rect x=".5" y=".5" width="130" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="56 282" class="b2jtlge-trace b2jtlge-anim"/>
+</svg>

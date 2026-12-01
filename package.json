@@ -1,0 +1,15 @@
+{
+  "name": "tuile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open library of animated, configurable SVG badges and header tiles for READMEs.",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "presets": "node scripts/generate-presets.mjs",
+    "dev": "python3 -m http.server 4173"
+  },
+  "devDependencies": {
+    "simple-icons": "^16.39.0"
+  }
+}

@@ -1,0 +1,27 @@
+# Documentation de conception (travail interne)
+docs/
+
+# Dépendances et artefacts locaux
+node_modules/
+.skillgraph/
+__pycache__/
+*.pyc
+
+# Fichiers temporaires / aperçus
+.preview/
+.tmp/
+*.tmp
+*.log
+
+# Fichiers déposés dans le dossier de départ
+Pasted image.png
+*.png
+
+# Environnement
+.env
+.env.*
+.DS_Store
+
+# Éditeurs
+.vscode/
+.idea/

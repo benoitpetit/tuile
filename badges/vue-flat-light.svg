@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="40" viewBox="0 0 81 40" role="img" aria-labelledby="bzvmjzp-t">
+<title id="bzvmjzp-t">Vue</title>
+<defs><clipPath id="bzvmjzp-clip"><rect width="81" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes bzvmjzp-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bzvmjzp-pulse{animation:bzvmjzp-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bzvmjzp-anim{animation:none!important}}</style>
+<g clip-path="url(#bzvmjzp-clip)">
+  <rect width="81" height="40" fill="#42b883"/>
+  
+    <g class="bzvmjzp-pulse bzvmjzp-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#249a65"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#ffffff"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#ffffff">Vue</text>
+</g>
+<rect x=".5" y=".5" width="80" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

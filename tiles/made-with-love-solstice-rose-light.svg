@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t15uwdc0-title t15uwdc0-desc">
+<title id="t15uwdc0-title">Made with love</title>
+<desc id="t15uwdc0-desc">Made with love — And a lot of coffee</desc>
+<defs>
+    <linearGradient id="t15uwdc0-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bf0026"/>
+      <stop offset=".55" stop-color="#e11d48"/>
+      <stop offset="1" stop-color="#fda4af"/>
+    </linearGradient>
+    <radialGradient id="t15uwdc0-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t15uwdc0-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t15uwdc0-shimmer{0%{transform:translateX(-880px)}100%{transform:translateX(1760px)}}.t15uwdc0-shimmer{animation:t15uwdc0-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.t15uwdc0-anim{animation:none!important}}</style>
+<clipPath id="t15uwdc0-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#t15uwdc0-clip)">
+    <rect width="880" height="180" fill="url(#t15uwdc0-bg)"/>
+    <circle cx="730" cy="21.6" r="171" fill="url(#t15uwdc0-orb)" class=""/>
+    <circle cx="560" cy="171" r="126" fill="url(#t15uwdc0-orb)" class="" style="animation-delay:-2.5s"/>
+    <rect x="-880" y="0" width="880" height="180" fill="url(#t15uwdc0-shine)" class="t15uwdc0-shimmer t15uwdc0-anim" transform="rotate(18 440 90)"/>
+    <g opacity=".92" class="">
+      <rect x="672" y="42" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
+      <rect x="696" y="54" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
+      <rect x="720" y="66" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
+      <g transform="translate(741 75) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    </g>
+    <g class="">
+      <text x="38" y="85" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Made with love</text>
+      <text x="38" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">And a lot of coffee</text>
+      <rect x="38" y="124" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+    </g></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

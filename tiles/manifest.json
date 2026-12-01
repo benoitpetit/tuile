@@ -1,0 +1,1904 @@
+[
+  {
+    "id": "studio-solstice-terracotta",
+    "name": "Studio",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette terracotta · icône tile.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "studio-solstice-terracotta-dark.svg",
+    "light": "studio-solstice-terracotta-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Studio",
+      "subtitle": "Nice things, made with care",
+      "icon": "tile",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "aurora-solstice-violet",
+    "name": "Aurora",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette violet · icône spark.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "aurora-solstice-violet-dark.svg",
+    "light": "aurora-solstice-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Aurora",
+      "subtitle": "A little light in the terminal",
+      "icon": "spark",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "forge-solstice-amber",
+    "name": "Forge",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette amber · icône bolt.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "forge-solstice-amber-dark.svg",
+    "light": "forge-solstice-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Forge",
+      "subtitle": "Build, test, forge, repeat",
+      "icon": "bolt",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "nova-orbite-sky",
+    "name": "Nova",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Animated orbit · palette sky · icône rocket.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "nova-orbite-sky-dark.svg",
+    "light": "nova-orbite-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbite",
+      "title": "Nova",
+      "subtitle": "A project that runs smoothly",
+      "icon": "rocket",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "pixel-neon-rose",
+    "name": "Pixel",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Neon halo · palette rose · icône spark.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "pixel-neon-rose-dark.svg",
+    "light": "pixel-neon-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Pixel",
+      "subtitle": "Let your project shine",
+      "icon": "spark",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "paper-papier-slate",
+    "name": "Paper",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Minimal paper · palette slate · icône book.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "paper-papier-slate-dark.svg",
+    "light": "paper-papier-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Marginal notes",
+      "subtitle": "Ideas, paper and a bit of time",
+      "icon": "book",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "console-terminal-emerald",
+    "name": "Console",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Terminal window · palette emerald · icône terminal.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "console-terminal-emerald-dark.svg",
+    "light": "console-terminal-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "npm run dev",
+      "subtitle": "Everything starts here.",
+      "icon": "terminal",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "horizon-solstice-sky",
+    "name": "Horizon",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette sky · icône globe.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "horizon-solstice-sky-dark.svg",
+    "light": "horizon-solstice-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Horizon",
+      "subtitle": "Built for the web",
+      "icon": "globe",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "mini-papier-terracotta",
+    "name": "Mini",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Minimal paper · palette terracotta · icône tile.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "mini-papier-terracotta-dark.svg",
+    "light": "mini-papier-terracotta-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Mini",
+      "subtitle": "Small, but well thought out",
+      "icon": "tile",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "halo-neon-violet",
+    "name": "Halo",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Neon halo · palette violet · icône star.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "halo-neon-violet-dark.svg",
+    "light": "halo-neon-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Halo",
+      "subtitle": "A glow above the code",
+      "icon": "star",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "module-stack-slate",
+    "name": "Module",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Stacked chips · palette slate · icône cube.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "module-stack-slate-dark.svg",
+    "light": "module-stack-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Modular",
+      "subtitle": "Simple, solid building blocks",
+      "icon": "cube",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "float",
+      "chips": [
+        "core",
+        "api",
+        "ui"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "crono-progression-amber",
+    "name": "Crono",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Progress bar · palette amber · icône chart.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "crono-progression-amber-dark.svg",
+    "light": "crono-progression-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progression",
+      "title": "Progress",
+      "subtitle": "Version 1.0 is coming",
+      "icon": "chart",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "screen-terminal-sky",
+    "name": "Screen",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Terminal window · palette sky · icône code.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "screen-terminal-sky-dark.svg",
+    "light": "screen-terminal-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "write(code)",
+      "subtitle": "Read, write, repeat",
+      "icon": "code",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "garden-solstice-emerald",
+    "name": "Garden",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette emerald · icône heart.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "garden-solstice-emerald-dark.svg",
+    "light": "garden-solstice-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Garden",
+      "subtitle": "Grows good ideas",
+      "icon": "heart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "summit-orbite-gold",
+    "name": "Summit",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Animated orbit · palette gold · icône star.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "summit-orbite-gold-dark.svg",
+    "light": "summit-orbite-gold-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbite",
+      "title": "Summit",
+      "subtitle": "Always a little higher",
+      "icon": "star",
+      "accent": "#a16207",
+      "accent2": "#fcd34d",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "silence-papier-slate",
+    "name": "Silence",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Minimal paper · palette slate · icône eye.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "silence-papier-slate-dark.svg",
+    "light": "silence-papier-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Silence",
+      "subtitle": "Less noise, more meaning",
+      "icon": "eye",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "none",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "react-stack-sky",
+    "name": "React",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Stacked chips · palette sky · icône react.",
+    "tags": [
+      "technologies",
+      "js",
+      "ui"
+    ],
+    "dark": "react-stack-sky-dark.svg",
+    "light": "react-stack-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "React",
+      "subtitle": "Modern interfaces, component by component",
+      "icon": "react",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "shimmer",
+      "chips": [
+        "React",
+        "JS",
+        "CSS"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "vue-stack-emerald",
+    "name": "Vue",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Stacked chips · palette emerald · icône vuedotjs.",
+    "tags": [
+      "technologies",
+      "js",
+      "ui"
+    ],
+    "dark": "vue-stack-emerald-dark.svg",
+    "light": "vue-stack-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Vue",
+      "subtitle": "The progressive framework",
+      "icon": "vuedotjs",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "float",
+      "chips": [
+        "Vue",
+        "TS",
+        "Vite"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "svelte-stack-rose",
+    "name": "Svelte",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Stacked chips · palette rose · icône svelte.",
+    "tags": [
+      "technologies",
+      "js",
+      "ui"
+    ],
+    "dark": "svelte-stack-rose-dark.svg",
+    "light": "svelte-stack-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Svelte",
+      "subtitle": "Less code, more result",
+      "icon": "svelte",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "pulse",
+      "chips": [
+        "Svelte",
+        "JS"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "typescript-terminal-sky",
+    "name": "TypeScript",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Terminal window · palette sky · icône typescript.",
+    "tags": [
+      "technologies",
+      "js",
+      "types"
+    ],
+    "dark": "typescript-terminal-sky-dark.svg",
+    "light": "typescript-terminal-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "tsc --strict",
+      "subtitle": "Types as a safety net",
+      "icon": "typescript",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "python-solstice-amber",
+    "name": "Python",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette amber · icône python.",
+    "tags": [
+      "technologies",
+      "language"
+    ],
+    "dark": "python-solstice-amber-dark.svg",
+    "light": "python-solstice-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Python",
+      "subtitle": "Simple, readable, effective",
+      "icon": "python",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "rust-neon-terracotta",
+    "name": "Rust",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Neon halo · palette terracotta · icône rust.",
+    "tags": [
+      "technologies",
+      "language"
+    ],
+    "dark": "rust-neon-terracotta-dark.svg",
+    "light": "rust-neon-terracotta-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Rust",
+      "subtitle": "Safe, fast, no compromises",
+      "icon": "rust",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "go-orbite-sky",
+    "name": "Go",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Animated orbit · palette sky · icône go.",
+    "tags": [
+      "technologies",
+      "language"
+    ],
+    "dark": "go-orbite-sky-dark.svg",
+    "light": "go-orbite-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbite",
+      "title": "Go",
+      "subtitle": "Concise and concurrent",
+      "icon": "go",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "node-stack-emerald",
+    "name": "Node",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Stacked chips · palette emerald · icône nodedotjs.",
+    "tags": [
+      "technologies",
+      "js",
+      "runtime"
+    ],
+    "dark": "node-stack-emerald-dark.svg",
+    "light": "node-stack-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Node.js",
+      "subtitle": "JavaScript everywhere",
+      "icon": "nodedotjs",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "float",
+      "chips": [
+        "Node",
+        "npm"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "docker-stack-sky",
+    "name": "Docker",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Stacked chips · palette sky · icône docker.",
+    "tags": [
+      "technologies",
+      "devops"
+    ],
+    "dark": "docker-stack-sky-dark.svg",
+    "light": "docker-stack-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Docker",
+      "subtitle": "It works in my container",
+      "icon": "docker",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "pulse",
+      "chips": [
+        "Docker",
+        "Compose"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "kubernetes-orbite-sky",
+    "name": "Kubernetes",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Animated orbit · palette sky · icône kubernetes.",
+    "tags": [
+      "technologies",
+      "devops"
+    ],
+    "dark": "kubernetes-orbite-sky-dark.svg",
+    "light": "kubernetes-orbite-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbite",
+      "title": "Kubernetes",
+      "subtitle": "Orchestrates it all",
+      "icon": "kubernetes",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "postgresql-stack-violet",
+    "name": "PostgreSQL",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Stacked chips · palette violet · icône postgresql.",
+    "tags": [
+      "technologies",
+      "data"
+    ],
+    "dark": "postgresql-stack-violet-dark.svg",
+    "light": "postgresql-stack-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "PostgreSQL",
+      "subtitle": "A solid database",
+      "icon": "postgresql",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "shimmer",
+      "chips": [
+        "SQL",
+        "PG"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "graphql-neon-rose",
+    "name": "GraphQL",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Neon halo · palette rose · icône graphql.",
+    "tags": [
+      "technologies",
+      "api"
+    ],
+    "dark": "graphql-neon-rose-dark.svg",
+    "light": "graphql-neon-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "GraphQL",
+      "subtitle": "Ask for exactly what you need",
+      "icon": "graphql",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "tailwind-solstice-sky",
+    "name": "Tailwind",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette sky · icône tailwindcss.",
+    "tags": [
+      "technologies",
+      "css",
+      "ui"
+    ],
+    "dark": "tailwind-solstice-sky-dark.svg",
+    "light": "tailwind-solstice-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Tailwind CSS",
+      "subtitle": "Styling at your fingertips",
+      "icon": "tailwindcss",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "git-terminal-terracotta",
+    "name": "Git",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Terminal window · palette terracotta · icône git.",
+    "tags": [
+      "technologies",
+      "tool"
+    ],
+    "dark": "git-terminal-terracotta-dark.svg",
+    "light": "git-terminal-terracotta-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "git commit -m",
+      "subtitle": "A story in every line",
+      "icon": "git",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "linux-terminal-slate",
+    "name": "Linux",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Terminal window · palette slate · icône linux.",
+    "tags": [
+      "technologies",
+      "tool"
+    ],
+    "dark": "linux-terminal-slate-dark.svg",
+    "light": "linux-terminal-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "linux",
+      "subtitle": "Everything is a file",
+      "icon": "linux",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "web-solstice-violet",
+    "name": "Web",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette violet · icône globe.",
+    "tags": [
+      "technologies",
+      "web"
+    ],
+    "dark": "web-solstice-violet-dark.svg",
+    "light": "web-solstice-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "The Web",
+      "subtitle": "Open to everyone",
+      "icon": "globe",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "build-passing-terminal-emerald",
+    "name": "Build Passing",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Terminal window · palette emerald · icône terminal.",
+    "tags": [
+      "status",
+      "ci"
+    ],
+    "dark": "build-passing-terminal-emerald-dark.svg",
+    "light": "build-passing-terminal-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "build: passing",
+      "subtitle": "0 errors, 0 warnings",
+      "icon": "terminal",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "tests-ok-stack-emerald",
+    "name": "Tests OK",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Stacked chips · palette emerald · icône shield.",
+    "tags": [
+      "status",
+      "ci",
+      "tests"
+    ],
+    "dark": "tests-ok-stack-emerald-dark.svg",
+    "light": "tests-ok-stack-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "All tests pass",
+      "subtitle": "Verified on every commit",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "pulse",
+      "chips": [
+        "tests",
+        "100%"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "coverage-progression-emerald",
+    "name": "Coverage",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Progress bar · palette emerald · icône chart.",
+    "tags": [
+      "status",
+      "tests"
+    ],
+    "dark": "coverage-progression-emerald-dark.svg",
+    "light": "coverage-progression-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progression",
+      "title": "Coverage",
+      "subtitle": "98% of the code tested",
+      "icon": "chart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 98
+    }
+  },
+  {
+    "id": "version-papier-sky",
+    "name": "Version",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Minimal paper · palette sky · icône tile.",
+    "tags": [
+      "status",
+      "release"
+    ],
+    "dark": "version-papier-sky-dark.svg",
+    "light": "version-papier-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Version 2.4",
+      "subtitle": "A clean, documented release",
+      "icon": "tile",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "mit-license-papier-terracotta",
+    "name": "MIT License",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Minimal paper · palette terracotta · icône book.",
+    "tags": [
+      "status",
+      "license"
+    ],
+    "dark": "mit-license-papier-terracotta-dark.svg",
+    "light": "mit-license-papier-terracotta-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "MIT License",
+      "subtitle": "Free to use, modify and share",
+      "icon": "book",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "maintained-progression-emerald",
+    "name": "Maintained",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Progress bar · palette emerald · icône heart.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "maintained-progression-emerald-dark.svg",
+    "light": "maintained-progression-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progression",
+      "title": "Maintained",
+      "subtitle": "The project is actively maintained",
+      "icon": "heart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 100
+    }
+  },
+  {
+    "id": "wip-progression-amber",
+    "name": "WIP",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Progress bar · palette amber · icône bolt.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "wip-progression-amber-dark.svg",
+    "light": "wip-progression-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progression",
+      "title": "Work in progress",
+      "subtitle": "Still a bit of polish",
+      "icon": "bolt",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "float",
+      "chips": [],
+      "progress": 35
+    }
+  },
+  {
+    "id": "beta-progression-violet",
+    "name": "Beta",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Progress bar · palette violet · icône rocket.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "beta-progression-violet-dark.svg",
+    "light": "beta-progression-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progression",
+      "title": "Beta",
+      "subtitle": "Open to feedback",
+      "icon": "rocket",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 60
+    }
+  },
+  {
+    "id": "stable-orbite-emerald",
+    "name": "Stable",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Animated orbit · palette emerald · icône shield.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "stable-orbite-emerald-dark.svg",
+    "light": "stable-orbite-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbite",
+      "title": "Stable",
+      "subtitle": "Ready for production",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "open-source-progression-rose",
+    "name": "Open Source",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Progress bar · palette rose · icône heart.",
+    "tags": [
+      "status",
+      "free"
+    ],
+    "dark": "open-source-progression-rose-dark.svg",
+    "light": "open-source-progression-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progression",
+      "title": "Open Source",
+      "subtitle": "Open code, MIT license",
+      "icon": "heart",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 100
+    }
+  },
+  {
+    "id": "no-dependencies-stack-slate",
+    "name": "No dependencies",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Stacked chips · palette slate · icône cube.",
+    "tags": [
+      "status",
+      "free"
+    ],
+    "dark": "no-dependencies-stack-slate-dark.svg",
+    "light": "no-dependencies-stack-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Zero dependencies",
+      "subtitle": "Just the browser",
+      "icon": "cube",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "float",
+      "chips": [
+        "0",
+        "deps"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "typed-stack-sky",
+    "name": "Typed",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Stacked chips · palette sky · icône code.",
+    "tags": [
+      "status",
+      "types"
+    ],
+    "dark": "typed-stack-sky-dark.svg",
+    "light": "typed-stack-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Strict types",
+      "subtitle": "Compiler safety",
+      "icon": "code",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "pulse",
+      "chips": [
+        "TS",
+        "strict"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "free-solstice-gold",
+    "name": "Free",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette gold · icône heart.",
+    "tags": [
+      "status",
+      "free"
+    ],
+    "dark": "free-solstice-gold-dark.svg",
+    "light": "free-solstice-gold-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Free",
+      "subtitle": "No account, no payment",
+      "icon": "heart",
+      "accent": "#a16207",
+      "accent2": "#fcd34d",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "open-neon-emerald",
+    "name": "Open",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Neon halo · palette emerald · icône shield.",
+    "tags": [
+      "status",
+      "free"
+    ],
+    "dark": "open-neon-emerald-dark.svg",
+    "light": "open-neon-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Open",
+      "subtitle": "Made to be remixed",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "new-solstice-rose",
+    "name": "New",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette rose · icône spark.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "new-solstice-rose-dark.svg",
+    "light": "new-solstice-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "New",
+      "subtitle": "Fresh out of the oven",
+      "icon": "spark",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "deprecated-papier-slate",
+    "name": "Deprecated",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Minimal paper · palette slate · icône eye.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "deprecated-papier-slate-dark.svg",
+    "light": "deprecated-papier-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Deprecated",
+      "subtitle": "See the next version",
+      "icon": "eye",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "none",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "star-solstice-gold",
+    "name": "Star",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette gold · icône star.",
+    "tags": [
+      "community",
+      "github"
+    ],
+    "dark": "star-solstice-gold-dark.svg",
+    "light": "star-solstice-gold-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Star ce repo",
+      "subtitle": "One click, and it motivates me",
+      "icon": "star",
+      "accent": "#a16207",
+      "accent2": "#fcd34d",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "contribute-orbite-violet",
+    "name": "Contribute",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Animated orbit · palette violet · icône branch.",
+    "tags": [
+      "community",
+      "github"
+    ],
+    "dark": "contribute-orbite-violet-dark.svg",
+    "light": "contribute-orbite-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbite",
+      "title": "Contribute",
+      "subtitle": "PRs are welcome",
+      "icon": "branch",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "discord-neon-violet",
+    "name": "Discord",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Neon halo · palette violet · icône globe.",
+    "tags": [
+      "community",
+      "chat"
+    ],
+    "dark": "discord-neon-violet-dark.svg",
+    "light": "discord-neon-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Discord",
+      "subtitle": "Let's talk together",
+      "icon": "globe",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "documentation-papier-sky",
+    "name": "Documentation",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Minimal paper · palette sky · icône book.",
+    "tags": [
+      "community",
+      "docs"
+    ],
+    "dark": "documentation-papier-sky-dark.svg",
+    "light": "documentation-papier-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Documentation",
+      "subtitle": "Everything is explained there",
+      "icon": "book",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "guide-papier-terracotta",
+    "name": "Guide",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Minimal paper · palette terracotta · icône book.",
+    "tags": [
+      "community",
+      "docs"
+    ],
+    "dark": "guide-papier-terracotta-dark.svg",
+    "light": "guide-papier-terracotta-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Getting started",
+      "subtitle": "From zero to ready in five minutes",
+      "icon": "book",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "changelog-terminal-slate",
+    "name": "Changelog",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Terminal window · palette slate · icône code.",
+    "tags": [
+      "community",
+      "docs"
+    ],
+    "dark": "changelog-terminal-slate-dark.svg",
+    "light": "changelog-terminal-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "changelog",
+      "subtitle": "What changed, simply",
+      "icon": "code",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "roadmap-progression-amber",
+    "name": "Roadmap",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Progress bar · palette amber · icône chart.",
+    "tags": [
+      "community",
+      "github"
+    ],
+    "dark": "roadmap-progression-amber-dark.svg",
+    "light": "roadmap-progression-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progression",
+      "title": "Roadmap",
+      "subtitle": "The next part of the journey",
+      "icon": "chart",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "float",
+      "chips": [],
+      "progress": 65
+    }
+  },
+  {
+    "id": "sponsor-solstice-rose",
+    "name": "Sponsor",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette rose · icône heart.",
+    "tags": [
+      "community",
+      "github"
+    ],
+    "dark": "sponsor-solstice-rose-dark.svg",
+    "light": "sponsor-solstice-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Sponsor",
+      "subtitle": "Support the project",
+      "icon": "heart",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "discussions-stack-sky",
+    "name": "Discussions",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Stacked chips · palette sky · icône globe.",
+    "tags": [
+      "community",
+      "chat"
+    ],
+    "dark": "discussions-stack-sky-dark.svg",
+    "light": "discussions-stack-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Discussions",
+      "subtitle": "A question? Come say hello",
+      "icon": "globe",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "pulse",
+      "chips": [
+        "issues",
+        "talk"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "newsletter-solstice-violet",
+    "name": "Newsletter",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette violet · icône music.",
+    "tags": [
+      "community",
+      "contact"
+    ],
+    "dark": "newsletter-solstice-violet-dark.svg",
+    "light": "newsletter-solstice-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Newsletter",
+      "subtitle": "News, not noise",
+      "icon": "music",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "follow-orbite-terracotta",
+    "name": "Follow",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Animated orbit · palette terracotta · icône eye.",
+    "tags": [
+      "community",
+      "contact"
+    ],
+    "dark": "follow-orbite-terracotta-dark.svg",
+    "light": "follow-orbite-terracotta-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbite",
+      "title": "Follow me",
+      "subtitle": "The rest of the adventures",
+      "icon": "eye",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "contact-papier-emerald",
+    "name": "Contact",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Minimal paper · palette emerald · icône heart.",
+    "tags": [
+      "community",
+      "contact"
+    ],
+    "dark": "contact-papier-emerald-dark.svg",
+    "light": "contact-papier-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Contact me",
+      "subtitle": "A message and we talk",
+      "icon": "heart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "made-with-love-solstice-rose",
+    "name": "Made with love",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette rose · icône heart.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "made-with-love-solstice-rose-dark.svg",
+    "light": "made-with-love-solstice-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Made with love",
+      "subtitle": "And a lot of coffee",
+      "icon": "heart",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "less-but-better-papier-slate",
+    "name": "Less but better",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Minimal paper · palette slate · icône spark.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "less-but-better-papier-slate-dark.svg",
+    "light": "less-but-better-papier-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Less but better",
+      "subtitle": "Fewer options, more quality",
+      "icon": "spark",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "local-terminal-emerald",
+    "name": "Local",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Terminal window · palette emerald · icône terminal.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "local-terminal-emerald-dark.svg",
+    "light": "local-terminal-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "It works locally",
+      "subtitle": "Cross my heart",
+      "icon": "terminal",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "ship-it-neon-amber",
+    "name": "Ship it",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Neon halo · palette amber · icône rocket.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "ship-it-neon-amber-dark.svg",
+    "light": "ship-it-neon-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Ship it",
+      "subtitle": "Ship it and see what happens",
+      "icon": "rocket",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "simple-solstice-sky",
+    "name": "Simple",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette sky · icône bolt.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "simple-solstice-sky-dark.svg",
+    "light": "simple-solstice-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Simple and fast",
+      "subtitle": "No magic, just code",
+      "icon": "bolt",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "no-bugs-stack-emerald",
+    "name": "No bugs",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Stacked chips · palette emerald · icône shield.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "no-bugs-stack-emerald-dark.svg",
+    "light": "no-bugs-stack-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "No bugs",
+      "subtitle": "Just surprises",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "shimmer",
+      "chips": [
+        "0",
+        "bugs"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "coffee-solstice-terracotta",
+    "name": "Coffee",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Gradient and highlights · palette terracotta · icône heart.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "coffee-solstice-terracotta-dark.svg",
+    "light": "coffee-solstice-terracotta-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Café requis",
+      "subtitle": "The real engine of the project",
+      "icon": "heart",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "for-the-web-orbite-violet",
+    "name": "For the web",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Animated orbit · palette violet · icône globe.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "for-the-web-orbite-violet-dark.svg",
+    "light": "for-the-web-orbite-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbite",
+      "title": "Built for the Web",
+      "subtitle": "Open, light, lasting",
+      "icon": "globe",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "open-by-default-neon-emerald",
+    "name": "Open by default",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Neon halo · palette emerald · icône eye.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "open-by-default-neon-emerald-dark.svg",
+    "light": "open-by-default-neon-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Open by default",
+      "subtitle": "Nothing to hide",
+      "icon": "eye",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "small-but-mighty-progression-gold",
+    "name": "Small but mighty",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Progress bar · palette gold · icône bolt.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "small-but-mighty-progression-gold-dark.svg",
+    "light": "small-but-mighty-progression-gold-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progression",
+      "title": "Small but mighty",
+      "subtitle": "88% power, 0% fat",
+      "icon": "bolt",
+      "accent": "#a16207",
+      "accent2": "#fcd34d",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 88
+    }
+  },
+  {
+    "id": "unpretentious-papier-slate",
+    "name": "Unpretentious",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Minimal paper · palette slate · icône tile.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "unpretentious-papier-slate-dark.svg",
+    "light": "unpretentious-papier-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "papier",
+      "title": "Unpretentious",
+      "subtitle": "Just a tile, simply",
+      "icon": "tile",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "still-in-dev-terminal-amber",
+    "name": "Still in dev",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Terminal window · palette amber · icône code.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "still-in-dev-terminal-amber-dark.svg",
+    "light": "still-in-dev-terminal-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "Still in dev",
+      "subtitle": "Never quite finished",
+      "icon": "code",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  }
+]

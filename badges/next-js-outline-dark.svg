@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="101" height="40" viewBox="0 0 101 40" role="img" aria-labelledby="b1g1lc7-t">
+<title id="b1g1lc7-t">Next.js</title>
+<defs><clipPath id="b1g1lc7-clip"><rect width="101" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes b1g1lc7-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1g1lc7-wobble{animation:b1g1lc7-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1g1lc7-anim{animation:none!important}}</style>
+<g clip-path="url(#b1g1lc7-clip)">
+  <rect width="101" height="40" fill="#151b25"/>
+  
+    <g class="b1g1lc7-wobble b1g1lc7-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#8b949e1f"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#8b949e"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#8b949e">Next.js</text>
+</g>
+<rect x=".5" y=".5" width="100" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

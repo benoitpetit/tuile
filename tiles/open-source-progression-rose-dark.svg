@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="ttbddm7-title ttbddm7-desc">
+<title id="ttbddm7-title">Open Source</title>
+<desc id="ttbddm7-desc">Open Source — Open code, MIT license</desc>
+<defs><linearGradient id="ttbddm7-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e11d48"/><stop offset="1" stop-color="#fda4af"/></linearGradient>
+    <linearGradient id="ttbddm7-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes ttbddm7-shimmer{0%{transform:translateX(-808px)}100%{transform:translateX(808px)}}.ttbddm7-shimmer{animation:ttbddm7-shimmer 2.6s linear infinite}@media(prefers-reduced-motion:reduce){.ttbddm7-anim{animation:none!important}}</style>
+<clipPath id="ttbddm7-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#ttbddm7-clip)">
+    <rect width="880" height="180" fill="#0d1117"/>
+    <circle cx="840" cy="0" r="150" fill="#e11d48" fill-opacity=".08"/>
+    <g transform="translate(39 77) scale(0.92)" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#f3f6fa">Open Source</text>
+    <text x="70" y="118" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#93a1b3">Open code, MIT license</text>
+    <text x="846" y="102" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#e11d48" class="">100%</text>
+    <rect x="34" y="126" width="808" height="13" rx="6.5" fill="#222b39"/>
+    <g class=""><rect x="34" y="126" width="808" height="13" rx="6.5" fill="url(#ttbddm7-fill)"/>
+    <rect x="34" y="126" width="90" height="13" rx="6.5" fill="url(#ttbddm7-shine)" class="ttbddm7-shimmer ttbddm7-anim" clip-path="inset(0 0px 0 0)"/></g></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

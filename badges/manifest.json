@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "typescript-chip",
+    "name": "TypeScript",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "chip · typescript",
+    "dark": "typescript-chip-dark.svg",
+    "light": "typescript-chip-light.svg",
+    "config": {
+      "label": "TypeScript",
+      "icon": "typescript",
+      "accent": "#3178c6",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "javascript-chip",
+    "name": "JavaScript",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "chip · javascript",
+    "dark": "javascript-chip-dark.svg",
+    "light": "javascript-chip-light.svg",
+    "config": {
+      "label": "JavaScript",
+      "icon": "javascript",
+      "accent": "#eab308",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "python-flat",
+    "name": "Python",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "flat · python",
+    "dark": "python-flat-dark.svg",
+    "light": "python-flat-light.svg",
+    "config": {
+      "label": "Python",
+      "icon": "python",
+      "accent": "#3776ab",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "go-flat",
+    "name": "Go",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "flat · go",
+    "dark": "go-flat-dark.svg",
+    "light": "go-flat-light.svg",
+    "config": {
+      "label": "Go",
+      "icon": "go",
+      "accent": "#00add8",
+      "style": "flat",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "rust-outline",
+    "name": "Rust",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "outline · rust",
+    "dark": "rust-outline-dark.svg",
+    "light": "rust-outline-light.svg",
+    "config": {
+      "label": "Rust",
+      "icon": "rust",
+      "accent": "#dea584",
+      "style": "outline",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "java-chip",
+    "name": "Java",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "chip · openjdk",
+    "dark": "java-chip-dark.svg",
+    "light": "java-chip-light.svg",
+    "config": {
+      "label": "Java",
+      "icon": "openjdk",
+      "accent": "#e76f00",
+      "style": "chip",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "kotlin-soft",
+    "name": "Kotlin",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "soft · kotlin",
+    "dark": "kotlin-soft-dark.svg",
+    "light": "kotlin-soft-light.svg",
+    "config": {
+      "label": "Kotlin",
+      "icon": "kotlin",
+      "accent": "#a97bff",
+      "style": "soft",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "c-flat",
+    "name": "C++",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "flat · cplusplus",
+    "dark": "c-flat-dark.svg",
+    "light": "c-flat-light.svg",
+    "config": {
+      "label": "C++",
+      "icon": "cplusplus",
+      "accent": "#00599c",
+      "style": "flat",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "c-chip",
+    "name": "C#",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "chip · code",
+    "dark": "c-chip-dark.svg",
+    "light": "c-chip-light.svg",
+    "config": {
+      "label": "C#",
+      "icon": "code",
+      "accent": "#68217a",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "ruby-flat",
+    "name": "Ruby",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "flat · ruby",
+    "dark": "ruby-flat-dark.svg",
+    "light": "ruby-flat-light.svg",
+    "config": {
+      "label": "Ruby",
+      "icon": "ruby",
+      "accent": "#cc342d",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "php-outline",
+    "name": "PHP",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "outline · php",
+    "dark": "php-outline-dark.svg",
+    "light": "php-outline-light.svg",
+    "config": {
+      "label": "PHP",
+      "icon": "php",
+      "accent": "#777bb4",
+      "style": "outline",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "swift-chip",
+    "name": "Swift",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "chip · swift",
+    "dark": "swift-chip-dark.svg",
+    "light": "swift-chip-light.svg",
+    "config": {
+      "label": "Swift",
+      "icon": "swift",
+      "accent": "#f05138",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "shell-chip",
+    "name": "Shell",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "chip · shell",
+    "dark": "shell-chip-dark.svg",
+    "light": "shell-chip-light.svg",
+    "config": {
+      "label": "Shell",
+      "icon": "shell",
+      "accent": "#4a9c2d",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "sql-chip",
+    "name": "SQL",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "chip · sqlite",
+    "dark": "sql-chip-dark.svg",
+    "light": "sql-chip-light.svg",
+    "config": {
+      "label": "SQL",
+      "icon": "sqlite",
+      "accent": "#e38c00",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "html-flat",
+    "name": "HTML",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "flat · html5",
+    "dark": "html-flat-dark.svg",
+    "light": "html-flat-light.svg",
+    "config": {
+      "label": "HTML",
+      "icon": "html5",
+      "accent": "#e34f26",
+      "style": "flat",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "css-soft",
+    "name": "CSS",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "soft · css",
+    "dark": "css-soft-dark.svg",
+    "light": "css-soft-light.svg",
+    "config": {
+      "label": "CSS",
+      "icon": "css",
+      "accent": "#1572b6",
+      "style": "soft",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "lua-outline",
+    "name": "Lua",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "outline · lua",
+    "dark": "lua-outline-dark.svg",
+    "light": "lua-outline-light.svg",
+    "config": {
+      "label": "Lua",
+      "icon": "lua",
+      "accent": "#2c2d72",
+      "style": "outline",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "dart-chip",
+    "name": "Dart",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "chip · dart",
+    "dark": "dart-chip-dark.svg",
+    "light": "dart-chip-light.svg",
+    "config": {
+      "label": "Dart",
+      "icon": "dart",
+      "accent": "#0175c2",
+      "style": "chip",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "zig-outline",
+    "name": "Zig",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "outline · zig",
+    "dark": "zig-outline-dark.svg",
+    "light": "zig-outline-light.svg",
+    "config": {
+      "label": "Zig",
+      "icon": "zig",
+      "accent": "#f7a41d",
+      "style": "outline",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "elixir-flat",
+    "name": "Elixir",
+    "category": "Languages",
+    "kind": "badge",
+    "description": "flat · elixir",
+    "dark": "elixir-flat-dark.svg",
+    "light": "elixir-flat-light.svg",
+    "config": {
+      "label": "Elixir",
+      "icon": "elixir",
+      "accent": "#6e4a9e",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "react-chip",
+    "name": "React",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "chip · react",
+    "dark": "react-chip-dark.svg",
+    "light": "react-chip-light.svg",
+    "config": {
+      "label": "React",
+      "icon": "react",
+      "accent": "#61dafb",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "vue-flat",
+    "name": "Vue",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "flat · vuedotjs",
+    "dark": "vue-flat-dark.svg",
+    "light": "vue-flat-light.svg",
+    "config": {
+      "label": "Vue",
+      "icon": "vuedotjs",
+      "accent": "#42b883",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "svelte-flat",
+    "name": "Svelte",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "flat · svelte",
+    "dark": "svelte-flat-dark.svg",
+    "light": "svelte-flat-light.svg",
+    "config": {
+      "label": "Svelte",
+      "icon": "svelte",
+      "accent": "#ff3e00",
+      "style": "flat",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "angular-chip",
+    "name": "Angular",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "chip · angular",
+    "dark": "angular-chip-dark.svg",
+    "light": "angular-chip-light.svg",
+    "config": {
+      "label": "Angular",
+      "icon": "angular",
+      "accent": "#dd0031",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "next-js-outline",
+    "name": "Next.js",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "outline · nextdotjs",
+    "dark": "next-js-outline-dark.svg",
+    "light": "next-js-outline-light.svg",
+    "config": {
+      "label": "Next.js",
+      "icon": "nextdotjs",
+      "accent": "#8b949e",
+      "style": "outline",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "nuxt-soft",
+    "name": "Nuxt",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "soft · nuxt",
+    "dark": "nuxt-soft-dark.svg",
+    "light": "nuxt-soft-light.svg",
+    "config": {
+      "label": "Nuxt",
+      "icon": "nuxt",
+      "accent": "#00dc82",
+      "style": "soft",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "astro-outline",
+    "name": "Astro",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "outline · astro",
+    "dark": "astro-outline-dark.svg",
+    "light": "astro-outline-light.svg",
+    "config": {
+      "label": "Astro",
+      "icon": "astro",
+      "accent": "#bc52ee",
+      "style": "outline",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "django-chip",
+    "name": "Django",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "chip · django",
+    "dark": "django-chip-dark.svg",
+    "light": "django-chip-light.svg",
+    "config": {
+      "label": "Django",
+      "icon": "django",
+      "accent": "#0e6b4f",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "flask-flat",
+    "name": "Flask",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "flat · flask",
+    "dark": "flask-flat-dark.svg",
+    "light": "flask-flat-light.svg",
+    "config": {
+      "label": "Flask",
+      "icon": "flask",
+      "accent": "#4b8bbe",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "fastapi-flat",
+    "name": "FastAPI",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "flat · fastapi",
+    "dark": "fastapi-flat-dark.svg",
+    "light": "fastapi-flat-light.svg",
+    "config": {
+      "label": "FastAPI",
+      "icon": "fastapi",
+      "accent": "#009688",
+      "style": "flat",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "spring-soft",
+    "name": "Spring",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "soft · spring",
+    "dark": "spring-soft-dark.svg",
+    "light": "spring-soft-light.svg",
+    "config": {
+      "label": "Spring",
+      "icon": "spring",
+      "accent": "#6db33f",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "express-chip",
+    "name": "Express",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "chip · express",
+    "dark": "express-chip-dark.svg",
+    "light": "express-chip-light.svg",
+    "config": {
+      "label": "Express",
+      "icon": "express",
+      "accent": "#d19a66",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "nestjs-chip",
+    "name": "NestJS",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "chip · nestjs",
+    "dark": "nestjs-chip-dark.svg",
+    "light": "nestjs-chip-light.svg",
+    "config": {
+      "label": "NestJS",
+      "icon": "nestjs",
+      "accent": "#e0234e",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "tailwind-css-chip",
+    "name": "Tailwind CSS",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "chip · tailwindcss",
+    "dark": "tailwind-css-chip-dark.svg",
+    "light": "tailwind-css-chip-light.svg",
+    "config": {
+      "label": "Tailwind CSS",
+      "icon": "tailwindcss",
+      "accent": "#38bdf8",
+      "style": "chip",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "bootstrap-flat",
+    "name": "Bootstrap",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "flat · bootstrap",
+    "dark": "bootstrap-flat-dark.svg",
+    "light": "bootstrap-flat-light.svg",
+    "config": {
+      "label": "Bootstrap",
+      "icon": "bootstrap",
+      "accent": "#7952b3",
+      "style": "flat",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "vite-outline",
+    "name": "Vite",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "outline · vite",
+    "dark": "vite-outline-dark.svg",
+    "light": "vite-outline-light.svg",
+    "config": {
+      "label": "Vite",
+      "icon": "vite",
+      "accent": "#646cff",
+      "style": "outline",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "webpack-chip",
+    "name": "Webpack",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "chip · webpack",
+    "dark": "webpack-chip-dark.svg",
+    "light": "webpack-chip-light.svg",
+    "config": {
+      "label": "Webpack",
+      "icon": "webpack",
+      "accent": "#8dd6f9",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "git-flat",
+    "name": "Git",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · git",
+    "dark": "git-flat-dark.svg",
+    "light": "git-flat-light.svg",
+    "config": {
+      "label": "Git",
+      "icon": "git",
+      "accent": "#f05033",
+      "style": "flat",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "docker-flat",
+    "name": "Docker",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · docker",
+    "dark": "docker-flat-dark.svg",
+    "light": "docker-flat-light.svg",
+    "config": {
+      "label": "Docker",
+      "icon": "docker",
+      "accent": "#2496ed",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "kubernetes-chip",
+    "name": "Kubernetes",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · kubernetes",
+    "dark": "kubernetes-chip-dark.svg",
+    "light": "kubernetes-chip-light.svg",
+    "config": {
+      "label": "Kubernetes",
+      "icon": "kubernetes",
+      "accent": "#326ce5",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "nginx-chip",
+    "name": "Nginx",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · nginx",
+    "dark": "nginx-chip-dark.svg",
+    "light": "nginx-chip-light.svg",
+    "config": {
+      "label": "Nginx",
+      "icon": "nginx",
+      "accent": "#009639",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "linux-chip",
+    "name": "Linux",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · linux",
+    "dark": "linux-chip-dark.svg",
+    "light": "linux-chip-light.svg",
+    "config": {
+      "label": "Linux",
+      "icon": "linux",
+      "accent": "#e0a800",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "node-js-flat",
+    "name": "Node.js",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · nodedotjs",
+    "dark": "node-js-flat-dark.svg",
+    "light": "node-js-flat-light.svg",
+    "config": {
+      "label": "Node.js",
+      "icon": "nodedotjs",
+      "accent": "#339933",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "npm-chip",
+    "name": "npm",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · npm",
+    "dark": "npm-chip-dark.svg",
+    "light": "npm-chip-light.svg",
+    "config": {
+      "label": "npm",
+      "icon": "npm",
+      "accent": "#cb3837",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "pnpm-soft",
+    "name": "pnpm",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · pnpm",
+    "dark": "pnpm-soft-dark.svg",
+    "light": "pnpm-soft-light.svg",
+    "config": {
+      "label": "pnpm",
+      "icon": "pnpm",
+      "accent": "#f9ad00",
+      "style": "soft",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "postgresql-flat",
+    "name": "PostgreSQL",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · postgresql",
+    "dark": "postgresql-flat-dark.svg",
+    "light": "postgresql-flat-light.svg",
+    "config": {
+      "label": "PostgreSQL",
+      "icon": "postgresql",
+      "accent": "#4169e1",
+      "style": "flat",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "mysql-chip",
+    "name": "MySQL",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · mysql",
+    "dark": "mysql-chip-dark.svg",
+    "light": "mysql-chip-light.svg",
+    "config": {
+      "label": "MySQL",
+      "icon": "mysql",
+      "accent": "#00758f",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "mongodb-flat",
+    "name": "MongoDB",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · mongodb",
+    "dark": "mongodb-flat-dark.svg",
+    "light": "mongodb-flat-light.svg",
+    "config": {
+      "label": "MongoDB",
+      "icon": "mongodb",
+      "accent": "#47a248",
+      "style": "flat",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "redis-soft",
+    "name": "Redis",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · redis",
+    "dark": "redis-soft-dark.svg",
+    "light": "redis-soft-light.svg",
+    "config": {
+      "label": "Redis",
+      "icon": "redis",
+      "accent": "#dc382d",
+      "style": "soft",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "graphql-outline",
+    "name": "GraphQL",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "outline · graphql",
+    "dark": "graphql-outline-dark.svg",
+    "light": "graphql-outline-light.svg",
+    "config": {
+      "label": "GraphQL",
+      "icon": "graphql",
+      "accent": "#e10098",
+      "style": "outline",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "terraform-outline",
+    "name": "Terraform",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "outline · terraform",
+    "dark": "terraform-outline-dark.svg",
+    "light": "terraform-outline-light.svg",
+    "config": {
+      "label": "Terraform",
+      "icon": "terraform",
+      "accent": "#7b42bc",
+      "style": "outline",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "github-chip",
+    "name": "GitHub",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · github",
+    "dark": "github-chip-dark.svg",
+    "light": "github-chip-light.svg",
+    "config": {
+      "label": "GitHub",
+      "icon": "github",
+      "accent": "#8b949e",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "gitea-flat",
+    "name": "Gitea",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · gitea",
+    "dark": "gitea-flat-dark.svg",
+    "light": "gitea-flat-light.svg",
+    "config": {
+      "label": "Gitea",
+      "icon": "gitea",
+      "accent": "#609926",
+      "style": "flat",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "vs-code-chip",
+    "name": "VS Code",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · code",
+    "dark": "vs-code-chip-dark.svg",
+    "light": "vs-code-chip-light.svg",
+    "config": {
+      "label": "VS Code",
+      "icon": "code",
+      "accent": "#007acc",
+      "style": "chip",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "figma-soft",
+    "name": "Figma",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · figma",
+    "dark": "figma-soft-dark.svg",
+    "light": "figma-soft-light.svg",
+    "config": {
+      "label": "Figma",
+      "icon": "figma",
+      "accent": "#f24e1e",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "version-1-0-chip",
+    "name": "Version 1.0",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · tag",
+    "dark": "version-1-0-chip-dark.svg",
+    "light": "version-1-0-chip-light.svg",
+    "config": {
+      "label": "Version 1.0",
+      "icon": "tag",
+      "accent": "#8b5cf6",
+      "style": "chip",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "build-passing-chip",
+    "name": "Build passing",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · shield",
+    "dark": "build-passing-chip-dark.svg",
+    "light": "build-passing-chip-light.svg",
+    "config": {
+      "label": "Build passing",
+      "icon": "shield",
+      "accent": "#22c55e",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "tests-ok-flat",
+    "name": "Tests OK",
+    "category": "Status",
+    "kind": "badge",
+    "description": "flat · shield",
+    "dark": "tests-ok-flat-dark.svg",
+    "light": "tests-ok-flat-light.svg",
+    "config": {
+      "label": "Tests OK",
+      "icon": "shield",
+      "accent": "#16a34a",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "coverage-98-flat",
+    "name": "Coverage 98%",
+    "category": "Status",
+    "kind": "badge",
+    "description": "flat · chart",
+    "dark": "coverage-98-flat-dark.svg",
+    "light": "coverage-98-flat-light.svg",
+    "config": {
+      "label": "Coverage 98%",
+      "icon": "chart",
+      "accent": "#0ea5e9",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "open-source-chip",
+    "name": "Open Source",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · heart",
+    "dark": "open-source-chip-dark.svg",
+    "light": "open-source-chip-light.svg",
+    "config": {
+      "label": "Open Source",
+      "icon": "heart",
+      "accent": "#ec4899",
+      "style": "chip",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "maintained-soft",
+    "name": "Maintained",
+    "category": "Status",
+    "kind": "badge",
+    "description": "soft · heart",
+    "dark": "maintained-soft-dark.svg",
+    "light": "maintained-soft-light.svg",
+    "config": {
+      "label": "Maintained",
+      "icon": "heart",
+      "accent": "#22c55e",
+      "style": "soft",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "wip-outline",
+    "name": "WIP",
+    "category": "Status",
+    "kind": "badge",
+    "description": "outline · wrench",
+    "dark": "wip-outline-dark.svg",
+    "light": "wip-outline-light.svg",
+    "config": {
+      "label": "WIP",
+      "icon": "wrench",
+      "accent": "#f59e0b",
+      "style": "outline",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "beta-outline",
+    "name": "Beta",
+    "category": "Status",
+    "kind": "badge",
+    "description": "outline · rocket",
+    "dark": "beta-outline-dark.svg",
+    "light": "beta-outline-light.svg",
+    "config": {
+      "label": "Beta",
+      "icon": "rocket",
+      "accent": "#8b5cf6",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "stable-chip",
+    "name": "Stable",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · shield",
+    "dark": "stable-chip-dark.svg",
+    "light": "stable-chip-light.svg",
+    "config": {
+      "label": "Stable",
+      "icon": "shield",
+      "accent": "#10b981",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "new-flat",
+    "name": "New",
+    "category": "Status",
+    "kind": "badge",
+    "description": "flat · spark",
+    "dark": "new-flat-dark.svg",
+    "light": "new-flat-light.svg",
+    "config": {
+      "label": "New",
+      "icon": "spark",
+      "accent": "#f43f5e",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "deprecated-soft",
+    "name": "Deprecated",
+    "category": "Status",
+    "kind": "badge",
+    "description": "soft · eye",
+    "dark": "deprecated-soft-dark.svg",
+    "light": "deprecated-soft-light.svg",
+    "config": {
+      "label": "Deprecated",
+      "icon": "eye",
+      "accent": "#6b7280",
+      "style": "soft",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "100-free-flat",
+    "name": "100% free",
+    "category": "Status",
+    "kind": "badge",
+    "description": "flat · heart",
+    "dark": "100-free-flat-dark.svg",
+    "light": "100-free-flat-light.svg",
+    "config": {
+      "label": "100% free",
+      "icon": "heart",
+      "accent": "#14b8a6",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "no-dependencies-outline",
+    "name": "No dependencies",
+    "category": "Status",
+    "kind": "badge",
+    "description": "outline · cube",
+    "dark": "no-dependencies-outline-dark.svg",
+    "light": "no-dependencies-outline-light.svg",
+    "config": {
+      "label": "No dependencies",
+      "icon": "cube",
+      "accent": "#64748b",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "strict-types-chip",
+    "name": "Strict types",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · code",
+    "dark": "strict-types-chip-dark.svg",
+    "light": "strict-types-chip-light.svg",
+    "config": {
+      "label": "Strict types",
+      "icon": "code",
+      "accent": "#3b82f6",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "mit-chip",
+    "name": "MIT",
+    "category": "Licenses",
+    "kind": "badge",
+    "description": "chip · book",
+    "dark": "mit-chip-dark.svg",
+    "light": "mit-chip-light.svg",
+    "config": {
+      "label": "MIT",
+      "icon": "book",
+      "accent": "#c2663f",
+      "style": "chip",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "apache-2-0-flat",
+    "name": "Apache 2.0",
+    "category": "Licenses",
+    "kind": "badge",
+    "description": "flat · book",
+    "dark": "apache-2-0-flat-dark.svg",
+    "light": "apache-2-0-flat-light.svg",
+    "config": {
+      "label": "Apache 2.0",
+      "icon": "book",
+      "accent": "#d22128",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "gpl-v3-soft",
+    "name": "GPL v3",
+    "category": "Licenses",
+    "kind": "badge",
+    "description": "soft · book",
+    "dark": "gpl-v3-soft-dark.svg",
+    "light": "gpl-v3-soft-light.svg",
+    "config": {
+      "label": "GPL v3",
+      "icon": "book",
+      "accent": "#a32c2c",
+      "style": "soft",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "bsd-3-clause-outline",
+    "name": "BSD 3-Clause",
+    "category": "Licenses",
+    "kind": "badge",
+    "description": "outline · book",
+    "dark": "bsd-3-clause-outline-dark.svg",
+    "light": "bsd-3-clause-outline-light.svg",
+    "config": {
+      "label": "BSD 3-Clause",
+      "icon": "book",
+      "accent": "#7d5ba6",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "mpl-2-0-flat",
+    "name": "MPL 2.0",
+    "category": "Licenses",
+    "kind": "badge",
+    "description": "flat · book",
+    "dark": "mpl-2-0-flat-dark.svg",
+    "light": "mpl-2-0-flat-light.svg",
+    "config": {
+      "label": "MPL 2.0",
+      "icon": "book",
+      "accent": "#4b9cd3",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "isc-chip",
+    "name": "ISC",
+    "category": "Licenses",
+    "kind": "badge",
+    "description": "chip · book",
+    "dark": "isc-chip-dark.svg",
+    "light": "isc-chip-light.svg",
+    "config": {
+      "label": "ISC",
+      "icon": "book",
+      "accent": "#5b7c8d",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "unlicense-outline",
+    "name": "Unlicense",
+    "category": "Licenses",
+    "kind": "badge",
+    "description": "outline · book",
+    "dark": "unlicense-outline-dark.svg",
+    "light": "unlicense-outline-light.svg",
+    "config": {
+      "label": "Unlicense",
+      "icon": "book",
+      "accent": "#6b7280",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "star-this-repo-flat",
+    "name": "Star this repo",
+    "category": "Community",
+    "kind": "badge",
+    "description": "flat · star",
+    "dark": "star-this-repo-flat-dark.svg",
+    "light": "star-this-repo-flat-light.svg",
+    "config": {
+      "label": "Star this repo",
+      "icon": "star",
+      "accent": "#eab308",
+      "style": "flat",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "contribute-chip",
+    "name": "Contribute",
+    "category": "Community",
+    "kind": "badge",
+    "description": "chip · branch",
+    "dark": "contribute-chip-dark.svg",
+    "light": "contribute-chip-light.svg",
+    "config": {
+      "label": "Contribute",
+      "icon": "branch",
+      "accent": "#8b5cf6",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "documentation-chip",
+    "name": "Documentation",
+    "category": "Community",
+    "kind": "badge",
+    "description": "chip · book",
+    "dark": "documentation-chip-dark.svg",
+    "light": "documentation-chip-light.svg",
+    "config": {
+      "label": "Documentation",
+      "icon": "book",
+      "accent": "#0ea5e9",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "discord-flat",
+    "name": "Discord",
+    "category": "Community",
+    "kind": "badge",
+    "description": "flat · discord",
+    "dark": "discord-flat-dark.svg",
+    "light": "discord-flat-light.svg",
+    "config": {
+      "label": "Discord",
+      "icon": "discord",
+      "accent": "#5865f2",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "sponsor-soft",
+    "name": "Sponsor",
+    "category": "Community",
+    "kind": "badge",
+    "description": "soft · heart",
+    "dark": "sponsor-soft-dark.svg",
+    "light": "sponsor-soft-light.svg",
+    "config": {
+      "label": "Sponsor",
+      "icon": "heart",
+      "accent": "#ec4899",
+      "style": "soft",
+      "animation": "shimmer"
+    }
+  },
+  {
+    "id": "newsletter-outline",
+    "name": "Newsletter",
+    "category": "Community",
+    "kind": "badge",
+    "description": "outline · music",
+    "dark": "newsletter-outline-dark.svg",
+    "light": "newsletter-outline-light.svg",
+    "config": {
+      "label": "Newsletter",
+      "icon": "music",
+      "accent": "#a855f7",
+      "style": "outline",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "changelog-chip",
+    "name": "Changelog",
+    "category": "Community",
+    "kind": "badge",
+    "description": "chip · code",
+    "dark": "changelog-chip-dark.svg",
+    "light": "changelog-chip-light.svg",
+    "config": {
+      "label": "Changelog",
+      "icon": "code",
+      "accent": "#64748b",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "roadmap-outline",
+    "name": "Roadmap",
+    "category": "Community",
+    "kind": "badge",
+    "description": "outline · chart",
+    "dark": "roadmap-outline-dark.svg",
+    "light": "roadmap-outline-light.svg",
+    "config": {
+      "label": "Roadmap",
+      "icon": "chart",
+      "accent": "#f59e0b",
+      "style": "outline",
+      "animation": "float"
+    }
+  }
+]

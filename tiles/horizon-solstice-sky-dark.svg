@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t17mxwhu-title t17mxwhu-desc">
+<title id="t17mxwhu-title">Horizon</title>
+<desc id="t17mxwhu-desc">Horizon — Built for the web</desc>
+<defs>
+    <linearGradient id="t17mxwhu-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0062a5"/>
+      <stop offset=".55" stop-color="#0284c7"/>
+      <stop offset="1" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <radialGradient id="t17mxwhu-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t17mxwhu-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t17mxwhu-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.t17mxwhu-float{animation:t17mxwhu-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t17mxwhu-anim{animation:none!important}}</style>
+<clipPath id="t17mxwhu-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#t17mxwhu-clip)">
+    <rect width="880" height="180" fill="url(#t17mxwhu-bg)"/>
+    <circle cx="730" cy="21.6" r="171" fill="url(#t17mxwhu-orb)" class="t17mxwhu-float t17mxwhu-anim"/>
+    <circle cx="560" cy="171" r="126" fill="url(#t17mxwhu-orb)" class="t17mxwhu-float t17mxwhu-anim" style="animation-delay:-2.5s"/>
+    
+    <g opacity=".92" class="t17mxwhu-float t17mxwhu-anim">
+      <rect x="672" y="42" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
+      <rect x="696" y="54" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
+      <rect x="720" y="66" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
+      <g transform="translate(741 75) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.4 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.4-4-9s1.4-6.6 4-9Z"/></g>
+    </g>
+    <g class="">
+      <text x="38" y="85" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Horizon</text>
+      <text x="38" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">Built for the web</text>
+      <rect x="38" y="124" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+    </g></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

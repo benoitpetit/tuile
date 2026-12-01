@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurator — tuile</title>
+  <meta name="description" content="Build your animated SVG badge or header tile: text, icon, colors, style and speed. Export a standalone file.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23101010'/><path d='M6 13 16 7l10 6-10 6-10-6Zm0 6 10 6 10-6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5Zm0 6 9 5 9-5"/></svg></span>
+      tuile
+    </a>
+    <nav class="nav">
+      <a href="index.html#badges">Badges</a>
+      <a href="index.html#headers">Headers</a>
+      <a href="configurator.html" aria-current="page">Configurator</a>
+      <a href="index.html#hosting">Hosting</a>
+      <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme"></button>
+  </div>
+</header>
+
+<main class="container">
+  <div style="padding-top:34px">
+    <span class="eyebrow">Configurator</span>
+    <h1 style="font-size:clamp(2rem,3.5vw,2.9rem);margin:14px 0 6px">Build your tile.</h1>
+    <p class="lead" style="margin:0">Every change updates the preview instantly. Export a standalone SVG with no dependency on this site.</p>
+  </div>
+
+  <div class="config-layout">
+    <!-- Settings -->
+    <div class="panel">
+      <div class="mode-switch" role="group" aria-label="Tile type">
+        <button type="button" data-mode="badge" aria-pressed="false">Technical badge</button>
+        <button type="button" data-mode="tile" aria-pressed="true">Header tile</button>
+      </div>
+      <div class="panel-head">Content</div>
+      <div class="field">
+        <label for="title" id="title-label">Title</label>
+        <input id="title" type="text" maxlength="42" value="My Project">
+      </div>
+      <div class="field" data-mode-visible="tile">
+        <label for="subtitle">Subtitle</label>
+        <input id="subtitle" type="text" maxlength="80" value="Built with care, shared freely">
+      </div>
+      <div class="field">
+        <label>Icon</label>
+        <div class="icon-grid" id="icon-grid"></div>
+        <div class="icon-group-label">BRAND LOGOS</div>
+        <div class="icon-grid" id="brand-grid"></div>
+        <label for="custom-icon" style="margin-top:12px">Or paste your own SVG path</label>
+        <input id="custom-icon" type="text" placeholder="e.g. M12 2 4 12l8 10 8-10z">
+        <span class="hint">Just the <code>d</code> attribute of a &lt;path&gt; in a 24×24 grid. Leave empty to use the icon selected above.</span>
+      </div>
+      <div class="field" data-mode-visible="tile">
+        <label for="chips">Chips (Stack style)</label>
+        <input id="chips" type="text" value="React, TS, Node, CSS" placeholder="Comma separated">
+      </div>
+      <div class="field" data-mode-visible="tile">
+        <label for="progress">Progress: <output id="progress-out">72%</output></label>
+        <div class="range-row"><input id="progress" type="range" min="0" max="100" value="72"></div>
+      </div>
+
+      <div class="panel-head">Appearance</div>
+      <div class="field" data-mode-visible="tile">
+        <label for="style">Style</label>
+        <select id="style">
+          <option value="solstice">Solstice — gradient &amp; highlights</option>
+          <option value="terminal">Terminal — code window</option>
+          <option value="neon">Neon — glowing halo</option>
+          <option value="papier">Paper — minimal</option>
+          <option value="stack">Stack — technology chips</option>
+          <option value="orbite">Orbit — satellites</option>
+          <option value="progression">Progress — animated bar</option>
+        </select>
+      </div>
+      <div class="field" data-mode-visible="badge">
+        <label for="badge-style">Badge finish</label>
+        <select id="badge-style">
+          <option value="chip">Surface — neutral background, colored logo</option>
+          <option value="soft">Tinted — lightly colored background</option>
+          <option value="outline">Outline — colored line, no fill</option>
+          <option value="flat">Solid — colored background, white text</option>
+        </select>
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="theme">Theme</label>
+          <select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+        </div>
+        <div>
+          <label for="font">Font</label>
+          <select id="font"><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="serif">Serif</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Primary color</label>
+        <div class="color-row">
+          <input id="accent-color" type="color" value="#e08a63">
+          <input id="accent" type="text" value="" placeholder="empty = theme color">
+        </div>
+        <label style="margin-top:12px">Secondary color</label>
+        <div class="color-row">
+          <input id="accent2-color" type="color" value="#f3bd75">
+          <input id="accent2" type="text" value="" placeholder="empty = theme color">
+        </div>
+        <span class="hint">Hex format: #rrggbb. Leave empty to use the theme colors.</span>
+      </div>
+      <div class="field">
+        <span class="hint">Catalog formats: badges are 40 px tall with an adaptive width; headers are 880 × 180 px. Both use the same thin border as the site.</span>
+      </div>
+
+      <div class="panel-head">Animation</div>
+      <div class="field">
+        <div class="switch-row">
+          <span>Enable animation</span>
+          <button class="switch" id="anim-toggle" aria-pressed="true" aria-label="Enable animation"></button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="animation">Effect</label>
+        <select id="animation">
+          <option value="shimmer">Shimmer</option>
+          <option value="pulse">Pulse</option>
+          <option value="float">Float</option>
+          <option value="orbit">Orbit</option>
+          <option value="scan">Scan line</option>
+        </select>
+        <span class="hint">Some effects only apply to compatible styles.</span>
+      </div>
+      <div class="field">
+        <label for="speed">Speed: <output id="speed-out">1.0×</output></label>
+        <div class="range-row"><input id="speed" type="range" min="0.3" max="3" step="0.1" value="1"></div>
+      </div>
+      <div class="field">
+        <button class="btn btn-ghost" id="reset" style="width:100%">Reset</button>
+      </div>
+    </div>
+
+    <!-- Preview & export -->
+    <div class="panel preview-panel">
+      <div class="panel-head"><span>Live preview</span><span id="size-label" style="color:var(--muted);font-family:var(--mono);font-size:.75rem;font-weight:500">880 × 180</span></div>
+      <div class="preview-stage" id="preview"></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="svg" aria-selected="true">SVG</button>
+        <button role="tab" data-tab="markdown" aria-selected="false">Markdown</button>
+        <button role="tab" data-tab="html" aria-selected="false">HTML</button>
+      </div>
+      <div class="output-wrap" id="output-svg">
+        <textarea class="output-area" id="svg-output" readonly spellcheck="false"></textarea>
+        <div class="output-actions">
+          <button class="btn btn-primary" data-action="copy">Copy SVG</button>
+          <button class="btn btn-ghost" data-action="download-dark">Download · dark</button>
+          <button class="btn btn-ghost" data-action="download-light">Download · light</button>
+          <button class="btn btn-ghost" data-action="download-both">Both</button>
+        </div>
+      </div>
+      <div class="output-wrap" id="output-markdown" hidden>
+        <textarea class="output-area" id="markdown-output" readonly spellcheck="false"></textarea>
+        <div class="output-actions"><button class="btn btn-primary" data-action="copy-md">Copy Markdown</button></div>
+        <span class="hint">Links point to the public GitHub Pages URL. Upload the exported SVG to the same path in your repository.</span>
+      </div>
+      <div class="output-wrap" id="output-html" hidden>
+        <textarea class="output-area" id="html-output" readonly spellcheck="false"></textarea>
+        <div class="output-actions"><button class="btn btn-primary" data-action="copy-html">Copy HTML</button></div>
+      </div>
+      <div class="share-row">
+        <input id="share-url" readonly aria-label="Share link">
+        <button class="btn btn-ghost" data-action="copy-share">Copy link</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>tuile</strong> — free tiles for your READMEs.</span>
+    <span><a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener">github.com/benoitpetit/tuile</a> · 100% browser-side · your text is never sent to a server.</span>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/configurator.js"></script>
+</body>
+</html>

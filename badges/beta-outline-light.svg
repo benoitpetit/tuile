@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="40" viewBox="0 0 84 40" role="img" aria-labelledby="bozo45f-t">
+<title id="bozo45f-t">Beta</title>
+<defs><clipPath id="bozo45f-clip"><rect width="84" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes bozo45f-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-244}}.bozo45f-trace{stroke-dasharray:43.92 200.08;animation:bozo45f-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bozo45f-anim{animation:none!important}}</style>
+<g clip-path="url(#bozo45f-clip)">
+  <rect width="84" height="40" fill="#ffffff"/>
+  
+    <g>
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#8b5cf61f"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.7 2 6 5.7 6 10.2L12 17l-6-4.3C6 8.2 8.3 4.5 12 2.5Z"/><circle cx="12" cy="10" r="2"/><path d="m8 16-2 4 4-1.5M16 16l2 4-4-1.5"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#8b5cf6">Beta</text>
+</g>
+<rect x=".5" y=".5" width="83" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="43.92 200.08" class="bozo45f-trace bozo45f-anim"/>
+</svg>

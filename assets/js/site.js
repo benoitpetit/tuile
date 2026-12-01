@@ -1,0 +1,83 @@
+/** Comportements partagés entre les pages. */
+
+/** URL publique de destination, même pendant le développement local. */
+export const PUBLIC_BASE = 'https://benoitpetit.github.io/tuile/';
+
+const root = document.documentElement;
+
+const stored = localStorage.getItem('tuile-theme');
+if (stored) root.dataset.theme = stored;
+
+export function setTheme(theme) {
+  root.dataset.theme = theme;
+  localStorage.setItem('tuile-theme', theme);
+  syncThemeImages(theme);
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    btn.innerHTML = theme === 'dark'
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>';
+  });
+}
+
+setTheme(root.dataset.theme || 'light');
+
+document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+  btn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+});
+
+function syncThemeImages(theme) {
+  document.querySelectorAll('img[data-tile]').forEach((img) => {
+    img.src = `tiles/${img.dataset.tile}-${theme}.svg`;
+  });
+  document.querySelectorAll('img[data-badge]').forEach((img) => {
+    img.src = `badges/${img.dataset.badge}-${theme}.svg`;
+  });
+}
+
+let toastTimer;
+export function toast(message) {
+  let el = document.querySelector('.toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = message;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+export async function copy(text, message = 'Copied!') {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  toast(message);
+}
+
+export function download(filename, content, type = 'image/svg+xml') {
+  const blob = new Blob([content], { type: type + ';charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Préfixe GitHub Pages de la page courante (ex. https://user.github.io/tuile/). */
+export function siteBase() {
+  return location.href.split('/').slice(0, 3).join('/') + location.pathname.replace(/[^/]*$/, '');
+}

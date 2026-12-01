@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1hyqfn5-title t1hyqfn5-desc">
+<title id="t1hyqfn5-title">GraphQL</title>
+<desc id="t1hyqfn5-desc">GraphQL — Ask for exactly what you need</desc>
+<defs>
+    <linearGradient id="t1hyqfn5-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7f3"/><stop offset="1" stop-color="#fffffd"/></linearGradient>
+    <filter id="t1hyqfn5-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>@media(prefers-reduced-motion:reduce){.t1hyqfn5-anim{animation:none!important}}</style>
+<clipPath id="t1hyqfn5-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#t1hyqfn5-clip)">
+    <rect width="880" height="180" fill="url(#t1hyqfn5-bg)"/>
+    <g stroke="#e11d48" stroke-opacity=".13" stroke-width="1"><path d="M0 180L-90 104.4"/><path d="M44 180L-46 104.4"/><path d="M88 180L-2 104.4"/><path d="M132 180L42 104.4"/><path d="M176 180L86 104.4"/><path d="M220 180L130 104.4"/><path d="M264 180L174 104.4"/><path d="M308 180L218 104.4"/><path d="M352 180L262 104.4"/><path d="M396 180L306 104.4"/><path d="M440 180L350 104.4"/><path d="M484 180L394 104.4"/><path d="M528 180L438 104.4"/><path d="M572 180L482 104.4"/><path d="M616 180L526 104.4"/><path d="M660 180L570 104.4"/><path d="M704 180L614 104.4"/><path d="M748 180L658 104.4"/><path d="M792 180L702 104.4"/><path d="M836 180L746 104.4"/><path d="M880 180L790 104.4"/><path d="M0 108.4H880"/><path d="M0 120.4H880"/><path d="M0 140.4H880"/></g>
+    <g transform="translate(41 72) scale(1.17)" fill="#e11d48"><path d="M12.002 0a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.54 4.931a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm0 9.862a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm-8.54 4.931a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.276zm-8.542-4.93a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.277zm0-9.863a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.542-3.378L2.953 6.777v10.448l9.049 5.224 9.047-5.224V6.777zm0 1.601 7.66 13.27H4.34zm-1.387.371L3.97 15.037V7.363zm2.774 0 6.646 3.838v7.674zM5.355 17.44h13.293l-6.646 3.836z"/></g>
+    <text x="80" y="94" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#e11d48" stroke-width="1.4" filter="url(#t1hyqfn5-glow)" class="">GraphQL</text>
+    <text x="80" y="94" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1d1b19">GraphQL</text>
+    <text x="80" y="123" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Ask for exactly what you need</text>
+    <path d="M38 137H842" stroke="#fda4af" stroke-width="2" class=""/></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

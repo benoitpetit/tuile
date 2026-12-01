@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="40" viewBox="0 0 117 40" role="img" aria-labelledby="b12gw5y3-t">
+<title id="b12gw5y3-t">Webpack</title>
+<defs><clipPath id="b12gw5y3-clip"><rect width="117" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes b12gw5y3-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b12gw5y3-breath{animation:b12gw5y3-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b12gw5y3-anim{animation:none!important}}</style>
+<g clip-path="url(#b12gw5y3-clip)">
+  <rect width="117" height="40" fill="#ffffff"/>
+  
+    <g class="b12gw5y3-breath b12gw5y3-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#8dd6f9"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#ffffff"><path d="M22.1987 18.498l-9.7699 5.5022v-4.2855l6.0872-3.3338 3.6826 2.117zm.6683-.6026V6.3884l-3.5752 2.0544v7.396zm-21.0657.6026l9.7699 5.5022v-4.2855L5.484 16.3809l-3.6826 2.117zm-.6683-.6026V6.3884l3.5751 2.0544v7.396zm.4183-12.2515l10.0199-5.644v4.1434L5.152 7.6586l-.0489.028zm20.8975 0l-10.02-5.644v4.1434l6.4192 3.5154.0489.028 3.5518-2.0427zm-10.8775 13.096l-6.0056-3.2873V8.9384l6.0054 3.4525v6.349zm.8575 0l6.0053-3.2873V8.9384l-6.0053 3.4525zM5.9724 8.1845l6.0287-3.3015L18.03 8.1845l-6.0288 3.4665z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Webpack</text>
+</g>
+<rect x=".5" y=".5" width="116" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="40" viewBox="0 0 110 40" role="img" aria-labelledby="bs4zys8-t">
+<title id="bs4zys8-t">Sponsor</title>
+<defs><clipPath id="bs4zys8-clip"><rect width="110" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes bs4zys8-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bs4zys8-breath{animation:bs4zys8-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bs4zys8-anim{animation:none!important}}</style>
+<g clip-path="url(#bs4zys8-clip)">
+  <rect width="110" height="40" fill="#f6ede4"/>
+  
+    <g class="bs4zys8-breath bs4zys8-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#ec489926"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Sponsor</text>
+</g>
+<rect x=".5" y=".5" width="109" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

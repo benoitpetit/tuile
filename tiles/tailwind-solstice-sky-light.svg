@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t127lof9-title t127lof9-desc">
+<title id="t127lof9-title">Tailwind CSS</title>
+<desc id="t127lof9-desc">Tailwind CSS — Styling at your fingertips</desc>
+<defs>
+    <linearGradient id="t127lof9-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0062a5"/>
+      <stop offset=".55" stop-color="#0284c7"/>
+      <stop offset="1" stop-color="#7dd3fc"/>
+    </linearGradient>
+    <radialGradient id="t127lof9-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t127lof9-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t127lof9-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.t127lof9-float{animation:t127lof9-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t127lof9-anim{animation:none!important}}</style>
+<clipPath id="t127lof9-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#t127lof9-clip)">
+    <rect width="880" height="180" fill="url(#t127lof9-bg)"/>
+    <circle cx="730" cy="21.6" r="171" fill="url(#t127lof9-orb)" class="t127lof9-float t127lof9-anim"/>
+    <circle cx="560" cy="171" r="126" fill="url(#t127lof9-orb)" class="t127lof9-float t127lof9-anim" style="animation-delay:-2.5s"/>
+    
+    <g opacity=".92" class="t127lof9-float t127lof9-anim">
+      <rect x="672" y="42" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
+      <rect x="696" y="54" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
+      <rect x="720" y="66" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
+      <g transform="translate(741 75) scale(1.42)" fill="#fff"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></g>
+    </g>
+    <g class="">
+      <text x="38" y="85" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Tailwind CSS</text>
+      <text x="38" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">Styling at your fingertips</text>
+      <rect x="38" y="124" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+    </g></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="40" viewBox="0 0 122 40" role="img" aria-labelledby="b1h9jxc9-t">
+<title id="b1h9jxc9-t">Terraform</title>
+<defs><clipPath id="b1h9jxc9-clip"><rect width="122" height="40" rx="4"/></clipPath></defs>
+<style>@keyframes b1h9jxc9-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1h9jxc9-pulse{animation:b1h9jxc9-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1h9jxc9-anim{animation:none!important}}</style>
+<g clip-path="url(#b1h9jxc9-clip)">
+  <rect width="122" height="40" fill="#ffffff"/>
+  
+    <g class="b1h9jxc9-pulse b1h9jxc9-anim">
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#7b42bc1f"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#7b42bc"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#7b42bc">Terraform</text>
+</g>
+<rect x=".5" y=".5" width="121" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>
