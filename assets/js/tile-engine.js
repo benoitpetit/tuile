@@ -414,7 +414,8 @@ STYLES.progress = (ctx) => {
   }
 
   const defs = `<linearGradient id="${u}-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${accent}"/><stop offset="1" stop-color="${accent2}"/></linearGradient>
-    <linearGradient id="${u}-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+    <linearGradient id="${u}-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="${u}-bar"><rect x="34" y="${barY}" width="${fillW}" height="13" rx="6.5"/></clipPath>`;
   const cls = '';
 
   return { defs, body: `
@@ -426,7 +427,7 @@ STYLES.progress = (ctx) => {
     <text x="${W - 34}" y="${num(barY - 24)}" text-anchor="end" font-family="${FONTS.mono}" font-size="22" font-weight="700" fill="${accent}" class="${on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim` : ''}">${cfg.progress}%</text>
     <rect x="34" y="${barY}" width="${trackW}" height="13" rx="6.5" fill="${p.surface2}"/>
     <g class="${cls}"><rect x="34" y="${barY}" width="${fillW}" height="13" rx="6.5" fill="url(#${u}-fill)"/>
-    ${on && cfg.animation === 'shimmer' && fillW > 20 ? `<rect x="34" y="${barY}" width="${num(Math.min(fillW, 90))}" height="13" rx="6.5" fill="url(#${u}-shine)" class="${u}-shimmer ${u}-anim" clip-path="inset(0 ${num(trackW - fillW)}px 0 0)"/>` : ''}</g>` };
+    ${on && cfg.animation === 'shimmer' && fillW > 20 ? `<rect x="34" y="${barY}" width="${num(Math.min(fillW, 60))}" height="13" rx="6.5" fill="url(#${u}-shine)" class="${u}-shimmer ${u}-anim" clip-path="url(#${u}-bar)"/>` : ''}</g>` };
 };
 
 /* ------------------------------------------------------------------ */

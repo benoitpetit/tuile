@@ -2,7 +2,8 @@
 <title id="t1u6yj1u-title">Small but mighty</title>
 <desc id="t1u6yj1u-desc">Small but mighty — 88% power, 0% fat</desc>
 <defs><linearGradient id="t1u6yj1u-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a16207"/><stop offset="1" stop-color="#fcd34d"/></linearGradient>
-    <linearGradient id="t1u6yj1u-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <linearGradient id="t1u6yj1u-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="t1u6yj1u-bar"><rect x="34" y="146" width="781.44" height="13" rx="6.5"/></clipPath></defs>
 <style>@keyframes t1u6yj1u-pulse{0%,100%{opacity:.7}50%{opacity:1}}.t1u6yj1u-pulse{animation:t1u6yj1u-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.t1u6yj1u-anim{animation:none!important}}</style>
 <clipPath id="t1u6yj1u-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#t1u6yj1u-clip)">

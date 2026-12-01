@@ -2,7 +2,8 @@
 <title id="t166xw03-title">Progress</title>
 <desc id="t166xw03-desc">Progress — Version 1.0 is coming</desc>
 <defs><linearGradient id="t166xw03-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
-    <linearGradient id="t166xw03-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <linearGradient id="t166xw03-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="t166xw03-bar"><rect x="34" y="146" width="639.36" height="13" rx="6.5"/></clipPath></defs>
 <style>@keyframes t166xw03-pulse{0%,100%{opacity:.7}50%{opacity:1}}.t166xw03-pulse{animation:t166xw03-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.t166xw03-anim{animation:none!important}}</style>
 <clipPath id="t166xw03-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#t166xw03-clip)">

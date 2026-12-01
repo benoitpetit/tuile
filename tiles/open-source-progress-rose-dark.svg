@@ -2,7 +2,8 @@
 <title id="t1hfz5qv-title">Open Source</title>
 <desc id="t1hfz5qv-desc">Open Source — Open code, MIT license</desc>
 <defs><linearGradient id="t1hfz5qv-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e11d48"/><stop offset="1" stop-color="#fda4af"/></linearGradient>
-    <linearGradient id="t1hfz5qv-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <linearGradient id="t1hfz5qv-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="t1hfz5qv-bar"><rect x="34" y="146" width="888" height="13" rx="6.5"/></clipPath></defs>
 <style>@keyframes t1hfz5qv-shimmer{0%{transform:translateX(-888px)}100%{transform:translateX(888px)}}.t1hfz5qv-shimmer{animation:t1hfz5qv-shimmer 2.6s linear infinite}@media(prefers-reduced-motion:reduce){.t1hfz5qv-anim{animation:none!important}}</style>
 <clipPath id="t1hfz5qv-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#t1hfz5qv-clip)">
@@ -14,6 +15,6 @@
     <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#e11d48" class="">100%</text>
     <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#222b39"/>
     <g class=""><rect x="34" y="146" width="888" height="13" rx="6.5" fill="url(#t1hfz5qv-fill)"/>
-    <rect x="34" y="146" width="90" height="13" rx="6.5" fill="url(#t1hfz5qv-shine)" class="t1hfz5qv-shimmer t1hfz5qv-anim" clip-path="inset(0 0px 0 0)"/></g></g>
+    <rect x="34" y="146" width="60" height="13" rx="6.5" fill="url(#t1hfz5qv-shine)" class="t1hfz5qv-shimmer t1hfz5qv-anim" clip-path="url(#t1hfz5qv-bar)"/></g></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

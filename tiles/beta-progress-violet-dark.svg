@@ -2,7 +2,8 @@
 <title id="tf2orih-title">Beta</title>
 <desc id="tf2orih-desc">Beta — Open to feedback</desc>
 <defs><linearGradient id="tf2orih-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
-    <linearGradient id="tf2orih-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <linearGradient id="tf2orih-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="tf2orih-bar"><rect x="34" y="146" width="532.8" height="13" rx="6.5"/></clipPath></defs>
 <style>@keyframes tf2orih-pulse{0%,100%{opacity:.7}50%{opacity:1}}.tf2orih-pulse{animation:tf2orih-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.tf2orih-anim{animation:none!important}}</style>
 <clipPath id="tf2orih-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#tf2orih-clip)">

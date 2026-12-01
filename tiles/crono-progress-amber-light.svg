@@ -2,7 +2,8 @@
 <title id="twomy9f-title">Progress</title>
 <desc id="twomy9f-desc">Progress — Version 1.0 is coming</desc>
 <defs><linearGradient id="twomy9f-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
-    <linearGradient id="twomy9f-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <linearGradient id="twomy9f-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="twomy9f-bar"><rect x="34" y="146" width="639.36" height="13" rx="6.5"/></clipPath></defs>
 <style>@keyframes twomy9f-pulse{0%,100%{opacity:.7}50%{opacity:1}}.twomy9f-pulse{animation:twomy9f-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.twomy9f-anim{animation:none!important}}</style>
 <clipPath id="twomy9f-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#twomy9f-clip)">

@@ -2,7 +2,8 @@
 <title id="tsrgtr8-title">Small but mighty</title>
 <desc id="tsrgtr8-desc">Small but mighty — 88% power, 0% fat</desc>
 <defs><linearGradient id="tsrgtr8-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a16207"/><stop offset="1" stop-color="#fcd34d"/></linearGradient>
-    <linearGradient id="tsrgtr8-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <linearGradient id="tsrgtr8-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="tsrgtr8-bar"><rect x="34" y="146" width="781.44" height="13" rx="6.5"/></clipPath></defs>
 <style>@keyframes tsrgtr8-pulse{0%,100%{opacity:.7}50%{opacity:1}}.tsrgtr8-pulse{animation:tsrgtr8-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.tsrgtr8-anim{animation:none!important}}</style>
 <clipPath id="tsrgtr8-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#tsrgtr8-clip)">

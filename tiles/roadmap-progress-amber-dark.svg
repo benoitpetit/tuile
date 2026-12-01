@@ -2,7 +2,8 @@
 <title id="tjlan1a-title">Roadmap</title>
 <desc id="tjlan1a-desc">Roadmap — The next part of the journey</desc>
 <defs><linearGradient id="tjlan1a-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
-    <linearGradient id="tjlan1a-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <linearGradient id="tjlan1a-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="tjlan1a-bar"><rect x="34" y="146" width="577.2" height="13" rx="6.5"/></clipPath></defs>
 <style>@media(prefers-reduced-motion:reduce){.tjlan1a-anim{animation:none!important}}</style>
 <clipPath id="tjlan1a-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#tjlan1a-clip)">
