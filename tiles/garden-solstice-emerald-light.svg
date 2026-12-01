@@ -1,31 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="tqmyt71-title tqmyt71-desc">
-<title id="tqmyt71-title">Garden</title>
-<desc id="tqmyt71-desc">Garden — Grows good ideas</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t11bi9ir-title t11bi9ir-desc">
+<title id="t11bi9ir-title">Garden</title>
+<desc id="t11bi9ir-desc">Garden — Grows good ideas</desc>
 <defs>
-    <linearGradient id="tqmyt71-bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="t11bi9ir-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#007447"/>
       <stop offset=".55" stop-color="#059669"/>
       <stop offset="1" stop-color="#6ee7b7"/>
     </linearGradient>
-    <radialGradient id="tqmyt71-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="tqmyt71-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<style>@keyframes tqmyt71-shimmer{0%{transform:translateX(-880px)}100%{transform:translateX(1760px)}}.tqmyt71-shimmer{animation:tqmyt71-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.tqmyt71-anim{animation:none!important}}</style>
-<clipPath id="tqmyt71-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#tqmyt71-clip)">
-    <rect width="880" height="180" fill="url(#tqmyt71-bg)"/>
-    <circle cx="730" cy="21.6" r="171" fill="url(#tqmyt71-orb)" class=""/>
-    <circle cx="560" cy="171" r="126" fill="url(#tqmyt71-orb)" class="" style="animation-delay:-2.5s"/>
-    <rect x="-880" y="0" width="880" height="180" fill="url(#tqmyt71-shine)" class="tqmyt71-shimmer tqmyt71-anim" transform="rotate(18 440 90)"/>
+    <radialGradient id="t11bi9ir-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t11bi9ir-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t11bi9ir-shimmer{0%{transform:translateX(-960px)}100%{transform:translateX(1920px)}}.t11bi9ir-shimmer{animation:t11bi9ir-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.t11bi9ir-anim{animation:none!important}}</style>
+<clipPath id="t11bi9ir-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t11bi9ir-clip)">
+    <rect width="960" height="200" fill="url(#t11bi9ir-bg)"/>
+    <circle cx="810" cy="24" r="190" fill="url(#t11bi9ir-orb)" class=""/>
+    <circle cx="640" cy="190" r="140" fill="url(#t11bi9ir-orb)" class="" style="animation-delay:-2.5s"/>
+    <rect x="-960" y="0" width="960" height="200" fill="url(#t11bi9ir-shine)" class="t11bi9ir-shimmer t11bi9ir-anim" transform="rotate(18 480 100)"/>
     <g opacity=".92" class="">
-      <rect x="672" y="42" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
-      <rect x="696" y="54" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
-      <rect x="720" y="66" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
-      <g transform="translate(741 75) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+      <rect x="752" y="52" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
+      <rect x="776" y="64" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
+      <rect x="800" y="76" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
+      <g transform="translate(821 85) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
     </g>
     <g class="">
-      <text x="38" y="85" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Garden</text>
-      <text x="38" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">Grows good ideas</text>
-      <rect x="38" y="124" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+      <text x="38" y="95" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Garden</text>
+      <text x="38" y="122" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">Grows good ideas</text>
+      <rect x="38" y="134" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
     </g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

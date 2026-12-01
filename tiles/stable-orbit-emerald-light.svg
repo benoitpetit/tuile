@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="tu8iyf7-title tu8iyf7-desc">
-<title id="tu8iyf7-title">Stable</title>
-<desc id="tu8iyf7-desc">Stable — Ready for production</desc>
-<defs><linearGradient id="tu8iyf7-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient></defs>
-<style>@keyframes tu8iyf7-spin{to{transform:rotate(360deg)}}.tu8iyf7-spin{animation:tu8iyf7-spin 9s linear infinite;transform-origin:86px 90px}@media(prefers-reduced-motion:reduce){.tu8iyf7-anim{animation:none!important}}</style>
-<clipPath id="tu8iyf7-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#tu8iyf7-clip)">
-    <rect width="880" height="180" fill="#f0e7de"/>
-    <circle cx="86" cy="90" r="72" fill="none" stroke="#e2d5c8" stroke-dasharray="3 6"/>
-    <g class="tu8iyf7-spin tu8iyf7-anim"><circle cx="160" cy="90" r="6" fill="#6ee7b7"/><circle cx="49" cy="154.09" r="4" fill="#059669"/><circle cx="49" cy="25.91" r="4" fill="#059669"/></g>
-    <circle cx="86" cy="90" r="43" fill="url(#tu8iyf7-bg)" class=""/>
-    <g transform="translate(73 77) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
-    <text x="182" y="88" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1b19">Stable</text>
-    <text x="182" y="117" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Ready for production</text></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tdti8yx-title tdti8yx-desc">
+<title id="tdti8yx-title">Stable</title>
+<desc id="tdti8yx-desc">Stable — Ready for production</desc>
+<defs><linearGradient id="tdti8yx-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient></defs>
+<style>@keyframes tdti8yx-spin{to{transform:rotate(360deg)}}.tdti8yx-spin{animation:tdti8yx-spin 9s linear infinite;transform-origin:86px 100px}@media(prefers-reduced-motion:reduce){.tdti8yx-anim{animation:none!important}}</style>
+<clipPath id="tdti8yx-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tdti8yx-clip)">
+    <rect width="960" height="200" fill="#f0e7de"/>
+    <circle cx="86" cy="100" r="72" fill="none" stroke="#e2d5c8" stroke-dasharray="3 6"/>
+    <g class="tdti8yx-spin tdti8yx-anim"><circle cx="160" cy="100" r="6" fill="#6ee7b7"/><circle cx="49" cy="164.09" r="4" fill="#059669"/><circle cx="49" cy="35.91" r="4" fill="#059669"/></g>
+    <circle cx="86" cy="100" r="43" fill="url(#tdti8yx-bg)" class=""/>
+    <g transform="translate(73 87) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
+    <text x="182" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1b19">Stable</text>
+    <text x="182" y="127" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Ready for production</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

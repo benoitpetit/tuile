@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="twmtqtp-title twmtqtp-desc">
-<title id="twmtqtp-title">All tests pass</title>
-<desc id="twmtqtp-desc">All tests pass — Verified on every commit</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tpp51mb-title tpp51mb-desc">
+<title id="tpp51mb-title">All tests pass</title>
+<desc id="tpp51mb-desc">All tests pass — Verified on every commit</desc>
 <defs></defs>
-<style>@media(prefers-reduced-motion:reduce){.twmtqtp-anim{animation:none!important}}</style>
-<clipPath id="twmtqtp-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#twmtqtp-clip)">
-    <rect width="880" height="180" fill="#0d1117"/>
-    <circle cx="820" cy="0" r="160" fill="#059669" fill-opacity=".07"/>
-    <g transform="translate(38 66) scale(1)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
-    <text x="70" y="86" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">All tests pass</text>
-    <text x="70" y="114" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">Verified on every commit</text>
-    <g class="" style="animation-delay:0s"><rect x="690.5" y="72" width="77.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="703.5" cy="90" r="3.5" fill="#059669"/><text x="714.5" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">tests</text></g><g class="" style="animation-delay:0.12s"><rect x="778" y="72" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="791" cy="90" r="3.5" fill="#6ee7b7"/><text x="802" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">100%</text></g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+<style>@media(prefers-reduced-motion:reduce){.tpp51mb-anim{animation:none!important}}</style>
+<clipPath id="tpp51mb-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tpp51mb-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="900" cy="0" r="160" fill="#059669" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">All tests pass</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">Verified on every commit</text>
+    <g class="" style="animation-delay:0s"><rect x="770.5" y="82" width="77.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="783.5" cy="100" r="3.5" fill="#059669"/><text x="794.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">tests</text></g><g class="" style="animation-delay:0.12s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="871" cy="100" r="3.5" fill="#6ee7b7"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">100%</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

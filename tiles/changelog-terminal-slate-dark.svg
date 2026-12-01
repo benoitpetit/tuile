@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="tal0nwa-title tal0nwa-desc">
-<title id="tal0nwa-title">changelog</title>
-<desc id="tal0nwa-desc">changelog — What changed, simply</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t14zpwc-title t14zpwc-desc">
+<title id="t14zpwc-title">changelog</title>
+<desc id="t14zpwc-desc">changelog — What changed, simply</desc>
 <defs></defs>
-<style>@keyframes tal0nwa-scan{0%{transform:translateY(-180px)}100%{transform:translateY(180px)}}.tal0nwa-scan{animation:tal0nwa-scan 5s linear infinite}@keyframes tal0nwa-blink{0%,49%{opacity:1}50%,100%{opacity:0}}.tal0nwa-blink{animation:tal0nwa-blink 1.1s step-end infinite}@media(prefers-reduced-motion:reduce){.tal0nwa-anim{animation:none!important}}</style>
-<clipPath id="tal0nwa-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#tal0nwa-clip)">
-    <rect width="880" height="180" fill="#0d1117"/>
-    <rect width="880" height="38" fill="#222b39"/>
+<style>@keyframes t14zpwc-scan{0%{transform:translateY(-200px)}100%{transform:translateY(200px)}}.t14zpwc-scan{animation:t14zpwc-scan 5s linear infinite}@keyframes t14zpwc-blink{0%,49%{opacity:1}50%,100%{opacity:0}}.t14zpwc-blink{animation:t14zpwc-blink 1.1s step-end infinite}@media(prefers-reduced-motion:reduce){.t14zpwc-anim{animation:none!important}}</style>
+<clipPath id="t14zpwc-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t14zpwc-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <rect width="960" height="38" fill="#222b39"/>
     <circle cx="24" cy="19" r="4.5" fill="#475569" fill-opacity=".9"/>
     <circle cx="42" cy="19" r="4.5" fill="#94a3b8" fill-opacity=".7"/>
     <circle cx="60" cy="19" r="4.5" fill="#93a1b3" fill-opacity=".6"/>
     <g transform="translate(67 12) scale(0.58)" fill="none" stroke="#93a1b3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></g>
     <text x="90" y="23" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#93a1b3">~/projets — tuile</text>
-    <rect x="0" y="-180" width="880" height="60" fill="#475569" fill-opacity=".05" class="tal0nwa-scan tal0nwa-anim"/>
+    <rect x="0" y="-200" width="960" height="60" fill="#475569" fill-opacity=".05" class="t14zpwc-scan t14zpwc-anim"/>
     <g class="">
-      <text x="30" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" fill="#475569">&gt;</text>
-      <text x="56" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" font-weight="600" fill="#f3f6fa">changelog</text>
-      <rect x="218.24" y="90.04" width="9" height="29.4" rx="1" fill="#475569" class="tal0nwa-blink tal0nwa-anim"/>
+      <text x="30" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" fill="#475569">&gt;</text>
+      <text x="56" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" font-weight="600" fill="#f3f6fa">changelog</text>
+      <rect x="218.24" y="100.04" width="9" height="29.4" rx="1" fill="#475569" class="t14zpwc-blink t14zpwc-anim"/>
     </g>
-    <text x="30" y="143" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#93a1b3">What changed, simply</text></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+    <text x="30" y="153" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#93a1b3">What changed, simply</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

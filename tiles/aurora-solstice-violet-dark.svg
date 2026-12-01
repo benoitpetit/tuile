@@ -1,31 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1s3ytua-title t1s3ytua-desc">
-<title id="t1s3ytua-title">Aurora</title>
-<desc id="t1s3ytua-desc">Aurora — A little light in the terminal</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1y2npn8-title t1y2npn8-desc">
+<title id="t1y2npn8-title">Aurora</title>
+<desc id="t1y2npn8-desc">Aurora — A little light in the terminal</desc>
 <defs>
-    <linearGradient id="t1s3ytua-bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="t1y2npn8-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#5a18cb"/>
       <stop offset=".55" stop-color="#7c3aed"/>
       <stop offset="1" stop-color="#c4b5fd"/>
     </linearGradient>
-    <radialGradient id="t1s3ytua-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t1s3ytua-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<style>@keyframes t1s3ytua-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.t1s3ytua-float{animation:t1s3ytua-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1s3ytua-anim{animation:none!important}}</style>
-<clipPath id="t1s3ytua-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t1s3ytua-clip)">
-    <rect width="880" height="180" fill="url(#t1s3ytua-bg)"/>
-    <circle cx="730" cy="21.6" r="171" fill="url(#t1s3ytua-orb)" class="t1s3ytua-float t1s3ytua-anim"/>
-    <circle cx="560" cy="171" r="126" fill="url(#t1s3ytua-orb)" class="t1s3ytua-float t1s3ytua-anim" style="animation-delay:-2.5s"/>
+    <radialGradient id="t1y2npn8-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t1y2npn8-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t1y2npn8-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.t1y2npn8-float{animation:t1y2npn8-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1y2npn8-anim{animation:none!important}}</style>
+<clipPath id="t1y2npn8-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1y2npn8-clip)">
+    <rect width="960" height="200" fill="url(#t1y2npn8-bg)"/>
+    <circle cx="810" cy="24" r="190" fill="url(#t1y2npn8-orb)" class="t1y2npn8-float t1y2npn8-anim"/>
+    <circle cx="640" cy="190" r="140" fill="url(#t1y2npn8-orb)" class="t1y2npn8-float t1y2npn8-anim" style="animation-delay:-2.5s"/>
     
-    <g opacity=".92" class="t1s3ytua-float t1s3ytua-anim">
-      <rect x="672" y="42" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
-      <rect x="696" y="54" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
-      <rect x="720" y="66" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
-      <g transform="translate(741 75) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.6 9l6.4 2.6-6.4 2.6L12 20.5 9.4 14.2 3 11.6 9.4 9 12 2.5Z"/></g>
+    <g opacity=".92" class="t1y2npn8-float t1y2npn8-anim">
+      <rect x="752" y="52" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
+      <rect x="776" y="64" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
+      <rect x="800" y="76" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
+      <g transform="translate(821 85) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.6 9l6.4 2.6-6.4 2.6L12 20.5 9.4 14.2 3 11.6 9.4 9 12 2.5Z"/></g>
     </g>
     <g class="">
-      <text x="38" y="85" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Aurora</text>
-      <text x="38" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">A little light in the terminal</text>
-      <rect x="38" y="124" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+      <text x="38" y="95" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Aurora</text>
+      <text x="38" y="122" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">A little light in the terminal</text>
+      <rect x="38" y="134" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
     </g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

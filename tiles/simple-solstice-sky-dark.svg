@@ -1,31 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1q1b5us-title t1q1b5us-desc">
-<title id="t1q1b5us-title">Simple and fast</title>
-<desc id="t1q1b5us-desc">Simple and fast — No magic, just code</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tts0bwe-title tts0bwe-desc">
+<title id="tts0bwe-title">Simple and fast</title>
+<desc id="tts0bwe-desc">Simple and fast — No magic, just code</desc>
 <defs>
-    <linearGradient id="t1q1b5us-bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="tts0bwe-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0062a5"/>
       <stop offset=".55" stop-color="#0284c7"/>
       <stop offset="1" stop-color="#7dd3fc"/>
     </linearGradient>
-    <radialGradient id="t1q1b5us-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t1q1b5us-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<style>@keyframes t1q1b5us-shimmer{0%{transform:translateX(-880px)}100%{transform:translateX(1760px)}}.t1q1b5us-shimmer{animation:t1q1b5us-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.t1q1b5us-anim{animation:none!important}}</style>
-<clipPath id="t1q1b5us-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t1q1b5us-clip)">
-    <rect width="880" height="180" fill="url(#t1q1b5us-bg)"/>
-    <circle cx="730" cy="21.6" r="171" fill="url(#t1q1b5us-orb)" class=""/>
-    <circle cx="560" cy="171" r="126" fill="url(#t1q1b5us-orb)" class="" style="animation-delay:-2.5s"/>
-    <rect x="-880" y="0" width="880" height="180" fill="url(#t1q1b5us-shine)" class="t1q1b5us-shimmer t1q1b5us-anim" transform="rotate(18 440 90)"/>
+    <radialGradient id="tts0bwe-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tts0bwe-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes tts0bwe-shimmer{0%{transform:translateX(-960px)}100%{transform:translateX(1920px)}}.tts0bwe-shimmer{animation:tts0bwe-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.tts0bwe-anim{animation:none!important}}</style>
+<clipPath id="tts0bwe-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tts0bwe-clip)">
+    <rect width="960" height="200" fill="url(#tts0bwe-bg)"/>
+    <circle cx="810" cy="24" r="190" fill="url(#tts0bwe-orb)" class=""/>
+    <circle cx="640" cy="190" r="140" fill="url(#tts0bwe-orb)" class="" style="animation-delay:-2.5s"/>
+    <rect x="-960" y="0" width="960" height="200" fill="url(#tts0bwe-shine)" class="tts0bwe-shimmer tts0bwe-anim" transform="rotate(18 480 100)"/>
     <g opacity=".92" class="">
-      <rect x="672" y="42" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
-      <rect x="696" y="54" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
-      <rect x="720" y="66" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
-      <g transform="translate(741 75) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
+      <rect x="752" y="52" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
+      <rect x="776" y="64" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
+      <rect x="800" y="76" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
+      <g transform="translate(821 85) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
     </g>
     <g class="">
-      <text x="38" y="85" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Simple and fast</text>
-      <text x="38" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">No magic, just code</text>
-      <rect x="38" y="124" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+      <text x="38" y="95" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Simple and fast</text>
+      <text x="38" y="122" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">No magic, just code</text>
+      <rect x="38" y="134" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
     </g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

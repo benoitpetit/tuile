@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t183n4ep-title t183n4ep-desc">
-<title id="t183n4ep-title">Modular</title>
-<desc id="t183n4ep-desc">Modular — Simple, solid building blocks</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1bllt3z-title t1bllt3z-desc">
+<title id="t1bllt3z-title">Modular</title>
+<desc id="t1bllt3z-desc">Modular — Simple, solid building blocks</desc>
 <defs></defs>
-<style>@keyframes t183n4ep-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.t183n4ep-float{animation:t183n4ep-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t183n4ep-anim{animation:none!important}}</style>
-<clipPath id="t183n4ep-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t183n4ep-clip)">
-    <rect width="880" height="180" fill="#0d1117"/>
-    <circle cx="820" cy="0" r="160" fill="#475569" fill-opacity=".07"/>
-    <g transform="translate(38 66) scale(1)" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></g>
-    <text x="70" y="86" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">Modular</text>
-    <text x="70" y="114" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">Simple, solid building blocks</text>
-    <g class="t183n4ep-float t183n4ep-anim" style="animation-delay:0s,0s"><rect x="641.5" y="72" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="654.5" cy="90" r="3.5" fill="#475569"/><text x="665.5" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">core</text></g><g class="t183n4ep-float t183n4ep-anim" style="animation-delay:0.12s,-0.4s"><rect x="719.5" y="72" width="58.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="732.5" cy="90" r="3.5" fill="#94a3b8"/><text x="743.5" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">api</text></g><g class="t183n4ep-float t183n4ep-anim" style="animation-delay:0.24s,-0.8s"><rect x="788" y="72" width="58" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="801" cy="90" r="3.5" fill="#475569"/><text x="812" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">ui</text></g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+<style>@keyframes t1bllt3z-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.t1bllt3z-float{animation:t1bllt3z-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1bllt3z-anim{animation:none!important}}</style>
+<clipPath id="t1bllt3z-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1bllt3z-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="900" cy="0" r="160" fill="#475569" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">Modular</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">Simple, solid building blocks</text>
+    <g class="t1bllt3z-float t1bllt3z-anim" style="animation-delay:0s,0s"><rect x="721.5" y="82" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="734.5" cy="100" r="3.5" fill="#475569"/><text x="745.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">core</text></g><g class="t1bllt3z-float t1bllt3z-anim" style="animation-delay:0.12s,-0.4s"><rect x="799.5" y="82" width="58.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="812.5" cy="100" r="3.5" fill="#94a3b8"/><text x="823.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">api</text></g><g class="t1bllt3z-float t1bllt3z-anim" style="animation-delay:0.24s,-0.8s"><rect x="868" y="82" width="58" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="881" cy="100" r="3.5" fill="#475569"/><text x="892" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">ui</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

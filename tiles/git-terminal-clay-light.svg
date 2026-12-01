@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1n54kau-title t1n54kau-desc">
-<title id="t1n54kau-title">git commit -m</title>
-<desc id="t1n54kau-desc">git commit -m — A story in every line</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tgjx3kg-title tgjx3kg-desc">
+<title id="tgjx3kg-title">git commit -m</title>
+<desc id="tgjx3kg-desc">git commit -m — A story in every line</desc>
 <defs></defs>
-<style>@keyframes t1n54kau-scan{0%{transform:translateY(-180px)}100%{transform:translateY(180px)}}.t1n54kau-scan{animation:t1n54kau-scan 5s linear infinite}@keyframes t1n54kau-blink{0%,49%{opacity:1}50%,100%{opacity:0}}.t1n54kau-blink{animation:t1n54kau-blink 1.1s step-end infinite}@media(prefers-reduced-motion:reduce){.t1n54kau-anim{animation:none!important}}</style>
-<clipPath id="t1n54kau-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t1n54kau-clip)">
-    <rect width="880" height="180" fill="#fbf7f3"/>
-    <rect width="880" height="38" fill="#f6ede4"/>
+<style>@keyframes tgjx3kg-scan{0%{transform:translateY(-200px)}100%{transform:translateY(200px)}}.tgjx3kg-scan{animation:tgjx3kg-scan 5s linear infinite}@keyframes tgjx3kg-blink{0%,49%{opacity:1}50%,100%{opacity:0}}.tgjx3kg-blink{animation:tgjx3kg-blink 1.1s step-end infinite}@media(prefers-reduced-motion:reduce){.tgjx3kg-anim{animation:none!important}}</style>
+<clipPath id="tgjx3kg-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tgjx3kg-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <rect width="960" height="38" fill="#f6ede4"/>
     <circle cx="24" cy="19" r="4.5" fill="#c2663f" fill-opacity=".9"/>
     <circle cx="42" cy="19" r="4.5" fill="#e2a15e" fill-opacity=".7"/>
     <circle cx="60" cy="19" r="4.5" fill="#6d645c" fill-opacity=".6"/>
     <g transform="translate(67 12) scale(0.58)" fill="#6d645c"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></g>
     <text x="90" y="23" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#6d645c">~/projets — tuile</text>
-    <rect x="0" y="-180" width="880" height="60" fill="#c2663f" fill-opacity=".05" class="t1n54kau-scan t1n54kau-anim"/>
+    <rect x="0" y="-200" width="960" height="60" fill="#c2663f" fill-opacity=".05" class="tgjx3kg-scan tgjx3kg-anim"/>
     <g class="">
-      <text x="30" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" fill="#c2663f">&gt;</text>
-      <text x="56" y="113" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" font-weight="600" fill="#1d1b19">git commit -m</text>
-      <rect x="287.68" y="90.04" width="9" height="29.4" rx="1" fill="#c2663f" class="t1n54kau-blink t1n54kau-anim"/>
+      <text x="30" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" fill="#c2663f">&gt;</text>
+      <text x="56" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" font-weight="600" fill="#1d1b19">git commit -m</text>
+      <rect x="287.68" y="100.04" width="9" height="29.4" rx="1" fill="#c2663f" class="tgjx3kg-blink tgjx3kg-anim"/>
     </g>
-    <text x="30" y="143" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#6d645c">A story in every line</text></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+    <text x="30" y="153" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#6d645c">A story in every line</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

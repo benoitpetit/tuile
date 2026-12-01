@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t18k9hq4-title t18k9hq4-desc">
-<title id="t18k9hq4-title">Summit</title>
-<desc id="t18k9hq4-desc">Summit — Always a little higher</desc>
-<defs><linearGradient id="t18k9hq4-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a16207"/><stop offset="1" stop-color="#fcd34d"/></linearGradient></defs>
-<style>@keyframes t18k9hq4-spin{to{transform:rotate(360deg)}}.t18k9hq4-spin{animation:t18k9hq4-spin 9s linear infinite;transform-origin:86px 90px}@media(prefers-reduced-motion:reduce){.t18k9hq4-anim{animation:none!important}}</style>
-<clipPath id="t18k9hq4-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t18k9hq4-clip)">
-    <rect width="880" height="180" fill="#161c26"/>
-    <circle cx="86" cy="90" r="72" fill="none" stroke="#2c3748" stroke-dasharray="3 6"/>
-    <g class="t18k9hq4-spin t18k9hq4-anim"><circle cx="160" cy="90" r="6" fill="#fcd34d"/><circle cx="49" cy="154.09" r="4" fill="#a16207"/><circle cx="49" cy="25.91" r="4" fill="#a16207"/></g>
-    <circle cx="86" cy="90" r="43" fill="url(#t18k9hq4-bg)" class=""/>
-    <g transform="translate(73 77) scale(1.08)" fill="none" stroke="#17100c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></g>
-    <text x="182" y="88" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Summit</text>
-    <text x="182" y="117" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Always a little higher</text></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t3pxf86-title t3pxf86-desc">
+<title id="t3pxf86-title">Summit</title>
+<desc id="t3pxf86-desc">Summit — Always a little higher</desc>
+<defs><linearGradient id="t3pxf86-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a16207"/><stop offset="1" stop-color="#fcd34d"/></linearGradient></defs>
+<style>@keyframes t3pxf86-spin{to{transform:rotate(360deg)}}.t3pxf86-spin{animation:t3pxf86-spin 9s linear infinite;transform-origin:86px 100px}@media(prefers-reduced-motion:reduce){.t3pxf86-anim{animation:none!important}}</style>
+<clipPath id="t3pxf86-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t3pxf86-clip)">
+    <rect width="960" height="200" fill="#161c26"/>
+    <circle cx="86" cy="100" r="72" fill="none" stroke="#2c3748" stroke-dasharray="3 6"/>
+    <g class="t3pxf86-spin t3pxf86-anim"><circle cx="160" cy="100" r="6" fill="#fcd34d"/><circle cx="49" cy="164.09" r="4" fill="#a16207"/><circle cx="49" cy="35.91" r="4" fill="#a16207"/></g>
+    <circle cx="86" cy="100" r="43" fill="url(#t3pxf86-bg)" class=""/>
+    <g transform="translate(73 87) scale(1.08)" fill="none" stroke="#17100c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></g>
+    <text x="182" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Summit</text>
+    <text x="182" y="127" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Always a little higher</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

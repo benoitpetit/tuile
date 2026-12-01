@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="txmios9-title txmios9-desc">
-<title id="txmios9-title">Vue</title>
-<desc id="txmios9-desc">Vue — The progressive framework</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tj1xaiv-title tj1xaiv-desc">
+<title id="tj1xaiv-title">Vue</title>
+<desc id="tj1xaiv-desc">Vue — The progressive framework</desc>
 <defs></defs>
-<style>@keyframes txmios9-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.txmios9-float{animation:txmios9-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.txmios9-anim{animation:none!important}}</style>
-<clipPath id="txmios9-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#txmios9-clip)">
-    <rect width="880" height="180" fill="#0d1117"/>
-    <circle cx="820" cy="0" r="160" fill="#059669" fill-opacity=".07"/>
-    <g transform="translate(38 66) scale(1)" fill="#059669"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></g>
-    <text x="70" y="86" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">Vue</text>
-    <text x="70" y="114" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">The progressive framework</text>
-    <g class="txmios9-float txmios9-anim" style="animation-delay:0s,0s"><rect x="641.5" y="72" width="58.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="654.5" cy="90" r="3.5" fill="#059669"/><text x="665.5" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">Vue</text></g><g class="txmios9-float txmios9-anim" style="animation-delay:0.12s,-0.4s"><rect x="710" y="72" width="58" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="723" cy="90" r="3.5" fill="#6ee7b7"/><text x="734" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">TS</text></g><g class="txmios9-float txmios9-anim" style="animation-delay:0.24s,-0.8s"><rect x="778" y="72" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="791" cy="90" r="3.5" fill="#059669"/><text x="802" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">Vite</text></g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+<style>@keyframes tj1xaiv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.tj1xaiv-float{animation:tj1xaiv-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.tj1xaiv-anim{animation:none!important}}</style>
+<clipPath id="tj1xaiv-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tj1xaiv-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="900" cy="0" r="160" fill="#059669" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="#059669"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">Vue</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">The progressive framework</text>
+    <g class="tj1xaiv-float tj1xaiv-anim" style="animation-delay:0s,0s"><rect x="721.5" y="82" width="58.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="734.5" cy="100" r="3.5" fill="#059669"/><text x="745.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">Vue</text></g><g class="tj1xaiv-float tj1xaiv-anim" style="animation-delay:0.12s,-0.4s"><rect x="790" y="82" width="58" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="803" cy="100" r="3.5" fill="#6ee7b7"/><text x="814" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">TS</text></g><g class="tj1xaiv-float tj1xaiv-anim" style="animation-delay:0.24s,-0.8s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="871" cy="100" r="3.5" fill="#059669"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">Vite</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

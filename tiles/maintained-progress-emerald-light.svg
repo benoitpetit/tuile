@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1531bg7-title t1531bg7-desc">
-<title id="t1531bg7-title">Maintained</title>
-<desc id="t1531bg7-desc">Maintained — The project is actively maintained</desc>
-<defs><linearGradient id="t1531bg7-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient>
-    <linearGradient id="t1531bg7-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<style>@keyframes t1531bg7-shimmer{0%{transform:translateX(-808px)}100%{transform:translateX(808px)}}.t1531bg7-shimmer{animation:t1531bg7-shimmer 2.6s linear infinite}@media(prefers-reduced-motion:reduce){.t1531bg7-anim{animation:none!important}}</style>
-<clipPath id="t1531bg7-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t1531bg7-clip)">
-    <rect width="880" height="180" fill="#fbf7f3"/>
-    <circle cx="840" cy="0" r="150" fill="#059669" fill-opacity=".08"/>
-    <g transform="translate(39 77) scale(0.92)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
-    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#1d1b19">Maintained</text>
-    <text x="70" y="118" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">The project is actively maintained</text>
-    <text x="846" y="102" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#059669" class="">100%</text>
-    <rect x="34" y="126" width="808" height="13" rx="6.5" fill="#f6ede4"/>
-    <g class=""><rect x="34" y="126" width="808" height="13" rx="6.5" fill="url(#t1531bg7-fill)"/>
-    <rect x="34" y="126" width="90" height="13" rx="6.5" fill="url(#t1531bg7-shine)" class="t1531bg7-shimmer t1531bg7-anim" clip-path="inset(0 0px 0 0)"/></g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t4onabp-title t4onabp-desc">
+<title id="t4onabp-title">Maintained</title>
+<desc id="t4onabp-desc">Maintained — The project is actively maintained</desc>
+<defs><linearGradient id="t4onabp-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient>
+    <linearGradient id="t4onabp-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t4onabp-shimmer{0%{transform:translateX(-888px)}100%{transform:translateX(888px)}}.t4onabp-shimmer{animation:t4onabp-shimmer 2.6s linear infinite}@media(prefers-reduced-motion:reduce){.t4onabp-anim{animation:none!important}}</style>
+<clipPath id="t4onabp-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t4onabp-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="920" cy="0" r="150" fill="#059669" fill-opacity=".08"/>
+    <g transform="translate(39 97) scale(0.92)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    <text x="70" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#1d1b19">Maintained</text>
+    <text x="70" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">The project is actively maintained</text>
+    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#059669" class="">100%</text>
+    <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#f6ede4"/>
+    <g class=""><rect x="34" y="146" width="888" height="13" rx="6.5" fill="url(#t4onabp-fill)"/>
+    <rect x="34" y="146" width="90" height="13" rx="6.5" fill="url(#t4onabp-shine)" class="t4onabp-shimmer t4onabp-anim" clip-path="inset(0 0px 0 0)"/></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

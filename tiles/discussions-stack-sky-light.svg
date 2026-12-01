@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1va62e-title t1va62e-desc">
-<title id="t1va62e-title">Discussions</title>
-<desc id="t1va62e-desc">Discussions — A question? Come say hello</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1ks8q9s-title t1ks8q9s-desc">
+<title id="t1ks8q9s-title">Discussions</title>
+<desc id="t1ks8q9s-desc">Discussions — A question? Come say hello</desc>
 <defs></defs>
-<style>@media(prefers-reduced-motion:reduce){.t1va62e-anim{animation:none!important}}</style>
-<clipPath id="t1va62e-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t1va62e-clip)">
-    <rect width="880" height="180" fill="#fbf7f3"/>
-    <circle cx="820" cy="0" r="160" fill="#0284c7" fill-opacity=".07"/>
-    <g transform="translate(38 66) scale(1)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.4 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.4-4-9s1.4-6.6 4-9Z"/></g>
-    <text x="70" y="86" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">Discussions</text>
-    <text x="70" y="114" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">A question? Come say hello</text>
-    <g class="" style="animation-delay:0s"><rect x="681" y="72" width="87" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="694" cy="90" r="3.5" fill="#0284c7"/><text x="705" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">issues</text></g><g class="" style="animation-delay:0.12s"><rect x="778" y="72" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="791" cy="90" r="3.5" fill="#7dd3fc"/><text x="802" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">talk</text></g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<style>@media(prefers-reduced-motion:reduce){.t1ks8q9s-anim{animation:none!important}}</style>
+<clipPath id="t1ks8q9s-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1ks8q9s-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="900" cy="0" r="160" fill="#0284c7" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.4 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.4-4-9s1.4-6.6 4-9Z"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">Discussions</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">A question? Come say hello</text>
+    <g class="" style="animation-delay:0s"><rect x="761" y="82" width="87" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="774" cy="100" r="3.5" fill="#0284c7"/><text x="785" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">issues</text></g><g class="" style="animation-delay:0.12s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="871" cy="100" r="3.5" fill="#7dd3fc"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">talk</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

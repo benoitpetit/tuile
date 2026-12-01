@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1fh5f3q-title t1fh5f3q-desc">
-<title id="t1fh5f3q-title">Work in progress</title>
-<desc id="t1fh5f3q-desc">Work in progress — Still a bit of polish</desc>
-<defs><linearGradient id="t1fh5f3q-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
-    <linearGradient id="t1fh5f3q-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<style>@media(prefers-reduced-motion:reduce){.t1fh5f3q-anim{animation:none!important}}</style>
-<clipPath id="t1fh5f3q-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t1fh5f3q-clip)">
-    <rect width="880" height="180" fill="#fbf7f3"/>
-    <circle cx="840" cy="0" r="150" fill="#b45309" fill-opacity=".08"/>
-    <g transform="translate(39 77) scale(0.92)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
-    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#1d1b19">Work in progress</text>
-    <text x="70" y="118" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">Still a bit of polish</text>
-    <text x="846" y="102" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#b45309" class="">35%</text>
-    <rect x="34" y="126" width="808" height="13" rx="6.5" fill="#f6ede4"/>
-    <g class=""><rect x="34" y="126" width="282.8" height="13" rx="6.5" fill="url(#t1fh5f3q-fill)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tzczxc0-title tzczxc0-desc">
+<title id="tzczxc0-title">Work in progress</title>
+<desc id="tzczxc0-desc">Work in progress — Still a bit of polish</desc>
+<defs><linearGradient id="tzczxc0-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="tzczxc0-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@media(prefers-reduced-motion:reduce){.tzczxc0-anim{animation:none!important}}</style>
+<clipPath id="tzczxc0-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tzczxc0-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="920" cy="0" r="150" fill="#b45309" fill-opacity=".08"/>
+    <g transform="translate(39 97) scale(0.92)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
+    <text x="70" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#1d1b19">Work in progress</text>
+    <text x="70" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">Still a bit of polish</text>
+    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#b45309" class="">35%</text>
+    <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#f6ede4"/>
+    <g class=""><rect x="34" y="146" width="310.8" height="13" rx="6.5" fill="url(#tzczxc0-fill)"/>
     </g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

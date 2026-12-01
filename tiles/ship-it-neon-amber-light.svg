@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="td7uahe-title td7uahe-desc">
-<title id="td7uahe-title">Ship it</title>
-<desc id="td7uahe-desc">Ship it — Ship it and see what happens</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tj6j6ac-title tj6j6ac-desc">
+<title id="tj6j6ac-title">Ship it</title>
+<desc id="tj6j6ac-desc">Ship it — Ship it and see what happens</desc>
 <defs>
-    <linearGradient id="td7uahe-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7f3"/><stop offset="1" stop-color="#fffffd"/></linearGradient>
-    <filter id="td7uahe-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<style>@keyframes td7uahe-pulse{0%,100%{opacity:.55}50%{opacity:1}}.td7uahe-pulse{animation:td7uahe-pulse 2.4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.td7uahe-anim{animation:none!important}}</style>
-<clipPath id="td7uahe-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#td7uahe-clip)">
-    <rect width="880" height="180" fill="url(#td7uahe-bg)"/>
-    <g stroke="#b45309" stroke-opacity=".13" stroke-width="1"><path d="M0 180L-90 104.4"/><path d="M44 180L-46 104.4"/><path d="M88 180L-2 104.4"/><path d="M132 180L42 104.4"/><path d="M176 180L86 104.4"/><path d="M220 180L130 104.4"/><path d="M264 180L174 104.4"/><path d="M308 180L218 104.4"/><path d="M352 180L262 104.4"/><path d="M396 180L306 104.4"/><path d="M440 180L350 104.4"/><path d="M484 180L394 104.4"/><path d="M528 180L438 104.4"/><path d="M572 180L482 104.4"/><path d="M616 180L526 104.4"/><path d="M660 180L570 104.4"/><path d="M704 180L614 104.4"/><path d="M748 180L658 104.4"/><path d="M792 180L702 104.4"/><path d="M836 180L746 104.4"/><path d="M880 180L790 104.4"/><path d="M0 108.4H880"/><path d="M0 120.4H880"/><path d="M0 140.4H880"/></g>
-    <g transform="translate(41 72) scale(1.17)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.7 2 6 5.7 6 10.2L12 17l-6-4.3C6 8.2 8.3 4.5 12 2.5Z"/><circle cx="12" cy="10" r="2"/><path d="m8 16-2 4 4-1.5M16 16l2 4-4-1.5"/></g>
-    <text x="80" y="94" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#b45309" stroke-width="1.4" filter="url(#td7uahe-glow)" class="td7uahe-pulse td7uahe-anim">Ship it</text>
-    <text x="80" y="94" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1d1b19">Ship it</text>
-    <text x="80" y="123" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Ship it and see what happens</text>
-    <path d="M38 137H842" stroke="#fbbf24" stroke-width="2" class=""/></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+    <linearGradient id="tj6j6ac-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7f3"/><stop offset="1" stop-color="#fffffd"/></linearGradient>
+    <filter id="tj6j6ac-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>@keyframes tj6j6ac-pulse{0%,100%{opacity:.55}50%{opacity:1}}.tj6j6ac-pulse{animation:tj6j6ac-pulse 2.4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.tj6j6ac-anim{animation:none!important}}</style>
+<clipPath id="tj6j6ac-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tj6j6ac-clip)">
+    <rect width="960" height="200" fill="url(#tj6j6ac-bg)"/>
+    <g stroke="#b45309" stroke-opacity=".13" stroke-width="1"><path d="M0 200L-90 116"/><path d="M44 200L-46 116"/><path d="M88 200L-2 116"/><path d="M132 200L42 116"/><path d="M176 200L86 116"/><path d="M220 200L130 116"/><path d="M264 200L174 116"/><path d="M308 200L218 116"/><path d="M352 200L262 116"/><path d="M396 200L306 116"/><path d="M440 200L350 116"/><path d="M484 200L394 116"/><path d="M528 200L438 116"/><path d="M572 200L482 116"/><path d="M616 200L526 116"/><path d="M660 200L570 116"/><path d="M704 200L614 116"/><path d="M748 200L658 116"/><path d="M792 200L702 116"/><path d="M836 200L746 116"/><path d="M880 200L790 116"/><path d="M924 200L834 116"/><path d="M0 120H960"/><path d="M0 132H960"/><path d="M0 152H960"/></g>
+    <g transform="translate(41 82) scale(1.17)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.7 2 6 5.7 6 10.2L12 17l-6-4.3C6 8.2 8.3 4.5 12 2.5Z"/><circle cx="12" cy="10" r="2"/><path d="m8 16-2 4 4-1.5M16 16l2 4-4-1.5"/></g>
+    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#b45309" stroke-width="1.4" filter="url(#tj6j6ac-glow)" class="tj6j6ac-pulse tj6j6ac-anim">Ship it</text>
+    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1d1b19">Ship it</text>
+    <text x="80" y="133" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Ship it and see what happens</text>
+    <path d="M38 147H922" stroke="#fbbf24" stroke-width="2" class=""/></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

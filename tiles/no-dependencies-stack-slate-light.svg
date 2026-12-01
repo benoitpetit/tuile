@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1vsxpjd-title t1vsxpjd-desc">
-<title id="t1vsxpjd-title">Zero dependencies</title>
-<desc id="t1vsxpjd-desc">Zero dependencies — Just the browser</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1bd70bb-title t1bd70bb-desc">
+<title id="t1bd70bb-title">Zero dependencies</title>
+<desc id="t1bd70bb-desc">Zero dependencies — Just the browser</desc>
 <defs></defs>
-<style>@keyframes t1vsxpjd-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.t1vsxpjd-float{animation:t1vsxpjd-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1vsxpjd-anim{animation:none!important}}</style>
-<clipPath id="t1vsxpjd-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t1vsxpjd-clip)">
-    <rect width="880" height="180" fill="#fbf7f3"/>
-    <circle cx="820" cy="0" r="160" fill="#475569" fill-opacity=".07"/>
-    <g transform="translate(38 66) scale(1)" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></g>
-    <text x="70" y="86" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">Zero dependencies</text>
-    <text x="70" y="114" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">Just the browser</text>
-    <g class="t1vsxpjd-float t1vsxpjd-anim" style="animation-delay:0s,0s"><rect x="710" y="72" width="58" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="723" cy="90" r="3.5" fill="#475569"/><text x="734" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">0</text></g><g class="t1vsxpjd-float t1vsxpjd-anim" style="animation-delay:0.12s,-0.4s"><rect x="778" y="72" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="791" cy="90" r="3.5" fill="#94a3b8"/><text x="802" y="95" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">deps</text></g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<style>@keyframes t1bd70bb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.t1bd70bb-float{animation:t1bd70bb-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1bd70bb-anim{animation:none!important}}</style>
+<clipPath id="t1bd70bb-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1bd70bb-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="900" cy="0" r="160" fill="#475569" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">Zero dependencies</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">Just the browser</text>
+    <g class="t1bd70bb-float t1bd70bb-anim" style="animation-delay:0s,0s"><rect x="790" y="82" width="58" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="803" cy="100" r="3.5" fill="#475569"/><text x="814" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">0</text></g><g class="t1bd70bb-float t1bd70bb-anim" style="animation-delay:0.12s,-0.4s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="871" cy="100" r="3.5" fill="#94a3b8"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">deps</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

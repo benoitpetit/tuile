@@ -1,31 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t190qpr3-title t190qpr3-desc">
-<title id="t190qpr3-title">Studio</title>
-<desc id="t190qpr3-desc">Studio — Nice things, made with care</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t180kuel-title t180kuel-desc">
+<title id="t180kuel-title">Studio</title>
+<desc id="t180kuel-desc">Studio — Nice things, made with care</desc>
 <defs>
-    <linearGradient id="t190qpr3-bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="t180kuel-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#a0441d"/>
       <stop offset=".55" stop-color="#c2663f"/>
       <stop offset="1" stop-color="#e2a15e"/>
     </linearGradient>
-    <radialGradient id="t190qpr3-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t190qpr3-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<style>@keyframes t190qpr3-shimmer{0%{transform:translateX(-880px)}100%{transform:translateX(1760px)}}.t190qpr3-shimmer{animation:t190qpr3-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.t190qpr3-anim{animation:none!important}}</style>
-<clipPath id="t190qpr3-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t190qpr3-clip)">
-    <rect width="880" height="180" fill="url(#t190qpr3-bg)"/>
-    <circle cx="730" cy="21.6" r="171" fill="url(#t190qpr3-orb)" class=""/>
-    <circle cx="560" cy="171" r="126" fill="url(#t190qpr3-orb)" class="" style="animation-delay:-2.5s"/>
-    <rect x="-880" y="0" width="880" height="180" fill="url(#t190qpr3-shine)" class="t190qpr3-shimmer t190qpr3-anim" transform="rotate(18 440 90)"/>
+    <radialGradient id="t180kuel-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t180kuel-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t180kuel-shimmer{0%{transform:translateX(-960px)}100%{transform:translateX(1920px)}}.t180kuel-shimmer{animation:t180kuel-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.t180kuel-anim{animation:none!important}}</style>
+<clipPath id="t180kuel-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t180kuel-clip)">
+    <rect width="960" height="200" fill="url(#t180kuel-bg)"/>
+    <circle cx="810" cy="24" r="190" fill="url(#t180kuel-orb)" class=""/>
+    <circle cx="640" cy="190" r="140" fill="url(#t180kuel-orb)" class="" style="animation-delay:-2.5s"/>
+    <rect x="-960" y="0" width="960" height="200" fill="url(#t180kuel-shine)" class="t180kuel-shimmer t180kuel-anim" transform="rotate(18 480 100)"/>
     <g opacity=".92" class="">
-      <rect x="672" y="42" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
-      <rect x="696" y="54" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
-      <rect x="720" y="66" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
-      <g transform="translate(741 75) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="m3 14.5 9 5.5 9-5.5"/></g>
+      <rect x="752" y="52" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
+      <rect x="776" y="64" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
+      <rect x="800" y="76" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
+      <g transform="translate(821 85) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="m3 14.5 9 5.5 9-5.5"/></g>
     </g>
     <g class="">
-      <text x="38" y="85" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Studio</text>
-      <text x="38" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">Nice things, made with care</text>
-      <rect x="38" y="124" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+      <text x="38" y="95" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Studio</text>
+      <text x="38" y="122" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">Nice things, made with care</text>
+      <rect x="38" y="134" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
     </g></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

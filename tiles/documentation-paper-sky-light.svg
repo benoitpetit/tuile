@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1qc1mpb-title t1qc1mpb-desc">
-<title id="t1qc1mpb-title">Documentation</title>
-<desc id="t1qc1mpb-desc">Documentation — Everything is explained there</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tp738hp-title tp738hp-desc">
+<title id="tp738hp-title">Documentation</title>
+<desc id="tp738hp-desc">Documentation — Everything is explained there</desc>
 <defs></defs>
-<style>@media(prefers-reduced-motion:reduce){.t1qc1mpb-anim{animation:none!important}}</style>
-<clipPath id="t1qc1mpb-clip"><rect width="880" height="180" rx="6"/></clipPath>
-<g clip-path="url(#t1qc1mpb-clip)">
-    <rect width="880" height="180" fill="#f0e7de"/>
-    <rect x="1" y="1" width="878" height="178" rx="6" fill="#ffffff" stroke="#e2d5c8"/>
-    <rect x="30" y="59" width="4" height="62" rx="2" fill="#0284c7"/>
-    <g transform="translate(46 68) scale(1)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
-    <text x="78" y="88" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="650" fill="#1d1b19">Documentation</text>
-    <text x="78" y="115" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Everything is explained there</text>
-    <path d="M78 128H238" stroke="#0284c7" stroke-width="2" stroke-linecap="round" class=""/>
-    <text x="850" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c" class="">TUILE / 01</text></g>
-<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<style>@media(prefers-reduced-motion:reduce){.tp738hp-anim{animation:none!important}}</style>
+<clipPath id="tp738hp-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tp738hp-clip)">
+    <rect width="960" height="200" fill="#f0e7de"/>
+    <rect x="1" y="1" width="958" height="198" rx="6" fill="#ffffff" stroke="#e2d5c8"/>
+    <rect x="30" y="69" width="4" height="62" rx="2" fill="#0284c7"/>
+    <g transform="translate(46 78) scale(1)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+    <text x="78" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="650" fill="#1d1b19">Documentation</text>
+    <text x="78" y="125" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Everything is explained there</text>
+    <path d="M78 138H238" stroke="#0284c7" stroke-width="2" stroke-linecap="round" class=""/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c" class="">TUILE / 01</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>
