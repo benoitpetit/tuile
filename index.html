@@ -25,13 +25,16 @@
       <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5Zm0 6 9 5 9-5"/></svg></span>
       tuile
     </a>
-    <nav class="nav">
+    <nav class="nav" id="site-nav">
       <a href="#badges">Badges</a>
       <a href="#headers">Headers</a>
       <a href="configurator.html">Configurator</a>
       <a href="#hosting">Hosting</a>
       <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
     </nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
     <button class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme"></button>
   </div>
 </header>
@@ -136,14 +139,14 @@
           <p>Need different text or colors? The configurator exports an SVG to host in your own repository.</p>
         </div>
       </div>
-      <div class="code"><span class="c">&lt;!-- badge: direct public link --&gt;</span>
-![TypeScript](https://benoitpetit.github.io/tuile/badges/typescript-chip-dark.svg)
-
-<span class="c">&lt;!-- automatic light / dark adaptation --&gt;</span>
-<span class="t">&lt;picture&gt;</span>
-  &lt;source media="(prefers-color-scheme: light)" srcset="https://benoitpetit.github.io/tuile/badges/typescript-chip-light.svg"&gt;
-  &lt;img src="https://benoitpetit.github.io/tuile/badges/typescript-chip-dark.svg" alt="TypeScript"&gt;
-<span class="t">&lt;/picture&gt;</span></div>
+      <div class="code-block">
+        <div class="code-head">
+          <span>Direct public link</span>
+          <button type="button" data-copy-code>Copy</button>
+        </div>
+        <pre class="code code-pre"><code>![TypeScript](https://benoitpetit.github.io/tuile/badges/typescript-chip-static-dark.svg)</code></pre>
+        <p class="code-note">Paste this into any README. The image comes from the public catalog, so you do not need to commit a file.</p>
+      </div>
     </section>
 
     <section id="hosting">
@@ -159,16 +162,19 @@
             <li>Badges live at <code>https://benoitpetit.github.io/tuile/badges/</code> and headers at <code>…/tiles/</code>.</li>
           </ol>
         </div>
-        <div class="code"><span class="c"># add a badge to the public catalog</span>
-1. edit assets/js/badges.js
-2. npm run presets
-3. git add badges/ &amp;&amp; git commit -m "new badge"
-
-<span class="c"># local preview</span>
-npm run dev   <span class="c"># http://localhost:4173</span>
-
-<span class="c"># automatic deployment is included</span>
-.github/workflows/deploy.yml</div>
+        <div class="deploy-code">
+          <div class="code-block">
+            <div class="code-head"><span>Local preview</span><button type="button" data-copy-code>Copy</button></div>
+            <pre class="code code-pre"><code>npm run dev
+# http://localhost:4173</code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-head"><span>Add a badge</span><button type="button" data-copy-code>Copy</button></div>
+            <pre class="code code-pre"><code># 1. add a line to assets/js/badges.js
+npm run presets
+git add badges/ &amp;&amp; git commit -m "new badge"</code></pre>
+          </div>
+        </div>
       </div>
     </section>
   </div>
