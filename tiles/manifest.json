@@ -4,7 +4,7 @@
     "name": "Studio",
     "category": "Projects",
     "kind": "tile",
-    "description": "Gradient and highlights · palette terracotta · icône tile.",
+    "description": "Gradient and highlights. Palette: terracotta. Icon: tile.",
     "tags": [
       "projects"
     ],
@@ -29,7 +29,7 @@
     "name": "Aurora",
     "category": "Projects",
     "kind": "tile",
-    "description": "Gradient and highlights · palette violet · icône spark.",
+    "description": "Gradient and highlights. Palette: violet. Icon: spark.",
     "tags": [
       "projects"
     ],
@@ -54,7 +54,7 @@
     "name": "Forge",
     "category": "Projects",
     "kind": "tile",
-    "description": "Gradient and highlights · palette amber · icône bolt.",
+    "description": "Gradient and highlights. Palette: amber. Icon: bolt.",
     "tags": [
       "projects"
     ],
@@ -79,7 +79,7 @@
     "name": "Nova",
     "category": "Projects",
     "kind": "tile",
-    "description": "Animated orbit · palette sky · icône rocket.",
+    "description": "Animated orbit. Palette: sky. Icon: rocket.",
     "tags": [
       "projects"
     ],
@@ -104,7 +104,7 @@
     "name": "Pixel",
     "category": "Projects",
     "kind": "tile",
-    "description": "Neon halo · palette rose · icône spark.",
+    "description": "Neon halo. Palette: rose. Icon: spark.",
     "tags": [
       "projects"
     ],
@@ -129,7 +129,7 @@
     "name": "Paper",
     "category": "Projects",
     "kind": "tile",
-    "description": "Minimal paper · palette slate · icône book.",
+    "description": "Minimal paper. Palette: slate. Icon: book.",
     "tags": [
       "projects"
     ],
@@ -154,7 +154,7 @@
     "name": "Console",
     "category": "Projects",
     "kind": "tile",
-    "description": "Terminal window · palette emerald · icône terminal.",
+    "description": "Terminal window. Palette: emerald. Icon: terminal.",
     "tags": [
       "projects"
     ],
@@ -179,7 +179,7 @@
     "name": "Horizon",
     "category": "Projects",
     "kind": "tile",
-    "description": "Gradient and highlights · palette sky · icône globe.",
+    "description": "Gradient and highlights. Palette: sky. Icon: globe.",
     "tags": [
       "projects"
     ],
@@ -204,7 +204,7 @@
     "name": "Mini",
     "category": "Projects",
     "kind": "tile",
-    "description": "Minimal paper · palette terracotta · icône tile.",
+    "description": "Minimal paper. Palette: terracotta. Icon: tile.",
     "tags": [
       "projects"
     ],
@@ -229,7 +229,7 @@
     "name": "Halo",
     "category": "Projects",
     "kind": "tile",
-    "description": "Neon halo · palette violet · icône star.",
+    "description": "Neon halo. Palette: violet. Icon: star.",
     "tags": [
       "projects"
     ],
@@ -254,7 +254,7 @@
     "name": "Module",
     "category": "Projects",
     "kind": "tile",
-    "description": "Stacked chips · palette slate · icône cube.",
+    "description": "Stacked chips. Palette: slate. Icon: cube.",
     "tags": [
       "projects"
     ],
@@ -283,7 +283,7 @@
     "name": "Crono",
     "category": "Projects",
     "kind": "tile",
-    "description": "Progress bar · palette amber · icône chart.",
+    "description": "Progress bar. Palette: amber. Icon: chart.",
     "tags": [
       "projects"
     ],
@@ -308,7 +308,7 @@
     "name": "Screen",
     "category": "Projects",
     "kind": "tile",
-    "description": "Terminal window · palette sky · icône code.",
+    "description": "Terminal window. Palette: sky. Icon: code.",
     "tags": [
       "projects"
     ],
@@ -333,7 +333,7 @@
     "name": "Garden",
     "category": "Projects",
     "kind": "tile",
-    "description": "Gradient and highlights · palette emerald · icône heart.",
+    "description": "Gradient and highlights. Palette: emerald. Icon: heart.",
     "tags": [
       "projects"
     ],
@@ -358,7 +358,7 @@
     "name": "Summit",
     "category": "Projects",
     "kind": "tile",
-    "description": "Animated orbit · palette gold · icône star.",
+    "description": "Animated orbit. Palette: gold. Icon: star.",
     "tags": [
       "projects"
     ],
@@ -383,7 +383,7 @@
     "name": "Silence",
     "category": "Projects",
     "kind": "tile",
-    "description": "Minimal paper · palette slate · icône eye.",
+    "description": "Minimal paper. Palette: slate. Icon: eye.",
     "tags": [
       "projects"
     ],
@@ -408,7 +408,7 @@
     "name": "React",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Stacked chips · palette sky · icône react.",
+    "description": "Stacked chips. Palette: sky. Icon: react.",
     "tags": [
       "technologies",
       "js",
@@ -439,7 +439,7 @@
     "name": "Vue",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Stacked chips · palette emerald · icône vuedotjs.",
+    "description": "Stacked chips. Palette: emerald. Icon: vuedotjs.",
     "tags": [
       "technologies",
       "js",
@@ -470,7 +470,7 @@
     "name": "Svelte",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Stacked chips · palette rose · icône svelte.",
+    "description": "Stacked chips. Palette: rose. Icon: svelte.",
     "tags": [
       "technologies",
       "js",
@@ -500,7 +500,7 @@
     "name": "TypeScript",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Terminal window · palette sky · icône typescript.",
+    "description": "Terminal window. Palette: sky. Icon: typescript.",
     "tags": [
       "technologies",
       "js",
@@ -527,7 +527,7 @@
     "name": "Python",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Gradient and highlights · palette amber · icône python.",
+    "description": "Gradient and highlights. Palette: amber. Icon: python.",
     "tags": [
       "technologies",
       "language"
@@ -553,7 +553,7 @@
     "name": "Rust",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Neon halo · palette terracotta · icône rust.",
+    "description": "Neon halo. Palette: terracotta. Icon: rust.",
     "tags": [
       "technologies",
       "language"
@@ -579,7 +579,7 @@
     "name": "Go",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Animated orbit · palette sky · icône go.",
+    "description": "Animated orbit. Palette: sky. Icon: go.",
     "tags": [
       "technologies",
       "language"
@@ -605,7 +605,7 @@
     "name": "Node",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Stacked chips · palette emerald · icône nodedotjs.",
+    "description": "Stacked chips. Palette: emerald. Icon: nodedotjs.",
     "tags": [
       "technologies",
       "js",
@@ -635,7 +635,7 @@
     "name": "Docker",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Stacked chips · palette sky · icône docker.",
+    "description": "Stacked chips. Palette: sky. Icon: docker.",
     "tags": [
       "technologies",
       "devops"
@@ -664,7 +664,7 @@
     "name": "Kubernetes",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Animated orbit · palette sky · icône kubernetes.",
+    "description": "Animated orbit. Palette: sky. Icon: kubernetes.",
     "tags": [
       "technologies",
       "devops"
@@ -690,7 +690,7 @@
     "name": "PostgreSQL",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Stacked chips · palette violet · icône postgresql.",
+    "description": "Stacked chips. Palette: violet. Icon: postgresql.",
     "tags": [
       "technologies",
       "data"
@@ -719,7 +719,7 @@
     "name": "GraphQL",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Neon halo · palette rose · icône graphql.",
+    "description": "Neon halo. Palette: rose. Icon: graphql.",
     "tags": [
       "technologies",
       "api"
@@ -745,7 +745,7 @@
     "name": "Tailwind",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Gradient and highlights · palette sky · icône tailwindcss.",
+    "description": "Gradient and highlights. Palette: sky. Icon: tailwindcss.",
     "tags": [
       "technologies",
       "css",
@@ -772,7 +772,7 @@
     "name": "Git",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Terminal window · palette terracotta · icône git.",
+    "description": "Terminal window. Palette: terracotta. Icon: git.",
     "tags": [
       "technologies",
       "tool"
@@ -798,7 +798,7 @@
     "name": "Linux",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Terminal window · palette slate · icône linux.",
+    "description": "Terminal window. Palette: slate. Icon: linux.",
     "tags": [
       "technologies",
       "tool"
@@ -824,7 +824,7 @@
     "name": "Web",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Gradient and highlights · palette violet · icône globe.",
+    "description": "Gradient and highlights. Palette: violet. Icon: globe.",
     "tags": [
       "technologies",
       "web"
@@ -850,7 +850,7 @@
     "name": "Build Passing",
     "category": "Status",
     "kind": "tile",
-    "description": "Terminal window · palette emerald · icône terminal.",
+    "description": "Terminal window. Palette: emerald. Icon: terminal.",
     "tags": [
       "status",
       "ci"
@@ -876,7 +876,7 @@
     "name": "Tests OK",
     "category": "Status",
     "kind": "tile",
-    "description": "Stacked chips · palette emerald · icône shield.",
+    "description": "Stacked chips. Palette: emerald. Icon: shield.",
     "tags": [
       "status",
       "ci",
@@ -906,7 +906,7 @@
     "name": "Coverage",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar · palette emerald · icône chart.",
+    "description": "Progress bar. Palette: emerald. Icon: chart.",
     "tags": [
       "status",
       "tests"
@@ -932,7 +932,7 @@
     "name": "Version",
     "category": "Status",
     "kind": "tile",
-    "description": "Minimal paper · palette sky · icône tile.",
+    "description": "Minimal paper. Palette: sky. Icon: tile.",
     "tags": [
       "status",
       "release"
@@ -958,7 +958,7 @@
     "name": "MIT License",
     "category": "Status",
     "kind": "tile",
-    "description": "Minimal paper · palette terracotta · icône book.",
+    "description": "Minimal paper. Palette: terracotta. Icon: book.",
     "tags": [
       "status",
       "license"
@@ -984,7 +984,7 @@
     "name": "Maintained",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar · palette emerald · icône heart.",
+    "description": "Progress bar. Palette: emerald. Icon: heart.",
     "tags": [
       "status",
       "status"
@@ -1010,7 +1010,7 @@
     "name": "WIP",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar · palette amber · icône bolt.",
+    "description": "Progress bar. Palette: amber. Icon: bolt.",
     "tags": [
       "status",
       "status"
@@ -1036,7 +1036,7 @@
     "name": "Beta",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar · palette violet · icône rocket.",
+    "description": "Progress bar. Palette: violet. Icon: rocket.",
     "tags": [
       "status",
       "status"
@@ -1062,7 +1062,7 @@
     "name": "Stable",
     "category": "Status",
     "kind": "tile",
-    "description": "Animated orbit · palette emerald · icône shield.",
+    "description": "Animated orbit. Palette: emerald. Icon: shield.",
     "tags": [
       "status",
       "status"
@@ -1088,7 +1088,7 @@
     "name": "Open Source",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar · palette rose · icône heart.",
+    "description": "Progress bar. Palette: rose. Icon: heart.",
     "tags": [
       "status",
       "free"
@@ -1114,7 +1114,7 @@
     "name": "No dependencies",
     "category": "Status",
     "kind": "tile",
-    "description": "Stacked chips · palette slate · icône cube.",
+    "description": "Stacked chips. Palette: slate. Icon: cube.",
     "tags": [
       "status",
       "free"
@@ -1143,7 +1143,7 @@
     "name": "Typed",
     "category": "Status",
     "kind": "tile",
-    "description": "Stacked chips · palette sky · icône code.",
+    "description": "Stacked chips. Palette: sky. Icon: code.",
     "tags": [
       "status",
       "types"
@@ -1172,7 +1172,7 @@
     "name": "Free",
     "category": "Status",
     "kind": "tile",
-    "description": "Gradient and highlights · palette gold · icône heart.",
+    "description": "Gradient and highlights. Palette: gold. Icon: heart.",
     "tags": [
       "status",
       "free"
@@ -1198,7 +1198,7 @@
     "name": "Open",
     "category": "Status",
     "kind": "tile",
-    "description": "Neon halo · palette emerald · icône shield.",
+    "description": "Neon halo. Palette: emerald. Icon: shield.",
     "tags": [
       "status",
       "free"
@@ -1224,7 +1224,7 @@
     "name": "New",
     "category": "Status",
     "kind": "tile",
-    "description": "Gradient and highlights · palette rose · icône spark.",
+    "description": "Gradient and highlights. Palette: rose. Icon: spark.",
     "tags": [
       "status",
       "status"
@@ -1250,7 +1250,7 @@
     "name": "Deprecated",
     "category": "Status",
     "kind": "tile",
-    "description": "Minimal paper · palette slate · icône eye.",
+    "description": "Minimal paper. Palette: slate. Icon: eye.",
     "tags": [
       "status",
       "status"
@@ -1276,7 +1276,7 @@
     "name": "Star",
     "category": "Community",
     "kind": "tile",
-    "description": "Gradient and highlights · palette gold · icône star.",
+    "description": "Gradient and highlights. Palette: gold. Icon: star.",
     "tags": [
       "community",
       "github"
@@ -1302,7 +1302,7 @@
     "name": "Contribute",
     "category": "Community",
     "kind": "tile",
-    "description": "Animated orbit · palette violet · icône branch.",
+    "description": "Animated orbit. Palette: violet. Icon: branch.",
     "tags": [
       "community",
       "github"
@@ -1328,7 +1328,7 @@
     "name": "Discord",
     "category": "Community",
     "kind": "tile",
-    "description": "Neon halo · palette violet · icône globe.",
+    "description": "Neon halo. Palette: violet. Icon: globe.",
     "tags": [
       "community",
       "chat"
@@ -1354,7 +1354,7 @@
     "name": "Documentation",
     "category": "Community",
     "kind": "tile",
-    "description": "Minimal paper · palette sky · icône book.",
+    "description": "Minimal paper. Palette: sky. Icon: book.",
     "tags": [
       "community",
       "docs"
@@ -1380,7 +1380,7 @@
     "name": "Guide",
     "category": "Community",
     "kind": "tile",
-    "description": "Minimal paper · palette terracotta · icône book.",
+    "description": "Minimal paper. Palette: terracotta. Icon: book.",
     "tags": [
       "community",
       "docs"
@@ -1406,7 +1406,7 @@
     "name": "Changelog",
     "category": "Community",
     "kind": "tile",
-    "description": "Terminal window · palette slate · icône code.",
+    "description": "Terminal window. Palette: slate. Icon: code.",
     "tags": [
       "community",
       "docs"
@@ -1432,7 +1432,7 @@
     "name": "Roadmap",
     "category": "Community",
     "kind": "tile",
-    "description": "Progress bar · palette amber · icône chart.",
+    "description": "Progress bar. Palette: amber. Icon: chart.",
     "tags": [
       "community",
       "github"
@@ -1458,7 +1458,7 @@
     "name": "Sponsor",
     "category": "Community",
     "kind": "tile",
-    "description": "Gradient and highlights · palette rose · icône heart.",
+    "description": "Gradient and highlights. Palette: rose. Icon: heart.",
     "tags": [
       "community",
       "github"
@@ -1484,7 +1484,7 @@
     "name": "Discussions",
     "category": "Community",
     "kind": "tile",
-    "description": "Stacked chips · palette sky · icône globe.",
+    "description": "Stacked chips. Palette: sky. Icon: globe.",
     "tags": [
       "community",
       "chat"
@@ -1513,7 +1513,7 @@
     "name": "Newsletter",
     "category": "Community",
     "kind": "tile",
-    "description": "Gradient and highlights · palette violet · icône music.",
+    "description": "Gradient and highlights. Palette: violet. Icon: music.",
     "tags": [
       "community",
       "contact"
@@ -1539,7 +1539,7 @@
     "name": "Follow",
     "category": "Community",
     "kind": "tile",
-    "description": "Animated orbit · palette terracotta · icône eye.",
+    "description": "Animated orbit. Palette: terracotta. Icon: eye.",
     "tags": [
       "community",
       "contact"
@@ -1565,7 +1565,7 @@
     "name": "Contact",
     "category": "Community",
     "kind": "tile",
-    "description": "Minimal paper · palette emerald · icône heart.",
+    "description": "Minimal paper. Palette: emerald. Icon: heart.",
     "tags": [
       "community",
       "contact"
@@ -1591,7 +1591,7 @@
     "name": "Made with love",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Gradient and highlights · palette rose · icône heart.",
+    "description": "Gradient and highlights. Palette: rose. Icon: heart.",
     "tags": [
       "quotes",
       "fun"
@@ -1617,7 +1617,7 @@
     "name": "Less but better",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Minimal paper · palette slate · icône spark.",
+    "description": "Minimal paper. Palette: slate. Icon: spark.",
     "tags": [
       "quotes",
       "fun"
@@ -1643,7 +1643,7 @@
     "name": "Local",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Terminal window · palette emerald · icône terminal.",
+    "description": "Terminal window. Palette: emerald. Icon: terminal.",
     "tags": [
       "quotes",
       "fun"
@@ -1669,7 +1669,7 @@
     "name": "Ship it",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Neon halo · palette amber · icône rocket.",
+    "description": "Neon halo. Palette: amber. Icon: rocket.",
     "tags": [
       "quotes",
       "fun"
@@ -1695,7 +1695,7 @@
     "name": "Simple",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Gradient and highlights · palette sky · icône bolt.",
+    "description": "Gradient and highlights. Palette: sky. Icon: bolt.",
     "tags": [
       "quotes",
       "fun"
@@ -1721,7 +1721,7 @@
     "name": "No bugs",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Stacked chips · palette emerald · icône shield.",
+    "description": "Stacked chips. Palette: emerald. Icon: shield.",
     "tags": [
       "quotes",
       "fun"
@@ -1750,7 +1750,7 @@
     "name": "Coffee",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Gradient and highlights · palette terracotta · icône heart.",
+    "description": "Gradient and highlights. Palette: terracotta. Icon: heart.",
     "tags": [
       "quotes",
       "fun"
@@ -1776,7 +1776,7 @@
     "name": "For the web",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Animated orbit · palette violet · icône globe.",
+    "description": "Animated orbit. Palette: violet. Icon: globe.",
     "tags": [
       "quotes",
       "fun"
@@ -1802,7 +1802,7 @@
     "name": "Open by default",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Neon halo · palette emerald · icône eye.",
+    "description": "Neon halo. Palette: emerald. Icon: eye.",
     "tags": [
       "quotes",
       "fun"
@@ -1828,7 +1828,7 @@
     "name": "Small but mighty",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Progress bar · palette gold · icône bolt.",
+    "description": "Progress bar. Palette: gold. Icon: bolt.",
     "tags": [
       "quotes",
       "fun"
@@ -1854,7 +1854,7 @@
     "name": "Unpretentious",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Minimal paper · palette slate · icône tile.",
+    "description": "Minimal paper. Palette: slate. Icon: tile.",
     "tags": [
       "quotes",
       "fun"
@@ -1880,7 +1880,7 @@
     "name": "Still in dev",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Terminal window · palette amber · icône code.",
+    "description": "Terminal window. Palette: amber. Icon: code.",
     "tags": [
       "quotes",
       "fun"

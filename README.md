@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://benoitpetit.github.io/tuile/tiles/studio-solstice-terracotta-light.svg">
-    <img src="https://benoitpetit.github.io/tuile/tiles/studio-solstice-terracotta-dark.svg" alt="tuile — open SVG tile library">
+    <img src="https://benoitpetit.github.io/tuile/tiles/studio-solstice-terracotta-dark.svg" alt="tuile: open SVG tile library">
   </picture>
 </p>
 
@@ -20,11 +20,11 @@
 
 An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. No server, no API, no runtime dependencies.
 
-- 🏷️ **84 badges** — languages, frameworks, tools, statuses, licenses, community. One consistent geometry, four finishes (surface, tinted, outline, solid), **57 real brand logos** from simple-icons, in light and dark variants.
-- 🧱 **72 header tiles** — gradients, terminal, neon, paper, stack, orbit and progress. Fixed 880 × 180 px, same thin border, two themes.
-- 🎛️ **Configurator** — text, brand logos or custom SVG path, colors, font, style, looping animation and speed, with a live preview.
-- 📄 **Standalone export** — a real SVG file hosted in *your own* repository: no third-party URL, no cache issues, no service outage.
-- ♿ **Accessible** — `<title>`, a readable static state and `prefers-reduced-motion` support.
+- 84 badges for languages, frameworks, tools, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 57 real brand logos from simple-icons in a dark and a light version.
+- 72 header tiles with gradients, a terminal, neon, paper, chips, orbit and progress. All are 880 × 180 px with the same thin border, in a dark and a light version.
+- A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.
+- A standalone SVG file you host in your own repository, with no third-party URL to break.
+- Each tile has a `<title>`, stays readable without animation and respects `prefers-reduced-motion`.
 
 All animations are **continuous loops inside the SVG** (breathing, pulse, rotation, floating, border trace, shimmer, orbit, scan). There are no entrance animations.
 
@@ -99,4 +99,4 @@ tiles/                     Public headers + manifest.json
 
 ## License
 
-MIT — do whatever you want with it.
+MIT. Do whatever you want with it.

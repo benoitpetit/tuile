@@ -124,7 +124,7 @@ export const PRESETS = RAW.map(([category, name, style, icon, palette, title, su
     id: `${slug(name)}-${style}-${palette}`,
     name,
     category,
-    description: `${STYLE_LABELS[style]} · palette ${palette} · icône ${icon}.`,
+    description: `${STYLE_LABELS[style]}. Palette: ${palette}. Icon: ${icon}.`,
     tags: [slug(category), ...tags.map(slug)],
     config: { style, title, subtitle, icon, accent, accent2, animation, chips, progress }
   };

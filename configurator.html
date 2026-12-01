@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Configurator — tuile</title>
+  <title>tuile configurator</title>
   <meta name="description" content="Build your animated SVG badge or header tile: text, icon, colors, style and speed. Export a standalone file.">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23101010'/><path d='M6 13 16 7l10 6-10 6-10-6Zm0 6 10 6 10-6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>">
@@ -72,22 +72,22 @@
       <div class="field" data-mode-visible="tile">
         <label for="style">Style</label>
         <select id="style">
-          <option value="solstice">Solstice — gradient &amp; highlights</option>
-          <option value="terminal">Terminal — code window</option>
-          <option value="neon">Neon — glowing halo</option>
-          <option value="papier">Paper — minimal</option>
-          <option value="stack">Stack — technology chips</option>
-          <option value="orbite">Orbit — satellites</option>
-          <option value="progression">Progress — animated bar</option>
+          <option value="solstice">Solstice: gradient and highlights</option>
+          <option value="terminal">Terminal: code window</option>
+          <option value="neon">Neon: glowing halo</option>
+          <option value="papier">Paper: minimal</option>
+          <option value="stack">Stack: technology chips</option>
+          <option value="orbite">Orbit: satellites</option>
+          <option value="progression">Progress: animated bar</option>
         </select>
       </div>
       <div class="field" data-mode-visible="badge">
         <label for="badge-style">Badge finish</label>
         <select id="badge-style">
-          <option value="chip">Surface — neutral background, colored logo</option>
-          <option value="soft">Tinted — lightly colored background</option>
-          <option value="outline">Outline — colored line, no fill</option>
-          <option value="flat">Solid — colored background, white text</option>
+          <option value="chip">Surface: neutral background, colored logo</option>
+          <option value="soft">Tinted: lightly colored background</option>
+          <option value="outline">Outline: colored line, no fill</option>
+          <option value="flat">Solid: colored background, white text</option>
         </select>
       </div>
       <div class="field field-row">
@@ -156,7 +156,7 @@
       <div class="output-wrap" id="output-svg">
         <textarea class="output-area" id="svg-output" readonly spellcheck="false"></textarea>
         <div class="output-actions">
-          <button class="btn btn-primary" data-action="copy">Copy SVG</button>
+          <button class="btn btn-ghost" data-action="copy">Copy SVG</button>
           <button class="btn btn-ghost" data-action="download-dark">Download · dark</button>
           <button class="btn btn-ghost" data-action="download-light">Download · light</button>
           <button class="btn btn-ghost" data-action="download-both">Both</button>
@@ -164,12 +164,12 @@
       </div>
       <div class="output-wrap" id="output-markdown" hidden>
         <textarea class="output-area" id="markdown-output" readonly spellcheck="false"></textarea>
-        <div class="output-actions"><button class="btn btn-primary" data-action="copy-md">Copy Markdown</button></div>
+        <div class="output-actions"><button class="btn btn-ghost" data-action="copy-md">Copy Markdown</button></div>
         <span class="hint">Links point to the public GitHub Pages URL. Upload the exported SVG to the same path in your repository.</span>
       </div>
       <div class="output-wrap" id="output-html" hidden>
         <textarea class="output-area" id="html-output" readonly spellcheck="false"></textarea>
-        <div class="output-actions"><button class="btn btn-primary" data-action="copy-html">Copy HTML</button></div>
+        <div class="output-actions"><button class="btn btn-ghost" data-action="copy-html">Copy HTML</button></div>
       </div>
       <div class="share-row">
         <input id="share-url" readonly aria-label="Share link">
@@ -181,7 +181,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span><strong>tuile</strong> — free tiles for your READMEs.</span>
+    <span><strong>tuile</strong>: free tiles for READMEs.</span>
     <span><a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener">github.com/benoitpetit/tuile</a> · 100% browser-side · your text is never sent to a server.</span>
   </div>
 </footer>

@@ -94,7 +94,7 @@ setup({
         <button type="button" data-copy-url>Copy</button>
       </div>
       <div class="card-actions">
-        <button class="btn btn-primary" data-copy-md="${item.id}">Copy Markdown</button>
+        <button class="btn btn-ghost" data-copy-md="${item.id}">Copy Markdown</button>
         <a class="btn btn-ghost" href="configurator.html?mode=badge#c=${configToHash(item.config)}">Customize</a>
       </div>
     </article>`;
@@ -121,7 +121,7 @@ setup({
           <button type="button" data-copy-url>Copy</button>
         </div>
         <div class="card-actions">
-          <button class="btn btn-primary" data-copy-md="${item.id}">Copy Markdown</button>
+          <button class="btn btn-ghost" data-copy-md="${item.id}">Copy Markdown</button>
           <a class="btn btn-ghost" href="configurator.html#c=${configToHash(item.config)}">Customize</a>
         </div>
       </div>
