@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="tuile, open SVG badge and header tile library">
+  <rect width="1200" height="630" fill="#101010"/>
+  <rect x="1" y="1" width="1198" height="628" rx="2" fill="none" stroke="#32322f"/>
+
+  <text x="64" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" letter-spacing="3" fill="#9a9a93">TUILE / OPEN SVG LIBRARY</text>
+  <rect x="64" y="96" width="56" height="3" fill="#8fa0ff"/>
+
+  <text x="64" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="148" font-weight="700" letter-spacing="-8" fill="#f2f2ee">tuile</text>
+  <text x="70" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="27" fill="#9a9a93">Badges and header tiles for READMEs</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#f2f2ee">
+    <rect x="64" y="396" width="186" height="56" rx="4" fill="#171717" stroke="#32322f"/>
+    <rect x="78" y="410" width="28" height="28" rx="4" fill="#3178c6"/>
+    <text x="116" y="430">TypeScript</text>
+
+    <rect x="266" y="396" width="80" height="56" rx="4" fill="#171717" stroke="#32322f"/>
+    <rect x="280" y="410" width="28" height="28" rx="4" fill="#00add8"/>
+    <text x="316" y="430">Go</text>
+
+    <rect x="362" y="396" width="128" height="56" rx="4" fill="#171717" stroke="#32322f"/>
+    <rect x="376" y="410" width="28" height="28" rx="4" fill="#61dafb"/>
+    <text x="412" y="430">React</text>
+
+    <rect x="506" y="396" width="172" height="56" rx="4" fill="#171717" stroke="#32322f"/>
+    <rect x="520" y="410" width="28" height="28" rx="4" fill="#ec4899"/>
+    <text x="556" y="430">Open Source</text>
+
+    <rect x="694" y="396" width="84" height="56" rx="4" fill="#171717" stroke="#32322f"/>
+    <rect x="708" y="410" width="28" height="28" rx="4" fill="#c2663f"/>
+    <text x="744" y="430">MIT</text>
+  </g>
+
+  <line x1="64" y1="516" x2="1136" y2="516" stroke="#32322f"/>
+  <text x="64" y="560" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#9a9a93">92 badges · 73 headers · light and dark · free</text>
+  <text x="1136" y="560" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" fill="#8fa0ff">benoitpetit.github.io/tuile</text>
+</svg>

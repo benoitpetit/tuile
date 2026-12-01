@@ -16,6 +16,7 @@ __pycache__/
 # Fichiers déposés dans le dossier de départ
 Pasted image.png
 *.png
+!assets/og-image.png
 
 # Environnement
 .env
