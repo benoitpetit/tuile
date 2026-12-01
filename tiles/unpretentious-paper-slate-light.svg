@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1g6el53-title t1g6el53-desc">
-<title id="t1g6el53-title">Unpretentious</title>
-<desc id="t1g6el53-desc">Unpretentious — Just a tile, simply</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t15sddye-title t15sddye-desc">
+<title id="t15sddye-title">Unpretentious</title>
+<desc id="t15sddye-desc">Unpretentious — Just a tile, simply</desc>
 <defs></defs>
-<style>@media(prefers-reduced-motion:reduce){.t1g6el53-anim{animation:none!important}}</style>
-<clipPath id="t1g6el53-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#t1g6el53-clip)">
+<style>@keyframes t15sddye-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.t15sddye-float{animation:t15sddye-float 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t15sddye-anim{animation:none!important}}</style>
+<clipPath id="t15sddye-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t15sddye-clip)">
     <rect width="960" height="200" fill="#f0e7de"/>
     <rect x="1" y="1" width="958" height="198" rx="6" fill="#ffffff" stroke="#e2d5c8"/>
-    <rect x="30" y="69" width="4" height="62" rx="2" fill="#475569"/>
+    <rect x="30" y="69" width="4" height="62" rx="2" fill="#475569" class="t15sddye-float t15sddye-anim"/>
     <g transform="translate(46 78) scale(1)" fill="none" stroke="#475569" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="m3 14.5 9 5.5 9-5.5"/></g>
     <text x="78" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="650" fill="#1d1b19">Unpretentious</text>
     <text x="78" y="125" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Just a tile, simply</text>
-    <path d="M78 138H238" stroke="#475569" stroke-width="2" stroke-linecap="round" class=""/>
-    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c" class="">TUILE / 01</text></g>
+    <path d="M78 138H238" stroke="#475569" stroke-width="2" stroke-linecap="round" class="t15sddye-float t15sddye-anim"/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c">TUILE / 01</text></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

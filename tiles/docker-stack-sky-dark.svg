@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1u99u4w-title t1u99u4w-desc">
-<title id="t1u99u4w-title">Docker</title>
-<desc id="t1u99u4w-desc">Docker — It works in my container</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tsdkvkb-title tsdkvkb-desc">
+<title id="tsdkvkb-title">Docker</title>
+<desc id="tsdkvkb-desc">Docker — It works in my container</desc>
 <defs></defs>
-<style>@media(prefers-reduced-motion:reduce){.t1u99u4w-anim{animation:none!important}}</style>
-<clipPath id="t1u99u4w-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#t1u99u4w-clip)">
+<style>@keyframes tsdkvkb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.tsdkvkb-float{animation:tsdkvkb-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.tsdkvkb-anim{animation:none!important}}</style>
+<clipPath id="tsdkvkb-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tsdkvkb-clip)">
     <rect width="960" height="200" fill="#0d1117"/>
     <circle cx="900" cy="0" r="160" fill="#0284c7" fill-opacity=".07"/>
     <g transform="translate(38 76) scale(1)" fill="#0284c7"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></g>
     <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">Docker</text>
     <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">It works in my container</text>
-    <g class="" style="animation-delay:0s"><rect x="732.5" y="82" width="87" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="745.5" cy="100" r="3.5" fill="#0284c7"/><text x="756.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">Docker</text></g><g class="" style="animation-delay:0.12s"><rect x="829.5" y="82" width="96.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="842.5" cy="100" r="3.5" fill="#7dd3fc"/><text x="853.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">Compose</text></g></g>
+    <g class="tsdkvkb-float tsdkvkb-anim" style="animation-delay:0s,0s"><rect x="732.5" y="82" width="87" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="745.5" cy="100" r="3.5" fill="#0284c7"/><text x="756.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">Docker</text></g><g class="tsdkvkb-float tsdkvkb-anim" style="animation-delay:0.12s,-0.4s"><rect x="829.5" y="82" width="96.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="842.5" cy="100" r="3.5" fill="#7dd3fc"/><text x="853.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">Compose</text></g></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

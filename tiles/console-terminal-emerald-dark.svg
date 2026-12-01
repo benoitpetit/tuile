@@ -2,7 +2,7 @@
 <title id="tqg0820-title">npm run dev</title>
 <desc id="tqg0820-desc">npm run dev — Everything starts here.</desc>
 <defs></defs>
-<style>@keyframes tqg0820-scan{0%{transform:translateY(-200px)}100%{transform:translateY(200px)}}.tqg0820-scan{animation:tqg0820-scan 5s linear infinite}@keyframes tqg0820-blink{0%,49%{opacity:1}50%,100%{opacity:0}}.tqg0820-blink{animation:tqg0820-blink 1.1s step-end infinite}@media(prefers-reduced-motion:reduce){.tqg0820-anim{animation:none!important}}</style>
+<style>@keyframes tqg0820-scan{0%{transform:translateY(0)}100%{transform:translateY(400px)}}.tqg0820-scan{animation:tqg0820-scan 5s linear infinite}@media(prefers-reduced-motion:reduce){.tqg0820-anim{animation:none!important}}</style>
 <clipPath id="tqg0820-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#tqg0820-clip)">
     <rect width="960" height="200" fill="#0d1117"/>
@@ -11,12 +11,12 @@
     <circle cx="42" cy="19" r="4.5" fill="#6ee7b7" fill-opacity=".7"/>
     <circle cx="60" cy="19" r="4.5" fill="#93a1b3" fill-opacity=".6"/>
     <g transform="translate(67 12) scale(0.58)" fill="none" stroke="#93a1b3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m6.5 9 3 3-3 3M12 15h5"/></g>
-    <text x="90" y="23" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#93a1b3">~/projets — tuile</text>
+    <text x="90" y="23" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#93a1b3">~/projects / tuile</text>
     <rect x="0" y="-200" width="960" height="60" fill="#059669" fill-opacity=".05" class="tqg0820-scan tqg0820-anim"/>
     <g class="">
       <text x="30" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" fill="#059669">&gt;</text>
       <text x="56" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" font-weight="600" fill="#f3f6fa">npm run dev</text>
-      <rect x="252.96" y="100.04" width="9" height="29.4" rx="1" fill="#059669" class="tqg0820-blink tqg0820-anim"/>
+      <rect x="252.96" y="100.04" width="9" height="29.4" rx="1" fill="#059669"/>
     </g>
     <text x="30" y="153" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#93a1b3">Everything starts here.</text></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>

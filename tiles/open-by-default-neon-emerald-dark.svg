@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tytcfwn-title tytcfwn-desc">
-<title id="tytcfwn-title">Open by default</title>
-<desc id="tytcfwn-desc">Open by default — Nothing to hide</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tqgikf8-title tqgikf8-desc">
+<title id="tqgikf8-title">Open by default</title>
+<desc id="tqgikf8-desc">Open by default — Nothing to hide</desc>
 <defs>
-    <linearGradient id="tytcfwn-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#171b21"/></linearGradient>
-    <filter id="tytcfwn-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<style>@media(prefers-reduced-motion:reduce){.tytcfwn-anim{animation:none!important}}</style>
-<clipPath id="tytcfwn-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#tytcfwn-clip)">
-    <rect width="960" height="200" fill="url(#tytcfwn-bg)"/>
+    <linearGradient id="tqgikf8-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#171b21"/></linearGradient>
+    <filter id="tqgikf8-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>@keyframes tqgikf8-pulse{0%,100%{opacity:.55}50%{opacity:1}}.tqgikf8-pulse{animation:tqgikf8-pulse 2.4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.tqgikf8-anim{animation:none!important}}</style>
+<clipPath id="tqgikf8-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tqgikf8-clip)">
+    <rect width="960" height="200" fill="url(#tqgikf8-bg)"/>
     <g stroke="#059669" stroke-opacity=".13" stroke-width="1"><path d="M0 200L-90 116"/><path d="M44 200L-46 116"/><path d="M88 200L-2 116"/><path d="M132 200L42 116"/><path d="M176 200L86 116"/><path d="M220 200L130 116"/><path d="M264 200L174 116"/><path d="M308 200L218 116"/><path d="M352 200L262 116"/><path d="M396 200L306 116"/><path d="M440 200L350 116"/><path d="M484 200L394 116"/><path d="M528 200L438 116"/><path d="M572 200L482 116"/><path d="M616 200L526 116"/><path d="M660 200L570 116"/><path d="M704 200L614 116"/><path d="M748 200L658 116"/><path d="M792 200L702 116"/><path d="M836 200L746 116"/><path d="M880 200L790 116"/><path d="M924 200L834 116"/><path d="M0 120H960"/><path d="M0 132H960"/><path d="M0 152H960"/></g>
     <g transform="translate(41 82) scale(1.17)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>
-    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#059669" stroke-width="1.4" filter="url(#tytcfwn-glow)" class="">Open by default</text>
+    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#059669" stroke-width="1.4" filter="url(#tqgikf8-glow)" class="tqgikf8-pulse tqgikf8-anim">Open by default</text>
     <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#f3f6fa">Open by default</text>
     <text x="80" y="133" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Nothing to hide</text>
     <path d="M38 147H922" stroke="#6ee7b7" stroke-width="2" class=""/></g>

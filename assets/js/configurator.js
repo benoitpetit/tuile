@@ -16,7 +16,7 @@ const shareUrl = $('share-url');
 
 const TILE_ANIMATIONS = [
   ['shimmer', 'Shimmer'], ['pulse', 'Pulse'], ['float', 'Float'],
-  ['orbit', 'Orbit'], ['scan', 'Scan line']
+  ['orbit', 'Orbit'], ['scan', 'Scan line'], ['blink', 'Cursor blink']
 ];
 const BADGE_ANIM_LABELS = [
   ['breath', 'Breathing'], ['pulse', 'Pulse'], ['trace', 'Line trace'],
@@ -27,12 +27,12 @@ const BADGE_ANIM_LABELS = [
 // les effets qui ont réellement un effet visuel sur le style choisi.
 const HEADER_ANIM_BY_STYLE = {
   solstice: ['shimmer', 'float'],
-  terminal: ['scan'],
+  terminal: ['scan', 'blink'],
   neon: ['pulse'],
-  papier: ['float'],
+  paper: ['float'],
   stack: ['float'],
-  orbite: ['orbit', 'pulse'],
-  progression: ['shimmer', 'pulse']
+  orbit: ['orbit', 'pulse'],
+  progress: ['shimmer', 'pulse']
 };
 
 let mode = 'tile';

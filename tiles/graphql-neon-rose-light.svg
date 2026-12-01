@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1rneev3-title t1rneev3-desc">
-<title id="t1rneev3-title">GraphQL</title>
-<desc id="t1rneev3-desc">GraphQL — Ask for exactly what you need</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tuk13bg-title tuk13bg-desc">
+<title id="tuk13bg-title">GraphQL</title>
+<desc id="tuk13bg-desc">GraphQL — Ask for exactly what you need</desc>
 <defs>
-    <linearGradient id="t1rneev3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7f3"/><stop offset="1" stop-color="#fffffd"/></linearGradient>
-    <filter id="t1rneev3-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<style>@media(prefers-reduced-motion:reduce){.t1rneev3-anim{animation:none!important}}</style>
-<clipPath id="t1rneev3-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#t1rneev3-clip)">
-    <rect width="960" height="200" fill="url(#t1rneev3-bg)"/>
+    <linearGradient id="tuk13bg-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7f3"/><stop offset="1" stop-color="#fffffd"/></linearGradient>
+    <filter id="tuk13bg-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>@keyframes tuk13bg-pulse{0%,100%{opacity:.55}50%{opacity:1}}.tuk13bg-pulse{animation:tuk13bg-pulse 2.4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.tuk13bg-anim{animation:none!important}}</style>
+<clipPath id="tuk13bg-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tuk13bg-clip)">
+    <rect width="960" height="200" fill="url(#tuk13bg-bg)"/>
     <g stroke="#e11d48" stroke-opacity=".13" stroke-width="1"><path d="M0 200L-90 116"/><path d="M44 200L-46 116"/><path d="M88 200L-2 116"/><path d="M132 200L42 116"/><path d="M176 200L86 116"/><path d="M220 200L130 116"/><path d="M264 200L174 116"/><path d="M308 200L218 116"/><path d="M352 200L262 116"/><path d="M396 200L306 116"/><path d="M440 200L350 116"/><path d="M484 200L394 116"/><path d="M528 200L438 116"/><path d="M572 200L482 116"/><path d="M616 200L526 116"/><path d="M660 200L570 116"/><path d="M704 200L614 116"/><path d="M748 200L658 116"/><path d="M792 200L702 116"/><path d="M836 200L746 116"/><path d="M880 200L790 116"/><path d="M924 200L834 116"/><path d="M0 120H960"/><path d="M0 132H960"/><path d="M0 152H960"/></g>
     <g transform="translate(41 82) scale(1.17)" fill="#e11d48"><path d="M12.002 0a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.54 4.931a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm0 9.862a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm-8.54 4.931a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.276zm-8.542-4.93a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.277zm0-9.863a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.542-3.378L2.953 6.777v10.448l9.049 5.224 9.047-5.224V6.777zm0 1.601 7.66 13.27H4.34zm-1.387.371L3.97 15.037V7.363zm2.774 0 6.646 3.838v7.674zM5.355 17.44h13.293l-6.646 3.836z"/></g>
-    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#e11d48" stroke-width="1.4" filter="url(#t1rneev3-glow)" class="">GraphQL</text>
+    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#e11d48" stroke-width="1.4" filter="url(#tuk13bg-glow)" class="tuk13bg-pulse tuk13bg-anim">GraphQL</text>
     <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1d1b19">GraphQL</text>
     <text x="80" y="133" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Ask for exactly what you need</text>
     <path d="M38 147H922" stroke="#fda4af" stroke-width="2" class=""/></g>

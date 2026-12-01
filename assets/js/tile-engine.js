@@ -70,7 +70,7 @@ export const ICONS = {
 
 export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress'];
 /** Uniquement des boucles continues : aucune animation d'entrée. */
-export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'none'];
+export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'none'];
 const ANIM_ALIASES = { typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'float', grow: 'shimmer' };
 
 /** Formats uniques du catalogue : aucune tuile ne change de dimensions. */
@@ -239,11 +239,13 @@ STYLES.terminal = (ctx) => {
   const cursorX = 56 + cfg.title.length * size * 0.62 + 6;
 
   if (on && cfg.animation === 'scan') {
-    css.push(`@keyframes ${u}-scan{0%{transform:translateY(${-H}px)}100%{transform:translateY(${H}px)}}`);
+    css.push(`@keyframes ${u}-scan{0%{transform:translateY(0)}100%{transform:translateY(${2 * H}px)}}`);
     css.push(`.${u}-scan{animation:${u}-scan ${d(5)}s linear infinite}`);
   }
-  css.push(`@keyframes ${u}-blink{0%,49%{opacity:1}50%,100%{opacity:0}}`);
-  css.push(`.${u}-blink{animation:${u}-blink ${d(1.1)}s step-end infinite}`);
+  if (on && cfg.animation === 'blink') {
+    css.push(`@keyframes ${u}-blink{0%,49%{opacity:1}50%,100%{opacity:0}}`);
+    css.push(`.${u}-blink{animation:${u}-blink ${d(1.1)}s step-end infinite}`);
+  }
 
   const revealCls = '';
   const scan = on && cfg.animation === 'scan'
@@ -257,12 +259,12 @@ STYLES.terminal = (ctx) => {
     <circle cx="42" cy="${bar / 2}" r="4.5" fill="${accent2}" fill-opacity=".7"/>
     <circle cx="60" cy="${bar / 2}" r="4.5" fill="${p.muted}" fill-opacity=".6"/>
     ${ctx.iconAt(74, bar / 2, 14, p.muted)}
-    <text x="${ctx.iconSvg ? 90 : 86}" y="${bar / 2 + 4}" font-family="${FONTS.mono}" font-size="12" fill="${p.muted}">~/projets — tuile</text>
+    <text x="${ctx.iconSvg ? 90 : 86}" y="${bar / 2 + 4}" font-family="${FONTS.mono}" font-size="12" fill="${p.muted}">~/projects / tuile</text>
     ${scan}
     <g class="${revealCls}">
       <text x="30" y="${titleY}" font-family="${FONTS.mono}" font-size="${size}" fill="${accent}">&gt;</text>
       <text x="56" y="${titleY}" font-family="${FONTS.mono}" font-size="${size}" font-weight="600" fill="${p.text}">${esc(cfg.title)}</text>
-      <rect x="${cursorX}" y="${num(titleY - size * .82)}" width="9" height="${num(size * 1.05)}" rx="1" fill="${accent}" class="${u}-blink ${u}-anim"/>
+      <rect x="${cursorX}" y="${num(titleY - size * .82)}" width="9" height="${num(size * 1.05)}" rx="1" fill="${accent}"${on && cfg.animation === 'blink' ? ` class="${u}-blink ${u}-anim"` : ''}/>
     </g>
     <text x="30" y="${num(titleY + 30)}" font-family="${FONTS.mono}" font-size="14" fill="${p.muted}">${esc(cfg.subtitle)}</text>` };
 };
@@ -312,15 +314,16 @@ STYLES.paper = (ctx) => {
     css.push(`.${u}-float{animation:${u}-float ${d(6)}s ease-in-out infinite;transform-box:fill-box;transform-origin:center}`);
   }
 
+  const floatCls = on && cfg.animation === 'float' ? `${u}-float ${u}-anim` : '';
   return { defs: '', body: `
     <rect width="${W}" height="${H}" fill="${p.bg2}"/>
     <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="${cfg.radius}" fill="${p.surface}" stroke="${p.border}"/>
-    <rect x="30" y="${num(H / 2 - 31)}" width="4" height="62" rx="2" fill="${accent}"/>
+    <rect x="30" y="${num(H / 2 - 31)}" width="4" height="62" rx="2" fill="${accent}" class="${floatCls}"/>
     ${ctx.iconAt(58, ty - 8, 24, accent)}
     <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="28" font-weight="650" fill="${p.text}">${esc(cfg.title)}</text>
     <text x="${tx}" y="${sy}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
-    <path d="M${tx} ${num(sy + 13)}H${tx + 160}" stroke="${accent}" stroke-width="2" stroke-linecap="round" class=""/>
-    <text x="${W - 30}" y="30" text-anchor="end" font-family="${FONTS.mono}" font-size="11" letter-spacing="2" fill="${p.muted}" class="${on && cfg.animation === 'float' ? `${u}-float ${u}-anim` : ''}">TUILE / 01</text>` };
+    <path d="M${tx} ${num(sy + 13)}H${tx + 160}" stroke="${accent}" stroke-width="2" stroke-linecap="round" class="${floatCls}"/>
+    <text x="${W - 30}" y="30" text-anchor="end" font-family="${FONTS.mono}" font-size="11" letter-spacing="2" fill="${p.muted}">TUILE / 01</text>` };
 };
 
 /* ------------------------------------------------------------------ */

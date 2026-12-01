@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tgvd5st-title tgvd5st-desc">
-<title id="tgvd5st-title">No bugs</title>
-<desc id="tgvd5st-desc">No bugs — Just surprises</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t75kwno-title t75kwno-desc">
+<title id="t75kwno-title">No bugs</title>
+<desc id="t75kwno-desc">No bugs — Just surprises</desc>
 <defs></defs>
-<style>@media(prefers-reduced-motion:reduce){.tgvd5st-anim{animation:none!important}}</style>
-<clipPath id="tgvd5st-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#tgvd5st-clip)">
+<style>@keyframes t75kwno-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.t75kwno-float{animation:t75kwno-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t75kwno-anim{animation:none!important}}</style>
+<clipPath id="t75kwno-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t75kwno-clip)">
     <rect width="960" height="200" fill="#0d1117"/>
     <circle cx="900" cy="0" r="160" fill="#059669" fill-opacity=".07"/>
     <g transform="translate(38 76) scale(1)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
     <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">No bugs</text>
     <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">Just surprises</text>
-    <g class="" style="animation-delay:0s"><rect x="790" y="82" width="58" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="803" cy="100" r="3.5" fill="#059669"/><text x="814" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">0</text></g><g class="" style="animation-delay:0.12s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="871" cy="100" r="3.5" fill="#6ee7b7"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">bugs</text></g></g>
+    <g class="t75kwno-float t75kwno-anim" style="animation-delay:0s,0s"><rect x="790" y="82" width="58" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="803" cy="100" r="3.5" fill="#059669"/><text x="814" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">0</text></g><g class="t75kwno-float t75kwno-anim" style="animation-delay:0.12s,-0.4s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="871" cy="100" r="3.5" fill="#6ee7b7"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">bugs</text></g></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

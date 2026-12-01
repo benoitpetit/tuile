@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1u0wkta-title t1u0wkta-desc">
-<title id="t1u0wkta-title">Contact me</title>
-<desc id="t1u0wkta-desc">Contact me — A message and we talk</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t17c017r-title t17c017r-desc">
+<title id="t17c017r-title">Contact me</title>
+<desc id="t17c017r-desc">Contact me — A message and we talk</desc>
 <defs></defs>
-<style>@media(prefers-reduced-motion:reduce){.t1u0wkta-anim{animation:none!important}}</style>
-<clipPath id="t1u0wkta-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#t1u0wkta-clip)">
+<style>@keyframes t17c017r-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.t17c017r-float{animation:t17c017r-float 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t17c017r-anim{animation:none!important}}</style>
+<clipPath id="t17c017r-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t17c017r-clip)">
     <rect width="960" height="200" fill="#f0e7de"/>
     <rect x="1" y="1" width="958" height="198" rx="6" fill="#ffffff" stroke="#e2d5c8"/>
-    <rect x="30" y="69" width="4" height="62" rx="2" fill="#059669"/>
+    <rect x="30" y="69" width="4" height="62" rx="2" fill="#059669" class="t17c017r-float t17c017r-anim"/>
     <g transform="translate(46 78) scale(1)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
     <text x="78" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="650" fill="#1d1b19">Contact me</text>
     <text x="78" y="125" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">A message and we talk</text>
-    <path d="M78 138H238" stroke="#059669" stroke-width="2" stroke-linecap="round" class=""/>
-    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c" class="">TUILE / 01</text></g>
+    <path d="M78 138H238" stroke="#059669" stroke-width="2" stroke-linecap="round" class="t17c017r-float t17c017r-anim"/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c">TUILE / 01</text></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="taqw7hy-title taqw7hy-desc">
-<title id="taqw7hy-title">Roadmap</title>
-<desc id="taqw7hy-desc">Roadmap — The next part of the journey</desc>
-<defs><linearGradient id="taqw7hy-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
-    <linearGradient id="taqw7hy-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="taqw7hy-bar"><rect x="34" y="146" width="577.2" height="13" rx="6.5"/></clipPath></defs>
-<style>@media(prefers-reduced-motion:reduce){.taqw7hy-anim{animation:none!important}}</style>
-<clipPath id="taqw7hy-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#taqw7hy-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tf4q7r-title tf4q7r-desc">
+<title id="tf4q7r-title">Roadmap</title>
+<desc id="tf4q7r-desc">Roadmap — The next part of the journey</desc>
+<defs><linearGradient id="tf4q7r-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="tf4q7r-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="tf4q7r-bar"><rect x="34" y="146" width="577.2" height="13" rx="6.5"/></clipPath></defs>
+<style>@keyframes tf4q7r-shimmer{0%{transform:translateX(-577.2px)}100%{transform:translateX(577.2px)}}.tf4q7r-shimmer{animation:tf4q7r-shimmer 2.6s linear infinite}@media(prefers-reduced-motion:reduce){.tf4q7r-anim{animation:none!important}}</style>
+<clipPath id="tf4q7r-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tf4q7r-clip)">
     <rect width="960" height="200" fill="#fbf7f3"/>
     <circle cx="920" cy="0" r="150" fill="#b45309" fill-opacity=".08"/>
     <g transform="translate(39 97) scale(0.92)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
@@ -14,7 +14,7 @@
     <text x="70" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">The next part of the journey</text>
     <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#b45309" class="">65%</text>
     <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#f6ede4"/>
-    <g class=""><rect x="34" y="146" width="577.2" height="13" rx="6.5" fill="url(#taqw7hy-fill)"/>
-    </g></g>
+    <g class=""><rect x="34" y="146" width="577.2" height="13" rx="6.5" fill="url(#tf4q7r-fill)"/>
+    <rect x="34" y="146" width="60" height="13" rx="6.5" fill="url(#tf4q7r-shine)" class="tf4q7r-shimmer tf4q7r-anim" clip-path="url(#tf4q7r-bar)"/></g></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

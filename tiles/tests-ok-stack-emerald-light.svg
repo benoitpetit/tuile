@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tvcenbf-title tvcenbf-desc">
-<title id="tvcenbf-title">All tests pass</title>
-<desc id="tvcenbf-desc">All tests pass — Verified on every commit</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tjrtnjk-title tjrtnjk-desc">
+<title id="tjrtnjk-title">All tests pass</title>
+<desc id="tjrtnjk-desc">All tests pass — Verified on every commit</desc>
 <defs></defs>
-<style>@media(prefers-reduced-motion:reduce){.tvcenbf-anim{animation:none!important}}</style>
-<clipPath id="tvcenbf-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#tvcenbf-clip)">
+<style>@keyframes tjrtnjk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.tjrtnjk-float{animation:tjrtnjk-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.tjrtnjk-anim{animation:none!important}}</style>
+<clipPath id="tjrtnjk-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tjrtnjk-clip)">
     <rect width="960" height="200" fill="#fbf7f3"/>
     <circle cx="900" cy="0" r="160" fill="#059669" fill-opacity=".07"/>
     <g transform="translate(38 76) scale(1)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
     <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">All tests pass</text>
     <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">Verified on every commit</text>
-    <g class="" style="animation-delay:0s"><rect x="770.5" y="82" width="77.5" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="783.5" cy="100" r="3.5" fill="#059669"/><text x="794.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">tests</text></g><g class="" style="animation-delay:0.12s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="871" cy="100" r="3.5" fill="#6ee7b7"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">100%</text></g></g>
+    <g class="tjrtnjk-float tjrtnjk-anim" style="animation-delay:0s,0s"><rect x="770.5" y="82" width="77.5" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="783.5" cy="100" r="3.5" fill="#059669"/><text x="794.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">tests</text></g><g class="tjrtnjk-float tjrtnjk-anim" style="animation-delay:0.12s,-0.4s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="871" cy="100" r="3.5" fill="#6ee7b7"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">100%</text></g></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

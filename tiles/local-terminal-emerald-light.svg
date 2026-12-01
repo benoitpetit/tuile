@@ -2,7 +2,7 @@
 <title id="ty98awk-title">It works locally</title>
 <desc id="ty98awk-desc">It works locally — Cross my heart</desc>
 <defs></defs>
-<style>@keyframes ty98awk-scan{0%{transform:translateY(-200px)}100%{transform:translateY(200px)}}.ty98awk-scan{animation:ty98awk-scan 5s linear infinite}@keyframes ty98awk-blink{0%,49%{opacity:1}50%,100%{opacity:0}}.ty98awk-blink{animation:ty98awk-blink 1.1s step-end infinite}@media(prefers-reduced-motion:reduce){.ty98awk-anim{animation:none!important}}</style>
+<style>@keyframes ty98awk-scan{0%{transform:translateY(0)}100%{transform:translateY(400px)}}.ty98awk-scan{animation:ty98awk-scan 5s linear infinite}@media(prefers-reduced-motion:reduce){.ty98awk-anim{animation:none!important}}</style>
 <clipPath id="ty98awk-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#ty98awk-clip)">
     <rect width="960" height="200" fill="#fbf7f3"/>
@@ -11,12 +11,12 @@
     <circle cx="42" cy="19" r="4.5" fill="#6ee7b7" fill-opacity=".7"/>
     <circle cx="60" cy="19" r="4.5" fill="#6d645c" fill-opacity=".6"/>
     <g transform="translate(67 12) scale(0.58)" fill="none" stroke="#6d645c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="m6.5 9 3 3-3 3M12 15h5"/></g>
-    <text x="90" y="23" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#6d645c">~/projets — tuile</text>
+    <text x="90" y="23" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#6d645c">~/projects / tuile</text>
     <rect x="0" y="-200" width="960" height="60" fill="#059669" fill-opacity=".05" class="ty98awk-scan ty98awk-anim"/>
     <g class="">
       <text x="30" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" fill="#059669">&gt;</text>
       <text x="56" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" font-weight="600" fill="#1d1b19">It works locally</text>
-      <rect x="339.76" y="100.04" width="9" height="29.4" rx="1" fill="#059669" class="ty98awk-blink ty98awk-anim"/>
+      <rect x="339.76" y="100.04" width="9" height="29.4" rx="1" fill="#059669"/>
     </g>
     <text x="30" y="153" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#6d645c">Cross my heart</text></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>

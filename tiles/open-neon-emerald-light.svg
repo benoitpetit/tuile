@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t12jslw3-title t12jslw3-desc">
-<title id="t12jslw3-title">Open</title>
-<desc id="t12jslw3-desc">Open — Made to be remixed</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t7u4snd-title t7u4snd-desc">
+<title id="t7u4snd-title">Open</title>
+<desc id="t7u4snd-desc">Open — Made to be remixed</desc>
 <defs>
-    <linearGradient id="t12jslw3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7f3"/><stop offset="1" stop-color="#fffffd"/></linearGradient>
-    <filter id="t12jslw3-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<style>@media(prefers-reduced-motion:reduce){.t12jslw3-anim{animation:none!important}}</style>
-<clipPath id="t12jslw3-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#t12jslw3-clip)">
-    <rect width="960" height="200" fill="url(#t12jslw3-bg)"/>
+    <linearGradient id="t7u4snd-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7f3"/><stop offset="1" stop-color="#fffffd"/></linearGradient>
+    <filter id="t7u4snd-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<style>@keyframes t7u4snd-pulse{0%,100%{opacity:.55}50%{opacity:1}}.t7u4snd-pulse{animation:t7u4snd-pulse 2.4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.t7u4snd-anim{animation:none!important}}</style>
+<clipPath id="t7u4snd-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t7u4snd-clip)">
+    <rect width="960" height="200" fill="url(#t7u4snd-bg)"/>
     <g stroke="#059669" stroke-opacity=".13" stroke-width="1"><path d="M0 200L-90 116"/><path d="M44 200L-46 116"/><path d="M88 200L-2 116"/><path d="M132 200L42 116"/><path d="M176 200L86 116"/><path d="M220 200L130 116"/><path d="M264 200L174 116"/><path d="M308 200L218 116"/><path d="M352 200L262 116"/><path d="M396 200L306 116"/><path d="M440 200L350 116"/><path d="M484 200L394 116"/><path d="M528 200L438 116"/><path d="M572 200L482 116"/><path d="M616 200L526 116"/><path d="M660 200L570 116"/><path d="M704 200L614 116"/><path d="M748 200L658 116"/><path d="M792 200L702 116"/><path d="M836 200L746 116"/><path d="M880 200L790 116"/><path d="M924 200L834 116"/><path d="M0 120H960"/><path d="M0 132H960"/><path d="M0 152H960"/></g>
     <g transform="translate(41 82) scale(1.17)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
-    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#059669" stroke-width="1.4" filter="url(#t12jslw3-glow)" class="">Open</text>
+    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#059669" stroke-width="1.4" filter="url(#t7u4snd-glow)" class="t7u4snd-pulse t7u4snd-anim">Open</text>
     <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#1d1b19">Open</text>
     <text x="80" y="133" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Made to be remixed</text>
     <path d="M38 147H922" stroke="#6ee7b7" stroke-width="2" class=""/></g>

@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1nftol4-title t1nftol4-desc">
-<title id="t1nftol4-title">Work in progress</title>
-<desc id="t1nftol4-desc">Work in progress — Still a bit of polish</desc>
-<defs><linearGradient id="t1nftol4-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
-    <linearGradient id="t1nftol4-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <clipPath id="t1nftol4-bar"><rect x="34" y="146" width="310.8" height="13" rx="6.5"/></clipPath></defs>
-<style>@media(prefers-reduced-motion:reduce){.t1nftol4-anim{animation:none!important}}</style>
-<clipPath id="t1nftol4-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#t1nftol4-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="teuckhl-title teuckhl-desc">
+<title id="teuckhl-title">Work in progress</title>
+<desc id="teuckhl-desc">Work in progress — Still a bit of polish</desc>
+<defs><linearGradient id="teuckhl-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="teuckhl-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="teuckhl-bar"><rect x="34" y="146" width="310.8" height="13" rx="6.5"/></clipPath></defs>
+<style>@keyframes teuckhl-shimmer{0%{transform:translateX(-310.8px)}100%{transform:translateX(310.8px)}}.teuckhl-shimmer{animation:teuckhl-shimmer 2.6s linear infinite}@media(prefers-reduced-motion:reduce){.teuckhl-anim{animation:none!important}}</style>
+<clipPath id="teuckhl-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#teuckhl-clip)">
     <rect width="960" height="200" fill="#0d1117"/>
     <circle cx="920" cy="0" r="150" fill="#b45309" fill-opacity=".08"/>
     <g transform="translate(39 97) scale(0.92)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
@@ -14,7 +14,7 @@
     <text x="70" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#93a1b3">Still a bit of polish</text>
     <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#b45309" class="">35%</text>
     <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#222b39"/>
-    <g class=""><rect x="34" y="146" width="310.8" height="13" rx="6.5" fill="url(#t1nftol4-fill)"/>
-    </g></g>
+    <g class=""><rect x="34" y="146" width="310.8" height="13" rx="6.5" fill="url(#teuckhl-fill)"/>
+    <rect x="34" y="146" width="60" height="13" rx="6.5" fill="url(#teuckhl-shine)" class="teuckhl-shimmer teuckhl-anim" clip-path="url(#teuckhl-bar)"/></g></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>
