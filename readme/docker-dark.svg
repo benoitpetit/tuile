@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="40" viewBox="0 0 102 40" role="img" aria-labelledby="bvhuf06-t">
+<title id="bvhuf06-t">Docker</title>
+<defs><clipPath id="bvhuf06-clip"><rect width="102" height="40" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.bvhuf06-anim{animation:none!important}}</style>
+<g clip-path="url(#bvhuf06-clip)">
+  <rect width="102" height="40" fill="#151b25"/>
+  
+    <g>
+      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#2496ed"/>
+      <g transform="translate(13.82 11.82) scale(0.68)" fill="#ffffff"><path d="M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"/></g>
+    </g>
+  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Docker</text>
+</g>
+<rect x=".5" y=".5" width="101" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

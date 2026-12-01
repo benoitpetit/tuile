@@ -6,14 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://benoitpetit.github.io/tuile/badges/typescript-chip-dark.svg"><img src="https://benoitpetit.github.io/tuile/badges/typescript-chip-dark.svg" alt="TypeScript"></a>
-  <a href="https://benoitpetit.github.io/tuile/badges/go-flat-dark.svg"><img src="https://benoitpetit.github.io/tuile/badges/go-flat-dark.svg" alt="Go"></a>
-  <a href="https://benoitpetit.github.io/tuile/badges/react-chip-dark.svg"><img src="https://benoitpetit.github.io/tuile/badges/react-chip-dark.svg" alt="React"></a>
-  <a href="https://benoitpetit.github.io/tuile/badges/docker-flat-dark.svg"><img src="https://benoitpetit.github.io/tuile/badges/docker-flat-dark.svg" alt="Docker"></a>
-  <a href="https://benoitpetit.github.io/tuile/badges/git-flat-dark.svg"><img src="https://benoitpetit.github.io/tuile/badges/git-flat-dark.svg" alt="Git"></a>
-  <a href="https://benoitpetit.github.io/tuile/badges/build-passing-chip-dark.svg"><img src="https://benoitpetit.github.io/tuile/badges/build-passing-chip-dark.svg" alt="Build passing"></a>
-  <a href="https://benoitpetit.github.io/tuile/badges/open-source-chip-dark.svg"><img src="https://benoitpetit.github.io/tuile/badges/open-source-chip-dark.svg" alt="Open Source"></a>
-  <a href="https://benoitpetit.github.io/tuile/badges/mit-chip-dark.svg"><img src="https://benoitpetit.github.io/tuile/badges/mit-chip-dark.svg" alt="MIT license"></a>
+  <img src="https://benoitpetit.github.io/tuile/readme/typescript-dark.svg" alt="TypeScript">
+  <img src="https://benoitpetit.github.io/tuile/readme/go-dark.svg" alt="Go">
+  <img src="https://benoitpetit.github.io/tuile/readme/react-dark.svg" alt="React">
+  <img src="https://benoitpetit.github.io/tuile/readme/docker-dark.svg" alt="Docker">
+  <img src="https://benoitpetit.github.io/tuile/readme/git-dark.svg" alt="Git">
+  <img src="https://benoitpetit.github.io/tuile/readme/build-dark.svg" alt="Build passing">
+  <img src="https://benoitpetit.github.io/tuile/readme/open-source-dark.svg" alt="Open Source">
+  <img src="https://benoitpetit.github.io/tuile/readme/mit-dark.svg" alt="MIT license">
 </p>
 
 # tuile
@@ -94,6 +94,7 @@ scripts/generate-icons.mjs Extract simple-icons paths
 scripts/generate-presets.mjs  Generate static SVGs
 badges/                    Public badges + manifest.json
 tiles/                     Public headers + manifest.json
+readme/                    Static badges used by this README
 .github/workflows/         Pages deployment
 ```
 
