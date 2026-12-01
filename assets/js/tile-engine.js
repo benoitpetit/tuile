@@ -68,7 +68,7 @@ export const ICONS = {
   package: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6"/>'
 };
 
-export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'papier', 'stack', 'orbite', 'progression'];
+export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress'];
 /** Uniquement des boucles continues : aucune animation d'entrée. */
 export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'none'];
 const ANIM_ALIASES = { typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'float', grow: 'shimmer' };
@@ -79,8 +79,8 @@ export const BADGE_SIZE = { height: 34, radius: 4 };
 
 export const DEFAULTS = {
   style: 'solstice',
-  title: 'Mon Projet',
-  subtitle: 'Construit avec soin, partagé librement',
+  title: 'My Project',
+  subtitle: 'Built with care, shared freely',
   theme: 'dark',
   font: 'sans',
   accent: '',
@@ -154,7 +154,8 @@ function hashStr(s) {
 /** Remet une config brute dans des bornes sûres. */
 export function normalizeConfig(input = {}) {
   const c = { ...DEFAULTS, ...input };
-  c.style = STYLE_IDS.includes(c.style) ? c.style : DEFAULTS.style;
+  const styleAliases = { papier: 'paper', orbite: 'orbit', progression: 'progress' };
+  c.style = styleAliases[c.style] || (STYLE_IDS.includes(c.style) ? c.style : DEFAULTS.style);
   c.theme = c.theme === 'light' ? 'light' : 'dark';
   c.font = FONTS[c.font] ? c.font : 'sans';
   c.icon = isIcon(c.icon) ? c.icon : 'none';
@@ -300,7 +301,7 @@ STYLES.neon = (ctx) => {
 /* ------------------------------------------------------------------ */
 /* Papier — minimalisme éditorial                                      */
 /* ------------------------------------------------------------------ */
-STYLES.papier = (ctx) => {
+STYLES.paper = (ctx) => {
   const { cfg, p, accent, W, H, u, d, css, on } = ctx;
   const ty = H / 2 - 2;
   const sy = H / 2 + 25;
@@ -363,7 +364,7 @@ STYLES.stack = (ctx) => {
 /* ------------------------------------------------------------------ */
 /* Orbite — emblème central et satellites                              */
 /* ------------------------------------------------------------------ */
-STYLES.orbite = (ctx) => {
+STYLES.orbit = (ctx) => {
   const { cfg, p, accent, accent2, W, H, u, d, css, on, iconSvg } = ctx;
   const cx = 86, cy = H / 2;
   const ty = cy - 2, sy = cy + 27;
@@ -396,7 +397,7 @@ STYLES.orbite = (ctx) => {
 /* ------------------------------------------------------------------ */
 /* Progression — barre animée                                          */
 /* ------------------------------------------------------------------ */
-STYLES.progression = (ctx) => {
+STYLES.progress = (ctx) => {
   const { cfg, p, accent, accent2, W, H, u, d, css, on } = ctx;
   const trackW = W - 72;
   const fillW = num(trackW * cfg.progress / 100);

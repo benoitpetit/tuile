@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1iqym3w-title t1iqym3w-desc">
+<title id="t1iqym3w-title">Coverage</title>
+<desc id="t1iqym3w-desc">Coverage — 98% of the code tested</desc>
+<defs><linearGradient id="t1iqym3w-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient>
+    <linearGradient id="t1iqym3w-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t1iqym3w-shimmer{0%{transform:translateX(-791.84px)}100%{transform:translateX(791.84px)}}.t1iqym3w-shimmer{animation:t1iqym3w-shimmer 2.6s linear infinite}@media(prefers-reduced-motion:reduce){.t1iqym3w-anim{animation:none!important}}</style>
+<clipPath id="t1iqym3w-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#t1iqym3w-clip)">
+    <rect width="880" height="180" fill="#fbf7f3"/>
+    <circle cx="840" cy="0" r="150" fill="#059669" fill-opacity=".08"/>
+    <g transform="translate(39 77) scale(0.92)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#1d1b19">Coverage</text>
+    <text x="70" y="118" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">98% of the code tested</text>
+    <text x="846" y="102" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#059669" class="">98%</text>
+    <rect x="34" y="126" width="808" height="13" rx="6.5" fill="#f6ede4"/>
+    <g class=""><rect x="34" y="126" width="791.84" height="13" rx="6.5" fill="url(#t1iqym3w-fill)"/>
+    <rect x="34" y="126" width="90" height="13" rx="6.5" fill="url(#t1iqym3w-shine)" class="t1iqym3w-shimmer t1iqym3w-anim" clip-path="inset(0 16.16px 0 0)"/></g></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

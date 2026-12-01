@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t18qjidg-title t18qjidg-desc">
+<title id="t18qjidg-title">Roadmap</title>
+<desc id="t18qjidg-desc">Roadmap — The next part of the journey</desc>
+<defs><linearGradient id="t18qjidg-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="t18qjidg-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@media(prefers-reduced-motion:reduce){.t18qjidg-anim{animation:none!important}}</style>
+<clipPath id="t18qjidg-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#t18qjidg-clip)">
+    <rect width="880" height="180" fill="#0d1117"/>
+    <circle cx="840" cy="0" r="150" fill="#b45309" fill-opacity=".08"/>
+    <g transform="translate(39 77) scale(0.92)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#f3f6fa">Roadmap</text>
+    <text x="70" y="118" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#93a1b3">The next part of the journey</text>
+    <text x="846" y="102" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#b45309" class="">65%</text>
+    <rect x="34" y="126" width="808" height="13" rx="6.5" fill="#222b39"/>
+    <g class=""><rect x="34" y="126" width="525.2" height="13" rx="6.5" fill="url(#t18qjidg-fill)"/>
+    </g></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

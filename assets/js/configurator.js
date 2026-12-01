@@ -147,7 +147,7 @@ function writeConfig(c) {
     $('subtitle').value = base.subtitle;
     $('chips').value = (base.chips || []).join(', ');
     $('progress').value = base.progress;
-    $('style').value = base.style;
+    $('style').value = normalizeConfig(base).style;
   }
 
   const normalizedAnim = isBadge ? normalizeBadge(base).animation : normalizeConfig(base).animation;

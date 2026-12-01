@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="t1wsz7qn-title t1wsz7qn-desc">
+<title id="t1wsz7qn-title">Built for the Web</title>
+<desc id="t1wsz7qn-desc">Built for the Web — Open, light, lasting</desc>
+<defs><linearGradient id="t1wsz7qn-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient></defs>
+<style>@keyframes t1wsz7qn-spin{to{transform:rotate(360deg)}}.t1wsz7qn-spin{animation:t1wsz7qn-spin 9s linear infinite;transform-origin:86px 90px}@media(prefers-reduced-motion:reduce){.t1wsz7qn-anim{animation:none!important}}</style>
+<clipPath id="t1wsz7qn-clip"><rect width="880" height="180" rx="6"/></clipPath>
+<g clip-path="url(#t1wsz7qn-clip)">
+    <rect width="880" height="180" fill="#f0e7de"/>
+    <circle cx="86" cy="90" r="72" fill="none" stroke="#e2d5c8" stroke-dasharray="3 6"/>
+    <g class="t1wsz7qn-spin t1wsz7qn-anim"><circle cx="160" cy="90" r="6" fill="#c4b5fd"/><circle cx="49" cy="154.09" r="4" fill="#7c3aed"/><circle cx="49" cy="25.91" r="4" fill="#7c3aed"/></g>
+    <circle cx="86" cy="90" r="43" fill="url(#t1wsz7qn-bg)" class=""/>
+    <g transform="translate(73 77) scale(1.08)" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.4 4 5.4 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.4-4-9s1.4-6.6 4-9Z"/></g>
+    <text x="182" y="88" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1b19">Built for the Web</text>
+    <text x="182" y="117" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Open, light, lasting</text></g>
+<rect x=".5" y=".5" width="879" height="179" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

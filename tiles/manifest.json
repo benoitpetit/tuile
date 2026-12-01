@@ -25,16 +25,16 @@
     }
   },
   {
-    "id": "studio-solstice-terracotta",
+    "id": "studio-solstice-clay",
     "name": "Studio",
     "category": "Projects",
     "kind": "tile",
-    "description": "Gradient and highlights. Palette: terracotta. Icon: tile.",
+    "description": "Gradient and highlights. Palette: clay. Icon: tile.",
     "tags": [
       "projects"
     ],
-    "dark": "studio-solstice-terracotta-dark.svg",
-    "light": "studio-solstice-terracotta-light.svg",
+    "dark": "studio-solstice-clay-dark.svg",
+    "light": "studio-solstice-clay-light.svg",
     "width": 880,
     "height": 180,
     "config": {
@@ -100,20 +100,20 @@
     }
   },
   {
-    "id": "nova-orbite-sky",
+    "id": "nova-orbit-sky",
     "name": "Nova",
     "category": "Projects",
     "kind": "tile",
-    "description": "Animated orbit. Palette: sky. Icon: rocket.",
+    "description": "undefined. Palette: sky. Icon: rocket.",
     "tags": [
       "projects"
     ],
-    "dark": "nova-orbite-sky-dark.svg",
-    "light": "nova-orbite-sky-light.svg",
+    "dark": "nova-orbit-sky-dark.svg",
+    "light": "nova-orbit-sky-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "orbite",
+      "style": "orbit",
       "title": "Nova",
       "subtitle": "A project that runs smoothly",
       "icon": "rocket",
@@ -150,20 +150,20 @@
     }
   },
   {
-    "id": "paper-papier-slate",
+    "id": "paper-paper-slate",
     "name": "Paper",
     "category": "Projects",
     "kind": "tile",
-    "description": "Minimal paper. Palette: slate. Icon: book.",
+    "description": "undefined. Palette: slate. Icon: book.",
     "tags": [
       "projects"
     ],
-    "dark": "paper-papier-slate-dark.svg",
-    "light": "paper-papier-slate-light.svg",
+    "dark": "paper-paper-slate-dark.svg",
+    "light": "paper-paper-slate-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Marginal notes",
       "subtitle": "Ideas, paper and a bit of time",
       "icon": "book",
@@ -225,20 +225,20 @@
     }
   },
   {
-    "id": "mini-papier-terracotta",
+    "id": "mini-paper-clay",
     "name": "Mini",
     "category": "Projects",
     "kind": "tile",
-    "description": "Minimal paper. Palette: terracotta. Icon: tile.",
+    "description": "undefined. Palette: clay. Icon: tile.",
     "tags": [
       "projects"
     ],
-    "dark": "mini-papier-terracotta-dark.svg",
-    "light": "mini-papier-terracotta-light.svg",
+    "dark": "mini-paper-clay-dark.svg",
+    "light": "mini-paper-clay-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Mini",
       "subtitle": "Small, but well thought out",
       "icon": "tile",
@@ -304,20 +304,20 @@
     }
   },
   {
-    "id": "crono-progression-amber",
+    "id": "crono-progress-amber",
     "name": "Crono",
     "category": "Projects",
     "kind": "tile",
-    "description": "Progress bar. Palette: amber. Icon: chart.",
+    "description": "undefined. Palette: amber. Icon: chart.",
     "tags": [
       "projects"
     ],
-    "dark": "crono-progression-amber-dark.svg",
-    "light": "crono-progression-amber-light.svg",
+    "dark": "crono-progress-amber-dark.svg",
+    "light": "crono-progress-amber-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "progression",
+      "style": "progress",
       "title": "Progress",
       "subtitle": "Version 1.0 is coming",
       "icon": "chart",
@@ -379,20 +379,20 @@
     }
   },
   {
-    "id": "summit-orbite-gold",
+    "id": "summit-orbit-gold",
     "name": "Summit",
     "category": "Projects",
     "kind": "tile",
-    "description": "Animated orbit. Palette: gold. Icon: star.",
+    "description": "undefined. Palette: gold. Icon: star.",
     "tags": [
       "projects"
     ],
-    "dark": "summit-orbite-gold-dark.svg",
-    "light": "summit-orbite-gold-light.svg",
+    "dark": "summit-orbit-gold-dark.svg",
+    "light": "summit-orbit-gold-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "orbite",
+      "style": "orbit",
       "title": "Summit",
       "subtitle": "Always a little higher",
       "icon": "star",
@@ -404,20 +404,20 @@
     }
   },
   {
-    "id": "silence-papier-slate",
+    "id": "silence-paper-slate",
     "name": "Silence",
     "category": "Projects",
     "kind": "tile",
-    "description": "Minimal paper. Palette: slate. Icon: eye.",
+    "description": "undefined. Palette: slate. Icon: eye.",
     "tags": [
       "projects"
     ],
-    "dark": "silence-papier-slate-dark.svg",
-    "light": "silence-papier-slate-light.svg",
+    "dark": "silence-paper-slate-dark.svg",
+    "light": "silence-paper-slate-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Silence",
       "subtitle": "Less noise, more meaning",
       "icon": "eye",
@@ -574,17 +574,17 @@
     }
   },
   {
-    "id": "rust-neon-terracotta",
+    "id": "rust-neon-clay",
     "name": "Rust",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Neon halo. Palette: terracotta. Icon: rust.",
+    "description": "Neon halo. Palette: clay. Icon: rust.",
     "tags": [
       "technologies",
       "language"
     ],
-    "dark": "rust-neon-terracotta-dark.svg",
-    "light": "rust-neon-terracotta-light.svg",
+    "dark": "rust-neon-clay-dark.svg",
+    "light": "rust-neon-clay-light.svg",
     "width": 880,
     "height": 180,
     "config": {
@@ -600,21 +600,21 @@
     }
   },
   {
-    "id": "go-orbite-sky",
+    "id": "go-orbit-sky",
     "name": "Go",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Animated orbit. Palette: sky. Icon: go.",
+    "description": "undefined. Palette: sky. Icon: go.",
     "tags": [
       "technologies",
       "language"
     ],
-    "dark": "go-orbite-sky-dark.svg",
-    "light": "go-orbite-sky-light.svg",
+    "dark": "go-orbit-sky-dark.svg",
+    "light": "go-orbit-sky-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "orbite",
+      "style": "orbit",
       "title": "Go",
       "subtitle": "Concise and concurrent",
       "icon": "go",
@@ -685,21 +685,21 @@
     }
   },
   {
-    "id": "kubernetes-orbite-sky",
+    "id": "kubernetes-orbit-sky",
     "name": "Kubernetes",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Animated orbit. Palette: sky. Icon: kubernetes.",
+    "description": "undefined. Palette: sky. Icon: kubernetes.",
     "tags": [
       "technologies",
       "devops"
     ],
-    "dark": "kubernetes-orbite-sky-dark.svg",
-    "light": "kubernetes-orbite-sky-light.svg",
+    "dark": "kubernetes-orbit-sky-dark.svg",
+    "light": "kubernetes-orbit-sky-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "orbite",
+      "style": "orbit",
       "title": "Kubernetes",
       "subtitle": "Orchestrates it all",
       "icon": "kubernetes",
@@ -793,17 +793,17 @@
     }
   },
   {
-    "id": "git-terminal-terracotta",
+    "id": "git-terminal-clay",
     "name": "Git",
     "category": "Technologies",
     "kind": "tile",
-    "description": "Terminal window. Palette: terracotta. Icon: git.",
+    "description": "Terminal window. Palette: clay. Icon: git.",
     "tags": [
       "technologies",
       "tool"
     ],
-    "dark": "git-terminal-terracotta-dark.svg",
-    "light": "git-terminal-terracotta-light.svg",
+    "dark": "git-terminal-clay-dark.svg",
+    "light": "git-terminal-clay-light.svg",
     "width": 880,
     "height": 180,
     "config": {
@@ -927,21 +927,21 @@
     }
   },
   {
-    "id": "coverage-progression-emerald",
+    "id": "coverage-progress-emerald",
     "name": "Coverage",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar. Palette: emerald. Icon: chart.",
+    "description": "undefined. Palette: emerald. Icon: chart.",
     "tags": [
       "status",
       "tests"
     ],
-    "dark": "coverage-progression-emerald-dark.svg",
-    "light": "coverage-progression-emerald-light.svg",
+    "dark": "coverage-progress-emerald-dark.svg",
+    "light": "coverage-progress-emerald-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "progression",
+      "style": "progress",
       "title": "Coverage",
       "subtitle": "98% of the code tested",
       "icon": "chart",
@@ -953,21 +953,21 @@
     }
   },
   {
-    "id": "version-papier-sky",
+    "id": "version-paper-sky",
     "name": "Version",
     "category": "Status",
     "kind": "tile",
-    "description": "Minimal paper. Palette: sky. Icon: tile.",
+    "description": "undefined. Palette: sky. Icon: tile.",
     "tags": [
       "status",
       "release"
     ],
-    "dark": "version-papier-sky-dark.svg",
-    "light": "version-papier-sky-light.svg",
+    "dark": "version-paper-sky-dark.svg",
+    "light": "version-paper-sky-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Version 2.4",
       "subtitle": "A clean, documented release",
       "icon": "tile",
@@ -979,21 +979,21 @@
     }
   },
   {
-    "id": "mit-license-papier-terracotta",
+    "id": "mit-license-paper-clay",
     "name": "MIT License",
     "category": "Status",
     "kind": "tile",
-    "description": "Minimal paper. Palette: terracotta. Icon: book.",
+    "description": "undefined. Palette: clay. Icon: book.",
     "tags": [
       "status",
       "license"
     ],
-    "dark": "mit-license-papier-terracotta-dark.svg",
-    "light": "mit-license-papier-terracotta-light.svg",
+    "dark": "mit-license-paper-clay-dark.svg",
+    "light": "mit-license-paper-clay-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "MIT License",
       "subtitle": "Free to use, modify and share",
       "icon": "book",
@@ -1005,21 +1005,21 @@
     }
   },
   {
-    "id": "maintained-progression-emerald",
+    "id": "maintained-progress-emerald",
     "name": "Maintained",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar. Palette: emerald. Icon: heart.",
+    "description": "undefined. Palette: emerald. Icon: heart.",
     "tags": [
       "status",
       "status"
     ],
-    "dark": "maintained-progression-emerald-dark.svg",
-    "light": "maintained-progression-emerald-light.svg",
+    "dark": "maintained-progress-emerald-dark.svg",
+    "light": "maintained-progress-emerald-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "progression",
+      "style": "progress",
       "title": "Maintained",
       "subtitle": "The project is actively maintained",
       "icon": "heart",
@@ -1031,21 +1031,21 @@
     }
   },
   {
-    "id": "wip-progression-amber",
+    "id": "wip-progress-amber",
     "name": "WIP",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar. Palette: amber. Icon: bolt.",
+    "description": "undefined. Palette: amber. Icon: bolt.",
     "tags": [
       "status",
       "status"
     ],
-    "dark": "wip-progression-amber-dark.svg",
-    "light": "wip-progression-amber-light.svg",
+    "dark": "wip-progress-amber-dark.svg",
+    "light": "wip-progress-amber-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "progression",
+      "style": "progress",
       "title": "Work in progress",
       "subtitle": "Still a bit of polish",
       "icon": "bolt",
@@ -1057,21 +1057,21 @@
     }
   },
   {
-    "id": "beta-progression-violet",
+    "id": "beta-progress-violet",
     "name": "Beta",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar. Palette: violet. Icon: rocket.",
+    "description": "undefined. Palette: violet. Icon: rocket.",
     "tags": [
       "status",
       "status"
     ],
-    "dark": "beta-progression-violet-dark.svg",
-    "light": "beta-progression-violet-light.svg",
+    "dark": "beta-progress-violet-dark.svg",
+    "light": "beta-progress-violet-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "progression",
+      "style": "progress",
       "title": "Beta",
       "subtitle": "Open to feedback",
       "icon": "rocket",
@@ -1083,21 +1083,21 @@
     }
   },
   {
-    "id": "stable-orbite-emerald",
+    "id": "stable-orbit-emerald",
     "name": "Stable",
     "category": "Status",
     "kind": "tile",
-    "description": "Animated orbit. Palette: emerald. Icon: shield.",
+    "description": "undefined. Palette: emerald. Icon: shield.",
     "tags": [
       "status",
       "status"
     ],
-    "dark": "stable-orbite-emerald-dark.svg",
-    "light": "stable-orbite-emerald-light.svg",
+    "dark": "stable-orbit-emerald-dark.svg",
+    "light": "stable-orbit-emerald-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "orbite",
+      "style": "orbit",
       "title": "Stable",
       "subtitle": "Ready for production",
       "icon": "shield",
@@ -1109,21 +1109,21 @@
     }
   },
   {
-    "id": "open-source-progression-rose",
+    "id": "open-source-progress-rose",
     "name": "Open Source",
     "category": "Status",
     "kind": "tile",
-    "description": "Progress bar. Palette: rose. Icon: heart.",
+    "description": "undefined. Palette: rose. Icon: heart.",
     "tags": [
       "status",
       "free"
     ],
-    "dark": "open-source-progression-rose-dark.svg",
-    "light": "open-source-progression-rose-light.svg",
+    "dark": "open-source-progress-rose-dark.svg",
+    "light": "open-source-progress-rose-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "progression",
+      "style": "progress",
       "title": "Open Source",
       "subtitle": "Open code, MIT license",
       "icon": "heart",
@@ -1271,21 +1271,21 @@
     }
   },
   {
-    "id": "deprecated-papier-slate",
+    "id": "deprecated-paper-slate",
     "name": "Deprecated",
     "category": "Status",
     "kind": "tile",
-    "description": "Minimal paper. Palette: slate. Icon: eye.",
+    "description": "undefined. Palette: slate. Icon: eye.",
     "tags": [
       "status",
       "status"
     ],
-    "dark": "deprecated-papier-slate-dark.svg",
-    "light": "deprecated-papier-slate-light.svg",
+    "dark": "deprecated-paper-slate-dark.svg",
+    "light": "deprecated-paper-slate-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Deprecated",
       "subtitle": "See the next version",
       "icon": "eye",
@@ -1323,21 +1323,21 @@
     }
   },
   {
-    "id": "contribute-orbite-violet",
+    "id": "contribute-orbit-violet",
     "name": "Contribute",
     "category": "Community",
     "kind": "tile",
-    "description": "Animated orbit. Palette: violet. Icon: branch.",
+    "description": "undefined. Palette: violet. Icon: branch.",
     "tags": [
       "community",
       "github"
     ],
-    "dark": "contribute-orbite-violet-dark.svg",
-    "light": "contribute-orbite-violet-light.svg",
+    "dark": "contribute-orbit-violet-dark.svg",
+    "light": "contribute-orbit-violet-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "orbite",
+      "style": "orbit",
       "title": "Contribute",
       "subtitle": "PRs are welcome",
       "icon": "branch",
@@ -1375,21 +1375,21 @@
     }
   },
   {
-    "id": "documentation-papier-sky",
+    "id": "documentation-paper-sky",
     "name": "Documentation",
     "category": "Community",
     "kind": "tile",
-    "description": "Minimal paper. Palette: sky. Icon: book.",
+    "description": "undefined. Palette: sky. Icon: book.",
     "tags": [
       "community",
       "docs"
     ],
-    "dark": "documentation-papier-sky-dark.svg",
-    "light": "documentation-papier-sky-light.svg",
+    "dark": "documentation-paper-sky-dark.svg",
+    "light": "documentation-paper-sky-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Documentation",
       "subtitle": "Everything is explained there",
       "icon": "book",
@@ -1401,21 +1401,21 @@
     }
   },
   {
-    "id": "guide-papier-terracotta",
+    "id": "guide-paper-clay",
     "name": "Guide",
     "category": "Community",
     "kind": "tile",
-    "description": "Minimal paper. Palette: terracotta. Icon: book.",
+    "description": "undefined. Palette: clay. Icon: book.",
     "tags": [
       "community",
       "docs"
     ],
-    "dark": "guide-papier-terracotta-dark.svg",
-    "light": "guide-papier-terracotta-light.svg",
+    "dark": "guide-paper-clay-dark.svg",
+    "light": "guide-paper-clay-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Getting started",
       "subtitle": "From zero to ready in five minutes",
       "icon": "book",
@@ -1453,21 +1453,21 @@
     }
   },
   {
-    "id": "roadmap-progression-amber",
+    "id": "roadmap-progress-amber",
     "name": "Roadmap",
     "category": "Community",
     "kind": "tile",
-    "description": "Progress bar. Palette: amber. Icon: chart.",
+    "description": "undefined. Palette: amber. Icon: chart.",
     "tags": [
       "community",
       "github"
     ],
-    "dark": "roadmap-progression-amber-dark.svg",
-    "light": "roadmap-progression-amber-light.svg",
+    "dark": "roadmap-progress-amber-dark.svg",
+    "light": "roadmap-progress-amber-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "progression",
+      "style": "progress",
       "title": "Roadmap",
       "subtitle": "The next part of the journey",
       "icon": "chart",
@@ -1560,21 +1560,21 @@
     }
   },
   {
-    "id": "follow-orbite-terracotta",
+    "id": "follow-orbit-clay",
     "name": "Follow",
     "category": "Community",
     "kind": "tile",
-    "description": "Animated orbit. Palette: terracotta. Icon: eye.",
+    "description": "undefined. Palette: clay. Icon: eye.",
     "tags": [
       "community",
       "contact"
     ],
-    "dark": "follow-orbite-terracotta-dark.svg",
-    "light": "follow-orbite-terracotta-light.svg",
+    "dark": "follow-orbit-clay-dark.svg",
+    "light": "follow-orbit-clay-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "orbite",
+      "style": "orbit",
       "title": "Follow me",
       "subtitle": "The rest of the adventures",
       "icon": "eye",
@@ -1586,21 +1586,21 @@
     }
   },
   {
-    "id": "contact-papier-emerald",
+    "id": "contact-paper-emerald",
     "name": "Contact",
     "category": "Community",
     "kind": "tile",
-    "description": "Minimal paper. Palette: emerald. Icon: heart.",
+    "description": "undefined. Palette: emerald. Icon: heart.",
     "tags": [
       "community",
       "contact"
     ],
-    "dark": "contact-papier-emerald-dark.svg",
-    "light": "contact-papier-emerald-light.svg",
+    "dark": "contact-paper-emerald-dark.svg",
+    "light": "contact-paper-emerald-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Contact me",
       "subtitle": "A message and we talk",
       "icon": "heart",
@@ -1638,21 +1638,21 @@
     }
   },
   {
-    "id": "less-but-better-papier-slate",
+    "id": "less-but-better-paper-slate",
     "name": "Less but better",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Minimal paper. Palette: slate. Icon: spark.",
+    "description": "undefined. Palette: slate. Icon: spark.",
     "tags": [
       "quotes",
       "fun"
     ],
-    "dark": "less-but-better-papier-slate-dark.svg",
-    "light": "less-but-better-papier-slate-light.svg",
+    "dark": "less-but-better-paper-slate-dark.svg",
+    "light": "less-but-better-paper-slate-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Less but better",
       "subtitle": "Fewer options, more quality",
       "icon": "spark",
@@ -1771,22 +1771,22 @@
     }
   },
   {
-    "id": "coffee-solstice-terracotta",
+    "id": "coffee-solstice-clay",
     "name": "Coffee",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Gradient and highlights. Palette: terracotta. Icon: heart.",
+    "description": "Gradient and highlights. Palette: clay. Icon: heart.",
     "tags": [
       "quotes",
       "fun"
     ],
-    "dark": "coffee-solstice-terracotta-dark.svg",
-    "light": "coffee-solstice-terracotta-light.svg",
+    "dark": "coffee-solstice-clay-dark.svg",
+    "light": "coffee-solstice-clay-light.svg",
     "width": 880,
     "height": 180,
     "config": {
       "style": "solstice",
-      "title": "Café requis",
+      "title": "Coffee required",
       "subtitle": "The real engine of the project",
       "icon": "heart",
       "accent": "#c2663f",
@@ -1797,21 +1797,21 @@
     }
   },
   {
-    "id": "for-the-web-orbite-violet",
+    "id": "for-the-web-orbit-violet",
     "name": "For the web",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Animated orbit. Palette: violet. Icon: globe.",
+    "description": "undefined. Palette: violet. Icon: globe.",
     "tags": [
       "quotes",
       "fun"
     ],
-    "dark": "for-the-web-orbite-violet-dark.svg",
-    "light": "for-the-web-orbite-violet-light.svg",
+    "dark": "for-the-web-orbit-violet-dark.svg",
+    "light": "for-the-web-orbit-violet-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "orbite",
+      "style": "orbit",
       "title": "Built for the Web",
       "subtitle": "Open, light, lasting",
       "icon": "globe",
@@ -1849,21 +1849,21 @@
     }
   },
   {
-    "id": "small-but-mighty-progression-gold",
+    "id": "small-but-mighty-progress-gold",
     "name": "Small but mighty",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Progress bar. Palette: gold. Icon: bolt.",
+    "description": "undefined. Palette: gold. Icon: bolt.",
     "tags": [
       "quotes",
       "fun"
     ],
-    "dark": "small-but-mighty-progression-gold-dark.svg",
-    "light": "small-but-mighty-progression-gold-light.svg",
+    "dark": "small-but-mighty-progress-gold-dark.svg",
+    "light": "small-but-mighty-progress-gold-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "progression",
+      "style": "progress",
       "title": "Small but mighty",
       "subtitle": "88% power, 0% fat",
       "icon": "bolt",
@@ -1875,21 +1875,21 @@
     }
   },
   {
-    "id": "unpretentious-papier-slate",
+    "id": "unpretentious-paper-slate",
     "name": "Unpretentious",
     "category": "Quotes",
     "kind": "tile",
-    "description": "Minimal paper. Palette: slate. Icon: tile.",
+    "description": "undefined. Palette: slate. Icon: tile.",
     "tags": [
       "quotes",
       "fun"
     ],
-    "dark": "unpretentious-papier-slate-dark.svg",
-    "light": "unpretentious-papier-slate-light.svg",
+    "dark": "unpretentious-paper-slate-dark.svg",
+    "light": "unpretentious-paper-slate-light.svg",
     "width": 880,
     "height": 180,
     "config": {
-      "style": "papier",
+      "style": "paper",
       "title": "Unpretentious",
       "subtitle": "Just a tile, simply",
       "icon": "tile",
