@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="129" height="40" viewBox="0 0 129 40" role="img" aria-labelledby="bfvxc4q-t">
-<title id="bfvxc4q-t">Version 1.0</title>
-<defs><clipPath id="bfvxc4q-clip"><rect width="129" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes bfvxc4q-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-334}}.bfvxc4q-trace{stroke-dasharray:56 278;animation:bfvxc4q-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bfvxc4q-anim{animation:none!important}}</style>
-<g clip-path="url(#bfvxc4q-clip)">
-  <rect width="129" height="40" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="34" viewBox="0 0 110 34" role="img" aria-labelledby="b198mbtj-t">
+<title id="b198mbtj-t">Version 1.0</title>
+<defs><clipPath id="b198mbtj-clip"><rect width="110" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b198mbtj-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-284}}.b198mbtj-trace{stroke-dasharray:51.12 232.88;animation:b198mbtj-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b198mbtj-anim{animation:none!important}}</style>
+<g clip-path="url(#b198mbtj-clip)">
+  <rect width="110" height="34" fill="#ffffff"/>
   
     <g>
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#8b5cf6"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 11.5 3H20v8.5L11.5 20 3 11.5Z"/><circle cx="16" cy="8" r="1.4"/></g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#8b5cf6"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 11.5 3H20v8.5L11.5 20 3 11.5Z"/><circle cx="16" cy="8" r="1.4"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Version 1.0</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Version 1.0</text>
 </g>
-<rect x=".5" y=".5" width="128" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="56 278" class="bfvxc4q-trace bfvxc4q-anim"/>
+<rect x=".5" y=".5" width="109" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="51.12 232.88" class="b198mbtj-trace b198mbtj-anim"/>
 </svg>

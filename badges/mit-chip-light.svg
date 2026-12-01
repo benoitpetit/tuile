@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40" role="img" aria-labelledby="b1c52zwu-t">
-<title id="b1c52zwu-t">MIT</title>
-<defs><clipPath id="b1c52zwu-clip"><rect width="80" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes b1c52zwu-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-236}}.b1c52zwu-trace{stroke-dasharray:42.48 193.52;animation:b1c52zwu-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1c52zwu-anim{animation:none!important}}</style>
-<g clip-path="url(#b1c52zwu-clip)">
-  <rect width="80" height="40" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="34" viewBox="0 0 68 34" role="img" aria-labelledby="b1cmdkkr-t">
+<title id="b1cmdkkr-t">MIT</title>
+<defs><clipPath id="b1cmdkkr-clip"><rect width="68" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1cmdkkr-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-200}}.b1cmdkkr-trace{stroke-dasharray:36 164;animation:b1cmdkkr-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1cmdkkr-anim{animation:none!important}}</style>
+<g clip-path="url(#b1cmdkkr-clip)">
+  <rect width="68" height="34" fill="#ffffff"/>
   
     <g>
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#c2663f"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#c2663f"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#1d1b19">MIT</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">MIT</text>
 </g>
-<rect x=".5" y=".5" width="79" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="42.48 193.52" class="b1c52zwu-trace b1c52zwu-anim"/>
+<rect x=".5" y=".5" width="67" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="36 164" class="b1cmdkkr-trace b1cmdkkr-anim"/>
 </svg>

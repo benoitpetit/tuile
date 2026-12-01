@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="114" height="40" viewBox="0 0 114 40" role="img" aria-labelledby="bfeo5al-t">
-<title id="bfeo5al-t">GraphQL</title>
-<defs><clipPath id="bfeo5al-clip"><rect width="114" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes bfeo5al-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bfeo5al-breath{animation:bfeo5al-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bfeo5al-anim{animation:none!important}}</style>
-<g clip-path="url(#bfeo5al-clip)">
-  <rect width="114" height="40" fill="#151b25"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="97" height="34" viewBox="0 0 97 34" role="img" aria-labelledby="bxzolyc-t">
+<title id="bxzolyc-t">GraphQL</title>
+<defs><clipPath id="bxzolyc-clip"><rect width="97" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bxzolyc-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bxzolyc-breath{animation:bxzolyc-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bxzolyc-anim{animation:none!important}}</style>
+<g clip-path="url(#bxzolyc-clip)">
+  <rect width="97" height="34" fill="#151b25"/>
   
-    <g class="bfeo5al-breath bfeo5al-anim">
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#e100981f"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="#e10098"><path d="M12.002 0a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.54 4.931a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm0 9.862a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm-8.54 4.931a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.276zm-8.542-4.93a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.277zm0-9.863a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.542-3.378L2.953 6.777v10.448l9.049 5.224 9.047-5.224V6.777zm0 1.601 7.66 13.27H4.34zm-1.387.371L3.97 15.037V7.363zm2.774 0 6.646 3.838v7.674zM5.355 17.44h13.293l-6.646 3.836z"/></g>
+    <g class="bxzolyc-breath bxzolyc-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e100981f"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#e10098"><path d="M12.002 0a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.54 4.931a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm0 9.862a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm-8.54 4.931a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.276zm-8.542-4.93a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.277zm0-9.863a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.542-3.378L2.953 6.777v10.448l9.049 5.224 9.047-5.224V6.777zm0 1.601 7.66 13.27H4.34zm-1.387.371L3.97 15.037V7.363zm2.774 0 6.646 3.838v7.674zM5.355 17.44h13.293l-6.646 3.836z"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#e10098">GraphQL</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#e10098">GraphQL</text>
 </g>
-<rect x=".5" y=".5" width="113" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+<rect x=".5" y=".5" width="96" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

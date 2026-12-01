@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="131" height="40" viewBox="0 0 131 40" role="img" aria-labelledby="bk96ano-t">
-<title id="bk96ano-t">Apache 2.0</title>
-<defs><clipPath id="bk96ano-clip"><rect width="131" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes bk96ano-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-338}}.bk96ano-trace{stroke-dasharray:56 282;animation:bk96ano-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bk96ano-anim{animation:none!important}}</style>
-<g clip-path="url(#bk96ano-clip)">
-  <rect width="131" height="40" fill="#d22128"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="34" viewBox="0 0 112 34" role="img" aria-labelledby="bukdw85-t">
+<title id="bukdw85-t">Apache 2.0</title>
+<defs><clipPath id="bukdw85-clip"><rect width="112" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bukdw85-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-288}}.bukdw85-trace{stroke-dasharray:51.84 236.16;animation:bukdw85-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bukdw85-anim{animation:none!important}}</style>
+<g clip-path="url(#bukdw85-clip)">
+  <rect width="112" height="34" fill="#d22128"/>
   
     <g>
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#b4030a"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#b4030a"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#ffffff">Apache 2.0</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">Apache 2.0</text>
 </g>
-<rect x=".5" y=".5" width="130" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="56 282" class="bk96ano-trace bk96ano-anim"/>
+<rect x=".5" y=".5" width="111" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="51.84 236.16" class="bukdw85-trace bukdw85-anim"/>
 </svg>

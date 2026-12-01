@@ -2,7 +2,8 @@ import './site.js';
 import { copy, download, toast, PUBLIC_BASE } from './site.js';
 import {
   ICONS, DEFAULTS, BADGE_DEFAULTS, BADGE_STYLES, BADGE_ANIMATIONS,
-  renderTile, renderBadge, configToHash, hashToConfig, normalizeBadge, normalizeConfig
+  renderTile, renderBadge, configToHash, hashToConfig, normalizeBadge, normalizeConfig,
+  BADGE_SIZE, HEADER_SIZE
 } from './tile-engine.js';
 import { BRAND_ICONS } from './brand-icons.js';
 
@@ -163,7 +164,9 @@ function writeConfig(c) {
 function syncOutputs() {
   const set = (id, value) => { const el = $(id); if (el) el.textContent = value; };
   set('speed-out', Number($('speed').value).toFixed(1) + '×');
-  set('size-label', mode === 'badge' ? '40 px · largeur auto' : '880 × 180 px');
+  set('size-label', mode === 'badge'
+    ? `${BADGE_SIZE.height} px · width auto`
+    : `${HEADER_SIZE.width} × ${HEADER_SIZE.height} px`);
 }
 
 const slug = (s) => String(s || 'tuile').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28) || 'tuile';

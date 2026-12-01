@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="81" height="40" viewBox="0 0 81 40" role="img" aria-labelledby="b193pgk-t">
-<title id="b193pgk-t">WIP</title>
-<defs><clipPath id="b193pgk-clip"><rect width="81" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes b193pgk-spin{to{transform:rotate(360deg)}}.b193pgk-spin{animation:b193pgk-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b193pgk-anim{animation:none!important}}</style>
-<g clip-path="url(#b193pgk-clip)">
-  <rect width="81" height="40" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="bb7xqmt-t">
+<title id="bb7xqmt-t">WIP</title>
+<defs><clipPath id="bb7xqmt-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bb7xqmt-spin{to{transform:rotate(360deg)}}.bb7xqmt-spin{animation:bb7xqmt-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bb7xqmt-anim{animation:none!important}}</style>
+<g clip-path="url(#bb7xqmt-clip)">
+  <rect width="69" height="34" fill="#ffffff"/>
   
-    <g class="b193pgk-spin b193pgk-anim">
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#f59e0b1f"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5a5 5 0 0 1-6.4 6.4L6 20.5 3.5 18l7.6-7.6A5 5 0 0 1 17.5 4l-3 3 2.5 2.5 3-3Z"/></g>
+    <g class="bb7xqmt-spin bb7xqmt-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f59e0b1f"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5a5 5 0 0 1-6.4 6.4L6 20.5 3.5 18l7.6-7.6A5 5 0 0 1 17.5 4l-3 3 2.5 2.5 3-3Z"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#f59e0b">WIP</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f59e0b">WIP</text>
 </g>
-<rect x=".5" y=".5" width="80" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<rect x=".5" y=".5" width="68" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="40" viewBox="0 0 128 40" role="img" aria-labelledby="bqfikuy-t">
-<title id="bqfikuy-t">Changelog</title>
-<defs><clipPath id="bqfikuy-clip"><rect width="128" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes bqfikuy-spin{to{transform:rotate(360deg)}}.bqfikuy-spin{animation:bqfikuy-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bqfikuy-anim{animation:none!important}}</style>
-<g clip-path="url(#bqfikuy-clip)">
-  <rect width="128" height="40" fill="#151b25"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b1jfw7rb-t">
+<title id="b1jfw7rb-t">Changelog</title>
+<defs><clipPath id="b1jfw7rb-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1jfw7rb-spin{to{transform:rotate(360deg)}}.b1jfw7rb-spin{animation:b1jfw7rb-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1jfw7rb-anim{animation:none!important}}</style>
+<g clip-path="url(#b1jfw7rb-clip)">
+  <rect width="109" height="34" fill="#151b25"/>
   
-    <g class="bqfikuy-spin bqfikuy-anim">
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#64748b"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></g>
+    <g class="b1jfw7rb-spin b1jfw7rb-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#64748b"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Changelog</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Changelog</text>
 </g>
-<rect x=".5" y=".5" width="127" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+<rect x=".5" y=".5" width="108" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

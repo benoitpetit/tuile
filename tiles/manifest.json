@@ -1,5 +1,30 @@
 [
   {
+    "id": "tuile-terminal-indigo",
+    "name": "tuile",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Terminal window. Palette: indigo. Icon: code.",
+    "tags": [
+      "projects"
+    ],
+    "dark": "tuile-terminal-indigo-dark.svg",
+    "light": "tuile-terminal-indigo-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "tuile",
+      "subtitle": "SVG badges and header tiles for READMEs",
+      "icon": "code",
+      "accent": "#4f46e5",
+      "accent2": "#818cf8",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
     "id": "studio-solstice-terracotta",
     "name": "Studio",
     "category": "Projects",

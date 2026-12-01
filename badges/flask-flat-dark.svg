@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="90" height="40" viewBox="0 0 90 40" role="img" aria-labelledby="bze57ea-t">
-<title id="bze57ea-t">Flask</title>
-<defs><clipPath id="bze57ea-clip"><rect width="90" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes bze57ea-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bze57ea-breath{animation:bze57ea-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bze57ea-anim{animation:none!important}}</style>
-<g clip-path="url(#bze57ea-clip)">
-  <rect width="90" height="40" fill="#4b8bbe"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="34" viewBox="0 0 76 34" role="img" aria-labelledby="b1segmov-t">
+<title id="b1segmov-t">Flask</title>
+<defs><clipPath id="b1segmov-clip"><rect width="76" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1segmov-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1segmov-breath{animation:b1segmov-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1segmov-anim{animation:none!important}}</style>
+<g clip-path="url(#b1segmov-clip)">
+  <rect width="76" height="34" fill="#4b8bbe"/>
   
-    <g class="bze57ea-breath bze57ea-anim">
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#2d6da0"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="#ffffff"><path d="M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004.106.062.127.128.13.327Zm.68 7c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.35 19.35 0 0 1-1.81-2.83l8.24-3.689Zm12.432 8.786h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178 2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.302.302 0 0 1 .342.086l.748-.288a.306.306 0 0 1 .341.086l.583.89Z"/></g>
+    <g class="b1segmov-breath b1segmov-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#2d6da0"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004.106.062.127.128.13.327Zm.68 7c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.35 19.35 0 0 1-1.81-2.83l8.24-3.689Zm12.432 8.786h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178 2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.302.302 0 0 1 .342.086l.748-.288a.306.306 0 0 1 .341.086l.583.89Z"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#ffffff">Flask</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">Flask</text>
 </g>
-<rect x=".5" y=".5" width="89" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+<rect x=".5" y=".5" width="75" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

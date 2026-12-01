@@ -75,7 +75,7 @@ const ANIM_ALIASES = { typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'f
 
 /** Formats uniques du catalogue : aucune tuile ne change de dimensions. */
 export const HEADER_SIZE = { width: 880, height: 180, radius: 6 };
-export const BADGE_SIZE = { height: 40, radius: 4 };
+export const BADGE_SIZE = { height: 34, radius: 4 };
 
 export const DEFAULTS = {
   style: 'solstice',

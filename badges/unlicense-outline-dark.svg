@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="121" height="40" viewBox="0 0 121 40" role="img" aria-labelledby="b1j5wjmr-t">
-<title id="b1j5wjmr-t">Unlicense</title>
-<defs><clipPath id="b1j5wjmr-clip"><rect width="121" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes b1j5wjmr-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-318}}.b1j5wjmr-trace{stroke-dasharray:56 262;animation:b1j5wjmr-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1j5wjmr-anim{animation:none!important}}</style>
-<g clip-path="url(#b1j5wjmr-clip)">
-  <rect width="121" height="40" fill="#151b25"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="34" viewBox="0 0 103 34" role="img" aria-labelledby="bq5iwqe-t">
+<title id="bq5iwqe-t">Unlicense</title>
+<defs><clipPath id="bq5iwqe-clip"><rect width="103" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bq5iwqe-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-270}}.bq5iwqe-trace{stroke-dasharray:48.6 221.4;animation:bq5iwqe-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bq5iwqe-anim{animation:none!important}}</style>
+<g clip-path="url(#bq5iwqe-clip)">
+  <rect width="103" height="34" fill="#151b25"/>
   
     <g>
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#6b72801f"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#6b72801f"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#6b7280">Unlicense</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#6b7280">Unlicense</text>
 </g>
-<rect x=".5" y=".5" width="120" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="56 262" class="b1j5wjmr-trace b1j5wjmr-anim"/>
+<rect x=".5" y=".5" width="102" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="48.6 221.4" class="bq5iwqe-trace bq5iwqe-anim"/>
 </svg>

@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="94" height="40" viewBox="0 0 94 40" role="img" aria-labelledby="bgvwtr5-t">
-<title id="bgvwtr5-t">HTML</title>
-<defs><clipPath id="bgvwtr5-clip"><rect width="94" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes bgvwtr5-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.bgvwtr5-wobble{animation:bgvwtr5-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bgvwtr5-anim{animation:none!important}}</style>
-<g clip-path="url(#bgvwtr5-clip)">
-  <rect width="94" height="40" fill="#e34f26"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="34" viewBox="0 0 80 34" role="img" aria-labelledby="b6lgns8-t">
+<title id="b6lgns8-t">HTML</title>
+<defs><clipPath id="b6lgns8-clip"><rect width="80" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b6lgns8-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b6lgns8-wobble{animation:b6lgns8-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b6lgns8-anim{animation:none!important}}</style>
+<g clip-path="url(#b6lgns8-clip)">
+  <rect width="80" height="34" fill="#e34f26"/>
   
-    <g class="bgvwtr5-wobble bgvwtr5-anim">
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#c53108"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="#ffffff"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></g>
+    <g class="b6lgns8-wobble b6lgns8-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#c53108"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#ffffff">HTML</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">HTML</text>
 </g>
-<rect x=".5" y=".5" width="93" height="39" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+<rect x=".5" y=".5" width="79" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="93" height="40" viewBox="0 0 93 40" role="img" aria-labelledby="b138mj91-t">
-<title id="b138mj91-t">Kotlin</title>
-<defs><clipPath id="b138mj91-clip"><rect width="93" height="40" rx="4"/></clipPath></defs>
-<style>@media(prefers-reduced-motion:reduce){.b138mj91-anim{animation:none!important}}</style>
-<g clip-path="url(#b138mj91-clip)">
-  <rect width="93" height="40" fill="#f6ede4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="34" viewBox="0 0 79 34" role="img" aria-labelledby="b1lqj1ws-t">
+<title id="b1lqj1ws-t">Kotlin</title>
+<defs><clipPath id="b1lqj1ws-clip"><rect width="79" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.b1lqj1ws-anim{animation:none!important}}</style>
+<g clip-path="url(#b1lqj1ws-clip)">
+  <rect width="79" height="34" fill="#f6ede4"/>
   
     <g>
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#a97bff26"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="#a97bff"><path d="M24 24H0V0h24L12 12Z"/></g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#a97bff26"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#a97bff"><path d="M24 24H0V0h24L12 12Z"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Kotlin</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Kotlin</text>
 </g>
-<rect x=".5" y=".5" width="92" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<rect x=".5" y=".5" width="78" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

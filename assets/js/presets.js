@@ -19,7 +19,8 @@ export const PALETTES = {
   violet: ['#7c3aed', '#c4b5fd'],
   rose: ['#e11d48', '#fda4af'],
   slate: ['#475569', '#94a3b8'],
-  gold: ['#a16207', '#fcd34d']
+  gold: ['#a16207', '#fcd34d'],
+  indigo: ['#4f46e5', '#818cf8']
 };
 
 export const STYLE_LABELS = {
@@ -34,6 +35,7 @@ export const STYLE_LABELS = {
 
 const RAW = [
   // ---------------- Projets ----------------
+  ['Projects', 'tuile', 'terminal', 'code', 'indigo', 'tuile', 'SVG badges and header tiles for READMEs', 'scan'],
   ['Projects', 'Studio', 'solstice', 'tile', 'terracotta', 'Studio', 'Nice things, made with care', 'shimmer'],
   ['Projects', 'Aurora', 'solstice', 'spark', 'violet', 'Aurora', 'A little light in the terminal', 'float'],
   ['Projects', 'Forge', 'solstice', 'bolt', 'amber', 'Forge', 'Build, test, forge, repeat', 'shimmer'],

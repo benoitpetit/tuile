@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="92" height="40" viewBox="0 0 92 40" role="img" aria-labelledby="b1p7d16h-t">
-<title id="b1p7d16h-t">pnpm</title>
-<defs><clipPath id="b1p7d16h-clip"><rect width="92" height="40" rx="4"/></clipPath></defs>
-<style>@keyframes b1p7d16h-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1p7d16h-wobble{animation:b1p7d16h-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1p7d16h-anim{animation:none!important}}</style>
-<g clip-path="url(#b1p7d16h-clip)">
-  <rect width="92" height="40" fill="#f6ede4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="78" height="34" viewBox="0 0 78 34" role="img" aria-labelledby="b1f9afls-t">
+<title id="b1f9afls-t">pnpm</title>
+<defs><clipPath id="b1f9afls-clip"><rect width="78" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1f9afls-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1f9afls-wobble{animation:b1f9afls-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1f9afls-anim{animation:none!important}}</style>
+<g clip-path="url(#b1f9afls-clip)">
+  <rect width="78" height="34" fill="#f6ede4"/>
   
-    <g class="b1p7d16h-wobble b1p7d16h-anim">
-      <rect x="8.8" y="6.8" width="26.4" height="26.4" rx="5.28" fill="#f9ad0026"/>
-      <g transform="translate(13.82 11.82) scale(0.68)" fill="#f9ad00"><path d="M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM2 2h3.5v3.5H2zm8.25 0h3.498v3.5H10.25zm8.25 0H22v3.5h-3.5zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zm2 2H22v3.5h-3.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z"/></g>
+    <g class="b1f9afls-wobble b1f9afls-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f9ad0026"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#f9ad00"><path d="M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM2 2h3.5v3.5H2zm8.25 0h3.498v3.5H10.25zm8.25 0H22v3.5h-3.5zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zm2 2H22v3.5h-3.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z"/></g>
     </g>
-  <text x="43.2" y="24.9" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="-.2" fill="#1d1b19">pnpm</text>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">pnpm</text>
 </g>
-<rect x=".5" y=".5" width="91" height="39" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+<rect x=".5" y=".5" width="77" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

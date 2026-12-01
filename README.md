@@ -1,19 +1,19 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://benoitpetit.github.io/tuile/tiles/studio-solstice-terracotta-light.svg">
-    <img src="https://benoitpetit.github.io/tuile/tiles/studio-solstice-terracotta-dark.svg" alt="tuile: open SVG tile library">
+    <source media="(prefers-color-scheme: light)" srcset="https://benoitpetit.github.io/tuile/tiles/tuile-terminal-indigo-light.svg">
+    <img src="https://benoitpetit.github.io/tuile/tiles/tuile-terminal-indigo-dark.svg" alt="tuile: SVG badges and header tiles for READMEs">
   </picture>
 </p>
 
 <p align="center">
-  <img height="28" src="https://benoitpetit.github.io/tuile/readme/typescript-dark.svg" alt="TypeScript">
-  <img height="28" src="https://benoitpetit.github.io/tuile/readme/go-dark.svg" alt="Go">
-  <img height="28" src="https://benoitpetit.github.io/tuile/readme/react-dark.svg" alt="React">
-  <img height="28" src="https://benoitpetit.github.io/tuile/readme/docker-dark.svg" alt="Docker">
-  <img height="28" src="https://benoitpetit.github.io/tuile/readme/git-dark.svg" alt="Git">
-  <img height="28" src="https://benoitpetit.github.io/tuile/readme/build-dark.svg" alt="Build passing">
-  <img height="28" src="https://benoitpetit.github.io/tuile/readme/open-source-dark.svg" alt="Open Source">
-  <img height="28" src="https://benoitpetit.github.io/tuile/readme/mit-dark.svg" alt="MIT license">
+  <img src="https://benoitpetit.github.io/tuile/readme/typescript-dark.svg" alt="TypeScript">
+  <img src="https://benoitpetit.github.io/tuile/readme/go-dark.svg" alt="Go">
+  <img src="https://benoitpetit.github.io/tuile/readme/react-dark.svg" alt="React">
+  <img src="https://benoitpetit.github.io/tuile/readme/docker-dark.svg" alt="Docker">
+  <img src="https://benoitpetit.github.io/tuile/readme/git-dark.svg" alt="Git">
+  <img src="https://benoitpetit.github.io/tuile/readme/build-dark.svg" alt="Build passing">
+  <img src="https://benoitpetit.github.io/tuile/readme/open-source-dark.svg" alt="Open Source">
+  <img src="https://benoitpetit.github.io/tuile/readme/mit-dark.svg" alt="MIT license">
 </p>
 
 # tuile
