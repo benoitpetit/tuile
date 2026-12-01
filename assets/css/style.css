@@ -272,8 +272,10 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   transition: border-color .15s;
+  cursor: pointer;
 }
 .card:hover { border-color: var(--ink); }
+.card:focus-visible, .badge-card:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .card-preview {
   padding: 20px 16px;
   background: var(--panel-2);
@@ -300,6 +302,7 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
   border-radius: var(--radius);
   padding: 12px;
   transition: border-color .15s;
+  cursor: pointer;
 }
 .badge-card:hover { border-color: var(--ink); }
 .badge-card .preview { height: 46px; display: grid; place-items: center; background: var(--panel-2); margin-bottom: 10px; }

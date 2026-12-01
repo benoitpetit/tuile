@@ -6,10 +6,12 @@ import { configToHash } from './tile-engine.js';
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function pictureMarkdown(item, folder) {
+function markdownFor(item, folder) {
   const base = PUBLIC_BASE + folder + '/';
   const alt = escapeHtml(item.name);
-  return `<picture>\n  <source media="(prefers-color-scheme: light)" srcset="${base}${item.light}">\n  <img src="${base}${item.dark}" alt="${alt}">\n</picture>`;
+  const direct = `![${alt}](${base}${item.dark})`;
+  const picture = `<picture>\n  <source media="(prefers-color-scheme: light)" srcset="${base}${item.light}">\n  <img src="${base}${item.dark}" alt="${alt}">\n</picture>`;
+  return `${direct}\n\n${picture}`;
 }
 
 function setup({ target, containerId, filtersId, searchId, categories, url, folder, card, searchable = false }) {
@@ -61,11 +63,25 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
     container.querySelectorAll('[data-copy-md]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = items.find((x) => x.id === btn.dataset.copyMd);
-        copy(pictureMarkdown(item, folder), 'Markdown copied!');
+        copy(markdownFor(item, folder), 'Markdown copied!');
       });
     });
     container.querySelectorAll('[data-copy-url]').forEach((btn) => {
       btn.addEventListener('click', () => copy(btn.previousElementSibling.value, 'Public link copied!'));
+    });
+
+    container.querySelectorAll('[data-config-url]').forEach((cardEl) => {
+      const open = () => { window.location.href = cardEl.dataset.configUrl; };
+      cardEl.addEventListener('click', (event) => {
+        if (event.target.closest('button, input, a')) return;
+        open();
+      });
+      cardEl.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
     });
   }
 
@@ -86,16 +102,15 @@ setup({
   card: (item, theme, base) => {
     const src = theme === 'light' ? item.light : item.dark;
     const publicUrl = base + item.dark;
-    return `<article class="badge-card">
+    return `<article class="badge-card" role="link" tabindex="0" aria-label="Customize ${escapeHtml(item.name)}" data-config-url="configurator.html?mode=badge#c=${configToHash(item.config)}">
       <div class="preview"><img src="badges/${src}" alt="${escapeHtml(item.name)}" loading="lazy"></div>
       <div class="meta"><h3>${escapeHtml(item.name)}</h3><span class="cat">${escapeHtml(item.category)}</span></div>
       <div class="link-row">
-        <input readonly value="${escapeHtml(publicUrl)}" aria-label="Lien public de ${escapeHtml(item.name)}">
+        <input readonly value="${escapeHtml(publicUrl)}" aria-label="Public link for ${escapeHtml(item.name)}">
         <button type="button" data-copy-url>Copy</button>
       </div>
       <div class="card-actions">
         <button class="btn btn-ghost" data-copy-md="${item.id}">Copy Markdown</button>
-        <a class="btn btn-ghost" href="configurator.html?mode=badge#c=${configToHash(item.config)}">Customize</a>
       </div>
     </article>`;
   }
@@ -111,18 +126,17 @@ setup({
   card: (item, theme, base) => {
     const src = theme === 'light' ? item.light : item.dark;
     const publicUrl = base + item.dark;
-    return `<article class="card">
-      <div class="card-preview"><img src="tiles/${src}" alt="Aperçu ${escapeHtml(item.name)}" loading="lazy"></div>
+    return `<article class="card" role="link" tabindex="0" aria-label="Customize ${escapeHtml(item.name)}" data-config-url="configurator.html#c=${configToHash(item.config)}">
+      <div class="card-preview"><img src="tiles/${src}" alt="${escapeHtml(item.name)} preview" loading="lazy"></div>
       <div class="card-body">
         <div class="card-top"><h3>${escapeHtml(item.name)}</h3><span class="tag">${escapeHtml(item.category)}</span></div>
         <p>${escapeHtml(item.description)}</p>
         <div class="link-row">
-          <input readonly value="${escapeHtml(publicUrl)}" aria-label="Lien public de ${escapeHtml(item.name)}">
+          <input readonly value="${escapeHtml(publicUrl)}" aria-label="Public link for ${escapeHtml(item.name)}">
           <button type="button" data-copy-url>Copy</button>
         </div>
         <div class="card-actions">
           <button class="btn btn-ghost" data-copy-md="${item.id}">Copy Markdown</button>
-          <a class="btn btn-ghost" href="configurator.html#c=${configToHash(item.config)}">Customize</a>
         </div>
       </div>
     </article>`;
