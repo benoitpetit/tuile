@@ -517,7 +517,7 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 @media (max-width: 640px) {
   .container { width: calc(100% - 28px); }
   .header-inner { gap: 8px; }
-  .nav-toggle { display: flex; order: 3; }
+  .nav-toggle { display: flex; order: 3; margin-left: auto; }
   .icon-btn { order: 4; }
   .nav {
     display: none;
