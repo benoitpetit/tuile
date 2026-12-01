@@ -116,6 +116,29 @@ setup({
   }
 });
 
+// Le bandeau d'accueil mène directement au configurateur, avec la vignette chargée.
+fetch('badges/manifest.json')
+  .then((r) => r.json())
+  .then((items) => {
+    document.querySelectorAll('.badge-showcase img[data-badge]').forEach((img) => {
+      const item = items.find((x) => x.id === img.dataset.badge);
+      if (!item) return;
+      const href = `configurator.html?mode=badge#c=${configToHash(item.config)}`;
+      img.setAttribute('role', 'link');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('aria-label', `Customize ${item.name}`);
+      const open = () => { window.location.href = href; };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
+    });
+  })
+  .catch(() => {});
+
 setup({
   target: 'tile',
   containerId: 'tile-gallery',

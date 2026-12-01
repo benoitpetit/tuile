@@ -312,7 +312,8 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 .badge-card .cat { font-family: var(--mono); font-size: .62rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 
 .badge-showcase { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-.badge-showcase img { height: 34px; width: auto; max-width: 100%; }
+.badge-showcase img { height: 34px; width: auto; max-width: 100%; cursor: pointer; }
+.badge-showcase img:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 
 .link-row { display: flex; gap: 5px; margin-top: 8px; }
 .link-row input {
