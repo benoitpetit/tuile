@@ -82,6 +82,7 @@ function addIconChoice(key, path, title, brand = false) {
   btn.className = 'icon-choice';
   btn.type = 'button';
   btn.dataset.icon = key;
+  btn.dataset.search = (key + ' ' + title).toLowerCase();
   btn.title = title;
   btn.setAttribute('aria-label', `Icône ${title}`);
   // Les logos simple-icons sont pleins ; les icônes génériques sont au trait.
@@ -108,6 +109,21 @@ for (const [key, path] of Object.entries(ICONS)) {
 
 for (const [key, icon] of Object.entries(BRAND_ICONS)) {
   addIconChoice(key, `<path d="${icon.path}"/>`, icon.title, true);
+}
+
+const iconSearch = $('icon-search');
+if (iconSearch) {
+  iconSearch.addEventListener('input', () => {
+    const query = iconSearch.value.trim().toLowerCase();
+    let brandMatches = 0;
+    document.querySelectorAll('#icon-grid .icon-choice, #brand-grid .icon-choice').forEach((btn) => {
+      const visible = !query || btn.dataset.search.includes(query);
+      btn.hidden = !visible;
+      if (visible && btn.closest('#brand-grid')) brandMatches++;
+    });
+    const groupLabel = document.querySelector('.icon-group-label');
+    if (groupLabel) groupLabel.hidden = brandMatches === 0;
+  });
 }
 
 /* ---------- Mode ---------- */

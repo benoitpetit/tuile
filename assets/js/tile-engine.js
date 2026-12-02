@@ -65,7 +65,18 @@ export const ICONS = {
   flag: '<path d="M5 21V4m0 1c3-2 5 2 8 0s5-2 6-1v10c-1-1-3-1-6 1s-5-2-8 0"/>',
   moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
   tag: '<path d="M3 11.5 11.5 3H20v8.5L11.5 20 3 11.5Z"/><circle cx="16" cy="8" r="1.4"/>',
-  package: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6"/>'
+  package: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6"/>',
+  circle: '<circle cx="12" cy="12" r="8.5"/>',
+  square: '<rect x="4" y="4" width="16" height="16" rx="2"/>',
+  triangle: '<path d="M12 3.5 21 19.5H3L12 3.5Z"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  link: '<path d="M10 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 1 0-5.7-5.7L11 7"/><path d="M14 10.5a4 4 0 0 0-5.7 0L6 12.8a4 4 0 1 0 5.7 5.7l1.3-1.3"/>',
+  download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/>',
+  upload: '<path d="M12 21V9m0 0 4 4m-4-4-4 4M4 5h16"/>'
 };
 
 export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress'];
