@@ -164,3 +164,39 @@ test('charts render as valid SVG in dark and light with labels', () => {
   assert.match(light, /stroke="#d4d4ce"/);
   assert.notEqual(dark, light);
 });
+
+test('trace animates the frame only, never the graph body', () => {
+  const data = { title: 'Activity', subtitle: 'last 14 days', labels: [], values: [2, 5, 3, 8, 4, 7] };
+  const cfg = liveConfig(new URLSearchParams('animation=trace'));
+  const line = renderChart('events', data, 'dark', { style: 'line', config: cfg });
+  assert.doesNotMatch(line, /<polyline[^>]*stroke-dasharray/);
+  assert.match(line, /<rect x="\.5" y="\.5"[^>]*class="gc-trace gc-anim"/);
+  assert.doesNotMatch(line, /<g class=/);
+  const bars = renderChart('activity', data, 'dark', { config: cfg });
+  assert.doesNotMatch(bars, /<(rect|line|polyline|path)[^>]*stroke-dasharray/);
+});
+
+test('shimmer adds a full-width shine sweep over the graph', () => {
+  const data = { title: 'Activity', subtitle: 'last 14 days', labels: [], values: [2, 5, 3, 8] };
+  const cfg = liveConfig(new URLSearchParams('animation=shimmer'));
+  const svg = renderChart('activity', data, 'dark', { config: cfg });
+  assert.match(svg, /<linearGradient id="gc-shine"/);
+  assert.match(svg, /<rect x="-960" y="0" width="960" height="200" fill="url\(#gc-shine\)" class="gc-shimmer gc-anim" style="animation:gc-sweep /);
+  assert.match(svg, /@keyframes gc-sweep\{to\{transform:translateX\(1920px\)\}\}/);
+});
+
+test('animated accents and icon carry the animation class, not the body', () => {
+  const data = { title: 'Languages', subtitle: 'bytes', labels: ['TS'], values: [9] };
+  const cfg = liveConfig(new URLSearchParams('animation=spin&icon=chart'));
+  const svg = renderChart('languages', data, 'dark', { style: 'bars', config: cfg });
+  assert.match(svg, /<circle cx="930" cy="0" r="170" fill="#e08a63" fill-opacity="\.07" class="gc-spin gc-anim"\/>/);
+  assert.match(svg, /<g class="gc-spin gc-anim"><g transform=/);
+});
+
+test('animation none renders no animation wrappers', () => {
+  const data = { title: 'Activity', subtitle: 'last 14 days', labels: [], values: [2, 5] };
+  const svg = renderChart('activity', data, 'dark', { config: liveConfig(new URLSearchParams()) });
+  assert.doesNotMatch(svg, /class=""/);
+  assert.doesNotMatch(svg, /<g class=/);
+  assert.doesNotMatch(svg, /gc-shine/);
+});

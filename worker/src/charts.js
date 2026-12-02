@@ -1,6 +1,6 @@
 /* Graphiques de données GitHub, rendus côté Worker puis servis en SVG. */
 import {
-  liveConfig, palette, fontFamily, animationClass, animationCss, iconMarkup
+  liveConfig, palette, fontFamily, animationClass, animationCss, iconMarkup, speedSeconds
 } from './live-config.js';
 
 export const CHART_TYPES = ['activity', 'languages', 'top-repos', 'events', 'contributors'];
@@ -150,8 +150,11 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   const conf = meta.config || liveConfig(new URLSearchParams());
   const p = palette(PALETTES[theme] || PALETTES.dark, conf);
   const sans = fontFamily(conf.font);
-  const css = `<style>${animationCss('gc', conf).join('')}</style>`;
+  const motion = animationCss('gc', conf);
+  if (conf.animation === 'shimmer') motion.splice(-1, 0, '@keyframes gc-sweep{to{transform:translateX(1920px)}}');
+  const css = `<style>${motion.join('')}</style>`;
   const anim = animationClass('gc', conf);
+  const animAttr = anim ? ` class="${anim}"` : '';
   const values = Array.isArray(data.values) ? data.values : [];
   const labels = Array.isArray(data.labels) ? data.labels : [];
   const colors = [p.accent, p.accent2, '#38bdf8', '#a78bfa', '#f472b6', '#34d399'];
@@ -175,6 +178,9 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   let defs = '';
   if (area) {
     defs = `<linearGradient id="gc-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.accent}" stop-opacity=".45"/><stop offset="1" stop-color="${p.accent}" stop-opacity=".02"/></linearGradient>`;
+  }
+  if (conf.animation === 'shimmer') {
+    defs += '<linearGradient id="gc-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
   }
 
   let body;
@@ -271,21 +277,24 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
 
   const subtitle = truncate(conf.subtitle || data.subtitle || `${meta.user || ''}${meta.repo ? '/' + meta.repo : ''}`, 70);
   const title = conf.title || data.title;
-  const icon = iconMarkup(conf, 920, 96, 30, p.accent);
+  const iconSvg = iconMarkup(conf, 920, 96, 30, p.accent);
+  const icon = iconSvg && anim ? `<g${animAttr}>${iconSvg}</g>` : iconSvg;
+  const sweep = conf.animation === 'shimmer'
+    ? `<rect x="-960" y="0" width="960" height="200" fill="url(#gc-shine)"${animAttr} style="animation:gc-sweep ${speedSeconds(conf, 3)}s linear infinite"/>`
+    : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="gc-title gc-desc">
 <title id="gc-title">${esc(title)}</title>
 <desc id="gc-desc">${esc(subtitle)}</desc>
 <defs>${defs}</defs>
 ${css}
 <rect width="960" height="200" fill="${p.bg}"/>
-<circle cx="930" cy="0" r="170" fill="${p.accent}" fill-opacity=".07"/>
+<circle cx="930" cy="0" r="170" fill="${p.accent}" fill-opacity=".07"${animAttr}/>
 ${icon}
 <text x="34" y="36" font-family="${sans}" font-size="22" font-weight="700" fill="${p.text}">${esc(title)}</text>
 <text x="34" y="60" font-family="${sans}" font-size="13" fill="${p.muted}">${esc(subtitle)}</text>
 <text x="926" y="36" text-anchor="end" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">GITHUB / ${style.toUpperCase().slice(0, 12)}</text>
-<g class="${anim}">
   ${body}
-</g>
-<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="${p.line}" stroke-width="1"/>
+${sweep}
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="${p.line}" stroke-width="1"${animAttr}/>
 </svg>`;
 }
