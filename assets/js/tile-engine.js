@@ -83,6 +83,21 @@ export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orb
 /** Uniquement des boucles continues : aucune animation d'entrée. */
 export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace', 'none'];
 const ANIM_ALIASES = { typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'float', grow: 'shimmer' };
+/** Animations rendues nativement par chaque style ; les autres passent par genericAnimations. */
+export const STYLE_ANIMATIONS = {
+  solstice: ['shimmer', 'float'],
+  terminal: ['scan', 'blink'],
+  neon: ['pulse'],
+  paper: ['float'],
+  stack: ['float'],
+  orbit: ['orbit', 'pulse'],
+  progress: ['shimmer', 'pulse'],
+  bars: ['float', 'pulse'],
+  trace: ['trace'],
+  agent: ['pulse', 'trace', 'orbit'],
+  metrics: ['pulse', 'float'],
+  status: ['pulse', 'blink', 'shimmer']
+};
 
 /** Formats uniques du catalogue : aucune tuile ne change de dimensions. */
 export const HEADER_SIZE = { width: 960, height: 200, radius: 6 };
@@ -678,6 +693,56 @@ STYLES.status = (ctx) => {
 /* ------------------------------------------------------------------ */
 
 /**
+ * Animations génériques : appliquées quand le style ne sait pas animer
+ * nativement l'effet choisi. Chaque effet reste une boucle continue portant
+ * la classe `-anim`, donc couverte par la règle reduced-motion.
+ */
+function genericAnimations(ctx) {
+  const { cfg, accent, accent2, W, H, u, d } = ctx;
+  const css = [];
+  let defs = '';
+  let body = '';
+
+  if (cfg.animation === 'pulse') {
+    css.push(`@keyframes ${u}-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}`);
+    css.push(`.${u}-pulse{animation:${u}-pulse ${d(2.4)}s ease-in-out infinite;transform-box:fill-box;transform-origin:center}`);
+  }
+  if (cfg.animation === 'float') {
+    css.push(`@keyframes ${u}-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}`);
+    css.push(`.${u}-float{animation:${u}-float ${d(5)}s ease-in-out infinite}`);
+  }
+  if (cfg.animation === 'blink') {
+    css.push(`@keyframes ${u}-blink{0%,49%{opacity:1}50%,100%{opacity:0}}`);
+    css.push(`.${u}-blink{animation:${u}-blink ${d(1.1)}s step-end infinite}`);
+  }
+  if (cfg.animation === 'orbit') {
+    const { x, y } = ctx.iconPos || { x: W / 2, y: H / 2 };
+    css.push(`@keyframes ${u}-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`);
+    css.push(`.${u}-orbit{animation:${u}-orbit ${d(6)}s linear infinite}`);
+    body = `<g transform="translate(${num(x)} ${num(y)})"><g class="${u}-orbit ${u}-anim"><circle cx="26" cy="0" r="4" fill="${accent}"/><circle cx="-26" cy="0" r="3" fill="${accent2}"/></g></g>`;
+  }
+  if (cfg.animation === 'shimmer') {
+    defs = `<linearGradient id="${u}-gshine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+    css.push(`@keyframes ${u}-shimmer{0%{transform:translateX(${-W}px)}100%{transform:translateX(${2 * W}px)}}`);
+    css.push(`.${u}-shimmer{animation:${u}-shimmer ${d(4)}s linear infinite}`);
+    body = `<g transform="rotate(18 ${W / 2} ${H / 2})"><rect x="${-W}" y="0" width="${W}" height="${H}" fill="url(#${u}-gshine)" class="${u}-shimmer ${u}-anim"/></g>`;
+  }
+  if (cfg.animation === 'scan') {
+    css.push(`@keyframes ${u}-scan{0%{transform:translateY(0)}100%{transform:translateY(${2 * H}px)}}`);
+    css.push(`.${u}-scan{animation:${u}-scan ${d(5)}s linear infinite}`);
+    body = `<rect x="0" y="${-H}" width="${W}" height="60" fill="${accent}" fill-opacity=".05" class="${u}-scan ${u}-anim"/>`;
+  }
+  if (cfg.animation === 'trace') {
+    const len = num(2 * (W - 1) + 2 * (H - 1));
+    css.push(`@keyframes ${u}-trace{from{stroke-dashoffset:${len}}to{stroke-dashoffset:0}}`);
+    css.push(`.${u}-trace{stroke-dasharray:${len};animation:${u}-trace ${d(4)}s linear infinite}`);
+    body = `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="${cfg.radius}" fill="none" stroke="${accent}" stroke-width="1.5" class="${u}-trace ${u}-anim"/>`;
+  }
+
+  return { defs, body, css };
+}
+
+/**
  * Génère une tuile SVG autonome.
  * @param {object} input configuration (voir DEFAULTS)
  * @param {object} override surcharge ponctuelle (ex. { theme: 'light' })
@@ -698,13 +763,22 @@ export function renderTile(input = {}, override = {}) {
     iconSvg: cfg.customIcon ? `<path d="${cfg.customIcon}"/>` : iconPath(cfg.icon)
   };
   ctx.isBrandIcon = !cfg.customIcon && Object.prototype.hasOwnProperty.call(BRAND_ICONS, cfg.icon);
-  ctx.iconAt = (x, y, size, color, cls = '') => ctx.iconSvg
-    ? `<g transform="translate(${num(x - size / 2)} ${num(y - size / 2)}) scale(${num(size / 24)})"${ctx.isBrandIcon
-        ? ` fill="${color}"`
-        : ` fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`}${cls ? ` class="${cls}"` : ''}>${ctx.iconSvg}</g>`
-    : '';
+  ctx.generic = ctx.on && !STYLE_ANIMATIONS[cfg.style].includes(cfg.animation);
+  ctx.iconAt = (x, y, size, color, cls = '') => {
+    ctx.iconPos = { x, y };
+    const icon = ctx.iconSvg
+      ? `<g transform="translate(${num(x - size / 2)} ${num(y - size / 2)}) scale(${num(size / 24)})"${ctx.isBrandIcon
+          ? ` fill="${color}"`
+          : ` fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`}${cls ? ` class="${cls}"` : ''}>${ctx.iconSvg}</g>`
+      : '';
+    return ctx.generic && ['pulse', 'float', 'blink'].includes(cfg.animation) && icon
+      ? `<g class="${ctx.u}-${cfg.animation} ${ctx.u}-anim">${icon}</g>`
+      : icon;
+  };
   const style = STYLES[cfg.style] || STYLES.solstice;
   const { defs = '', body = '' } = style(ctx);
+  const generic = ctx.generic ? genericAnimations(ctx) : { defs: '', body: '', css: [] };
+  ctx.css.push(...generic.css);
   ctx.css.push(`@media(prefers-reduced-motion:reduce){.${ctx.u}-anim{animation:none!important}}`);
 
   const styleTag = `<style>${ctx.css.join('')}</style>`;
@@ -713,10 +787,10 @@ export function renderTile(input = {}, override = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${cfg.width}" height="${cfg.height}" viewBox="0 0 ${cfg.width} ${cfg.height}" role="img" aria-labelledby="${ctx.u}-title ${ctx.u}-desc">
 <title id="${ctx.u}-title">${esc(cfg.title)}</title>
 <desc id="${ctx.u}-desc">${esc(label)}</desc>
-<defs>${defs}</defs>
+<defs>${defs}${generic.defs}</defs>
 ${styleTag}
 <clipPath id="${ctx.u}-clip"><rect width="${cfg.width}" height="${cfg.height}" rx="${cfg.radius}"/></clipPath>
-<g clip-path="url(#${ctx.u}-clip)">${body}</g>
+<g clip-path="url(#${ctx.u}-clip)">${body}${generic.body}</g>
 <rect x=".5" y=".5" width="${cfg.width - 1}" height="${cfg.height - 1}" rx="${cfg.radius}" fill="none" stroke="${p.line}" stroke-width="1"/>
 </svg>`;
 }
