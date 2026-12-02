@@ -65,7 +65,8 @@ const HEADER_ANIM_BY_STYLE = {
   bars: ['float', 'pulse'],
   trace: ['trace'],
   agent: ['pulse', 'trace', 'orbit'],
-  metrics: ['pulse', 'float']
+  metrics: ['pulse', 'float'],
+  status: ['pulse', 'blink', 'shimmer']
 };
 
 let mode = 'tile';

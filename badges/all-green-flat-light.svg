@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="b9qhoyc-t">
+<title id="b9qhoyc-t">All green</title>
+<defs><clipPath id="b9qhoyc-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b9qhoyc-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b9qhoyc-breath{animation:b9qhoyc-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b9qhoyc-anim{animation:none!important}}</style>
+<g clip-path="url(#b9qhoyc-clip)">
+  <rect width="98" height="34" fill="#16a34a"/>
+  
+    <g class="b9qhoyc-breath b9qhoyc-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#00852c"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">All green</text>
+</g>
+<rect x=".5" y=".5" width="97" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

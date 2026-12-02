@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1jc01u5-title t1jc01u5-desc">
+<title id="t1jc01u5-title">Build pending</title>
+<desc id="t1jc01u5-desc">Build pending — Waiting in the queue</desc>
+<defs></defs>
+<style>@keyframes t1jc01u5-pulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}.t1jc01u5-pulse{animation:t1jc01u5-pulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1jc01u5-anim{animation:none!important}}</style>
+<clipPath id="t1jc01u5-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1jc01u5-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="860" cy="0" r="170" fill="#b45309" fill-opacity=".08"/>
+    <g transform="translate(51 81) scale(1.08)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
+    <text x="92" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Build pending</text>
+    <text x="92" y="128" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Waiting in the queue</text>
+    <rect x="630" y="36" width="296" height="50" rx="14" fill="#151b25" stroke="#2c3748"/>
+    <circle cx="654" cy="61" r="6" fill="#b45309" class="t1jc01u5-pulse t1jc01u5-anim"/>
+    <text x="672" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#f3f6fa">QUEUED</text>
+    <text x="914" y="66" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="18" font-weight="700" fill="#c36218">15%</text>
+    <rect x="630" y="112" width="284" height="10" rx="5" fill="#222b39"/>
+    <rect x="630" y="112" width="42.6" height="10" rx="5" fill="#b45309" class=""/>
+    <circle cx="665.5" cy="122" r="4" fill="#2c3748"/><text x="665.5" y="154" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#93a1b3">queued</text><circle cx="736.5" cy="122" r="4" fill="#2c3748"/><text x="736.5" y="154" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#93a1b3">build</text><circle cx="807.5" cy="122" r="4" fill="#2c3748"/><text x="807.5" y="154" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#93a1b3">test</text><circle cx="878.5" cy="122" r="4" fill="#2c3748"/><text x="878.5" y="154" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#93a1b3">deploy</text>
+    <text x="926" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">BUILD / STATUS</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

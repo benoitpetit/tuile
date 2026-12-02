@@ -2506,6 +2506,225 @@
     }
   },
   {
+    "id": "build-pending-status-amber",
+    "name": "Build pending",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: amber. Icon: clock.",
+    "tags": [
+      "status",
+      "ci",
+      "queue"
+    ],
+    "dark": "build-pending-status-amber-dark.svg",
+    "light": "build-pending-status-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Build pending",
+      "subtitle": "Waiting in the queue",
+      "icon": "clock",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "pulse",
+      "chips": [
+        "queued",
+        "build",
+        "test",
+        "deploy"
+      ],
+      "progress": 15
+    }
+  },
+  {
+    "id": "building-status-sky",
+    "name": "Building",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: sky. Icon: bolt.",
+    "tags": [
+      "status",
+      "ci",
+      "build"
+    ],
+    "dark": "building-status-sky-dark.svg",
+    "light": "building-status-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Building",
+      "subtitle": "Compiling and bundling",
+      "icon": "bolt",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "blink",
+      "chips": [
+        "install",
+        "build",
+        "test",
+        "ship"
+      ],
+      "progress": 45
+    }
+  },
+  {
+    "id": "running-tests-status-emerald",
+    "name": "Running tests",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: emerald. Icon: shield.",
+    "tags": [
+      "status",
+      "ci",
+      "tests"
+    ],
+    "dark": "running-tests-status-emerald-dark.svg",
+    "light": "running-tests-status-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Tests running",
+      "subtitle": "Checking every commit",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "pulse",
+      "chips": [
+        "lint",
+        "unit",
+        "e2e",
+        "done"
+      ],
+      "progress": 68
+    }
+  },
+  {
+    "id": "deploying-status-violet",
+    "name": "Deploying",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: violet. Icon: cloud.",
+    "tags": [
+      "status",
+      "ci",
+      "deploy"
+    ],
+    "dark": "deploying-status-violet-dark.svg",
+    "light": "deploying-status-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Deploying",
+      "subtitle": "Shipping to the edge",
+      "icon": "cloud",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "shimmer",
+      "chips": [
+        "build",
+        "push",
+        "live"
+      ],
+      "progress": 85
+    }
+  },
+  {
+    "id": "all-systems-go-status-emerald",
+    "name": "All systems go",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: emerald. Icon: check.",
+    "tags": [
+      "status",
+      "ci",
+      "status"
+    ],
+    "dark": "all-systems-go-status-emerald-dark.svg",
+    "light": "all-systems-go-status-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "All systems go",
+      "subtitle": "Everything is green",
+      "icon": "check",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "pulse",
+      "chips": [
+        "build",
+        "tests",
+        "deploy"
+      ],
+      "progress": 100
+    }
+  },
+  {
+    "id": "shipped-status-gold",
+    "name": "Shipped",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: gold. Icon: rocket.",
+    "tags": [
+      "status",
+      "release",
+      "ci"
+    ],
+    "dark": "shipped-status-gold-dark.svg",
+    "light": "shipped-status-gold-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Shipped",
+      "subtitle": "Version 2.4 is live",
+      "icon": "rocket",
+      "accent": "#a16207",
+      "accent2": "#fcd34d",
+      "animation": "pulse",
+      "chips": [
+        "tag",
+        "release",
+        "live"
+      ],
+      "progress": 100
+    }
+  },
+  {
+    "id": "maintenance-status-amber",
+    "name": "Maintenance",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: amber. Icon: wrench.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "maintenance-status-amber-dark.svg",
+    "light": "maintenance-status-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Maintenance",
+      "subtitle": "A short pause, back soon",
+      "icon": "wrench",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "blink",
+      "chips": [
+        "pause",
+        "upgrade",
+        "resume"
+      ],
+      "progress": 30
+    }
+  },
+  {
     "id": "signal-bars-sky",
     "name": "Signal",
     "category": "Projects",

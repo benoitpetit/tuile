@@ -109,6 +109,23 @@ const RAW = [
   ['Stats', 'Sponsors', 'heart', '#ec4899', 'flat', 'pulse'],
   ['Stats', 'Live stats', 'chart', '#14b8a6', 'chip', 'breath'],
 
+  // ---------------- États de build ----------------
+  ['Status', 'Build pending', 'clock', '#f59e0b', 'chip', 'pulse'],
+  ['Status', 'Building', 'bolt', '#0ea5e9', 'flat', 'pulse'],
+  ['Status', 'Queued', 'clock', '#64748b', 'soft', 'breath'],
+  ['Status', 'Running tests', 'shield', '#16a34a', 'chip', 'trace'],
+  ['Status', 'Deploying', 'cloud', '#8b5cf6', 'soft', 'pulse'],
+  ['Status', 'Shipped', 'rocket', '#eab308', 'flat', 'breath'],
+  ['Status', 'Blocked', 'eye', '#e11d48', 'outline', 'pulse'],
+  ['Status', 'Failed', 'eye', '#ef4444', 'flat', 'pulse'],
+  ['Status', 'Cancelled', 'eye', '#6b7280', 'soft', 'none'],
+  ['Status', 'Scheduled', 'clock', '#6366f1', 'outline', 'trace'],
+  ['Status', 'Review needed', 'eye', '#a855f7', 'chip', 'breath'],
+  ['Status', 'Maintenance', 'wrench', '#f59e0b', 'soft', 'pulse'],
+  ['Status', 'Operational', 'check', '#22c55e', 'chip', 'pulse'],
+  ['Status', 'In progress', 'bolt', '#0ea5e9', 'soft', 'pulse'],
+  ['Status', 'All green', 'check', '#16a34a', 'flat', 'breath'],
+
   // ---------------- IA et agents ----------------
   ['AI & Agents', 'Claude Code', 'claudecode', '#d97757', 'chip', 'breath'],
   ['AI & Agents', 'Claude', 'claude', '#d97757', 'soft', 'pulse'],

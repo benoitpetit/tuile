@@ -79,7 +79,7 @@ export const ICONS = {
   upload: '<path d="M12 21V9m0 0 4 4m-4-4-4 4M4 5h16"/>'
 };
 
-export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress', 'bars', 'trace', 'agent', 'metrics'];
+export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress', 'bars', 'trace', 'agent', 'metrics', 'status'];
 /** Uniquement des boucles continues : aucune animation d'entrée. */
 export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace', 'none'];
 const ANIM_ALIASES = { typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'float', grow: 'shimmer' };
@@ -623,6 +623,56 @@ STYLES.metrics = (ctx) => {
     <text x="${W - 34}" y="${num(cy + 18)}" text-anchor="end" font-family="${FONTS.mono}" font-size="72" font-weight="700" fill="${color}" class="${on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim` : ''}">${score}%</text>
     <text x="${W - 34}" y="${num(cy + 46)}" text-anchor="end" font-family="${FONTS.mono}" font-size="12" letter-spacing="2" fill="${p.muted}">${esc(String(label).toUpperCase().slice(0, 16))}</text>
     ${bars}` };
+};
+
+/* ------------------------------------------------------------------ */
+/* Status — état de build ou de déploiement                            */
+/* ------------------------------------------------------------------ */
+STYLES.status = (ctx) => {
+  const { cfg, p, accent, W, H, u, d, css, on } = ctx;
+  const state = String(cfg.chips[0] || 'pending').toUpperCase().slice(0, 14);
+  const steps = (cfg.chips.length > 1 ? cfg.chips : ['queued', 'running', 'done']).slice(0, 4);
+  const px = W - 330;
+  const barW = 284;
+  const fillW = num(barW * clamp(cfg.progress, 0, 100) / 100);
+  const tx = ctx.iconSvg ? 92 : 46;
+  const cy = H / 2;
+  const scoreColor = readable(accent, p.bg, 4.5);
+
+  if (on && cfg.animation === 'pulse') {
+    css.push(`@keyframes ${u}-pulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}`);
+    css.push(`.${u}-pulse{animation:${u}-pulse ${d(1.8)}s ease-in-out infinite;transform-box:fill-box;transform-origin:center}`);
+  }
+  if (on && cfg.animation === 'blink') {
+    css.push(`@keyframes ${u}-blink{0%,49%{opacity:1}50%,100%{opacity:.2}}`);
+    css.push(`.${u}-blink{animation:${u}-blink ${d(1.2)}s steps(1) infinite}`);
+  }
+  if (on && cfg.animation === 'shimmer') {
+    css.push(`@keyframes ${u}-shimmer{0%,100%{opacity:.55}50%{opacity:1}}`);
+    css.push(`.${u}-shimmer{animation:${u}-shimmer ${d(2)}s ease-in-out infinite}`);
+  }
+
+  const dots = steps.map((label, i) => {
+    const x = num(px + (i + .5) * barW / steps.length);
+    const reached = (i + 1) / steps.length * 100 <= cfg.progress;
+    return `<circle cx="${x}" cy="122" r="4" fill="${reached ? accent : p.border}"/>`
+      + `<text x="${x}" y="154" text-anchor="middle" font-family="${FONTS.mono}" font-size="10.5" fill="${p.muted}">${esc(String(label).slice(0, 12))}</text>`;
+  }).join('');
+
+  return { defs: '', body: `
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    <circle cx="${W - 100}" cy="0" r="170" fill="${accent}" fill-opacity=".08"/>
+    ${ctx.iconAt(tx - 28, cy - 6, 26, accent)}
+    <text x="${tx}" y="${num(cy - 2)}" font-family="${FONTS[cfg.font]}" font-size="28" font-weight="700" fill="${p.text}">${esc(cfg.title)}</text>
+    <text x="${tx}" y="${num(cy + 28)}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
+    <rect x="${px}" y="36" width="296" height="50" rx="14" fill="${p.surface}" stroke="${p.border}"/>
+    <circle cx="${num(px + 24)}" cy="61" r="6" fill="${accent}" class="${on && cfg.animation !== 'none' ? `${u}-${cfg.animation} ${u}-anim` : ''}"/>
+    <text x="${num(px + 42)}" y="66" font-family="${FONTS.mono}" font-size="16" fill="${p.text}">${esc(state)}</text>
+    <text x="${W - 46}" y="66" text-anchor="end" font-family="${FONTS.mono}" font-size="18" font-weight="700" fill="${scoreColor}">${clamp(cfg.progress, 0, 100)}%</text>
+    <rect x="${px}" y="112" width="${barW}" height="10" rx="5" fill="${p.surface2}"/>
+    <rect x="${px}" y="112" width="${fillW}" height="10" rx="5" fill="${accent}" class="${on && cfg.animation === 'shimmer' ? `${u}-shimmer ${u}-anim` : ''}"/>
+    ${dots}
+    <text x="${W - 34}" y="24" text-anchor="end" font-family="${FONTS.mono}" font-size="11" letter-spacing="2" fill="${p.muted}">BUILD / STATUS</text>` };
 };
 
 /* ------------------------------------------------------------------ */

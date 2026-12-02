@@ -1456,6 +1456,246 @@
     }
   },
   {
+    "id": "build-pending-chip",
+    "name": "Build pending",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · clock",
+    "dark": "build-pending-chip-dark.svg",
+    "light": "build-pending-chip-light.svg",
+    "config": {
+      "label": "Build pending",
+      "icon": "clock",
+      "accent": "#f59e0b",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "building-flat",
+    "name": "Building",
+    "category": "Status",
+    "kind": "badge",
+    "description": "flat · bolt",
+    "dark": "building-flat-dark.svg",
+    "light": "building-flat-light.svg",
+    "config": {
+      "label": "Building",
+      "icon": "bolt",
+      "accent": "#0ea5e9",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "queued-soft",
+    "name": "Queued",
+    "category": "Status",
+    "kind": "badge",
+    "description": "soft · clock",
+    "dark": "queued-soft-dark.svg",
+    "light": "queued-soft-light.svg",
+    "config": {
+      "label": "Queued",
+      "icon": "clock",
+      "accent": "#64748b",
+      "style": "soft",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "running-tests-chip",
+    "name": "Running tests",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · shield",
+    "dark": "running-tests-chip-dark.svg",
+    "light": "running-tests-chip-light.svg",
+    "config": {
+      "label": "Running tests",
+      "icon": "shield",
+      "accent": "#16a34a",
+      "style": "chip",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "deploying-soft",
+    "name": "Deploying",
+    "category": "Status",
+    "kind": "badge",
+    "description": "soft · cloud",
+    "dark": "deploying-soft-dark.svg",
+    "light": "deploying-soft-light.svg",
+    "config": {
+      "label": "Deploying",
+      "icon": "cloud",
+      "accent": "#8b5cf6",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "shipped-flat",
+    "name": "Shipped",
+    "category": "Status",
+    "kind": "badge",
+    "description": "flat · rocket",
+    "dark": "shipped-flat-dark.svg",
+    "light": "shipped-flat-light.svg",
+    "config": {
+      "label": "Shipped",
+      "icon": "rocket",
+      "accent": "#eab308",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "blocked-outline",
+    "name": "Blocked",
+    "category": "Status",
+    "kind": "badge",
+    "description": "outline · eye",
+    "dark": "blocked-outline-dark.svg",
+    "light": "blocked-outline-light.svg",
+    "config": {
+      "label": "Blocked",
+      "icon": "eye",
+      "accent": "#e11d48",
+      "style": "outline",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "failed-flat",
+    "name": "Failed",
+    "category": "Status",
+    "kind": "badge",
+    "description": "flat · eye",
+    "dark": "failed-flat-dark.svg",
+    "light": "failed-flat-light.svg",
+    "config": {
+      "label": "Failed",
+      "icon": "eye",
+      "accent": "#ef4444",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "cancelled-soft",
+    "name": "Cancelled",
+    "category": "Status",
+    "kind": "badge",
+    "description": "soft · eye",
+    "dark": "cancelled-soft-dark.svg",
+    "light": "cancelled-soft-light.svg",
+    "config": {
+      "label": "Cancelled",
+      "icon": "eye",
+      "accent": "#6b7280",
+      "style": "soft",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "scheduled-outline",
+    "name": "Scheduled",
+    "category": "Status",
+    "kind": "badge",
+    "description": "outline · clock",
+    "dark": "scheduled-outline-dark.svg",
+    "light": "scheduled-outline-light.svg",
+    "config": {
+      "label": "Scheduled",
+      "icon": "clock",
+      "accent": "#6366f1",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "review-needed-chip",
+    "name": "Review needed",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · eye",
+    "dark": "review-needed-chip-dark.svg",
+    "light": "review-needed-chip-light.svg",
+    "config": {
+      "label": "Review needed",
+      "icon": "eye",
+      "accent": "#a855f7",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "maintenance-soft",
+    "name": "Maintenance",
+    "category": "Status",
+    "kind": "badge",
+    "description": "soft · wrench",
+    "dark": "maintenance-soft-dark.svg",
+    "light": "maintenance-soft-light.svg",
+    "config": {
+      "label": "Maintenance",
+      "icon": "wrench",
+      "accent": "#f59e0b",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "operational-chip",
+    "name": "Operational",
+    "category": "Status",
+    "kind": "badge",
+    "description": "chip · check",
+    "dark": "operational-chip-dark.svg",
+    "light": "operational-chip-light.svg",
+    "config": {
+      "label": "Operational",
+      "icon": "check",
+      "accent": "#22c55e",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "in-progress-soft",
+    "name": "In progress",
+    "category": "Status",
+    "kind": "badge",
+    "description": "soft · bolt",
+    "dark": "in-progress-soft-dark.svg",
+    "light": "in-progress-soft-light.svg",
+    "config": {
+      "label": "In progress",
+      "icon": "bolt",
+      "accent": "#0ea5e9",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "all-green-flat",
+    "name": "All green",
+    "category": "Status",
+    "kind": "badge",
+    "description": "flat · check",
+    "dark": "all-green-flat-dark.svg",
+    "light": "all-green-flat-light.svg",
+    "config": {
+      "label": "All green",
+      "icon": "check",
+      "accent": "#16a34a",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
     "id": "claude-code-chip",
     "name": "Claude Code",
     "category": "AI & Agents",

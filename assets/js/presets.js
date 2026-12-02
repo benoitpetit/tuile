@@ -34,7 +34,8 @@ export const STYLE_LABELS = {
   bars: 'Activity bars',
   trace: 'Traced outline',
   agent: 'AI agent and tools',
-  metrics: 'Score and activity'
+  metrics: 'Score and activity',
+  status: 'Build or deploy state'
 };
 
 const RAW = [
@@ -142,6 +143,15 @@ const RAW = [
   ['AI & Agents', 'Guardrails', 'trace', 'shield', 'emerald', 'Guardrails', 'Safe by construction', 'trace', ['ai', 'safety']],
   ['AI & Agents', 'DeepSeek', 'neon', 'deepseek', 'sky', 'DeepSeek', 'Reasoning at speed', 'pulse', ['ai', 'model']],
   ['AI & Agents', 'Mistral', 'solstice', 'mistralai', 'amber', 'Mistral AI', 'Open weights, open ideas', 'shimmer', ['ai', 'model']],
+
+  // ---------------- États de build ----------------
+  ['Status', 'Build pending', 'status', 'clock', 'amber', 'Build pending', 'Waiting in the queue', 'pulse', ['ci', 'queue'], ['queued', 'build', 'test', 'deploy'], 15],
+  ['Status', 'Building', 'status', 'bolt', 'sky', 'Building', 'Compiling and bundling', 'blink', ['ci', 'build'], ['install', 'build', 'test', 'ship'], 45],
+  ['Status', 'Running tests', 'status', 'shield', 'emerald', 'Tests running', 'Checking every commit', 'pulse', ['ci', 'tests'], ['lint', 'unit', 'e2e', 'done'], 68],
+  ['Status', 'Deploying', 'status', 'cloud', 'violet', 'Deploying', 'Shipping to the edge', 'shimmer', ['ci', 'deploy'], ['build', 'push', 'live'], 85],
+  ['Status', 'All systems go', 'status', 'check', 'emerald', 'All systems go', 'Everything is green', 'pulse', ['ci', 'status'], ['build', 'tests', 'deploy'], 100],
+  ['Status', 'Shipped', 'status', 'rocket', 'gold', 'Shipped', 'Version 2.4 is live', 'pulse', ['release', 'ci'], ['tag', 'release', 'live'], 100],
+  ['Status', 'Maintenance', 'status', 'wrench', 'amber', 'Maintenance', 'A short pause, back soon', 'blink', ['status'], ['pause', 'upgrade', 'resume'], 30],
 
   // ---------------- Nouveaux styles ----------------
   ['Projects', 'Signal', 'bars', 'chart', 'sky', 'Signal', 'Small bars, steady rhythm', 'float', ['activity']],
