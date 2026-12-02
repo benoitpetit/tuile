@@ -184,6 +184,8 @@ setup({
   categories: CATEGORIES,
   url: 'tiles/manifest.json',
   folder: 'tiles',
+  paginationId: 'tile-pagination',
+  pageSize: 30,
   card: (item, theme, base) => {
     const src = theme === 'light' ? item.light : item.dark;
     const publicUrl = base + item.dark;
