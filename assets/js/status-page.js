@@ -9,7 +9,8 @@ import { renderStatusBadge, statusState } from './status-design.js';
 
 const $ = (id) => document.getElementById(id);
 const fields = ['type', 'user', 'repo', 'theme', 'finish', 'title', 'font', 'animation',
-  'accent', 'accent2', 'icon', 'speed', 'layout', 'workflow', 'branch', 'environment', 'pr', 'channel'];
+  'accent', 'accent2', 'icon', 'speed', 'layout', 'workflow', 'branch', 'environment', 'pr', 'channel',
+  'package', 'registry', 'site'];
 const sourceFields = [...document.querySelectorAll('[data-status-field]')];
 for (const name of STATUS_GROUPS) {
   const group = document.createElement('optgroup');
@@ -72,7 +73,8 @@ function setStatus(message) {
 function update() {
   const entry = STATUS_CATALOG.find(({ type }) => type === $('type').value);
   $('status-source').textContent = entry.source;
-  $('repository-target').hidden = entry.type === 'service';
+  const repoless = ['service', 'package', 'uptime'].includes(entry.type);
+  $('repository-target').hidden = repoless;
   for (const field of sourceFields) field.hidden = !entry.fields?.includes(field.dataset.statusField);
   const theme = $('theme').value;
   $('preview').dataset.previewTheme = theme;
@@ -99,9 +101,12 @@ function update() {
   const params = paramsFor(theme);
   const workflow = params.get('workflow');
   const pr = params.get('pr');
-  const error = entry.type !== 'service' && !validRepo ? 'Enter a valid owner and repository.'
+  const site = params.get('site');
+  const error = !repoless && !validRepo ? 'Enter a valid owner and repository.'
     : workflow && (!/^[\w.-]+$/.test(workflow) || ['.', '..'].includes(workflow)) ? 'Enter a workflow file name or ID.'
     : pr && !/^[1-9]\d{0,14}$/.test(pr) ? 'Enter a valid pull request number.'
+    : entry.type === 'package' && !params.get('package') ? 'Enter a package name.'
+    : entry.type === 'uptime' && !/^https:\/\/[^\s/]+$/.test(site || '') ? 'Enter an https:// site address.'
     : '';
   if (error) {
     setStatus(error);
@@ -120,7 +125,9 @@ function update() {
     img.src = previewURL;
   });
 
-  const target = entry.type === 'service' ? 'GitHub' : `${user}/${repo}`;
+  const subject = entry.type === 'package' ? params.get('package')
+    : entry.type === 'uptime' ? site.replace(/^https:\/\//, '') : `${user}/${repo}`;
+  const target = entry.type === 'service' ? 'GitHub' : subject;
   const snippets = buildSnippets({
     name: `${target.replace('/', '-')}-${entry.type}`,
     alt: `${entry.name} for ${target}`,

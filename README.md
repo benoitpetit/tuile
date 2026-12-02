@@ -111,6 +111,12 @@ The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and it
 | | `pulls` | Open pull request count; optional `pr` number to show its state |
 | | `repository` | Active, archived or disabled status |
 | | `license` | Detected SPDX identifier, custom license or no license |
+| | `stars` | Stargazer count of the public repository |
+| | `forks` | Fork count of the public repository |
+| | `contributors` | Contributor count (first-page pagination of the GitHub API) |
+| | `last-commit` | Latest commit on the default branch as `sha7 · <n>d ago` |
+| Packages & sites | `package` | Latest version from npm, PyPI or crates.io; `package` name and `registry=npm\|pypi\|crates` (default `npm`) |
+| | `uptime` | Reachability of an `https://` site through a HEAD request, up or down; `site` address |
 
 Use the **Preview possible states** section to compare appearances. The exported badge always uses the live source. `layout=split` colors the status segment; `layout=inline` colors its text. Both keep the status color when you set your own label (`title`), accent, icon, finish, font or motion. The configurator copies dark/light README snippets and a link that retains your settings. Technical badge and header presets remain static and keep their original URLs.
 

@@ -19,7 +19,19 @@ export const STATUS_CATALOG = [
   { type: 'repository', group: 'Repository', name: 'Repository', source: 'GitHub repository metadata',
     examples: { active: 'good', archived: 'neutral', disabled: 'bad' } },
   { type: 'license', group: 'Repository', name: 'License', source: 'GitHub license detection',
-    examples: { MIT: 'info', 'custom license': 'info', 'no license': 'neutral' } }
+    examples: { MIT: 'info', 'custom license': 'info', 'no license': 'neutral' } },
+  { type: 'stars', group: 'Repository', name: 'Stars', source: 'GitHub · stargazers',
+    examples: { '1234': 'info', '0': 'info', 'unknown': 'neutral' } },
+  { type: 'forks', group: 'Repository', name: 'Forks', source: 'GitHub · forks',
+    examples: { '56': 'info', '0': 'info', 'unknown': 'neutral' } },
+  { type: 'contributors', group: 'Repository', name: 'Contributors', source: 'GitHub · contributors',
+    examples: { '42': 'info', '1': 'info', 'unknown': 'neutral' } },
+  { type: 'last-commit', group: 'Repository', name: 'Last commit', source: 'GitHub · latest commit on default branch',
+    examples: { 'abcdef1 · 0d ago': 'info', 'abcdef1 · 3d ago': 'info', 'no commits': 'neutral', 'unknown': 'neutral' } },
+  { type: 'package', group: 'Packages & sites', name: 'Package version', source: 'npm, PyPI or crates.io · latest version', fields: ['package', 'registry'],
+    examples: { '1.3.0': 'info', '2.32.3': 'info', 'not found': 'neutral', 'unavailable': 'neutral' } },
+  { type: 'uptime', group: 'Packages & sites', name: 'Uptime', source: 'HTTPS site · reachability', fields: ['site'],
+    examples: { up: 'good', down: 'bad', unavailable: 'neutral' } }
 ];
 
 export const STATUS_TYPES = STATUS_CATALOG.map(({ type }) => type);
@@ -34,7 +46,10 @@ const LIVE_EQUIVALENTS = {
   release: ['Version 1.0', 'Releases'],
   issues: ['Open issues'],
   pulls: ['Review needed', 'Open PRs', 'Pull requests'],
-  service: ['Maintenance', 'Operational']
+  service: ['Maintenance', 'Operational'],
+  stars: ['GitHub stars'],
+  forks: ['Forks'],
+  contributors: ['Contributors']
 };
 export const LIVE_STATUS_BY_LABEL = new Map(Object.entries(LIVE_EQUIVALENTS)
   .flatMap(([type, names]) => names.map((name) => [name, type])));

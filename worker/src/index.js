@@ -14,7 +14,7 @@ import {
 } from './webhook.js';
 
 const CACHE_TTL = 3600;
-const STATUS_SOURCE_FIELDS = ['user', 'repo', 'workflow', 'branch', 'environment', 'pr', 'channel'];
+const STATUS_SOURCE_FIELDS = ['user', 'repo', 'workflow', 'branch', 'environment', 'pr', 'channel', 'package', 'registry', 'site'];
 const STATUS_PRESENTATION_FIELDS = [
   'theme', 'title', 'label', 'accent', 'accent2', 'layout', 'finish', 'style',
   'font', 'icon', 'logo', 'animation', 'speed'
@@ -170,11 +170,13 @@ export function shieldsStatusPath(pathname) {
     const [, user, repo, workflow] = build;
     return { type: 'build', user, repo, ...(workflow ? { workflow } : {}) };
   }
-  const match = /^\/github\/(v\/release|issues|checks|issues-pr|deployments|license)\/([^/]+)\/([^/]+)\/?$/.exec(pathname);
+  const match = /^\/github\/(v\/release|issues|checks|issues-pr|deployments|license|stars|forks|contributors|last-commit)\/([^/]+)\/([^/]+)\/?$/.exec(pathname);
   if (match) return {
     type: { 'v/release': 'release', 'issues-pr': 'pulls', deployments: 'deployment' }[match[1]] || match[1],
     user: match[2], repo: match[3]
   };
+  const pkg = /^\/(npm|crates|pypi)\/v\/([^/]+)\/?$/.exec(pathname);
+  if (pkg) return { type: 'package', package: pkg[2], registry: pkg[1] };
   return null;
 }
 

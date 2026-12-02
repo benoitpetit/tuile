@@ -2,7 +2,7 @@
 
 const FIELDS = ['user', 'repo', 'view', 'type', 'style', 'finish', 'title', 'subtitle',
   'font', 'animation', 'accent', 'accent2', 'icon', 'chips', 'theme',
-  'workflow', 'branch', 'environment', 'pr', 'layout', 'channel', 'metric'];
+  'workflow', 'branch', 'environment', 'pr', 'layout', 'channel', 'metric', 'package', 'registry', 'site'];
 
 /** Construit les paramètres d'URL en n'envoyant que les valeurs non vides. */
 export function liveParams(get) {

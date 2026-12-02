@@ -10,13 +10,17 @@ export class StatusError extends Error {
   }
 }
 
-async function publicJSON(fetchImpl, url, headers = { Accept: 'application/json' }) {
+async function publicResponse(fetchImpl, url, headers = { Accept: 'application/json' }) {
   const response = await fetchImpl(url, { headers, redirect: 'manual' });
   if (!response.ok) throw new StatusError(`Provider responded ${response.status}`, response.status);
-  return response.json();
+  return response;
 }
 
-async function apiJSON(fetchImpl, path, env) {
+async function publicJSON(fetchImpl, url, headers) {
+  return (await publicResponse(fetchImpl, url, headers)).json();
+}
+
+async function apiResponse(fetchImpl, path, env) {
   const headers = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'tuile-status',
@@ -25,12 +29,16 @@ async function apiJSON(fetchImpl, path, env) {
   const url = `https://api.github.com${path}`;
   if (env.GITHUB_TOKEN) {
     try {
-      return await publicJSON(fetchImpl, url, { ...headers, Authorization: `Bearer ${env.GITHUB_TOKEN}` });
+      return await publicResponse(fetchImpl, url, { ...headers, Authorization: `Bearer ${env.GITHUB_TOKEN}` });
     } catch (error) {
       if (![401, 403, 404, 429].includes(error.status)) throw error;
     }
   }
-  return publicJSON(fetchImpl, url, headers);
+  return publicResponse(fetchImpl, url, headers);
+}
+
+async function apiJSON(fetchImpl, path, env) {
+  return (await apiResponse(fetchImpl, path, env)).json();
 }
 
 const noData = (label, message) => statusState(label, message);
@@ -136,27 +144,69 @@ function pullState(pull) {
   return noData('pull request', 'unknown');
 }
 
+const packageRegistries = ['npm', 'pypi', 'crates'];
+
 export function statusTarget(type, input) {
   if (!STATUS_TYPES.includes(type)) throw new StatusError('Invalid status type', 400);
   if (type === 'service') return {};
-  const user = String(input.user || '').trim().replace(/^@/, '');
-  const repo = String(input.repo || '').trim();
-  if (!/^[A-Za-z0-9-]{1,39}$/.test(user) || !/^[A-Za-z0-9._-]{1,100}$/.test(repo) || ['.', '..'].includes(repo)) {
-    throw new StatusError('Invalid repository', 400);
+  const repoless = type === 'package' || type === 'uptime';
+  let target = {};
+  if (!repoless) {
+    const user = String(input.user || '').trim().replace(/^@/, '');
+    const repo = String(input.repo || '').trim();
+    if (!/^[A-Za-z0-9-]{1,39}$/.test(user) || !/^[A-Za-z0-9._-]{1,100}$/.test(repo) || ['.', '..'].includes(repo)) {
+      throw new StatusError('Invalid repository', 400);
+    }
+    target = { user, repo };
   }
-  const target = { user, repo };
   for (const field of STATUS_CATALOG.find((entry) => entry.type === type).fields || []) {
     const value = String(input[field] || '').trim();
     if (!value) continue;
     if (value.length > 255 || (field === 'workflow' && !/^[\w.-]+$/.test(value)) ||
         (field === 'workflow' && ['.', '..'].includes(value)) ||
         (field === 'pr' && !/^[1-9]\d{0,14}$/.test(value)) ||
-        (field === 'channel' && !['stable', 'prerelease', 'tag'].includes(value))) {
+        (field === 'channel' && !['stable', 'prerelease', 'tag'].includes(value)) ||
+        (field === 'package' && (['.', '..'].includes(value) || !/^(?:@[\w.~-]+\/)?[\w.~-]+$/.test(value))) ||
+        (field === 'registry' && !packageRegistries.includes(value)) ||
+        (field === 'site' && !/^https:\/\/[^\s/]+$/.test(value))) {
       throw new StatusError(`Invalid ${field}`, 400);
     }
     target[field] = value;
   }
+  if (type === 'package') {
+    if (!target.package) throw new StatusError('Invalid package', 400);
+    target.registry ||= 'npm';
+  }
+  if (type === 'uptime' && !target.site) throw new StatusError('Invalid site', 400);
   return target;
+}
+
+async function packageState(fetchImpl, { package: name, registry }) {
+  const encoded = encodeURIComponent(name);
+  const urls = {
+    npm: [`https://registry.npmjs.org/${encoded}/latest`, (data) => data.version],
+    pypi: [`https://pypi.org/pypi/${encoded}/json`, (data) => data.info?.version],
+    crates: [`https://crates.io/api/v1/crates/${encoded}`, (data) => data.crate?.max_stable_version]
+  };
+  const [url, version] = urls[registry];
+  try {
+    const data = await publicJSON(fetchImpl, url, { Accept: 'application/json', 'User-Agent': 'tuile-status' });
+    const current = version(data);
+    return current ? statusState('package', String(current), 'info') : noData('package', 'unavailable');
+  } catch (error) {
+    return noData('package', error.status === 404 ? 'not found' : 'unavailable');
+  }
+}
+
+async function uptimeState(fetchImpl, site) {
+  try {
+    const response = await fetchImpl(site, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(5000) });
+    return response.status >= 200 && response.status < 400
+      ? statusState('uptime', 'up', 'good')
+      : statusState('uptime', 'down', 'bad');
+  } catch {
+    return noData('uptime', 'unavailable');
+  }
 }
 
 export async function fetchStatus({ type, env = {}, fetchImpl = fetch, webhook, ...input }) {
@@ -165,6 +215,12 @@ export async function fetchStatus({ type, env = {}, fetchImpl = fetch, webhook, 
   if (type === 'service') {
     const data = await publicJSON(fetchImpl, 'https://www.githubstatus.com/api/v2/status.json');
     return { ...mappedState('github', serviceStates, data.status?.indicator), source: 'github-status' };
+  }
+  if (type === 'package') {
+    return { ...await packageState(fetchImpl, target), source: target.registry };
+  }
+  if (type === 'uptime') {
+    return { ...await uptimeState(fetchImpl, target.site), source: 'uptime' };
   }
   const path = `/repos/${user}/${repo}`;
   const github = (suffix = '') => apiJSON(fetchImpl, path + suffix, env);
@@ -290,6 +346,37 @@ export async function fetchStatus({ type, env = {}, fetchImpl = fetch, webhook, 
       const license = repository.license?.spdx_id;
       state = license ? statusState('license', license === 'NOASSERTION' ? 'custom license' : license, 'info')
         : noData('license', 'no license');
+      break;
+    }
+    case 'stars':
+    case 'forks': {
+      const count = type === 'stars' ? repository.stargazers_count : repository.forks_count;
+      state = Number.isSafeInteger(count) && count >= 0 ? statusState(type, String(count), 'info')
+        : noData(type, 'unknown');
+      break;
+    }
+    case 'contributors': {
+      const response = await apiResponse(fetchImpl, `/repos/${user}/${repo}/contributors?per_page=1`, env);
+      const contributors = await response.json();
+      const last = /[?&]page=(\d+)[^>]*>;\s*rel="last"/.exec(response.headers.get('Link') || '');
+      const count = last ? Number(last[1]) : Array.isArray(contributors) ? contributors.length : NaN;
+      state = Number.isSafeInteger(count) && count >= 0 ? statusState('contributors', String(count), 'info')
+        : noData('contributors', 'unknown');
+      break;
+    }
+    case 'last-commit': {
+      const commits = await github('/commits?per_page=1').catch((error) => {
+        if (error.status === 409) return [];
+        throw error;
+      });
+      const commit = Array.isArray(commits) ? commits[0] : undefined;
+      const date = Date.parse(commit?.commit?.committer?.date || commit?.commit?.author?.date);
+      if (!commit?.sha) state = noData('last-commit', 'no commits');
+      else if (!Number.isFinite(date)) state = noData('last-commit', 'unknown');
+      else {
+        const days = Math.max(0, Math.floor((Date.now() - date) / 86_400_000));
+        state = statusState('last-commit', `${commit.sha.slice(0, 7)} · ${days}d ago`, 'info');
+      }
       break;
     }
   }

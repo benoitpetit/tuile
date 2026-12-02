@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  STATUS_TYPES, mapBuildState, mapChecksState, mapReleaseState, mapIssuesState, fetchStatus
+  STATUS_TYPES, mapBuildState, mapChecksState, mapReleaseState, mapIssuesState, fetchStatus, statusTarget
 } from '../worker/src/status.js';
+import { shieldsStatusPath } from '../worker/src/index.js';
 
 test('build states map to four readable genres', () => {
   assert.deepEqual(mapBuildState({ status: 'queued' }).message, 'queued');
@@ -167,4 +168,123 @@ test('invalid repositories are rejected before any API call', async () => {
   const fakeFetch = async () => { calls++; return new Response('{}', { status: 200 }); };
   await assert.rejects(() => fetchStatus({ type: 'build', user: 'bad repo', repo: 'r', fetchImpl: fakeFetch }));
   assert.equal(calls, 0);
+});
+
+test('repository counters and last commit come from public GitHub data', async () => {
+  const repoJSON = { private: false, stargazers_count: 1234, forks_count: 56 };
+  const fakeFetch = async (url) => {
+    if (url.endsWith('/repos/u/r')) return Response.json(repoJSON);
+    if (url.includes('/contributors?per_page=1')) {
+      return new Response('[{"login":"a"}]', {
+        status: 200,
+        headers: { Link: '<https://api.github.com/repositories/1/contributors?per_page=1&page=2>; rel="next", <https://api.github.com/repositories/1/contributors?per_page=1&page=42>; rel="last"' }
+      });
+    }
+    if (url.includes('/commits?per_page=1')) {
+      return Response.json([{ sha: 'abcdef1234567', commit: { committer: { date: new Date(Date.now() - 3.5 * 86400000).toISOString() } } }]);
+    }
+    return new Response('', { status: 404 });
+  };
+  const stars = await fetchStatus({ type: 'stars', user: 'u', repo: 'r', fetchImpl: fakeFetch });
+  assert.equal(stars.message, '1234');
+  assert.equal(stars.color, 'blue');
+  assert.equal((await fetchStatus({ type: 'forks', user: 'u', repo: 'r', fetchImpl: fakeFetch })).message, '56');
+  const contributors = await fetchStatus({ type: 'contributors', user: 'u', repo: 'r', fetchImpl: fakeFetch });
+  assert.equal(contributors.message, '42');
+  assert.equal(contributors.color, 'blue');
+  const commit = await fetchStatus({ type: 'last-commit', user: 'u', repo: 'r', fetchImpl: fakeFetch });
+  assert.equal(commit.message, 'abcdef1 · 3d ago');
+  assert.equal(commit.icon, 'tag');
+});
+
+test('contributors fall back to the first page size without a Link header', async () => {
+  const fakeFetch = async (url) => url.endsWith('/repos/u/r')
+    ? Response.json({ private: false })
+    : Response.json([{ login: 'a' }]);
+  const state = await fetchStatus({ type: 'contributors', user: 'u', repo: 'r', fetchImpl: fakeFetch });
+  assert.equal(state.message, '1');
+});
+
+test('repository counters stay private-safe', async () => {
+  await assert.rejects(() => fetchStatus({
+    type: 'stars', user: 'u', repo: 'r',
+    fetchImpl: async () => Response.json({ private: true, stargazers_count: 9 })
+  }), /public/);
+});
+
+test('package versions come from public registries', async () => {
+  const seen = [];
+  const fakeFetch = async (url) => {
+    seen.push(url);
+    if (url === 'https://registry.npmjs.org/left-pad/latest') return Response.json({ version: '1.3.0' });
+    if (url === 'https://pypi.org/pypi/requests/json') return Response.json({ info: { version: '2.32.3' } });
+    if (url === 'https://crates.io/api/v1/crates/serde') return Response.json({ crate: { max_stable_version: '1.0.219' } });
+    return new Response('', { status: 404 });
+  };
+  const npm = await fetchStatus({ type: 'package', package: 'left-pad', fetchImpl: fakeFetch });
+  assert.equal(npm.message, '1.3.0');
+  assert.equal(npm.color, 'blue');
+  assert.equal((await fetchStatus({ type: 'package', package: 'requests', registry: 'pypi', fetchImpl: fakeFetch })).message, '2.32.3');
+  assert.equal((await fetchStatus({ type: 'package', package: 'serde', registry: 'crates', fetchImpl: fakeFetch })).message, '1.0.219');
+  assert.deepEqual(seen.sort(), [
+    'https://crates.io/api/v1/crates/serde',
+    'https://pypi.org/pypi/requests/json',
+    'https://registry.npmjs.org/left-pad/latest'
+  ]);
+  const missing = await fetchStatus({ type: 'package', package: 'nope', fetchImpl: fakeFetch });
+  assert.equal(missing.message, 'not found');
+  const offline = await fetchStatus({
+    type: 'package', package: 'left-pad', fetchImpl: async () => { throw new TypeError('network'); }
+  });
+  assert.equal(offline.message, 'unavailable');
+  assert.equal(offline.color, 'grey');
+});
+
+test('uptime checks reachability with a HEAD request', async () => {
+  const methods = [];
+  const respond = (status) => async (url, options) => {
+    methods.push(options.method);
+    assert.equal(url, 'https://example.com');
+    return new Response(null, { status });
+  };
+  const up = await fetchStatus({ type: 'uptime', site: 'https://example.com', fetchImpl: respond(200) });
+  assert.equal(up.message, 'up');
+  assert.equal(up.color, 'green');
+  const down = await fetchStatus({ type: 'uptime', site: 'https://example.com', fetchImpl: respond(503) });
+  assert.equal(down.message, 'down');
+  assert.equal(down.color, 'red');
+  const unreachable = await fetchStatus({
+    type: 'uptime', site: 'https://example.com', fetchImpl: async () => { throw new TypeError('dns'); }
+  });
+  assert.equal(unreachable.message, 'unavailable');
+  assert.equal(unreachable.color, 'grey');
+  assert.deepEqual(methods, ['HEAD', 'HEAD']);
+});
+
+test('new status types validate their own fields', () => {
+  assert.ok(['stars', 'forks', 'contributors', 'last-commit', 'package', 'uptime'].every((type) => STATUS_TYPES.includes(type)));
+  assert.deepEqual(statusTarget('stars', { user: 'u', repo: 'r' }), { user: 'u', repo: 'r' });
+  assert.deepEqual(statusTarget('package', { package: 'left-pad' }), { package: 'left-pad', registry: 'npm' });
+  assert.deepEqual(statusTarget('package', { package: 'requests', registry: 'pypi' }), { package: 'requests', registry: 'pypi' });
+  assert.deepEqual(statusTarget('uptime', { site: 'https://example.com' }), { site: 'https://example.com' });
+  for (const [type, input] of [
+    ['package', {}],
+    ['package', { package: '..' }],
+    ['package', { package: 'left-pad', registry: 'gem' }],
+    ['uptime', {}],
+    ['uptime', { site: 'http://example.com' }],
+    ['uptime', { site: 'https://example.com/path' }]
+  ]) {
+    assert.throws(() => statusTarget(type, input), (error) => error.status === 400, `${type} ${JSON.stringify(input)}`);
+  }
+});
+
+test('shields-style paths map to stars, forks, contributors, last-commit and packages', () => {
+  assert.deepEqual(shieldsStatusPath('/github/stars/benoitpetit/tuile'), { type: 'stars', user: 'benoitpetit', repo: 'tuile' });
+  assert.deepEqual(shieldsStatusPath('/github/forks/benoitpetit/tuile'), { type: 'forks', user: 'benoitpetit', repo: 'tuile' });
+  assert.deepEqual(shieldsStatusPath('/github/contributors/benoitpetit/tuile'), { type: 'contributors', user: 'benoitpetit', repo: 'tuile' });
+  assert.deepEqual(shieldsStatusPath('/github/last-commit/benoitpetit/tuile'), { type: 'last-commit', user: 'benoitpetit', repo: 'tuile' });
+  assert.deepEqual(shieldsStatusPath('/npm/v/left-pad'), { type: 'package', package: 'left-pad', registry: 'npm' });
+  assert.deepEqual(shieldsStatusPath('/pypi/v/requests'), { type: 'package', package: 'requests', registry: 'pypi' });
+  assert.deepEqual(shieldsStatusPath('/crates/v/serde'), { type: 'package', package: 'serde', registry: 'crates' });
 });

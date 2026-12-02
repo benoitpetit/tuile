@@ -115,6 +115,18 @@
           <option value="tag">Repository tags only</option>
         </select>
       </div>
+      <div class="field" data-status-field="package" hidden>
+        <label for="package">Package name</label>
+        <input id="package" type="text" maxlength="214" placeholder="left-pad" autocomplete="off">
+      </div>
+      <div class="field" data-status-field="registry" hidden>
+        <label for="registry">Registry</label>
+        <select id="registry"><option value="npm">npm</option><option value="pypi">PyPI</option><option value="crates">crates.io</option></select>
+      </div>
+      <div class="field" data-status-field="site" hidden>
+        <label for="site">Site address (https only)</label>
+        <input id="site" type="url" maxlength="255" placeholder="https://example.com" autocomplete="off">
+      </div>
       <div class="field field-row">
         <div>
           <label for="theme">Preview theme</label>

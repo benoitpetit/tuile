@@ -63,7 +63,7 @@ test('all pages expose the same ordered navigation destinations', async () => {
   }
 });
 
-test('live example galleries have 15 uniquely named models each', async () => {
+test('live example galleries have uniquely named models', async () => {
   const [stats, charts, status] = await Promise.all([
     read('assets/js/stats-catalog.js'),
     read('assets/js/charts-catalog.js'),
@@ -75,8 +75,8 @@ test('live example galleries have 15 uniquely named models each', async () => {
     ['status', [...STATUS_CATALOG.map(({ name }) => name), ...exampleLabels(status, 'STATUS_VARIANTS')]]
   ];
 
-  assert.deepEqual(labelsByCollection.map(([, labels]) => labels.length), [15, 15, 15]);
+  assert.deepEqual(labelsByCollection.map(([, labels]) => labels.length), [15, 15, STATUS_CATALOG.length + 5]);
   for (const [collection, labels] of labelsByCollection) {
-    assert.equal(new Set(labels).size, 15, `${collection} model labels are unique`);
+    assert.equal(new Set(labels).size, labels.length, `${collection} model labels are unique`);
   }
 });
