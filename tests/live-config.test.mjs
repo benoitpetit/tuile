@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  liveConfig, fontFamily, palette, speedSeconds, animationClass
+  liveConfig, fontFamily, palette, speedSeconds, animationClass, animationCss
 } from '../worker/src/live-config.js';
 
 test('liveConfig validates the same options as the configurator', () => {
@@ -37,4 +37,33 @@ test('palette, fonts and animation helpers apply overrides', () => {
   assert.equal(speedSeconds(cfg, 2), 1);
   assert.match(animationClass('u', cfg), /u-blink u-anim/);
   assert.equal(animationClass('u', liveConfig(new URLSearchParams())), '');
+});
+
+test('animationCss renders the unified live effects as continuous loops', () => {
+  const orbit = animationCss('g1', liveConfig(new URLSearchParams('animation=orbit')));
+  assert.ok(orbit.some((rule) => rule.includes('@keyframes g1-orbit') && rule.includes('rotate(360deg)')));
+  assert.ok(orbit.some((rule) => rule.includes('.g1-orbit') && rule.includes('transform-box:fill-box')));
+
+  const wobble = animationCss('g1', liveConfig(new URLSearchParams('animation=wobble')));
+  assert.ok(wobble.some((rule) => rule.includes('@keyframes g1-wobble') && rule.includes('rotate(-4deg)') && rule.includes('rotate(4deg)')));
+
+  const spin = animationCss('g1', liveConfig(new URLSearchParams('animation=spin')));
+  assert.ok(spin.some((rule) => rule.includes('@keyframes g1-spin') && rule.includes('rotate(360deg)')));
+  assert.ok(spin.some((rule) => rule.includes('.g1-spin') && rule.includes('linear infinite')));
+});
+
+test('liveConfig normalizes scan to shimmer and accepts every unified name', () => {
+  assert.equal(liveConfig(new URLSearchParams('animation=scan')).animation, 'shimmer');
+  for (const name of ['none', 'pulse', 'blink', 'shimmer', 'float', 'trace', 'breath', 'orbit', 'wobble', 'spin']) {
+    assert.equal(liveConfig(new URLSearchParams(`animation=${name}`)).animation, name);
+  }
+  assert.equal(liveConfig(new URLSearchParams('animation=unknown')).animation, 'none');
+});
+
+test('every accepted live animation emits its class, reduced-motion rule once', () => {
+  for (const name of ['pulse', 'blink', 'shimmer', 'float', 'trace', 'breath', 'orbit', 'wobble', 'spin']) {
+    const css = animationCss('g1', liveConfig(new URLSearchParams(`animation=${name}`)));
+    assert.ok(css.some((rule) => rule.includes(`.g1-${name}{`)), `class for ${name}`);
+    assert.equal(css.filter((rule) => rule.includes('prefers-reduced-motion')).length, 1);
+  }
 });

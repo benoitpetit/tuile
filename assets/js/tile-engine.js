@@ -82,7 +82,10 @@ export const ICONS = {
 export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress', 'bars', 'trace', 'agent', 'metrics', 'status'];
 /** Uniquement des boucles continues : aucune animation d'entrée. */
 export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace', 'none'];
-const ANIM_ALIASES = { typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'float', grow: 'shimmer' };
+const ANIM_ALIASES = {
+  typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'float', grow: 'shimmer',
+  wobble: 'float', spin: 'orbit', breath: 'pulse'
+};
 /** Animations rendues nativement par chaque style ; les autres passent par genericAnimations. */
 export const STYLE_ANIMATIONS = {
   solstice: ['shimmer', 'float'],

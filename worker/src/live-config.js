@@ -6,7 +6,8 @@
 import { FONTS, ICONS } from '../../assets/js/tile-engine.js';
 import { BRAND_ICONS } from '../../assets/js/brand-icons.js';
 
-const ANIMATIONS = ['none', 'pulse', 'blink', 'shimmer', 'float', 'trace', 'breath'];
+const ANIMATIONS = ['none', 'pulse', 'blink', 'shimmer', 'float', 'trace', 'breath', 'orbit', 'wobble', 'spin'];
+const ANIM_ALIASES = { scan: 'shimmer' };
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const hex = (value) => /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : '';
 
@@ -22,7 +23,7 @@ export function liveConfig(params) {
     accent: hex(String(params.get('accent') || '').trim()),
     accent2: hex(String(params.get('accent2') || '').trim()),
     font: FONTS[font] ? font : 'sans',
-    animation: ANIMATIONS.includes(animation) ? animation : 'none',
+    animation: ANIM_ALIASES[animation] || (ANIMATIONS.includes(animation) ? animation : 'none'),
     speed: Number.isFinite(speed) && speed > 0 ? clamp(speed, .25, 4) : 1,
     title: String(params.get('title') || '').slice(0, 42),
     metric: params.get('metric') || '',
@@ -85,6 +86,15 @@ export function animationCss(u, cfg) {
   } else if (cfg.animation === 'trace') {
     css.push(`@keyframes ${u}-trace{to{stroke-dashoffset:-32}}`);
     css.push(`.${u}-trace{stroke-dasharray:8 10;animation:${u}-trace ${d(2)}s linear infinite}`);
+  } else if (cfg.animation === 'orbit') {
+    css.push(`@keyframes ${u}-orbit{to{transform:rotate(360deg)}}`);
+    css.push(`.${u}-orbit{animation:${u}-orbit ${d(12)}s linear infinite;transform-box:fill-box;transform-origin:center}`);
+  } else if (cfg.animation === 'wobble') {
+    css.push(`@keyframes ${u}-wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}`);
+    css.push(`.${u}-wobble{animation:${u}-wobble ${d(3)}s ease-in-out infinite;transform-box:fill-box;transform-origin:center}`);
+  } else if (cfg.animation === 'spin') {
+    css.push(`@keyframes ${u}-spin{to{transform:rotate(360deg)}}`);
+    css.push(`.${u}-spin{animation:${u}-spin ${d(4)}s linear infinite;transform-box:fill-box;transform-origin:center}`);
   }
   css.push(`@media(prefers-reduced-motion:reduce){.${u}-anim{animation:none!important}}`);
   return css;
