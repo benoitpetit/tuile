@@ -3,9 +3,9 @@
 <desc id="tm49h1y-desc">Free — No account, no payment</desc>
 <defs>
     <linearGradient id="tm49h1y-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7f4000"/>
+      <stop offset="0" stop-color="#a16207"/>
       <stop offset=".55" stop-color="#a16207"/>
-      <stop offset="1" stop-color="#fcd34d"/>
+      <stop offset="1" stop-color="#986f00"/>
     </linearGradient>
     <radialGradient id="tm49h1y-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="tm49h1y-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>

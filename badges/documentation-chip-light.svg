@@ -7,7 +7,7 @@
   
     <g>
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#0ea5e9"/>
-      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Documentation</text>
 </g>

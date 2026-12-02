@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t13r0fzk-title t13r0fzk-desc">
+<title id="t13r0fzk-title">prisma generate</title>
+<desc id="t13r0fzk-desc">prisma generate — Types all the way down</desc>
+<defs></defs>
+<style>@keyframes t13r0fzk-scan{0%{transform:translateY(0)}100%{transform:translateY(400px)}}.t13r0fzk-scan{animation:t13r0fzk-scan 5s linear infinite}@media(prefers-reduced-motion:reduce){.t13r0fzk-anim{animation:none!important}}</style>
+<clipPath id="t13r0fzk-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t13r0fzk-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <rect width="960" height="38" fill="#f6ede4"/>
+    <circle cx="24" cy="19" r="4.5" fill="#475569" fill-opacity=".9"/>
+    <circle cx="42" cy="19" r="4.5" fill="#94a3b8" fill-opacity=".7"/>
+    <circle cx="60" cy="19" r="4.5" fill="#6d645c" fill-opacity=".6"/>
+    <g transform="translate(67 12) scale(0.58)" fill="#6d645c"><path d="M21.8068 18.2848L13.5528.7565c-.207-.4382-.639-.7273-1.1286-.7541-.5023-.0293-.9523.213-1.2062.6253L2.266 15.1271c-.2773.4518-.2718 1.0091.0158 1.4555l4.3759 6.7786c.2608.4046.7127.6388 1.1823.6388.1332 0 .267-.0188.3987-.0577l12.7019-3.7568c.3891-.1151.7072-.3904.8737-.7553s.1633-.7828-.0075-1.1454zm-1.8481.7519L9.1814 22.2242c-.3292.0975-.6448-.1873-.5756-.5194l3.8501-18.4386c.072-.3448.5486-.3996.699-.0803l7.1288 15.138c.1344.2856-.019.6224-.325.7128z"/></g>
+    <text x="90" y="23" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#6d645c">~/projects / tuile</text>
+    <rect x="0" y="-200" width="960" height="60" fill="#475569" fill-opacity=".05" class="t13r0fzk-scan t13r0fzk-anim"/>
+    <g class="">
+      <text x="30" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" fill="#475569">&gt;</text>
+      <text x="56" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" font-weight="600" fill="#1d1b19">prisma generate</text>
+      <rect x="322.4" y="100.04" width="9" height="29.4" rx="1" fill="#475569"/>
+    </g>
+    <text x="30" y="153" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#6d645c">Types all the way down</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

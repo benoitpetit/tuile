@@ -12,7 +12,7 @@
     <g transform="translate(39 97) scale(0.92)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
     <text x="70" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#1d1b19">Maintained</text>
     <text x="70" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">The project is actively maintained</text>
-    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#059669" class="">100%</text>
+    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#008255" class="">100%</text>
     <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#f6ede4"/>
     <g class=""><rect x="34" y="146" width="888" height="13" rx="6.5" fill="url(#t4onabp-fill)"/>
     <rect x="34" y="146" width="60" height="13" rx="6.5" fill="url(#t4onabp-shine)" class="t4onabp-shimmer t4onabp-anim" clip-path="url(#t4onabp-bar)"/></g></g>

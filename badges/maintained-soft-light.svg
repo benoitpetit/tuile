@@ -6,8 +6,8 @@
   <rect width="109" height="34" fill="#f6ede4"/>
   
     <g>
-      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#22c55e26"/>
-      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d6e7d0"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#00932c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Maintained</text>
 </g>

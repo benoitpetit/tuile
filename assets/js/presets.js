@@ -70,6 +70,10 @@ const RAW = [
   ['Technologies', 'Git', 'terminal', 'git', 'clay', 'git commit -m', 'A story in every line', 'scan', ['tool']],
   ['Technologies', 'Linux', 'terminal', 'linux', 'slate', 'linux', 'Everything is a file', 'scan', ['tool']],
   ['Technologies', 'Web', 'solstice', 'globe', 'violet', 'The Web', 'Open to everyone', 'shimmer', ['web']],
+  ['Technologies', 'Vercel', 'stack', 'vercel', 'slate', 'Vercel', 'Ship from the edge', 'float', ['web', 'devops'], ['React', 'Edge', 'CI']],
+  ['Technologies', 'Supabase', 'orbit', 'supabase', 'emerald', 'Supabase', 'The open source backend', 'orbit', ['data'], [], 82],
+  ['Technologies', 'Prisma', 'terminal', 'prisma', 'slate', 'prisma generate', 'Types all the way down', 'scan', ['data', 'types']],
+  ['Technologies', 'Bun', 'terminal', 'bun', 'slate', 'bun run dev', 'Fast by default', 'blink', ['js', 'runtime']],
 
   // ---------------- Statuts ----------------
   ['Status', 'Build Passing', 'terminal', 'terminal', 'emerald', 'build: passing', '0 errors, 0 warnings', 'blink', ['ci']],

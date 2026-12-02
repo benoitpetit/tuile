@@ -3,9 +3,9 @@
 <desc id="t11hd991-desc">Forge — Build, test, forge, repeat</desc>
 <defs>
     <linearGradient id="t11hd991-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#923100"/>
+      <stop offset="0" stop-color="#b45309"/>
       <stop offset=".55" stop-color="#b45309"/>
-      <stop offset="1" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#a16500"/>
     </linearGradient>
     <radialGradient id="t11hd991-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="t11hd991-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>

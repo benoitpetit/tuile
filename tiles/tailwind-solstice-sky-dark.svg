@@ -3,9 +3,9 @@
 <desc id="t1m2io43-desc">Tailwind CSS — Styling at your fingertips</desc>
 <defs>
     <linearGradient id="t1m2io43-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0062a5"/>
-      <stop offset=".55" stop-color="#0284c7"/>
-      <stop offset="1" stop-color="#7dd3fc"/>
+      <stop offset="0" stop-color="#007abd"/>
+      <stop offset=".55" stop-color="#007abd"/>
+      <stop offset="1" stop-color="#287ea7"/>
     </linearGradient>
     <radialGradient id="t1m2io43-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="t1m2io43-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>

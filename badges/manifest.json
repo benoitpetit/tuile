@@ -592,6 +592,38 @@
     }
   },
   {
+    "id": "prisma-chip",
+    "name": "Prisma",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "chip · prisma",
+    "dark": "prisma-chip-dark.svg",
+    "light": "prisma-chip-light.svg",
+    "config": {
+      "label": "Prisma",
+      "icon": "prisma",
+      "accent": "#2d3748",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "turborepo-outline",
+    "name": "Turborepo",
+    "category": "Frameworks",
+    "kind": "badge",
+    "description": "outline · turborepo",
+    "dark": "turborepo-outline-dark.svg",
+    "light": "turborepo-outline-light.svg",
+    "config": {
+      "label": "Turborepo",
+      "icon": "turborepo",
+      "accent": "#ff1e56",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
     "id": "git-flat",
     "name": "Git",
     "category": "Tools",
@@ -876,6 +908,70 @@
       "icon": "figma",
       "accent": "#f24e1e",
       "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "vercel-chip",
+    "name": "Vercel",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · vercel",
+    "dark": "vercel-chip-dark.svg",
+    "light": "vercel-chip-light.svg",
+    "config": {
+      "label": "Vercel",
+      "icon": "vercel",
+      "accent": "#000000",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "netlify-flat",
+    "name": "Netlify",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · netlify",
+    "dark": "netlify-flat-dark.svg",
+    "light": "netlify-flat-light.svg",
+    "config": {
+      "label": "Netlify",
+      "icon": "netlify",
+      "accent": "#000000",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "supabase-soft",
+    "name": "Supabase",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · supabase",
+    "dark": "supabase-soft-dark.svg",
+    "light": "supabase-soft-light.svg",
+    "config": {
+      "label": "Supabase",
+      "icon": "supabase",
+      "accent": "#3fcf8e",
+      "style": "soft",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "bun-chip",
+    "name": "Bun",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · bun",
+    "dark": "bun-chip-dark.svg",
+    "light": "bun-chip-light.svg",
+    "config": {
+      "label": "Bun",
+      "icon": "bun",
+      "accent": "#000000",
+      "style": "chip",
       "animation": "float"
     }
   },

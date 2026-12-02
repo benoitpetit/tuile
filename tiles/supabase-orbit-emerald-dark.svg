@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1muzs3v-title t1muzs3v-desc">
+<title id="t1muzs3v-title">Supabase</title>
+<desc id="t1muzs3v-desc">Supabase — The open source backend</desc>
+<defs><linearGradient id="t1muzs3v-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#059669"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient></defs>
+<style>@keyframes t1muzs3v-spin{to{transform:rotate(360deg)}}.t1muzs3v-spin{animation:t1muzs3v-spin 9s linear infinite;transform-origin:86px 100px}@media(prefers-reduced-motion:reduce){.t1muzs3v-anim{animation:none!important}}</style>
+<clipPath id="t1muzs3v-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1muzs3v-clip)">
+    <rect width="960" height="200" fill="#161c26"/>
+    <circle cx="86" cy="100" r="72" fill="none" stroke="#2c3748" stroke-dasharray="3 6"/>
+    <g class="t1muzs3v-spin t1muzs3v-anim"><circle cx="160" cy="100" r="6" fill="#6ee7b7"/><circle cx="49" cy="164.09" r="4" fill="#059669"/><circle cx="49" cy="35.91" r="4" fill="#059669"/></g>
+    <circle cx="86" cy="100" r="43" fill="url(#t1muzs3v-bg)" class=""/>
+    <g transform="translate(73 87) scale(1.08)" fill="none" stroke="#17100c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></g>
+    <text x="182" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Supabase</text>
+    <text x="182" y="127" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">The open source backend</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

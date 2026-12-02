@@ -142,6 +142,46 @@ function shade(hex, amount) {
   return '#' + parts.map((x) => clamp(x, 0, 255).toString(16).padStart(2, '0')).join('');
 }
 
+function composite(fg, bg, alpha) {
+  const a = toRgb(fg), b = toRgb(bg);
+  return '#' + a.map((v, i) => Math.round(v * alpha + b[i] * (1 - alpha)).toString(16).padStart(2, '0')).join('');
+}
+function toRgb(hex) {
+  let h = String(hex).replace('#', '');
+  if (h.length === 3) h = h.split('').map((c) => c + c).join('');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+}
+function luminance(hex) {
+  const [r, g, b] = toRgb(hex).map((v) => {
+    const s = v / 255;
+    return s <= .03928 ? s / 12.92 : Math.pow((s + .055) / 1.055, 2.4);
+  });
+  return .2126 * r + .7152 * g + .0722 * b;
+}
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + .05) / (lo + .05);
+}
+/** Renvoie une variante lisible sur `bg`, en assombrissant ou en éclaircissant. */
+function readable(hex, bg, min = 4.5) {
+  if (contrast(hex, bg) >= min) return hex;
+  for (let amount = 5; amount <= 160; amount += 5) {
+    const dark = shade(hex, -amount);
+    if (contrast(dark, bg) >= min) return dark;
+    const light = shade(hex, amount);
+    if (contrast(light, bg) >= min) return light;
+  }
+  return luminance(bg) > .5 ? '#101010' : '#ffffff';
+}
+/** Assombrit assez pour que du texte blanc garde un contraste suffisant. */
+function darkForWhite(hex) {
+  for (let amount = 0; amount <= 180; amount += 5) {
+    const dark = shade(hex, -amount);
+    if (contrast('#ffffff', dark) >= 4.5) return dark;
+  }
+  return '#0d1117';
+}
+
 function hashStr(s) {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) {
@@ -187,9 +227,9 @@ STYLES.solstice = (ctx) => {
   const sy = H / 2 + 22;
   const defs = `
     <linearGradient id="${u}-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${shade(accent, -34)}"/>
-      <stop offset=".55" stop-color="${accent}"/>
-      <stop offset="1" stop-color="${accent2}"/>
+      <stop offset="0" stop-color="${darkForWhite(accent)}"/>
+      <stop offset=".55" stop-color="${darkForWhite(accent)}"/>
+      <stop offset="1" stop-color="${darkForWhite(accent2)}"/>
     </linearGradient>
     <radialGradient id="${u}-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="${u}-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
@@ -427,7 +467,7 @@ STYLES.progress = (ctx) => {
     ${ctx.iconAt(50, num(barY - 38), 22, accent)}
     <text x="${tx}" y="${num(barY - 30)}" font-family="${FONTS[cfg.font]}" font-size="25" font-weight="700" fill="${p.text}">${esc(cfg.title)}</text>
     <text x="${tx}" y="${num(barY - 8)}" font-family="${FONTS[cfg.font]}" font-size="14" fill="${p.muted}">${esc(cfg.subtitle)}</text>
-    <text x="${W - 34}" y="${num(barY - 24)}" text-anchor="end" font-family="${FONTS.mono}" font-size="22" font-weight="700" fill="${accent}" class="${on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim` : ''}">${cfg.progress}%</text>
+    <text x="${W - 34}" y="${num(barY - 24)}" text-anchor="end" font-family="${FONTS.mono}" font-size="22" font-weight="700" fill="${readable(accent, p.bg, 4.5)}" class="${on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim` : ''}">${cfg.progress}%</text>
     <rect x="34" y="${barY}" width="${trackW}" height="13" rx="6.5" fill="${p.surface2}"/>
     <g class="${cls}"><rect x="34" y="${barY}" width="${fillW}" height="13" rx="6.5" fill="url(#${u}-fill)"/>
     ${on && cfg.animation === 'shimmer' && fillW > 20 ? `<rect x="34" y="${barY}" width="${num(Math.min(fillW, 60))}" height="13" rx="6.5" fill="url(#${u}-shine)" class="${u}-shimmer ${u}-anim" clip-path="url(#${u}-bar)"/>` : ''}</g>` };
@@ -547,12 +587,17 @@ export function renderBadge(input = {}, override = {}) {
   const tx = num(pad + iconBox + gap);
   const ty = num(H / 2 + fontSize * .35);
 
-  // Même trait fin que le site, quelle que soit la finition.
+  // Même trait fin que le site. Les couleurs de premier plan sont choisies
+  // pour garder un contraste lisible sur chaque fond, clair comme sombre.
+  const softTile = composite(cfg.accent, p.surface2, .15);
+  const outlineTile = composite(cfg.accent, p.surface, .12);
+  const flatTile = shade(cfg.accent, -30);
+  const onTile = (tile) => contrast('#ffffff', tile) >= 3 ? '#ffffff' : '#101010';
   const finish = {
-    chip: { bg: p.surface, fg: p.text, tile: cfg.accent, icon: '#ffffff' },
-    soft: { bg: p.surface2, fg: p.text, tile: cfg.accent + '26', icon: cfg.accent },
-    outline: { bg: p.surface, fg: cfg.accent, tile: cfg.accent + '1f', icon: cfg.accent },
-    flat: { bg: cfg.accent, fg: '#ffffff', tile: shade(cfg.accent, -30), icon: '#ffffff' }
+    chip: { bg: p.surface, fg: p.text, tile: cfg.accent, icon: onTile(cfg.accent) },
+    soft: { bg: p.surface2, fg: p.text, tile: softTile, icon: readable(cfg.accent, softTile, 3) },
+    outline: { bg: p.surface, fg: readable(cfg.accent, p.surface, 4.5), tile: outlineTile, icon: readable(cfg.accent, outlineTile, 3) },
+    flat: { bg: cfg.accent, fg: contrast('#ffffff', cfg.accent) >= 4.5 ? '#ffffff' : '#101010', tile: flatTile, icon: onTile(flatTile) }
   }[cfg.style];
 
   const css = [];

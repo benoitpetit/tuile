@@ -12,7 +12,7 @@
     <g transform="translate(39 97) scale(0.92)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
     <text x="70" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#1d1b19">Coverage</text>
     <text x="70" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">98% of the code tested</text>
-    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#059669" class="">98%</text>
+    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#008255" class="">98%</text>
     <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#f6ede4"/>
     <g class=""><rect x="34" y="146" width="870.24" height="13" rx="6.5" fill="url(#txod39i-fill)"/>
     <rect x="34" y="146" width="60" height="13" rx="6.5" fill="url(#txod39i-shine)" class="txod39i-shimmer txod39i-anim" clip-path="url(#txod39i-bar)"/></g></g>

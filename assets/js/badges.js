@@ -48,6 +48,8 @@ const RAW = [
   ['Frameworks', 'Bootstrap', 'bootstrap', '#7952b3', 'flat', 'none'],
   ['Frameworks', 'Vite', 'vite', '#646cff', 'outline', 'float'],
   ['Frameworks', 'Webpack', 'webpack', '#8dd6f9', 'chip', 'shimmer'],
+  ['Frameworks', 'Prisma', 'prisma', '#2d3748', 'chip', 'breath'],
+  ['Frameworks', 'Turborepo', 'turborepo', '#ff1e56', 'outline', 'trace'],
 
   // ---------------- Outils ----------------
   ['Tools', 'Git', 'git', '#f05033', 'flat', 'shimmer'],
@@ -68,6 +70,10 @@ const RAW = [
   ['Tools', 'Gitea', 'gitea', '#609926', 'flat', 'wobble'],
   ['Tools', 'VS Code', 'code', '#007acc', 'chip', 'shimmer'],
   ['Tools', 'Figma', 'figma', '#f24e1e', 'soft', 'float'],
+  ['Tools', 'Vercel', 'vercel', '#000000', 'chip', 'spin'],
+  ['Tools', 'Netlify', 'netlify', '#000000', 'flat', 'pulse'],
+  ['Tools', 'Supabase', 'supabase', '#3fcf8e', 'soft', 'wobble'],
+  ['Tools', 'Bun', 'bun', '#000000', 'chip', 'float'],
 
   // ---------------- Statuts ----------------
   ['Status', 'Version 1.0', 'tag', '#8b5cf6', 'chip', 'trace'],

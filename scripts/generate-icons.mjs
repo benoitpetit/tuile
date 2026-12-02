@@ -22,7 +22,8 @@ const slugs = [
   'bootstrap', 'vite', 'webpack',
   'git', 'docker', 'kubernetes', 'nginx', 'linux', 'nodedotjs', 'npm', 'pnpm',
   'postgresql', 'mysql', 'mongodb', 'redis', 'graphql', 'terraform',
-  'github', 'gitea', 'figma', 'discord', 'gitlab', 'codeberg'
+  'github', 'gitea', 'figma', 'discord', 'gitlab', 'codeberg',
+  'vercel', 'supabase', 'netlify', 'prisma', 'bun', 'turborepo'
 ];
 
 const out = {};

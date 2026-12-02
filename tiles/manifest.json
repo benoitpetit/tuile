@@ -871,6 +871,117 @@
     }
   },
   {
+    "id": "vercel-stack-slate",
+    "name": "Vercel",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: slate. Icon: vercel.",
+    "tags": [
+      "technologies",
+      "web",
+      "devops"
+    ],
+    "dark": "vercel-stack-slate-dark.svg",
+    "light": "vercel-stack-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Vercel",
+      "subtitle": "Ship from the edge",
+      "icon": "vercel",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "float",
+      "chips": [
+        "React",
+        "Edge",
+        "CI"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "supabase-orbit-emerald",
+    "name": "Supabase",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: emerald. Icon: supabase.",
+    "tags": [
+      "technologies",
+      "data"
+    ],
+    "dark": "supabase-orbit-emerald-dark.svg",
+    "light": "supabase-orbit-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "Supabase",
+      "subtitle": "The open source backend",
+      "icon": "supabase",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 82
+    }
+  },
+  {
+    "id": "prisma-terminal-slate",
+    "name": "Prisma",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Terminal window. Palette: slate. Icon: prisma.",
+    "tags": [
+      "technologies",
+      "data",
+      "types"
+    ],
+    "dark": "prisma-terminal-slate-dark.svg",
+    "light": "prisma-terminal-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "prisma generate",
+      "subtitle": "Types all the way down",
+      "icon": "prisma",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "bun-terminal-slate",
+    "name": "Bun",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Terminal window. Palette: slate. Icon: bun.",
+    "tags": [
+      "technologies",
+      "js",
+      "runtime"
+    ],
+    "dark": "bun-terminal-slate-dark.svg",
+    "light": "bun-terminal-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "bun run dev",
+      "subtitle": "Fast by default",
+      "icon": "bun",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "blink",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
     "id": "build-passing-terminal-emerald",
     "name": "Build Passing",
     "category": "Status",

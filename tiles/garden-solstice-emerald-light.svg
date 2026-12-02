@@ -3,9 +3,9 @@
 <desc id="t11bi9ir-desc">Garden — Grows good ideas</desc>
 <defs>
     <linearGradient id="t11bi9ir-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#007447"/>
-      <stop offset=".55" stop-color="#059669"/>
-      <stop offset="1" stop-color="#6ee7b7"/>
+      <stop offset="0" stop-color="#00875a"/>
+      <stop offset=".55" stop-color="#00875a"/>
+      <stop offset="1" stop-color="#0a8353"/>
     </linearGradient>
     <radialGradient id="t11bi9ir-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <linearGradient id="t11bi9ir-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>

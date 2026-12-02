@@ -12,7 +12,7 @@
     <g transform="translate(39 97) scale(0.92)" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.7 2 6 5.7 6 10.2L12 17l-6-4.3C6 8.2 8.3 4.5 12 2.5Z"/><circle cx="12" cy="10" r="2"/><path d="m8 16-2 4 4-1.5M16 16l2 4-4-1.5"/></g>
     <text x="70" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#f3f6fa">Beta</text>
     <text x="70" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#93a1b3">Open to feedback</text>
-    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#7c3aed" class="tf2orih-pulse tf2orih-anim">60%</text>
+    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#9a58ff" class="tf2orih-pulse tf2orih-anim">60%</text>
     <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#222b39"/>
     <g class=""><rect x="34" y="146" width="532.8" height="13" rx="6.5" fill="url(#tf2orih-fill)"/>
     </g></g>
