@@ -1,19 +1,28 @@
 import './site.js';
 import { copy, CHART_BASE } from './site.js';
 import { buildSnippets } from './snippet.js';
+import { fillIconSelect, liveParams, wireColor } from './live-options.js';
 
 const $ = (id) => document.getElementById(id);
 const query = new URLSearchParams(location.search);
-if (query.get('user')) $('user').value = query.get('user').replace(/^@/, '');
-if (query.get('repo')) $('repo').value = query.get('repo');
-if (query.get('type')) $('type').value = query.get('type');
-if (query.get('style')) $('style').value = query.get('style');
+for (const key of ['type', 'style', 'user', 'repo', 'theme', 'title', 'subtitle',
+  'chips', 'font', 'animation', 'accent', 'accent2', 'icon', 'speed']) {
+  if (query.get(key) && $(key)) $(key).value = query.get(key);
+}
+
+fillIconSelect($('icon'));
+for (const id of ['accent', 'accent2']) wireColor(id);
 
 const REPO_TYPES = ['activity', 'languages', 'contributors'];
 const SERIES_TYPES = ['activity', 'events'];
-const urlFor = (type, user, repo, style, theme) =>
-  `${CHART_BASE}?type=${encodeURIComponent(type)}&user=${encodeURIComponent(user)}`
-  + `${repo ? '&repo=' + encodeURIComponent(repo) : ''}&style=${style}&theme=${theme}`;
+
+function paramsFor(theme) {
+  return liveParams((key) => {
+    if (key === 'user') return $('user').value.trim().replace(/^@/, '');
+    if (key === 'theme') return theme;
+    return $(key)?.value;
+  });
+}
 
 function setStatus(message) {
   for (const id of ['preview-error', 'mobile-preview-error']) {
@@ -28,7 +37,10 @@ function update() {
   const type = $('type').value;
   const user = $('user').value.trim().replace(/^@/, '');
   const repo = $('repo').value.trim();
+  const images = [$('chart-img'), $('mobile-chart-img')].filter(Boolean);
   $('repo-field').hidden = !REPO_TYPES.includes(type);
+  $('speed-out').textContent = Number($('speed').value).toFixed(1) + '×';
+
   for (const option of $('style').options) {
     const seriesOnly = ['line', 'area'].includes(option.value);
     const breakdownOnly = ['donut', 'stacked'].includes(option.value);
@@ -36,8 +48,6 @@ function update() {
       || (breakdownOnly && SERIES_TYPES.includes(type));
   }
   if ($('style').selectedOptions[0]?.disabled) $('style').value = 'bars';
-  const style = $('style').value;
-  const images = [$('chart-img'), $('mobile-chart-img')].filter(Boolean);
 
   if (!/^[A-Za-z0-9-]{1,39}$/.test(user) || (REPO_TYPES.includes(type) && !/^[A-Za-z0-9._-]{1,100}$/.test(repo))) {
     setStatus('Enter a valid username and repository.');
@@ -45,8 +55,8 @@ function update() {
     return;
   }
 
-  const dark = urlFor(type, user, repo, style, 'dark');
-  const light = urlFor(type, user, repo, style, 'light');
+  const dark = `${CHART_BASE}?${paramsFor('dark').toString()}`;
+  const light = `${CHART_BASE}?${paramsFor('light').toString()}`;
   setStatus('Loading…');
   images.forEach((img) => {
     let tries = 0;
@@ -70,15 +80,17 @@ function update() {
   });
   $('chart-md').value = snippets.markdown;
   $('chart-html').value = snippets.html;
+  $('share-url').value = `${location.origin}${location.pathname}?${paramsFor($('theme').value).toString()}`;
 }
 
-for (const id of ['user', 'repo', 'type', 'style']) {
-  $(id).addEventListener('input', update);
-  $(id).addEventListener('change', update);
+for (const id of ['type', 'style', 'user', 'repo', 'theme', 'title', 'subtitle',
+  'chips', 'font', 'animation', 'accent', 'accent2', 'icon', 'speed']) {
+  $(id)?.addEventListener('input', update);
+  $(id)?.addEventListener('change', update);
 }
 
 document.querySelectorAll('[data-copy]').forEach((btn) => {
-  btn.addEventListener('click', () => copy($(btn.dataset.copy).value, 'Snippet copied!'));
+  btn.addEventListener('click', () => copy($(btn.dataset.copy).value, 'Copied!'));
 });
 
 update();

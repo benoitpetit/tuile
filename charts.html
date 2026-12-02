@@ -88,14 +88,62 @@
         </select>
         <span class="hint">Line and area fit activity and events; donut and stacked fit languages, repositories and contributors.</span>
       </div>
-      <div class="field">
-        <label for="user">GitHub username</label>
-        <input id="user" type="text" maxlength="39" value="benoitpetit" placeholder="octocat" autocomplete="off">
+      <div class="field field-row">
+        <div>
+          <label for="user">GitHub username</label>
+          <input id="user" type="text" maxlength="39" value="benoitpetit" placeholder="octocat" autocomplete="off">
+        </div>
+        <div>
+          <label for="theme">Preview theme</label>
+          <select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+        </div>
       </div>
       <div class="field" id="repo-field" hidden>
         <label for="repo">Repository</label>
         <input id="repo" type="text" maxlength="100" value="tuile" placeholder="tuile" autocomplete="off">
         <span class="hint">Used by commit activity, languages and contributors.</span>
+      </div>
+      <div class="field">
+        <label for="title">Custom title</label>
+        <input id="title" type="text" maxlength="42" placeholder="default: chart name">
+        <label for="subtitle" style="margin-top:12px">Subtitle</label>
+        <input id="subtitle" type="text" maxlength="80" placeholder="default: profile or repository">
+        <label for="chips" style="margin-top:12px">Legend labels (comma separated)</label>
+        <input id="chips" type="text" placeholder="TS, CSS, HTML">
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="font">Font</label>
+          <select id="font"><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="serif">Serif</option></select>
+        </div>
+        <div>
+          <label for="animation">Animation</label>
+          <select id="animation">
+            <option value="none">None</option><option value="pulse">Pulse</option>
+            <option value="blink">Blink</option><option value="shimmer">Shimmer</option>
+            <option value="float">Float</option><option value="breath">Breathing</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Primary color</label>
+        <div class="color-row">
+          <input id="accent-color" type="color" value="#e08a63">
+          <input id="accent" type="text" placeholder="empty = theme color">
+        </div>
+        <label style="margin-top:12px">Secondary color</label>
+        <div class="color-row">
+          <input id="accent2-color" type="color" value="#f3bd75">
+          <input id="accent2" type="text" placeholder="empty = theme color">
+        </div>
+      </div>
+      <div class="field">
+        <label for="speed">Speed: <output id="speed-out">1.0×</output></label>
+        <div class="range-row"><input id="speed" type="range" min="0.3" max="3" step="0.1" value="1"></div>
+      </div>
+      <div class="field">
+        <label for="icon">Icon</label>
+        <select id="icon"></select>
       </div>
       <div class="field">
         <span class="hint">Data comes from the public GitHub API, cached for one hour. Charts follow the reader's color scheme in the copied snippet.</span>
@@ -115,6 +163,10 @@
       <div class="output-wrap">
         <textarea class="output-area" id="chart-html" readonly spellcheck="false" aria-label="HTML snippet"></textarea>
         <div class="output-actions"><button class="btn btn-ghost" data-copy="chart-html">Copy HTML</button></div>
+      </div>
+      <div class="share-row">
+        <input id="share-url" readonly aria-label="Share link">
+        <button class="btn btn-ghost" data-copy="share-url">Copy link</button>
       </div>
     </div>
   </div>

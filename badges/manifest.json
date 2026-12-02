@@ -1680,6 +1680,166 @@
     }
   },
   {
+    "id": "api-uptime-chip",
+    "name": "API uptime",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · shield",
+    "dark": "api-uptime-chip-dark.svg",
+    "light": "api-uptime-chip-light.svg",
+    "config": {
+      "label": "API uptime",
+      "icon": "shield",
+      "accent": "#22c55e",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "page-views-soft",
+    "name": "Page views",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · globe",
+    "dark": "page-views-soft-dark.svg",
+    "light": "page-views-soft-light.svg",
+    "config": {
+      "label": "Page views",
+      "icon": "globe",
+      "accent": "#0ea5e9",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "downloads-today-outline",
+    "name": "Downloads today",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "outline · download",
+    "dark": "downloads-today-outline-dark.svg",
+    "light": "downloads-today-outline-light.svg",
+    "config": {
+      "label": "Downloads today",
+      "icon": "download",
+      "accent": "#3b82f6",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "bundle-size-soft",
+    "name": "Bundle size",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · package",
+    "dark": "bundle-size-soft-dark.svg",
+    "light": "bundle-size-soft-light.svg",
+    "config": {
+      "label": "Bundle size",
+      "icon": "package",
+      "accent": "#8b5cf6",
+      "style": "soft",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "ci-minutes-chip",
+    "name": "CI minutes",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · clock",
+    "dark": "ci-minutes-chip-dark.svg",
+    "light": "ci-minutes-chip-light.svg",
+    "config": {
+      "label": "CI minutes",
+      "icon": "clock",
+      "accent": "#f59e0b",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "error-rate-flat",
+    "name": "Error rate",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "flat · eye",
+    "dark": "error-rate-flat-dark.svg",
+    "light": "error-rate-flat-light.svg",
+    "config": {
+      "label": "Error rate",
+      "icon": "eye",
+      "accent": "#f43f5e",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "latency-p95-outline",
+    "name": "Latency p95",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "outline · bolt",
+    "dark": "latency-p95-outline-dark.svg",
+    "light": "latency-p95-outline-light.svg",
+    "config": {
+      "label": "Latency p95",
+      "icon": "bolt",
+      "accent": "#0ea5e9",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "build-cache-soft",
+    "name": "Build cache",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · layers",
+    "dark": "build-cache-soft-dark.svg",
+    "light": "build-cache-soft-light.svg",
+    "config": {
+      "label": "Build cache",
+      "icon": "layers",
+      "accent": "#6366f1",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "trending-flat",
+    "name": "Trending",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "flat · chart",
+    "dark": "trending-flat-dark.svg",
+    "light": "trending-flat-light.svg",
+    "config": {
+      "label": "Trending",
+      "icon": "chart",
+      "accent": "#ec4899",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "data-chip",
+    "name": "Data",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · database",
+    "dark": "data-chip-dark.svg",
+    "light": "data-chip-light.svg",
+    "config": {
+      "label": "Data",
+      "icon": "database",
+      "accent": "#64748b",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
     "id": "build-pending-chip",
     "name": "Build pending",
     "category": "Status",

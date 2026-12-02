@@ -9,7 +9,7 @@
  * [catégorie, nom, style, icône, palette, titre, sous-titre, animation, tags?, puces?, progression?]
  */
 
-export const CATEGORIES = ['All', 'Projects', 'Technologies', 'AI & Agents', 'Status', 'Community', 'Quotes'];
+export const CATEGORIES = ['All', 'Projects', 'Technologies', 'AI & Agents', 'Status', 'Data', 'Community', 'Quotes'];
 
 export const PALETTES = {
   clay: ['#c2663f', '#e2a15e'],
@@ -152,6 +152,16 @@ const RAW = [
   ['Status', 'All systems go', 'status', 'check', 'emerald', 'All systems go', 'Everything is green', 'pulse', ['ci', 'status'], ['build', 'tests', 'deploy'], 100],
   ['Status', 'Shipped', 'status', 'rocket', 'gold', 'Shipped', 'Version 2.4 is live', 'pulse', ['release', 'ci'], ['tag', 'release', 'live'], 100],
   ['Status', 'Maintenance', 'status', 'wrench', 'amber', 'Maintenance', 'A short pause, back soon', 'blink', ['status'], ['pause', 'upgrade', 'resume'], 30],
+
+  // ---------------- Données et tableaux de bord ----------------
+  ['Data', 'Analytics', 'metrics', 'chart', 'sky', 'Analytics', 'Numbers that guide the work', 'pulse', ['data', 'charts'], ['sessions'], 64],
+  ['Data', 'Growth', 'metrics', 'chart', 'emerald', 'Growth', 'Steady progress, week after week', 'float', ['data', 'charts'], ['mrr'], 82],
+  ['Data', 'Traffic', 'bars', 'globe', 'violet', 'Traffic', 'Visitors over time', 'float', ['data', 'web']],
+  ['Data', 'Dashboard', 'status', 'database', 'slate', 'Dashboard', 'Everything at a glance', 'blink', ['data', 'status'], ['live', 'sync', 'ready'], 100],
+  ['Data', 'Benchmark', 'metrics', 'bolt', 'amber', 'Benchmark', 'Measured, not guessed', 'pulse', ['data', 'tests'], ['score'], 91],
+  ['Data', 'Overview', 'trace', 'layers', 'clay', 'Overview', 'A clear view of the project', 'trace', ['data']],
+  ['Data', 'Stars', 'solstice', 'star', 'gold', 'Stars', 'The community is watching', 'shimmer', ['data', 'github']],
+  ['Data', 'Latency', 'metrics', 'clock', 'rose', 'Latency', 'Fast where it counts', 'pulse', ['data', 'perf'], ['p95'], 42],
 
   // ---------------- Nouveaux styles ----------------
   ['Projects', 'Signal', 'bars', 'chart', 'sky', 'Signal', 'Small bars, steady rhythm', 'float', ['activity']],

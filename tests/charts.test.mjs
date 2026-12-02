@@ -1,6 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fetchChartData, renderChart, CHART_TYPES } from '../worker/src/charts.js';
+import { liveConfig } from '../worker/src/live-config.js';
+
+test('charts accept configurator-style overrides', () => {
+  const data = { title: 'Activity', subtitle: 'last weeks', labels: [], values: [1, 4, 2, 6] };
+  const cfg = liveConfig(new URLSearchParams(
+    'accent=%2311aa77&font=serif&animation=blink&title=Mon+graphique&icon=chart'
+  ));
+  const svg = renderChart('events', data, 'dark', { style: 'line', config: cfg });
+  assert.match(svg, /#11aa77/);
+  assert.match(svg, /Mon graphique/);
+  assert.match(svg, /Georgia/);
+  assert.match(svg, /gc-blink/);
+});
 
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -63,6 +76,8 @@ test('line and donut styles add two distinct chart shapes', () => {
   assert.match(donut, /<circle/);
   assert.match(donut, /TS/);
   assert.match(donut, /stroke="#d4d4ce"/);
+  assert.match(donut, /r="44"/);
+  assert.doesNotMatch(donut, /r="58"/);
 });
 
 test('area and stacked styles add two more chart shapes', () => {

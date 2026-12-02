@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tw9pa6t-title tw9pa6t-desc">
+<title id="tw9pa6t-title">Overview</title>
+<desc id="tw9pa6t-desc">Overview — A clear view of the project</desc>
+<defs></defs>
+<style>@keyframes tw9pa6t-trace{from{stroke-dashoffset:2316}to{stroke-dashoffset:0}}.tw9pa6t-trace{stroke-dasharray:2316;animation:tw9pa6t-trace 4s linear infinite}@media(prefers-reduced-motion:reduce){.tw9pa6t-anim{animation:none!important}}</style>
+<clipPath id="tw9pa6t-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tw9pa6t-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <g transform="translate(42 81) scale(1.08)" fill="none" stroke="#c2663f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#f3f6fa">Overview</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">A clear view of the project</text>
+    <rect x="1" y="1" width="958" height="198" rx="6" fill="none" stroke="#c2663f" stroke-width="1.5" class="tw9pa6t-trace tw9pa6t-anim"/></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

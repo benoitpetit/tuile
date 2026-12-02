@@ -4,6 +4,7 @@ import {
   renderStatsCard, renderStatsCompact, renderUnavailable
 } from './stats.js';
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
+import { liveConfig } from './live-config.js';
 
 const CACHE_TTL = 3600;
 
@@ -47,7 +48,9 @@ async function chartResponse(request, url, env) {
   if (!data.values.length) return unavailable('No data for this chart');
 
   const style = url.searchParams.get('style') || 'bars';
-  const svg = renderChart(type, data, theme, { user, repo, style });
+  const svg = renderChart(type, data, theme, {
+    user, repo, style, config: liveConfig(url.searchParams)
+  });
   const response = imageResponse(svg, request.method, CACHE_TTL);
   await caches.default.put(url, response.clone());
   return response;
@@ -82,7 +85,7 @@ async function statsResponse(request, url, env) {
     tile: renderStatsTile, card: renderStatsCard,
     compact: renderStatsCompact, badge: renderStatsBadge
   };
-  const svg = renderers[view](stats, theme);
+  const svg = renderers[view](stats, theme, liveConfig(url.searchParams));
   const response = imageResponse(svg, request.method, CACHE_TTL);
   await caches.default.put(url, response.clone());
   return response;

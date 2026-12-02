@@ -35,7 +35,14 @@ test('new Stats category and technical badges are present', () => {
   ]) {
     assert.ok(stats.some((b) => b.label === label), `missing ${label} badge`);
   }
-  assert.ok(stats.length >= 20);
+  for (const label of ['API uptime', 'Page views', 'Bundle size', 'Error rate', 'Trending', 'Data']) {
+    assert.ok(stats.some((b) => b.label === label), `missing ${label} badge`);
+  }
+  assert.ok(stats.length >= 30);
+  const data = PRESETS.filter((p) => p.category === 'Data');
+  assert.ok(data.length >= 8);
+  assert.ok(data.some((p) => p.config.style === 'metrics'));
+  assert.ok(data.some((p) => p.config.style === 'status'));
   for (const label of ['Deno', 'Vitest', 'Biome', 'OpenTelemetry', 'WebAssembly', 'Kafka']) {
     assert.ok(BADGES.some((b) => b.label === label), `missing ${label} badge`);
   }

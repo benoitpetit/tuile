@@ -1,4 +1,7 @@
 import { renderBadge } from '../../assets/js/tile-engine.js';
+import {
+  liveConfig, palette, fontFamily, animationClass, animationCss, iconMarkup
+} from './live-config.js';
 
 const PALETTES = {
   dark: {
@@ -14,6 +17,34 @@ const PALETTES = {
 const esc = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+const defaults = () => liveConfig(new URLSearchParams());
+
+/** Coupe une légende trop longue pour qu'elle n'empiète pas sur les compteurs. */
+const truncate = (value, max) => {
+  const text = String(value || '');
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return (space > max / 2 ? cut.slice(0, space) : cut).trimEnd() + '…';
+};
+
+/** Palette et options de rendu partagées par toutes les vues stats. */
+function resolve(theme, cfg) {
+  const conf = cfg || defaults();
+  return {
+    conf,
+    p: palette(PALETTES[theme] || PALETTES.dark, conf),
+    sans: fontFamily(conf.font),
+    mono: fontFamily('mono'),
+    css: `<style>${animationCss('gs', conf).join('')}</style>`,
+    anim: animationClass('gs', conf)
+  };
+}
+
+const metricLabels = (conf) => conf.chips.length >= 3
+  ? conf.chips.map((c) => c.toUpperCase().slice(0, 14))
+  : ['FOLLOWERS', 'REPOS', 'STARS'];
 
 /** 942 → "942", 1200 → "1.2k", 1250000 → "1.3M". */
 export function formatCount(value) {
@@ -90,32 +121,33 @@ export async function fetchGitHubStats(username, env = {}, fetchImpl = fetch) {
 }
 
 /** Tuile d'en-tête 960 × 200 affichant les compteurs d'un profil. */
-export function renderStatsTile(stats, theme = 'dark') {
-  const p = PALETTES[theme] || PALETTES.dark;
+export function renderStatsTile(stats, theme = 'dark', cfg) {
+  const { conf, p, sans, mono, css, anim } = resolve(theme, cfg);
   const login = stats.login || 'github';
   const name = stats.name || login;
-  const bio = stats.bio || '';
-  const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
-  const sans = "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const title = conf.title || `@${login}`;
+  const subtitle = truncate(conf.subtitle || stats.bio || name, 44);
+  const labels = metricLabels(conf);
+  const values = [formatCount(stats.followers), formatCount(stats.repos), formatCount(stats.stars)];
 
-  const metrics = [
-    ['FOLLOWERS', formatCount(stats.followers)],
-    ['REPOS', formatCount(stats.repos)],
-    ['STARS', formatCount(stats.stars)]
-  ].map(([label, value], i) => {
+  const metrics = values.map((value, i) => {
     const x = 470 + i * 160;
     return `<text x="${x}" y="86" font-family="${mono}" font-size="38" font-weight="700" fill="${p.text}">${esc(value)}</text>\n`
-      + `  <text x="${x}" y="112" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">${label}</text>`;
+      + `  <text x="${x}" y="112" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">${esc(labels[i])}</text>`;
   }).join('\n  ');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="gs-title gs-desc">
-<title id="gs-title">${esc(name)} (@${esc(login)}) — GitHub stats</title>
-<desc id="gs-desc">Followers, repositories and stars from GitHub</desc>
+<title id="gs-title">${esc(conf.title || `${name} (@${login}) — GitHub stats`)}</title>
+<desc id="gs-desc">${esc(conf.subtitle || 'Followers, repositories and stars from GitHub')}</desc>
+<defs><linearGradient id="gs-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.accent}"/><stop offset="1" stop-color="${p.accent2}"/></linearGradient></defs>
+${css}
 <rect width="960" height="200" fill="${p.bg}"/>
 <circle cx="900" cy="0" r="190" fill="${p.accent}" fill-opacity=".08"/>
 <text x="34" y="30" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">GITHUB / LIVE</text>
-<text x="34" y="94" font-family="${sans}" font-size="36" font-weight="700" fill="${p.text}">@${esc(login)}</text>
-<text x="34" y="126" font-family="${sans}" font-size="15" fill="${p.muted}">${esc(bio || name)}</text>
+${conf.icon ? `<circle cx="56" cy="88" r="19" fill="url(#gs-hub)" class="${anim}"/>` : ''}
+${iconMarkup(conf, 56, 88, 22, '#ffffff')}
+<text x="${conf.icon ? 88 : 34}" y="94" font-family="${sans}" font-size="36" font-weight="700" fill="${p.text}">${esc(title)}</text>
+<text x="${conf.icon ? 88 : 34}" y="126" font-family="${sans}" font-size="15" fill="${p.muted}">${esc(subtitle)}</text>
 <text x="34" y="156" font-family="${mono}" font-size="13" fill="${p.accent}">${formatCount(stats.forks)} forks · ${formatCount(stats.gists)} gists</text>
   ${metrics}
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="${p.line}" stroke-width="1"/>
@@ -123,17 +155,16 @@ export function renderStatsTile(stats, theme = 'dark') {
 }
 
 /** Carte de profil 480 × 200 : identité et trois compteurs en liste. */
-export function renderStatsCard(stats, theme = 'dark') {
-  const p = PALETTES[theme] || PALETTES.dark;
+export function renderStatsCard(stats, theme = 'dark', cfg) {
+  const { conf, p, sans, mono, css, anim } = resolve(theme, cfg);
   const login = stats.login || 'github';
   const name = stats.name || login;
-  const bio = String(stats.bio || '').slice(0, 42);
-  const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
-  const sans = "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const bio = truncate(conf.subtitle || stats.bio || '', 42);
+  const labels = metricLabels(conf);
   const rows = [
-    ['FOLLOWERS', formatCount(stats.followers)],
-    ['REPOS', formatCount(stats.repos)],
-    ['STARS', formatCount(stats.stars)]
+    [labels[0], formatCount(stats.followers)],
+    [labels[1], formatCount(stats.repos)],
+    [labels[2], formatCount(stats.stars)]
   ].map(([label, value], i) => {
     const y = 146 + i * 20;
     return `<text x="28" y="${y}" font-family="${mono}" font-size="10" letter-spacing="1.5" fill="${p.muted}">${label}</text>`
@@ -141,12 +172,13 @@ export function renderStatsCard(stats, theme = 'dark') {
   }).join('\n  ');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-labelledby="gc-title gc-desc">
-<title id="gc-title">${esc(name)} (@${esc(login)})</title>
-<desc id="gc-desc">GitHub profile stats</desc>
+<title id="gc-title">${esc(conf.title || `${name} (@${login})`)}</title>
+<desc id="gc-desc">${esc(conf.subtitle || 'GitHub profile stats')}</desc>
+${css}
 <rect width="480" height="200" fill="${p.bg}"/>
-<circle cx="58" cy="56" r="28" fill="${p.accent}" fill-opacity=".25"/>
-<text x="58" y="65" text-anchor="middle" font-family="${mono}" font-size="26" font-weight="700" fill="${p.accent}">${esc(login[0].toUpperCase())}</text>
-<text x="102" y="52" font-family="${sans}" font-size="22" font-weight="700" fill="${p.text}">@${esc(login)}</text>
+<circle cx="58" cy="56" r="28" fill="${p.accent}" fill-opacity=".25" class="${anim}"/>
+${iconMarkup(conf, 58, 56, 26, p.accent) || `<text x="58" y="65" text-anchor="middle" font-family="${mono}" font-size="26" font-weight="700" fill="${p.accent}">${esc(login[0].toUpperCase())}</text>`}
+<text x="102" y="52" font-family="${sans}" font-size="22" font-weight="700" fill="${p.text}">${esc(conf.title || `@${login}`)}</text>
 <text x="102" y="74" font-family="${sans}" font-size="13" fill="${p.muted}">${esc(name)}</text>
 <text x="28" y="116" font-family="${sans}" font-size="13" fill="${p.muted}">${esc(bio)}</text>
 <line x1="28" y1="126" x2="452" y2="126" stroke="${p.line}"/>
@@ -156,28 +188,29 @@ export function renderStatsCard(stats, theme = 'dark') {
 }
 
 /** Bandeau compact 960 × 120 : une seule ligne de compteurs. */
-export function renderStatsCompact(stats, theme = 'dark') {
-  const p = PALETTES[theme] || PALETTES.dark;
+export function renderStatsCompact(stats, theme = 'dark', cfg) {
+  const { conf, p, sans, mono, css, anim } = resolve(theme, cfg);
   const login = stats.login || 'github';
-  const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
-  const sans = "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const labels = metricLabels(conf);
   const metrics = [
-    ['FOLLOWERS', formatCount(stats.followers)],
-    ['REPOS', formatCount(stats.repos)],
-    ['STARS', formatCount(stats.stars)]
+    [labels[0], formatCount(stats.followers)],
+    [labels[1], formatCount(stats.repos)],
+    [labels[2], formatCount(stats.stars)]
   ].map(([label, value], i) => {
     const x = 470 + i * 165;
-    return `<text x="${x}" y="56" font-family="${mono}" font-size="30" font-weight="700" fill="${p.text}">${esc(value)}</text>`
+    return `<text x="${x}" y="56" font-family="${mono}" font-size="30" font-weight="700" fill="${p.text}" class="${anim}">${esc(value)}</text>`
       + `<text x="${x}" y="80" font-family="${mono}" font-size="10" letter-spacing="1.5" fill="${p.muted}">${label}</text>`;
   }).join('\n  ');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="120" viewBox="0 0 960 120" role="img" aria-labelledby="gs-title gs-desc">
-<title id="gs-title">@${esc(login)} — GitHub stats</title>
-<desc id="gs-desc">Followers, repositories and stars</desc>
+<title id="gs-title">${esc(conf.title || `@${login} — GitHub stats`)}</title>
+<desc id="gs-desc">${esc(conf.subtitle || 'Followers, repositories and stars')}</desc>
+${css}
 <rect width="960" height="120" fill="${p.bg}"/>
 <circle cx="920" cy="0" r="140" fill="${p.accent}" fill-opacity=".08"/>
-<text x="34" y="54" font-family="${sans}" font-size="28" font-weight="700" fill="${p.text}">@${esc(login)}</text>
-<text x="34" y="82" font-family="${sans}" font-size="13" fill="${p.muted}">${esc((stats.bio || stats.name || '').slice(0, 48))}</text>
+${iconMarkup(conf, 22, 60, 22, p.accent)}
+<text x="${conf.icon ? 42 : 34}" y="54" font-family="${sans}" font-size="28" font-weight="700" fill="${p.text}">${esc(conf.title || `@${login}`)}</text>
+<text x="${conf.icon ? 42 : 34}" y="82" font-family="${sans}" font-size="13" fill="${p.muted}">${esc(truncate(conf.subtitle || stats.bio || stats.name || '', 46))}</text>
   ${metrics}
 <rect x=".5" y=".5" width="959" height="119" rx="6" fill="none" stroke="${p.line}" stroke-width="1"/>
 </svg>`;
@@ -201,13 +234,16 @@ export function renderUnavailable(kind, theme = 'dark', message = 'Unavailable')
 }
 
 /** Petit badge 34 px avec le nombre d'étoiles, rendu par le moteur commun. */
-export function renderStatsBadge(stats, theme = 'dark') {
+export function renderStatsBadge(stats, theme = 'dark', cfg) {
+  const conf = cfg || defaults();
   return renderBadge({
-    label: `${formatCount(stats.stars)} stars`,
-    icon: 'star',
-    accent: '#eab308',
-    style: 'chip',
-    animation: 'none',
+    label: conf.title || `${formatCount(stats.stars)} stars`,
+    icon: conf.icon || 'star',
+    accent: conf.accent || '#eab308',
+    style: conf.finish,
+    font: conf.font,
+    animation: conf.animation,
+    speed: conf.speed,
     theme
   });
 }

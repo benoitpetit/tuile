@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t4qvw7l-title t4qvw7l-desc">
+<title id="t4qvw7l-title">Growth</title>
+<desc id="t4qvw7l-desc">Growth — Steady progress, week after week</desc>
+<defs></defs>
+<style>@keyframes t4qvw7l-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.t4qvw7l-float{animation:t4qvw7l-float 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t4qvw7l-anim{animation:none!important}}</style>
+<clipPath id="t4qvw7l-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t4qvw7l-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="840" cy="0" r="180" fill="#059669" fill-opacity=".08"/>
+    <g transform="translate(51 81) scale(1.08)" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
+    <text x="92" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1b19">Growth</text>
+    <text x="92" y="128" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Steady progress, week after week</text>
+    <text x="926" y="118" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="72" font-weight="700" fill="#008255" class="">82%</text>
+    <text x="926" y="146" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" letter-spacing="2" fill="#6d645c">MRR</text>
+    
+      <rect x="530" y="133.3" width="12" height="20.7" rx="3" fill="#059669" class="t4qvw7l-float t4qvw7l-anim" style="animation-delay:0s"/>
+      <rect x="552" y="122.72" width="12" height="31.28" rx="3" fill="#6ee7b7" class="t4qvw7l-float t4qvw7l-anim" style="animation-delay:-0.18s"/>
+      <rect x="574" y="128.7" width="12" height="25.3" rx="3" fill="#059669" class="t4qvw7l-float t4qvw7l-anim" style="animation-delay:-0.36s"/>
+      <rect x="596" y="114.44" width="12" height="39.56" rx="3" fill="#6ee7b7" class="t4qvw7l-float t4qvw7l-anim" style="animation-delay:-0.54s"/>
+      <rect x="618" y="120.88" width="12" height="33.12" rx="3" fill="#059669" class="t4qvw7l-float t4qvw7l-anim" style="animation-delay:-0.72s"/>
+      <rect x="640" y="108" width="12" height="46" rx="3" fill="#6ee7b7" class="t4qvw7l-float t4qvw7l-anim" style="animation-delay:-0.9s"/></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

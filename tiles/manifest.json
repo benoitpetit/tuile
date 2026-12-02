@@ -2725,6 +2725,233 @@
     }
   },
   {
+    "id": "analytics-metrics-sky",
+    "name": "Analytics",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Score and activity. Palette: sky. Icon: chart.",
+    "tags": [
+      "data",
+      "data",
+      "charts"
+    ],
+    "dark": "analytics-metrics-sky-dark.svg",
+    "light": "analytics-metrics-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "metrics",
+      "title": "Analytics",
+      "subtitle": "Numbers that guide the work",
+      "icon": "chart",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "pulse",
+      "chips": [
+        "sessions"
+      ],
+      "progress": 64
+    }
+  },
+  {
+    "id": "growth-metrics-emerald",
+    "name": "Growth",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Score and activity. Palette: emerald. Icon: chart.",
+    "tags": [
+      "data",
+      "data",
+      "charts"
+    ],
+    "dark": "growth-metrics-emerald-dark.svg",
+    "light": "growth-metrics-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "metrics",
+      "title": "Growth",
+      "subtitle": "Steady progress, week after week",
+      "icon": "chart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "float",
+      "chips": [
+        "mrr"
+      ],
+      "progress": 82
+    }
+  },
+  {
+    "id": "traffic-bars-violet",
+    "name": "Traffic",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Activity bars. Palette: violet. Icon: globe.",
+    "tags": [
+      "data",
+      "data",
+      "web"
+    ],
+    "dark": "traffic-bars-violet-dark.svg",
+    "light": "traffic-bars-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "bars",
+      "title": "Traffic",
+      "subtitle": "Visitors over time",
+      "icon": "globe",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "dashboard-status-slate",
+    "name": "Dashboard",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: slate. Icon: database.",
+    "tags": [
+      "data",
+      "data",
+      "status"
+    ],
+    "dark": "dashboard-status-slate-dark.svg",
+    "light": "dashboard-status-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Dashboard",
+      "subtitle": "Everything at a glance",
+      "icon": "database",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "blink",
+      "chips": [
+        "live",
+        "sync",
+        "ready"
+      ],
+      "progress": 100
+    }
+  },
+  {
+    "id": "benchmark-metrics-amber",
+    "name": "Benchmark",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Score and activity. Palette: amber. Icon: bolt.",
+    "tags": [
+      "data",
+      "data",
+      "tests"
+    ],
+    "dark": "benchmark-metrics-amber-dark.svg",
+    "light": "benchmark-metrics-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "metrics",
+      "title": "Benchmark",
+      "subtitle": "Measured, not guessed",
+      "icon": "bolt",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "pulse",
+      "chips": [
+        "score"
+      ],
+      "progress": 91
+    }
+  },
+  {
+    "id": "overview-trace-clay",
+    "name": "Overview",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Traced outline. Palette: clay. Icon: layers.",
+    "tags": [
+      "data",
+      "data"
+    ],
+    "dark": "overview-trace-clay-dark.svg",
+    "light": "overview-trace-clay-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "trace",
+      "title": "Overview",
+      "subtitle": "A clear view of the project",
+      "icon": "layers",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "stars-solstice-gold",
+    "name": "Stars",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: gold. Icon: star.",
+    "tags": [
+      "data",
+      "data",
+      "github"
+    ],
+    "dark": "stars-solstice-gold-dark.svg",
+    "light": "stars-solstice-gold-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Stars",
+      "subtitle": "The community is watching",
+      "icon": "star",
+      "accent": "#a16207",
+      "accent2": "#fcd34d",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "latency-metrics-rose",
+    "name": "Latency",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Score and activity. Palette: rose. Icon: clock.",
+    "tags": [
+      "data",
+      "data",
+      "perf"
+    ],
+    "dark": "latency-metrics-rose-dark.svg",
+    "light": "latency-metrics-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "metrics",
+      "title": "Latency",
+      "subtitle": "Fast where it counts",
+      "icon": "clock",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "pulse",
+      "chips": [
+        "p95"
+      ],
+      "progress": 42
+    }
+  },
+  {
     "id": "signal-bars-sky",
     "name": "Signal",
     "category": "Projects",

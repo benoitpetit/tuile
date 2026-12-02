@@ -122,6 +122,16 @@ const RAW = [
   ['Stats', 'Uptime', 'shield', '#22c55e', 'flat', 'breath'],
   ['Stats', 'Total stars', 'star', '#eab308', 'flat', 'pulse'],
   ['Stats', 'Commits today', 'code', '#6366f1', 'chip', 'spin'],
+  ['Stats', 'API uptime', 'shield', '#22c55e', 'chip', 'pulse'],
+  ['Stats', 'Page views', 'globe', '#0ea5e9', 'soft', 'float'],
+  ['Stats', 'Downloads today', 'download', '#3b82f6', 'outline', 'trace'],
+  ['Stats', 'Bundle size', 'package', '#8b5cf6', 'soft', 'wobble'],
+  ['Stats', 'CI minutes', 'clock', '#f59e0b', 'chip', 'breath'],
+  ['Stats', 'Error rate', 'eye', '#f43f5e', 'flat', 'pulse'],
+  ['Stats', 'Latency p95', 'bolt', '#0ea5e9', 'outline', 'trace'],
+  ['Stats', 'Build cache', 'layers', '#6366f1', 'soft', 'float'],
+  ['Stats', 'Trending', 'chart', '#ec4899', 'flat', 'breath'],
+  ['Stats', 'Data', 'database', '#64748b', 'chip', 'none'],
 
   // ---------------- États de build ----------------
   ['Status', 'Build pending', 'clock', '#f59e0b', 'chip', 'pulse'],

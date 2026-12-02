@@ -1,4 +1,7 @@
 /* Graphiques de données GitHub, rendus côté Worker puis servis en SVG. */
+import {
+  liveConfig, palette, fontFamily, animationClass, animationCss, iconMarkup
+} from './live-config.js';
 
 export const CHART_TYPES = ['activity', 'languages', 'top-repos', 'events', 'contributors'];
 
@@ -134,7 +137,11 @@ export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = f
 
 /** Rendu 960 × 200 : barres verticales (séries) ou horizontales (classements). */
 export function renderChart(type, data, theme = 'dark', meta = {}) {
-  const p = PALETTES[theme] || PALETTES.dark;
+  const conf = meta.config || liveConfig(new URLSearchParams());
+  const p = palette(PALETTES[theme] || PALETTES.dark, conf);
+  const sans = fontFamily(conf.font);
+  const css = `<style>${animationCss('gc', conf).join('')}</style>`;
+  const anim = animationClass('gc', conf);
   const values = Array.isArray(data.values) ? data.values : [];
   const labels = Array.isArray(data.labels) ? data.labels : [];
   const colors = [p.accent, p.accent2, '#38bdf8', '#a78bfa', '#f472b6', '#34d399'];
@@ -145,8 +152,14 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   const line = style === 'line' && !horizontal && values.length > 1;
   const area = style === 'area' && !horizontal && values.length > 1;
   const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
-  const sans = "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
   const max = Math.max(1, ...values);
+  const truncate = (value, limit) => {
+    const text = String(value || '');
+    if (text.length <= limit) return text;
+    const cut = text.slice(0, limit - 1);
+    const space = cut.lastIndexOf(' ');
+    return (space > limit / 2 ? cut.slice(0, space) : cut).trimEnd() + '…';
+  };
 
   let defs = '';
   if (area) {
@@ -156,20 +169,20 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   let body;
   if (donut) {
     const total = values.reduce((a, b) => a + b, 0) || 1;
-    const circumference = 2 * Math.PI * 58;
+    const circumference = 2 * Math.PI * 44;
     let offset = 0;
     const segments = values.map((value, i) => {
       const length = circumference * value / total;
       const dash = `${num(length)} ${num(circumference - length)}`;
-      const arc = `<circle cx="180" cy="130" r="58" fill="none" stroke="${colors[i % colors.length]}" stroke-width="22" stroke-dasharray="${dash}" stroke-dashoffset="${num(-offset)}" transform="rotate(-90 180 130)"/>`;
+      const arc = `<circle cx="170" cy="116" r="44" fill="none" stroke="${colors[i % colors.length]}" stroke-width="17" stroke-dasharray="${dash}" stroke-dashoffset="${num(-offset)}" transform="rotate(-90 170 116)"/>`;
       offset += length;
       return arc;
     }).join('');
     const legend = values.slice(0, 6).map((value, i) => {
-      const y = 82 + i * 20;
+      const y = 76 + i * 20;
       const pct = Math.round(value / total * 100);
-      return `<circle cx="300" cy="${y}" r="5" fill="${colors[i % colors.length]}"/>`
-        + `<text x="316" y="${y + 4}" font-family="${mono}" font-size="12" fill="${p.text}">${esc(String(labels[i] || '').slice(0, 16))} · ${pct}%</text>`;
+      return `<circle cx="270" cy="${y}" r="4.5" fill="${colors[i % colors.length]}"/>`
+        + `<text x="284" y="${y + 4}" font-family="${mono}" font-size="12" fill="${p.text}">${esc(String(labels[i] || '').slice(0, 16))} · ${pct}%</text>`;
     }).join('\n  ');
     body = `${segments}\n  ${legend}`;
   } else if (stacked) {
@@ -219,17 +232,23 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
     body = `<line x1="40" y1="173" x2="920" y2="173" stroke="${p.line}"/>\n  ${bars}`;
   }
 
-  const subtitle = data.subtitle || `${meta.user || ''}${meta.repo ? '/' + meta.repo : ''}`;
+  const subtitle = truncate(conf.subtitle || data.subtitle || `${meta.user || ''}${meta.repo ? '/' + meta.repo : ''}`, 70);
+  const title = conf.title || data.title;
+  const icon = iconMarkup(conf, 920, 96, 30, p.accent);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="gc-title gc-desc">
-<title id="gc-title">${esc(data.title)}</title>
+<title id="gc-title">${esc(title)}</title>
 <desc id="gc-desc">${esc(subtitle)}</desc>
 <defs>${defs}</defs>
+${css}
 <rect width="960" height="200" fill="${p.bg}"/>
 <circle cx="930" cy="0" r="170" fill="${p.accent}" fill-opacity=".07"/>
-<text x="34" y="36" font-family="${sans}" font-size="22" font-weight="700" fill="${p.text}">${esc(data.title)}</text>
+${icon}
+<text x="34" y="36" font-family="${sans}" font-size="22" font-weight="700" fill="${p.text}">${esc(title)}</text>
 <text x="34" y="60" font-family="${sans}" font-size="13" fill="${p.muted}">${esc(subtitle)}</text>
 <text x="926" y="36" text-anchor="end" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">GITHUB / ${style.toUpperCase().slice(0, 12)}</text>
+<g class="${anim}">
   ${body}
+</g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="${p.line}" stroke-width="1"/>
 </svg>`;
 }

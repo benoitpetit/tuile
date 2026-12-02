@@ -33,10 +33,19 @@ test('stats offers several views and the catalog uses valid profiles', async () 
   assert.match(catalog, /view: 'card'/);
 });
 
+test('stats and charts pages expose the same configuration controls', async () => {
+  for (const page of ['stats.html', 'charts.html']) {
+    const html = await readFile(new URL(page, root), 'utf8');
+    for (const id of ['title', 'subtitle', 'font', 'animation', 'accent', 'accent2', 'speed', 'icon', 'share-url']) {
+      assert.match(html, new RegExp(`id="${id}"`), `${page} missing ${id}`);
+    }
+  }
+});
+
 test('the stats page can be opened for a specific profile', async () => {
   const html = await readFile(new URL('stats.html', root), 'utf8');
   const js = await readFile(new URL('assets/js/stats-page.js', root), 'utf8');
   assert.match(js, /URLSearchParams/);
-  assert.match(js, /\.get\('user'\)/);
+  assert.match(js, /query\.get\(/);
   assert.match(html, /id="user"/);
 });

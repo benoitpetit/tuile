@@ -4,6 +4,7 @@ import {
   formatCount, fetchGitHubStats, renderStatsTile, renderStatsBadge,
   renderStatsCard, renderStatsCompact, renderUnavailable
 } from '../worker/src/stats.js';
+import { liveConfig } from '../worker/src/live-config.js';
 
 const sample = {
   login: 'benoitpetit', name: 'Benoit', bio: 'Developer',
@@ -114,6 +115,26 @@ test('unavailable profiles render a readable SVG instead of a broken image', () 
     assert.match(svg, /^<svg xmlns=/);
     assert.match(svg, /Profile not found/);
   }
+});
+
+test('stats views accept the same overrides as the configurator', () => {
+  const cfg = liveConfig(new URLSearchParams(
+    'accent=%2300aaff&font=serif&animation=pulse&title=Mes+stats&subtitle=Projet&icon=star&chips=FANS,DEPOTS,ETOILES'
+  ));
+  const tile = renderStatsTile(sample, 'dark', cfg);
+  assert.match(tile, /#00aaff/);
+  assert.match(tile, /Mes stats/);
+  assert.match(tile, /Georgia/);
+  assert.match(tile, /gs-pulse/);
+  assert.match(tile, /FANS/);
+  const badge = renderStatsBadge(sample, 'dark', cfg);
+  assert.match(badge, /Mes stats/);
+});
+
+test('long subtitles are truncated before the metric columns', () => {
+  const cfg = liveConfig(new URLSearchParams({ subtitle: 'A very long subtitle '.repeat(8) }));
+  const svg = renderStatsTile(sample, 'dark', cfg);
+  assert.match(svg, />A very long subtitle A very long subtitle…<\/text>/);
 });
 
 test('stats badge is a real engine badge with the star count', () => {
