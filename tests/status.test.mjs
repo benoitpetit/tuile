@@ -267,13 +267,21 @@ test('new status types validate their own fields', () => {
   assert.deepEqual(statusTarget('package', { package: 'left-pad' }), { package: 'left-pad', registry: 'npm' });
   assert.deepEqual(statusTarget('package', { package: 'requests', registry: 'pypi' }), { package: 'requests', registry: 'pypi' });
   assert.deepEqual(statusTarget('uptime', { site: 'https://example.com' }), { site: 'https://example.com' });
+  assert.deepEqual(statusTarget('uptime', { site: 'https://status.example.org:8443' }), { site: 'https://status.example.org:8443' });
   for (const [type, input] of [
     ['package', {}],
     ['package', { package: '..' }],
     ['package', { package: 'left-pad', registry: 'gem' }],
     ['uptime', {}],
     ['uptime', { site: 'http://example.com' }],
-    ['uptime', { site: 'https://example.com/path' }]
+    ['uptime', { site: 'https://example.com/path' }],
+    ['uptime', { site: 'https://127.0.0.1' }],
+    ['uptime', { site: 'https://192.168.1.4' }],
+    ['uptime', { site: 'https://[::1]' }],
+    ['uptime', { site: 'https://[::ffff:127.0.0.1]' }],
+    ['uptime', { site: 'https://2130706433' }],
+    ['uptime', { site: 'https://169.254.169.254' }],
+    ['uptime', { site: 'https://localhost' }]
   ]) {
     assert.throws(() => statusTarget(type, input), (error) => error.status === 400, `${type} ${JSON.stringify(input)}`);
   }

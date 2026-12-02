@@ -146,6 +146,18 @@ function pullState(pull) {
 
 const packageRegistries = ['npm', 'pypi', 'crates'];
 
+function publicSite(value) {
+  if (!/^https:\/\/[^\s/]+$/.test(value)) return false;
+  let host;
+  try {
+    host = new URL(value).hostname;
+  } catch {
+    return false;
+  }
+  // Hostnames only: IP literals (including IPv6 and normalized IPv4 forms) and localhost stay unreachable.
+  return !host.startsWith('[') && !/^[\d.]+$/.test(host) && host !== 'localhost' && !host.endsWith('.localhost');
+}
+
 export function statusTarget(type, input) {
   if (!STATUS_TYPES.includes(type)) throw new StatusError('Invalid status type', 400);
   if (type === 'service') return {};
@@ -168,7 +180,7 @@ export function statusTarget(type, input) {
         (field === 'channel' && !['stable', 'prerelease', 'tag'].includes(value)) ||
         (field === 'package' && (['.', '..'].includes(value) || !/^(?:@[\w.~-]+\/)?[\w.~-]+$/.test(value))) ||
         (field === 'registry' && !packageRegistries.includes(value)) ||
-        (field === 'site' && !/^https:\/\/[^\s/]+$/.test(value))) {
+        (field === 'site' && !publicSite(value))) {
       throw new StatusError(`Invalid ${field}`, 400);
     }
     target[field] = value;
