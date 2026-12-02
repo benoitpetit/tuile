@@ -170,6 +170,7 @@ const RAW = [
   ['AI & Agents', 'Cursor', 'cursor', '#000000', 'chip', 'pulse'],
   ['AI & Agents', 'Copilot', 'githubcopilot', '#000000', 'soft', 'breath'],
   ['AI & Agents', 'AI SDK', 'aisdk', '#000000', 'outline', 'trace'],
+  ['AI & Agents', 'Agent ready', 'spark', '#8b5cf6', 'soft', 'pulse'],
 
   // ---------------- Statuts ----------------
   ['Status', 'Version 1.0', 'tag', '#8b5cf6', 'chip', 'trace'],

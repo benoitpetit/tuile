@@ -2384,6 +2384,22 @@
     }
   },
   {
+    "id": "agent-ready-soft",
+    "name": "Agent ready",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "soft · spark",
+    "dark": "agent-ready-soft-dark.svg",
+    "light": "agent-ready-soft-light.svg",
+    "config": {
+      "label": "Agent ready",
+      "icon": "spark",
+      "accent": "#8b5cf6",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
     "id": "version-1-0-chip",
     "name": "Version 1.0",
     "category": "Status",

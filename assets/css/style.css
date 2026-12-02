@@ -258,6 +258,14 @@ h1 em { font-style: normal; }
 
 .lead { font-size: 1.06rem; color: var(--muted); max-width: 34em; margin: 0 0 30px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.agent-pill {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); font-family: var(--mono); font-size: .66rem;
+  letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+}
+.agent-pill:hover { color: var(--signal); border-color: var(--signal); }
+.agent-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--signal); }
 
 .btn {
   display: inline-flex;

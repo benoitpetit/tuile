@@ -20,7 +20,7 @@
 
 An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations are rendered on demand by a small Cloudflare Worker.
 
-- 186 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 98 real brand logos from simple-icons in a dark and a light version.
+- 187 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 98 real brand logos from simple-icons in a dark and a light version.
 - 113 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools), score/metrics layouts, build/deploy status panels and data dashboards. All are 960 × 200 px with the same thin border, in a dark and a light version.
 - Dedicated **AI & Agents** and **Stats** badge categories: Claude Code, Gemini, LangChain, MCP, RAG, eval scores, stars, forks, followers, contributors, plus modern tooling (Deno, Vitest, Biome, OpenTelemetry, Kafka…).
 - A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.
@@ -28,6 +28,10 @@ An open library of **technical badges** and **header tiles** in SVG for READMEs 
 - Each tile has a `<title>`, stays readable without animation and respects `prefers-reduced-motion`.
 
 All animations are **continuous loops inside the SVG** (breathing, pulse, rotation, floating, border trace, shimmer, orbit, scan). There are no entrance animations.
+
+## Agent ready
+
+An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the three URL families (static catalog, custom `/svg` hash, live `/stats` and `/chart`), the shared configuration options, and the dark/light `<picture>` pattern.
 
 ## Live catalog
 
@@ -138,6 +142,7 @@ badges/                    Public badges + manifest.json
 tiles/                     Public headers + manifest.json
 worker/                    Cloudflare Worker: SVG on demand for custom configs
 tests/                     Unit tests (npm test)
+skills/tuile/SKILL.md      Portable skill for AI agents
 .github/workflows/         Pages deployment
 ```
 

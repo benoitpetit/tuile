@@ -70,6 +70,7 @@
       <a href="configurator.html">Configurator</a>
       <a href="#stats">GitHub stats</a>
       <a href="#charts">Charts</a>
+      <a href="#agents">Agent ready</a>
       <a href="#hosting">Hosting</a>
       <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
     </nav>
@@ -115,6 +116,7 @@
               Build your own
             </a>
           </div>
+          <a class="agent-pill" href="#agents"><span class="dot"></span> Agent ready · give your AI agent the tuile skill</a>
         </div>
         <div class="hero-visual">
           <div class="badge-showcase">
@@ -209,9 +211,33 @@
       <p style="margin-top:18px"><a class="btn btn-primary" href="charts.html">Build a chart →</a></p>
     </section>
 
+    <section id="agents">
+      <div class="deploy">
+        <div>
+          <span class="section-index">05 / AGENT READY</span>
+          <h2>Built for AI agents too.</h2>
+          <p>Point your coding agent at the <strong>tuile</strong> skill and it will pick the right badge or header, configure it, and paste a working README snippet — no invented URLs, no 404s.</p>
+          <div class="hero-actions" style="margin-top:18px">
+            <a class="btn btn-primary" href="https://github.com/benoitpetit/tuile/blob/main/skills/tuile/SKILL.md" target="_blank" rel="noopener">Read the skill ↗</a>
+            <a class="btn btn-ghost" href="configurator.html">Open configurator</a>
+          </div>
+        </div>
+        <div class="deploy-code">
+          <div class="code-block">
+            <div class="code-head"><span>Install in your agent</span><button type="button" data-copy-code>Copy</button></div>
+            <pre class="code code-pre"><code>npx skills add benoitpetit/tuile</code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-head"><span>Or reference the file</span><button type="button" data-copy-code>Copy</button></div>
+            <pre class="code code-pre"><code>skills/tuile/SKILL.md</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="usage">
       <div class="section-head">
-        <span class="section-index">05 / USAGE</span>
+        <span class="section-index">06 / USAGE</span>
         <h2>Three steps</h2>
         <p>Catalog badges need no account, build or API. Live stats are rendered on demand; everything else is a plain SVG file you can host yourself.</p>
       </div>
@@ -245,7 +271,7 @@
     <section id="hosting">
       <div class="deploy">
         <div>
-          <span class="section-index">06 / HOSTING</span>
+          <span class="section-index">07 / HOSTING</span>
           <h2>Your site, your repository.</h2>
           <p><code>tuile</code> is a static site. Push it to GitHub Pages, enable Pages in the repository settings, and your links are live.</p>
           <ol>
