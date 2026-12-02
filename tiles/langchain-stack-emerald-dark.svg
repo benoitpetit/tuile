@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t19on587-title t19on587-desc">
+<title id="t19on587-title">LangChain</title>
+<desc id="t19on587-desc">LangChain — Compose LLM applications</desc>
+<defs></defs>
+<style>@keyframes t19on587-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.t19on587-float{animation:t19on587-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t19on587-anim{animation:none!important}}</style>
+<clipPath id="t19on587-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t19on587-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="900" cy="0" r="160" fill="#059669" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="#059669"><path d="M13.796 0a6.93 6.93 0 0 0-4.91 2.019L5.451 5.455l3.273 3.27 3.432-3.432a2.284 2.284 0 0 1 3.277 0 2.28 2.28 0 0 1 0 3.275L12 12.001l3.273 3.273 3.433-3.435c2.692-2.692 2.692-7.127 0-9.82A6.92 6.92 0 0 0 13.796 0m-5.07 8.728-3.433 3.434c-2.692 2.693-2.692 7.126 0 9.819A6.92 6.92 0 0 0 10.203 24a6.93 6.93 0 0 0 4.911-2.02l3.432-3.432-3.271-3.272-3.433 3.433a2.284 2.284 0 0 1-3.277 0 2.28 2.28 0 0 1 0-3.276L12 12z"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">LangChain</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">Compose LLM applications</text>
+    <g class="t19on587-float t19on587-anim" style="animation-delay:0s,0s"><rect x="654.5" y="82" width="87" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="667.5" cy="100" r="3.5" fill="#059669"/><text x="678.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">chains</text></g><g class="t19on587-float t19on587-anim" style="animation-delay:0.12s,-0.4s"><rect x="751.5" y="82" width="87" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="764.5" cy="100" r="3.5" fill="#6ee7b7"/><text x="775.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">agents</text></g><g class="t19on587-float t19on587-anim" style="animation-delay:0.24s,-0.8s"><rect x="848.5" y="82" width="77.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="861.5" cy="100" r="3.5" fill="#059669"/><text x="872.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">tools</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

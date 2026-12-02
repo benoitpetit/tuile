@@ -23,7 +23,12 @@ const slugs = [
   'git', 'docker', 'kubernetes', 'nginx', 'linux', 'nodedotjs', 'npm', 'pnpm',
   'postgresql', 'mysql', 'mongodb', 'redis', 'graphql', 'terraform',
   'github', 'gitea', 'figma', 'discord', 'gitlab', 'codeberg',
-  'vercel', 'supabase', 'netlify', 'prisma', 'bun', 'turborepo'
+  'vercel', 'supabase', 'netlify', 'prisma', 'bun', 'turborepo',
+
+  // AI et agents
+  'claude', 'claudecode', 'anthropic', 'googlegemini', 'langchain', 'crewai',
+  'huggingface', 'ollama', 'deepseek', 'mistralai', 'cursor', 'windsurf',
+  'githubcopilot', 'aisdk', 'metaai', 'braintrust'
 ];
 
 const out = {};

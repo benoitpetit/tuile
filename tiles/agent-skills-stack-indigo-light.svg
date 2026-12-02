@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1ep8t74-title t1ep8t74-desc">
+<title id="t1ep8t74-title">Agent skills</title>
+<desc id="t1ep8t74-desc">Agent skills — Reusable capabilities</desc>
+<defs></defs>
+<style>@keyframes t1ep8t74-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.t1ep8t74-float{animation:t1ep8t74-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1ep8t74-anim{animation:none!important}}</style>
+<clipPath id="t1ep8t74-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1ep8t74-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="900" cy="0" r="160" fill="#4f46e5" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">Agent skills</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">Reusable capabilities</text>
+    <g class="t1ep8t74-float t1ep8t74-anim" style="animation-delay:0s,0s"><rect x="673.5" y="82" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="686.5" cy="100" r="3.5" fill="#4f46e5"/><text x="697.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">read</text></g><g class="t1ep8t74-float t1ep8t74-anim" style="animation-delay:0.12s,-0.4s"><rect x="751.5" y="82" width="77.5" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="764.5" cy="100" r="3.5" fill="#818cf8"/><text x="775.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">write</text></g><g class="t1ep8t74-float t1ep8t74-anim" style="animation-delay:0.24s,-0.8s"><rect x="839" y="82" width="87" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="852" cy="100" r="3.5" fill="#4f46e5"/><text x="863" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">search</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

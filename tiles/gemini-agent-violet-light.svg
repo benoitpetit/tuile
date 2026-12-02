@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="ty80yf-title ty80yf-desc">
+<title id="ty80yf-title">Gemini</title>
+<desc id="ty80yf-desc">Gemini — Multimodal by design</desc>
+<defs><linearGradient id="ty80yf-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient></defs>
+<style>@keyframes ty80yf-pulse{0%,100%{opacity:.45}50%{opacity:1}}.ty80yf-pulse{animation:ty80yf-pulse 2.4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.ty80yf-anim{animation:none!important}}</style>
+<clipPath id="ty80yf-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#ty80yf-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="96" cy="100" r="120" fill="#7c3aed" fill-opacity=".07"/>
+    <path d="M144 100 C 296 100, 524 58, 674 58" fill="none" stroke="#7c3aed" stroke-opacity=".45" stroke-width="1.5"/><circle cx="666" cy="58" r="3.5" fill="#c4b5fd" class="ty80yf-pulse ty80yf-anim" style="animation-delay:0s"/><path d="M144 100 C 296 100, 524 110, 674 110" fill="none" stroke="#7c3aed" stroke-opacity=".45" stroke-width="1.5"/><circle cx="666" cy="110" r="3.5" fill="#c4b5fd" class="ty80yf-pulse ty80yf-anim" style="animation-delay:-0.3s"/><path d="M144 100 C 296 100, 524 162, 674 162" fill="none" stroke="#7c3aed" stroke-opacity=".45" stroke-width="1.5"/><circle cx="666" cy="162" r="3.5" fill="#c4b5fd" class="ty80yf-pulse ty80yf-anim" style="animation-delay:-0.6s"/>
+    <circle cx="96" cy="100" r="48" fill="url(#ty80yf-hub)" class="ty80yf-pulse ty80yf-anim"/>
+    
+    <g transform="translate(79 83) scale(1.42)" fill="#ffffff"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></g>
+    <text x="186" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1b19">Gemini</text>
+    <text x="186" y="126" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Multimodal by design</text>
+    
+      <rect x="674" y="40" width="246" height="36" rx="10" fill="#ffffff" stroke="#e2d5c8"/>
+      <circle cx="690" cy="58" r="4.5" fill="#7c3aed"/>
+      <text x="704" y="63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">text</text>
+      <rect x="674" y="92" width="246" height="36" rx="10" fill="#ffffff" stroke="#e2d5c8"/>
+      <circle cx="690" cy="110" r="4.5" fill="#c4b5fd"/>
+      <text x="704" y="115" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">image</text>
+      <rect x="674" y="144" width="246" height="36" rx="10" fill="#ffffff" stroke="#e2d5c8"/>
+      <circle cx="690" cy="162" r="4.5" fill="#7c3aed"/>
+      <text x="704" y="167" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">code</text>
+    <text x="926" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c">AGENT / TOOLS</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

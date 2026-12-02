@@ -9,7 +9,7 @@
  * [catégorie, nom, style, icône, palette, titre, sous-titre, animation, tags?, puces?, progression?]
  */
 
-export const CATEGORIES = ['All', 'Projects', 'Technologies', 'Status', 'Community', 'Quotes'];
+export const CATEGORIES = ['All', 'Projects', 'Technologies', 'AI & Agents', 'Status', 'Community', 'Quotes'];
 
 export const PALETTES = {
   clay: ['#c2663f', '#e2a15e'],
@@ -32,7 +32,9 @@ export const STYLE_LABELS = {
   orbit: 'Animated orbit',
   progress: 'Progress bar',
   bars: 'Activity bars',
-  trace: 'Traced outline'
+  trace: 'Traced outline',
+  agent: 'AI agent and tools',
+  metrics: 'Score and activity'
 };
 
 const RAW = [
@@ -122,6 +124,24 @@ const RAW = [
   ['Quotes', 'Small but mighty', 'progress', 'bolt', 'gold', 'Small but mighty', '88% power, 0% fat', 'pulse', ['fun'], [], 88],
   ['Quotes', 'Unpretentious', 'paper', 'tile', 'slate', 'Unpretentious', 'Just a tile, simply', 'float', ['fun']],
   ['Quotes', 'Still in dev', 'terminal', 'code', 'amber', 'Still in dev', 'Never quite finished', 'scan', ['fun']],
+
+  // ---------------- IA et agents ----------------
+  ['AI & Agents', 'Agent', 'agent', 'spark', 'violet', 'AI Agent', 'Reasoning, tools and memory', 'trace', ['ai', 'agent'], ['tools', 'memory', 'api']],
+  ['AI & Agents', 'Claude Code', 'agent', 'claudecode', 'clay', 'Claude Code', 'An agent inside your terminal', 'pulse', ['ai', 'agent', 'coding'], ['read', 'edit', 'run']],
+  ['AI & Agents', 'MCP Server', 'agent', 'cube', 'sky', 'MCP Server', 'Tools and context, connected', 'orbit', ['ai', 'mcp'], ['resources', 'tools', 'prompts']],
+  ['AI & Agents', 'Multi-agent', 'agent', 'crewai', 'rose', 'Multi-agent', 'Specialists working together', 'trace', ['ai', 'agent'], ['plan', 'research', 'build']],
+  ['AI & Agents', 'Gemini', 'agent', 'googlegemini', 'violet', 'Gemini', 'Multimodal by design', 'pulse', ['ai', 'model'], ['text', 'image', 'code']],
+  ['AI & Agents', 'LangChain', 'stack', 'langchain', 'emerald', 'LangChain', 'Compose LLM applications', 'float', ['ai', 'framework'], ['chains', 'agents', 'tools']],
+  ['AI & Agents', 'RAG', 'orbit', 'cube', 'sky', 'RAG pipeline', 'Retrieve, augment, generate', 'orbit', ['ai', 'rag'], [], 88],
+  ['AI & Agents', 'Evals', 'metrics', 'chart', 'emerald', 'Evaluations', 'Results you can measure', 'pulse', ['ai', 'evals'], ['accuracy'], 94],
+  ['AI & Agents', 'Latency', 'metrics', 'bolt', 'amber', 'Latency', 'Fast enough to feel instant', 'float', ['ai', 'perf'], ['p95'], 82],
+  ['AI & Agents', 'Local LLM', 'terminal', 'ollama', 'slate', 'ollama run', 'Models on your machine', 'scan', ['ai', 'local']],
+  ['AI & Agents', 'Hugging Face', 'stack', 'huggingface', 'gold', 'Hugging Face', 'Models, datasets and spaces', 'float', ['ai', 'models'], ['models', 'datasets']],
+  ['AI & Agents', 'Prompts', 'paper', 'spark', 'violet', 'Prompt engineering', 'Words are the interface', 'float', ['ai', 'prompt']],
+  ['AI & Agents', 'Agent Skills', 'stack', 'layers', 'indigo', 'Agent skills', 'Reusable capabilities', 'float', ['ai', 'skills'], ['read', 'write', 'search']],
+  ['AI & Agents', 'Guardrails', 'trace', 'shield', 'emerald', 'Guardrails', 'Safe by construction', 'trace', ['ai', 'safety']],
+  ['AI & Agents', 'DeepSeek', 'neon', 'deepseek', 'sky', 'DeepSeek', 'Reasoning at speed', 'pulse', ['ai', 'model']],
+  ['AI & Agents', 'Mistral', 'solstice', 'mistralai', 'amber', 'Mistral AI', 'Open weights, open ideas', 'shimmer', ['ai', 'model']],
 
   // ---------------- Nouveaux styles ----------------
   ['Projects', 'Signal', 'bars', 'chart', 'sky', 'Signal', 'Small bars, steady rhythm', 'float', ['activity']],

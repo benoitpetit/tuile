@@ -976,6 +976,310 @@
     }
   },
   {
+    "id": "claude-code-chip",
+    "name": "Claude Code",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "chip · claudecode",
+    "dark": "claude-code-chip-dark.svg",
+    "light": "claude-code-chip-light.svg",
+    "config": {
+      "label": "Claude Code",
+      "icon": "claudecode",
+      "accent": "#d97757",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "claude-soft",
+    "name": "Claude",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "soft · claude",
+    "dark": "claude-soft-dark.svg",
+    "light": "claude-soft-light.svg",
+    "config": {
+      "label": "Claude",
+      "icon": "claude",
+      "accent": "#d97757",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "anthropic-outline",
+    "name": "Anthropic",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "outline · anthropic",
+    "dark": "anthropic-outline-dark.svg",
+    "light": "anthropic-outline-light.svg",
+    "config": {
+      "label": "Anthropic",
+      "icon": "anthropic",
+      "accent": "#191919",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "gemini-flat",
+    "name": "Gemini",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "flat · googlegemini",
+    "dark": "gemini-flat-dark.svg",
+    "light": "gemini-flat-light.svg",
+    "config": {
+      "label": "Gemini",
+      "icon": "googlegemini",
+      "accent": "#8e75b2",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "langchain-chip",
+    "name": "LangChain",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "chip · langchain",
+    "dark": "langchain-chip-dark.svg",
+    "light": "langchain-chip-light.svg",
+    "config": {
+      "label": "LangChain",
+      "icon": "langchain",
+      "accent": "#7fc8ff",
+      "style": "chip",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "crewai-flat",
+    "name": "CrewAI",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "flat · crewai",
+    "dark": "crewai-flat-dark.svg",
+    "light": "crewai-flat-light.svg",
+    "config": {
+      "label": "CrewAI",
+      "icon": "crewai",
+      "accent": "#ff5a50",
+      "style": "flat",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "mcp-outline",
+    "name": "MCP",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "outline · cube",
+    "dark": "mcp-outline-dark.svg",
+    "light": "mcp-outline-light.svg",
+    "config": {
+      "label": "MCP",
+      "icon": "cube",
+      "accent": "#4f46e5",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "rag-chip",
+    "name": "RAG",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "chip · database",
+    "dark": "rag-chip-dark.svg",
+    "light": "rag-chip-light.svg",
+    "config": {
+      "label": "RAG",
+      "icon": "database",
+      "accent": "#0ea5e9",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "llm-soft",
+    "name": "LLM",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "soft · spark",
+    "dark": "llm-soft-dark.svg",
+    "light": "llm-soft-light.svg",
+    "config": {
+      "label": "LLM",
+      "icon": "spark",
+      "accent": "#8b5cf6",
+      "style": "soft",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "agent-chip",
+    "name": "Agent",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "chip · branch",
+    "dark": "agent-chip-dark.svg",
+    "light": "agent-chip-light.svg",
+    "config": {
+      "label": "Agent",
+      "icon": "branch",
+      "accent": "#ec4899",
+      "style": "chip",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "prompt-outline",
+    "name": "Prompt",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "outline · code",
+    "dark": "prompt-outline-dark.svg",
+    "light": "prompt-outline-light.svg",
+    "config": {
+      "label": "Prompt",
+      "icon": "code",
+      "accent": "#3b82f6",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "skills-soft",
+    "name": "Skills",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "soft · layers",
+    "dark": "skills-soft-dark.svg",
+    "light": "skills-soft-light.svg",
+    "config": {
+      "label": "Skills",
+      "icon": "layers",
+      "accent": "#14b8a6",
+      "style": "soft",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "ollama-chip",
+    "name": "Ollama",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "chip · ollama",
+    "dark": "ollama-chip-dark.svg",
+    "light": "ollama-chip-light.svg",
+    "config": {
+      "label": "Ollama",
+      "icon": "ollama",
+      "accent": "#000000",
+      "style": "chip",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "hugging-face-flat",
+    "name": "Hugging Face",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "flat · huggingface",
+    "dark": "hugging-face-flat-dark.svg",
+    "light": "hugging-face-flat-light.svg",
+    "config": {
+      "label": "Hugging Face",
+      "icon": "huggingface",
+      "accent": "#ffd21e",
+      "style": "flat",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "deepseek-chip",
+    "name": "DeepSeek",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "chip · deepseek",
+    "dark": "deepseek-chip-dark.svg",
+    "light": "deepseek-chip-light.svg",
+    "config": {
+      "label": "DeepSeek",
+      "icon": "deepseek",
+      "accent": "#5786fe",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "mistral-outline",
+    "name": "Mistral",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "outline · mistralai",
+    "dark": "mistral-outline-dark.svg",
+    "light": "mistral-outline-light.svg",
+    "config": {
+      "label": "Mistral",
+      "icon": "mistralai",
+      "accent": "#fa520f",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "cursor-chip",
+    "name": "Cursor",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "chip · cursor",
+    "dark": "cursor-chip-dark.svg",
+    "light": "cursor-chip-light.svg",
+    "config": {
+      "label": "Cursor",
+      "icon": "cursor",
+      "accent": "#000000",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "copilot-soft",
+    "name": "Copilot",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "soft · githubcopilot",
+    "dark": "copilot-soft-dark.svg",
+    "light": "copilot-soft-light.svg",
+    "config": {
+      "label": "Copilot",
+      "icon": "githubcopilot",
+      "accent": "#000000",
+      "style": "soft",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "ai-sdk-outline",
+    "name": "AI SDK",
+    "category": "AI & Agents",
+    "kind": "badge",
+    "description": "outline · aisdk",
+    "dark": "ai-sdk-outline-dark.svg",
+    "light": "ai-sdk-outline-light.svg",
+    "config": {
+      "label": "AI SDK",
+      "icon": "aisdk",
+      "accent": "#000000",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
     "id": "version-1-0-chip",
     "name": "Version 1.0",
     "category": "Status",

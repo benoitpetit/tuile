@@ -5,7 +5,7 @@
  * Chaque vignette est générée en clair et en sombre dans badges/.
  */
 
-export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'Status', 'Licenses', 'Community', 'Static'];
+export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'AI & Agents', 'Status', 'Licenses', 'Community', 'Static'];
 
 const RAW = [
   // ---------------- Langages ----------------
@@ -74,6 +74,27 @@ const RAW = [
   ['Tools', 'Netlify', 'netlify', '#000000', 'flat', 'pulse'],
   ['Tools', 'Supabase', 'supabase', '#3fcf8e', 'soft', 'wobble'],
   ['Tools', 'Bun', 'bun', '#000000', 'chip', 'float'],
+
+  // ---------------- IA et agents ----------------
+  ['AI & Agents', 'Claude Code', 'claudecode', '#d97757', 'chip', 'breath'],
+  ['AI & Agents', 'Claude', 'claude', '#d97757', 'soft', 'pulse'],
+  ['AI & Agents', 'Anthropic', 'anthropic', '#191919', 'outline', 'trace'],
+  ['AI & Agents', 'Gemini', 'googlegemini', '#8e75b2', 'flat', 'breath'],
+  ['AI & Agents', 'LangChain', 'langchain', '#7fc8ff', 'chip', 'trace'],
+  ['AI & Agents', 'CrewAI', 'crewai', '#ff5a50', 'flat', 'float'],
+  ['AI & Agents', 'MCP', 'cube', '#4f46e5', 'outline', 'trace'],
+  ['AI & Agents', 'RAG', 'database', '#0ea5e9', 'chip', 'pulse'],
+  ['AI & Agents', 'LLM', 'spark', '#8b5cf6', 'soft', 'breath'],
+  ['AI & Agents', 'Agent', 'branch', '#ec4899', 'chip', 'float'],
+  ['AI & Agents', 'Prompt', 'code', '#3b82f6', 'outline', 'trace'],
+  ['AI & Agents', 'Skills', 'layers', '#14b8a6', 'soft', 'wobble'],
+  ['AI & Agents', 'Ollama', 'ollama', '#000000', 'chip', 'float'],
+  ['AI & Agents', 'Hugging Face', 'huggingface', '#ffd21e', 'flat', 'wobble'],
+  ['AI & Agents', 'DeepSeek', 'deepseek', '#5786fe', 'chip', 'breath'],
+  ['AI & Agents', 'Mistral', 'mistralai', '#fa520f', 'outline', 'trace'],
+  ['AI & Agents', 'Cursor', 'cursor', '#000000', 'chip', 'pulse'],
+  ['AI & Agents', 'Copilot', 'githubcopilot', '#000000', 'soft', 'breath'],
+  ['AI & Agents', 'AI SDK', 'aisdk', '#000000', 'outline', 'trace'],
 
   // ---------------- Statuts ----------------
   ['Status', 'Version 1.0', 'tag', '#8b5cf6', 'chip', 'trace'],

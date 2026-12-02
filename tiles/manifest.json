@@ -2038,6 +2038,474 @@
     }
   },
   {
+    "id": "agent-agent-violet",
+    "name": "Agent",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "AI agent and tools. Palette: violet. Icon: spark.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "agent"
+    ],
+    "dark": "agent-agent-violet-dark.svg",
+    "light": "agent-agent-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "agent",
+      "title": "AI Agent",
+      "subtitle": "Reasoning, tools and memory",
+      "icon": "spark",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "trace",
+      "chips": [
+        "tools",
+        "memory",
+        "api"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "claude-code-agent-clay",
+    "name": "Claude Code",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "AI agent and tools. Palette: clay. Icon: claudecode.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "agent",
+      "coding"
+    ],
+    "dark": "claude-code-agent-clay-dark.svg",
+    "light": "claude-code-agent-clay-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "agent",
+      "title": "Claude Code",
+      "subtitle": "An agent inside your terminal",
+      "icon": "claudecode",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "pulse",
+      "chips": [
+        "read",
+        "edit",
+        "run"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "mcp-server-agent-sky",
+    "name": "MCP Server",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "AI agent and tools. Palette: sky. Icon: cube.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "mcp"
+    ],
+    "dark": "mcp-server-agent-sky-dark.svg",
+    "light": "mcp-server-agent-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "agent",
+      "title": "MCP Server",
+      "subtitle": "Tools and context, connected",
+      "icon": "cube",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "orbit",
+      "chips": [
+        "resources",
+        "tools",
+        "prompts"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "multi-agent-agent-rose",
+    "name": "Multi-agent",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "AI agent and tools. Palette: rose. Icon: crewai.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "agent"
+    ],
+    "dark": "multi-agent-agent-rose-dark.svg",
+    "light": "multi-agent-agent-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "agent",
+      "title": "Multi-agent",
+      "subtitle": "Specialists working together",
+      "icon": "crewai",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "trace",
+      "chips": [
+        "plan",
+        "research",
+        "build"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "gemini-agent-violet",
+    "name": "Gemini",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "AI agent and tools. Palette: violet. Icon: googlegemini.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "model"
+    ],
+    "dark": "gemini-agent-violet-dark.svg",
+    "light": "gemini-agent-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "agent",
+      "title": "Gemini",
+      "subtitle": "Multimodal by design",
+      "icon": "googlegemini",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "pulse",
+      "chips": [
+        "text",
+        "image",
+        "code"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "langchain-stack-emerald",
+    "name": "LangChain",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: emerald. Icon: langchain.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "framework"
+    ],
+    "dark": "langchain-stack-emerald-dark.svg",
+    "light": "langchain-stack-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "LangChain",
+      "subtitle": "Compose LLM applications",
+      "icon": "langchain",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "float",
+      "chips": [
+        "chains",
+        "agents",
+        "tools"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "rag-orbit-sky",
+    "name": "RAG",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: sky. Icon: cube.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "rag"
+    ],
+    "dark": "rag-orbit-sky-dark.svg",
+    "light": "rag-orbit-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "RAG pipeline",
+      "subtitle": "Retrieve, augment, generate",
+      "icon": "cube",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 88
+    }
+  },
+  {
+    "id": "evals-metrics-emerald",
+    "name": "Evals",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Score and activity. Palette: emerald. Icon: chart.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "evals"
+    ],
+    "dark": "evals-metrics-emerald-dark.svg",
+    "light": "evals-metrics-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "metrics",
+      "title": "Evaluations",
+      "subtitle": "Results you can measure",
+      "icon": "chart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "pulse",
+      "chips": [
+        "accuracy"
+      ],
+      "progress": 94
+    }
+  },
+  {
+    "id": "latency-metrics-amber",
+    "name": "Latency",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Score and activity. Palette: amber. Icon: bolt.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "perf"
+    ],
+    "dark": "latency-metrics-amber-dark.svg",
+    "light": "latency-metrics-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "metrics",
+      "title": "Latency",
+      "subtitle": "Fast enough to feel instant",
+      "icon": "bolt",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "float",
+      "chips": [
+        "p95"
+      ],
+      "progress": 82
+    }
+  },
+  {
+    "id": "local-llm-terminal-slate",
+    "name": "Local LLM",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Terminal window. Palette: slate. Icon: ollama.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "local"
+    ],
+    "dark": "local-llm-terminal-slate-dark.svg",
+    "light": "local-llm-terminal-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "ollama run",
+      "subtitle": "Models on your machine",
+      "icon": "ollama",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "hugging-face-stack-gold",
+    "name": "Hugging Face",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: gold. Icon: huggingface.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "models"
+    ],
+    "dark": "hugging-face-stack-gold-dark.svg",
+    "light": "hugging-face-stack-gold-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Hugging Face",
+      "subtitle": "Models, datasets and spaces",
+      "icon": "huggingface",
+      "accent": "#a16207",
+      "accent2": "#fcd34d",
+      "animation": "float",
+      "chips": [
+        "models",
+        "datasets"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "prompts-paper-violet",
+    "name": "Prompts",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Minimal paper. Palette: violet. Icon: spark.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "prompt"
+    ],
+    "dark": "prompts-paper-violet-dark.svg",
+    "light": "prompts-paper-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "paper",
+      "title": "Prompt engineering",
+      "subtitle": "Words are the interface",
+      "icon": "spark",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "agent-skills-stack-indigo",
+    "name": "Agent Skills",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: indigo. Icon: layers.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "skills"
+    ],
+    "dark": "agent-skills-stack-indigo-dark.svg",
+    "light": "agent-skills-stack-indigo-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Agent skills",
+      "subtitle": "Reusable capabilities",
+      "icon": "layers",
+      "accent": "#4f46e5",
+      "accent2": "#818cf8",
+      "animation": "float",
+      "chips": [
+        "read",
+        "write",
+        "search"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "guardrails-trace-emerald",
+    "name": "Guardrails",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Traced outline. Palette: emerald. Icon: shield.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "safety"
+    ],
+    "dark": "guardrails-trace-emerald-dark.svg",
+    "light": "guardrails-trace-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "trace",
+      "title": "Guardrails",
+      "subtitle": "Safe by construction",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "deepseek-neon-sky",
+    "name": "DeepSeek",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Neon halo. Palette: sky. Icon: deepseek.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "model"
+    ],
+    "dark": "deepseek-neon-sky-dark.svg",
+    "light": "deepseek-neon-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "DeepSeek",
+      "subtitle": "Reasoning at speed",
+      "icon": "deepseek",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "mistral-solstice-amber",
+    "name": "Mistral",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: amber. Icon: mistralai.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "model"
+    ],
+    "dark": "mistral-solstice-amber-dark.svg",
+    "light": "mistral-solstice-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Mistral AI",
+      "subtitle": "Open weights, open ideas",
+      "icon": "mistralai",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
     "id": "signal-bars-sky",
     "name": "Signal",
     "category": "Projects",

@@ -22,7 +22,7 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
   const toggles = document.querySelectorAll(`[data-preview-target="${target}"]`);
 
   let items = [];
-  let category = 'Tous';
+  let category = 'All';
   let query = '';
   let theme = 'dark';
   let page = 1;
@@ -79,7 +79,7 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
 
   function render() {
     const list = items.filter((item) => {
-      const inCat = category === 'Tous' || item.category === category;
+      const inCat = category === 'All' || item.category === category;
       const text = `${item.name} ${item.description || ''} ${item.id} ${(item.tags || []).join(' ')}`.toLowerCase();
       return inCat && (!searchable || text.includes(query));
     });

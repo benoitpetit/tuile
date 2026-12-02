@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t15x8for-title t15x8for-desc">
+<title id="t15x8for-title">Prompt engineering</title>
+<desc id="t15x8for-desc">Prompt engineering — Words are the interface</desc>
+<defs></defs>
+<style>@keyframes t15x8for-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.t15x8for-float{animation:t15x8for-float 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t15x8for-anim{animation:none!important}}</style>
+<clipPath id="t15x8for-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t15x8for-clip)">
+    <rect width="960" height="200" fill="#161c26"/>
+    <rect x="1" y="1" width="958" height="198" rx="6" fill="#151b25" stroke="#2c3748"/>
+    <rect x="30" y="69" width="4" height="62" rx="2" fill="#7c3aed" class="t15x8for-float t15x8for-anim"/>
+    <g transform="translate(46 78) scale(1)" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.6 9l6.4 2.6-6.4 2.6L12 20.5 9.4 14.2 3 11.6 9.4 9 12 2.5Z"/></g>
+    <text x="78" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="650" fill="#f3f6fa">Prompt engineering</text>
+    <text x="78" y="125" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Words are the interface</text>
+    <path d="M78 138H238" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" class="t15x8for-float t15x8for-anim"/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">TUILE / 01</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

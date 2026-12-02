@@ -79,7 +79,7 @@ export const ICONS = {
   upload: '<path d="M12 21V9m0 0 4 4m-4-4-4 4M4 5h16"/>'
 };
 
-export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress', 'bars', 'trace'];
+export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress', 'bars', 'trace', 'agent', 'metrics'];
 /** Uniquement des boucles continues : aucune animation d'entrée. */
 export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace', 'none'];
 const ANIM_ALIASES = { typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'float', grow: 'shimmer' };
@@ -532,6 +532,97 @@ STYLES.trace = (ctx) => {
     <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="30" font-weight="650" fill="${p.text}">${esc(cfg.title)}</text>
     <text x="${tx}" y="${sy}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
     <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="${cfg.radius}" fill="none" stroke="${accent}" stroke-width="1.5"${on && cfg.animation === 'trace' ? ` class="${u}-trace ${u}-anim"` : ''}/>` };
+};
+
+/* ------------------------------------------------------------------ */
+/* Agent — hub IA relié à ses outils                                   */
+/* ------------------------------------------------------------------ */
+STYLES.agent = (ctx) => {
+  const { cfg, p, accent, accent2, W, H, u, d, css, on } = ctx;
+  const tools = cfg.chips.length ? cfg.chips.slice(0, 3) : ['tools', 'memory', 'api'];
+  const hubX = 96;
+  const hubY = H / 2;
+  const nodeX = W - 286;
+  const nodeW = 246;
+  const rows = [40, 92, 144];
+  const defs = `<linearGradient id="${u}-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${accent}"/><stop offset="1" stop-color="${accent2}"/></linearGradient>`;
+
+  if (on && cfg.animation === 'trace') {
+    css.push(`@keyframes ${u}-flow{to{stroke-dashoffset:-28}}`);
+    css.push(`.${u}-trace{stroke-dasharray:6 8;animation:${u}-flow ${d(1.6)}s linear infinite}`);
+  }
+  if (on && cfg.animation === 'pulse') {
+    css.push(`@keyframes ${u}-pulse{0%,100%{opacity:.45}50%{opacity:1}}`);
+    css.push(`.${u}-pulse{animation:${u}-pulse ${d(2.4)}s ease-in-out infinite}`);
+  }
+  if (on && cfg.animation === 'orbit') {
+    css.push(`@keyframes ${u}-spin{to{transform:rotate(360deg)}}`);
+    css.push(`.${u}-orbit{animation:${u}-spin ${d(8)}s linear infinite;transform-origin:${hubX}px ${hubY}px}`);
+  }
+
+  const links = tools.map((label, i) => {
+    const y = rows[i];
+    const cls = on && cfg.animation === 'trace' ? ` class="${u}-trace ${u}-anim" style="animation-delay:${num(i * -.25)}s"` : '';
+    const path = `M${num(hubX + 48)} ${hubY} C ${num(hubX + 200)} ${hubY}, ${num(nodeX - 150)} ${num(y + 18)}, ${nodeX} ${num(y + 18)}`;
+    const dotClass = on && cfg.animation === 'pulse' ? ` class="${u}-pulse ${u}-anim" style="animation-delay:${num(i * -.3)}s"` : '';
+    return `<path d="${path}" fill="none" stroke="${accent}" stroke-opacity=".45" stroke-width="1.5"${cls}/>`
+      + `<circle cx="${num(nodeX - 8)}" cy="${num(y + 18)}" r="3.5" fill="${accent2}"${dotClass}/>`;
+  }).join('');
+
+  const nodes = tools.map((label, i) => `
+      <rect x="${nodeX}" y="${rows[i]}" width="${nodeW}" height="36" rx="10" fill="${p.surface}" stroke="${p.border}"/>
+      <circle cx="${nodeX + 16}" cy="${rows[i] + 18}" r="4.5" fill="${i === 1 ? accent2 : accent}"/>
+      <text x="${nodeX + 30}" y="${num(rows[i] + 23)}" font-family="${FONTS.mono}" font-size="13" fill="${p.text}">${esc(label)}</text>`).join('');
+
+  const satellites = on && cfg.animation === 'orbit'
+    ? `<g class="${u}-orbit ${u}-anim"><circle cx="${hubX + 64}" cy="${hubY}" r="4" fill="${accent2}"/><circle cx="${hubX - 64}" cy="${hubY}" r="3" fill="${accent}"/></g>`
+    : '';
+
+  return { defs, body: `
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    <circle cx="${hubX}" cy="${hubY}" r="120" fill="${accent}" fill-opacity=".07"/>
+    ${links}
+    <circle cx="${hubX}" cy="${hubY}" r="48" fill="url(#${u}-hub)" class="${on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim` : ''}"/>
+    ${satellites}
+    ${ctx.iconAt(hubX, hubY, 34, p.onAccent)}
+    <text x="186" y="${num(hubY - 4)}" font-family="${FONTS[cfg.font]}" font-size="28" font-weight="700" fill="${p.text}">${esc(cfg.title)}</text>
+    <text x="186" y="${num(hubY + 26)}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
+    ${nodes}
+    <text x="${W - 34}" y="24" text-anchor="end" font-family="${FONTS.mono}" font-size="11" letter-spacing="2" fill="${p.muted}">AGENT / TOOLS</text>` };
+};
+
+/* ------------------------------------------------------------------ */
+/* Metrics — grand score et barres d'activité                          */
+/* ------------------------------------------------------------------ */
+STYLES.metrics = (ctx) => {
+  const { cfg, p, accent, accent2, W, H, u, d, css, on } = ctx;
+  const score = clamp(cfg.progress, 0, 100);
+  const label = cfg.chips.length ? cfg.chips[0] : 'SCORE';
+  const tx = ctx.iconSvg ? 92 : 46;
+  const cy = H / 2;
+  const color = readable(accent, p.bg, 4.5);
+
+  if (on && cfg.animation === 'pulse') {
+    css.push(`@keyframes ${u}-pulse{0%,100%{opacity:.78}50%{opacity:1}}`);
+    css.push(`.${u}-pulse{animation:${u}-pulse ${d(2.6)}s ease-in-out infinite}`);
+  }
+  if (on && cfg.animation === 'float') {
+    css.push(`@keyframes ${u}-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}`);
+    css.push(`.${u}-float{animation:${u}-float ${d(4)}s ease-in-out infinite;transform-box:fill-box;transform-origin:center}`);
+  }
+
+  const bars = [.45, .68, .55, .86, .72, 1].map((h, i) => `
+      <rect x="${num(W - 430 + i * 22)}" y="${num(cy + 54 - h * 46)}" width="12" height="${num(h * 46)}" rx="3" fill="${i % 2 ? accent2 : accent}" class="${on && cfg.animation === 'float' ? `${u}-float ${u}-anim` : ''}" style="animation-delay:${num(i * -.18)}s"/>`).join('');
+
+  return { defs: '', body: `
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    <circle cx="${W - 120}" cy="0" r="180" fill="${accent}" fill-opacity=".08"/>
+    ${ctx.iconAt(tx - 28, cy - 6, 26, accent)}
+    <text x="${tx}" y="${num(cy - 2)}" font-family="${FONTS[cfg.font]}" font-size="28" font-weight="700" fill="${p.text}">${esc(cfg.title)}</text>
+    <text x="${tx}" y="${num(cy + 28)}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
+    <text x="${W - 34}" y="${num(cy + 18)}" text-anchor="end" font-family="${FONTS.mono}" font-size="72" font-weight="700" fill="${color}" class="${on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim` : ''}">${score}%</text>
+    <text x="${W - 34}" y="${num(cy + 46)}" text-anchor="end" font-family="${FONTS.mono}" font-size="12" letter-spacing="2" fill="${p.muted}">${esc(String(label).toUpperCase().slice(0, 16))}</text>
+    ${bars}` };
 };
 
 /* ------------------------------------------------------------------ */

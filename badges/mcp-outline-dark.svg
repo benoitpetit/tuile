@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="73" height="34" viewBox="0 0 73 34" role="img" aria-labelledby="b1qj6xk5-t">
+<title id="b1qj6xk5-t">MCP</title>
+<defs><clipPath id="b1qj6xk5-clip"><rect width="73" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1qj6xk5-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-210}}.b1qj6xk5-trace{stroke-dasharray:37.8 172.2;animation:b1qj6xk5-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1qj6xk5-anim{animation:none!important}}</style>
+<g clip-path="url(#b1qj6xk5-clip)">
+  <rect width="73" height="34" fill="#151b25"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1c203c"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#5e55f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#7c73ff">MCP</text>
+</g>
+<rect x=".5" y=".5" width="72" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="37.8 172.2" class="b1qj6xk5-trace b1qj6xk5-anim"/>
+</svg>

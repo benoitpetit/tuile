@@ -26,6 +26,16 @@ test('theme param overrides the stored theme for both types', () => {
   assert.match(light.svg, /stroke="#d4d4ce"/);
 });
 
+test('a custom agent config renders through the public endpoint', () => {
+  const hash = configToHash({
+    title: 'AI Agent', style: 'agent', chips: ['tools', 'memory', 'api'], animation: 'trace'
+  });
+  const rendered = renderFromSearchParams(new URLSearchParams({ c: hash, theme: 'light' }));
+  assert.ok(rendered);
+  assert.match(rendered.svg, /AGENT \/ TOOLS/);
+  assert.match(rendered.svg, /stroke="#d4d4ce"/);
+});
+
 test('bad configs are rejected', () => {
   assert.equal(renderFromSearchParams(new URLSearchParams()), null);
   assert.equal(renderFromSearchParams(new URLSearchParams({ c: 'not-base64!!!' })), null);
