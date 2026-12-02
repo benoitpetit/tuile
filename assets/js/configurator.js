@@ -83,6 +83,7 @@ const brandPager = $('brand-pagination');
 const brandLabel = $('brand-label');
 const BRAND_PAGE_SIZE = 32;
 let brandPage = 1;
+let selectedIcon = null;
 
 const escAttr = (value) => String(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const genericItems = Object.entries(ICONS).map(([key, path]) => ({ key, path, title: key === 'none' ? 'No icon' : key }));
@@ -95,7 +96,7 @@ function iconButtonHTML(item, brand) {
   const svg = item.path
     ? `<svg viewBox="0 0 24 24" ${attrs}>${item.path}</svg>`
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5h14v14H5z"/></svg>';
-  const selected = document.querySelector('.icon-choice[aria-pressed="true"]')?.dataset.icon === item.key;
+  const selected = item.key === selectedIcon;
   return `<button type="button" class="icon-choice" data-icon="${item.key}" aria-pressed="${selected}" title="${escAttr(item.title)}" aria-label="Icon ${escAttr(item.title)}">${svg}</button>`;
 }
 
@@ -137,6 +138,7 @@ for (const grid of [genericGrid, brandGrid]) {
   grid.addEventListener('click', (event) => {
     const btn = event.target.closest('.icon-choice');
     if (!btn) return;
+    selectedIcon = btn.dataset.icon;
     document.querySelectorAll('.icon-choice').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     const brand = grid === brandGrid;
     if (brand && BRAND_ICONS[btn.dataset.icon]) {
@@ -226,7 +228,12 @@ function writeConfig(c) {
   $('animation').disabled = anim === 'none';
   $('animation').value = anim;
 
-  document.querySelectorAll('.icon-choice').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.icon === base.icon)));
+  selectedIcon = base.icon;
+  const searchField = $('icon-search');
+  if (searchField) searchField.value = '';
+  const brandIndex = brandItems.findIndex((item) => item.key === base.icon);
+  if (brandIndex >= 0) brandPage = Math.floor(brandIndex / BRAND_PAGE_SIZE) + 1;
+  renderIcons();
   syncOutputs();
 }
 
