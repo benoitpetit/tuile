@@ -702,6 +702,7 @@ function genericAnimations(ctx) {
   const css = [];
   let defs = '';
   let body = '';
+  const fallback = { x: W - 60, y: H / 2 };
 
   if (cfg.animation === 'pulse') {
     css.push(`@keyframes ${u}-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}`);
@@ -715,8 +716,11 @@ function genericAnimations(ctx) {
     css.push(`@keyframes ${u}-blink{0%,49%{opacity:1}50%,100%{opacity:0}}`);
     css.push(`.${u}-blink{animation:${u}-blink ${d(1.1)}s step-end infinite}`);
   }
+  if (['pulse', 'float', 'blink'].includes(cfg.animation) && !ctx.iconDrawn) {
+    body = `<circle cx="${fallback.x}" cy="${num(fallback.y)}" r="5" fill="${accent}" class="${u}-${cfg.animation} ${u}-anim"/>`;
+  }
   if (cfg.animation === 'orbit') {
-    const { x, y } = ctx.iconPos || { x: W / 2, y: H / 2 };
+    const { x, y } = ctx.iconDrawn ? ctx.iconPos : fallback;
     css.push(`@keyframes ${u}-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}`);
     css.push(`.${u}-orbit{animation:${u}-orbit ${d(6)}s linear infinite}`);
     body = `<g transform="translate(${num(x)} ${num(y)})"><g class="${u}-orbit ${u}-anim"><circle cx="26" cy="0" r="4" fill="${accent}"/><circle cx="-26" cy="0" r="3" fill="${accent2}"/></g></g>`;
@@ -760,6 +764,7 @@ export function renderTile(input = {}, override = {}) {
     d: (seconds) => num(seconds / Math.max(.25, cfg.speed)).toString(),
     css: [],
     on: cfg.animation !== 'none',
+    iconDrawn: false,
     iconSvg: cfg.customIcon ? `<path d="${cfg.customIcon}"/>` : iconPath(cfg.icon)
   };
   ctx.isBrandIcon = !cfg.customIcon && Object.prototype.hasOwnProperty.call(BRAND_ICONS, cfg.icon);
@@ -771,6 +776,7 @@ export function renderTile(input = {}, override = {}) {
           ? ` fill="${color}"`
           : ` fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`}${cls ? ` class="${cls}"` : ''}>${ctx.iconSvg}</g>`
       : '';
+    if (icon) ctx.iconDrawn = true;
     return ctx.generic && ['pulse', 'float', 'blink'].includes(cfg.animation) && icon
       ? `<g class="${ctx.u}-${cfg.animation} ${ctx.u}-anim">${icon}</g>`
       : icon;

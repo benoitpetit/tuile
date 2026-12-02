@@ -15,6 +15,9 @@ test('every style × animation combination produces continuous motion', () => {
       assert.match(svg, new RegExp('-(' + name + ')[- ]'), `${label}: no keyframe or class`);
       assert.match(svg, /animation:/, `${label}: no animation rule`);
       assert.match(svg, /prefers-reduced-motion/, `${label}: reduced-motion rule missing`);
+
+      const iconless = renderTile({ style, animation, icon: 'none', title: 'T' });
+      assert.match(iconless, /animation:/, `${label} without icon: no animation rule`);
     }
   }
 });
