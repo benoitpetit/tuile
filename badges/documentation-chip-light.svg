@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="133" height="34" viewBox="0 0 133 34" role="img" aria-labelledby="b1ulg6dp-t">
-<title id="b1ulg6dp-t">Documentation</title>
-<defs><clipPath id="b1ulg6dp-clip"><rect width="133" height="34" rx="4"/></clipPath></defs>
-<style>@media(prefers-reduced-motion:reduce){.b1ulg6dp-anim{animation:none!important}}</style>
-<g clip-path="url(#b1ulg6dp-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="133" height="34" viewBox="0 0 133 34" role="img" aria-labelledby="b1msxhja-t">
+<title id="b1msxhja-t">Documentation</title>
+<defs><clipPath id="b1msxhja-clip"><rect width="133" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.b1msxhja-anim{animation:none!important}}</style>
+<g clip-path="url(#b1msxhja-clip)">
   <rect width="133" height="34" fill="#ffffff"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Documentation</text>
+  
 </g>
 <rect x=".5" y=".5" width="132" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

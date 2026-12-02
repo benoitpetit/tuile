@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="b1jkdwu8-t">
-<title id="b1jkdwu8-t">MongoDB</title>
-<defs><clipPath id="b1jkdwu8-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1jkdwu8-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1jkdwu8-float{animation:b1jkdwu8-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1jkdwu8-anim{animation:none!important}}</style>
-<g clip-path="url(#b1jkdwu8-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="bak37xd-t">
+<title id="bak37xd-t">MongoDB</title>
+<defs><clipPath id="bak37xd-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bak37xd-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bak37xd-float{animation:bak37xd-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bak37xd-anim{animation:none!important}}</style>
+<g clip-path="url(#bak37xd-clip)">
   <rect width="102" height="34" fill="#47a248"/>
   
-    <g class="b1jkdwu8-float b1jkdwu8-anim">
+    <g class="bak37xd-float bak37xd-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#29842a"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">MongoDB</text>
+  
 </g>
 <rect x=".5" y=".5" width="101" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

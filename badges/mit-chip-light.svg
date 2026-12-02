@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="68" height="34" viewBox="0 0 68 34" role="img" aria-labelledby="b1cmdkkr-t">
-<title id="b1cmdkkr-t">MIT</title>
-<defs><clipPath id="b1cmdkkr-clip"><rect width="68" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1cmdkkr-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-200}}.b1cmdkkr-trace{stroke-dasharray:36 164;animation:b1cmdkkr-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1cmdkkr-anim{animation:none!important}}</style>
-<g clip-path="url(#b1cmdkkr-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="34" viewBox="0 0 68 34" role="img" aria-labelledby="bmot1b4-t">
+<title id="bmot1b4-t">MIT</title>
+<defs><clipPath id="bmot1b4-clip"><rect width="68" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bmot1b4-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-200}}.bmot1b4-trace{stroke-dasharray:36 164;animation:bmot1b4-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bmot1b4-anim{animation:none!important}}</style>
+<g clip-path="url(#bmot1b4-clip)">
   <rect width="68" height="34" fill="#ffffff"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">MIT</text>
+  
 </g>
-<rect x=".5" y=".5" width="67" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="36 164" class="b1cmdkkr-trace b1cmdkkr-anim"/>
+<rect x=".5" y=".5" width="67" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="36 164" class="bmot1b4-trace bmot1b4-anim"/>
 </svg>

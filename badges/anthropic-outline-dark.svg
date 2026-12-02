@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="bt6lpz4-t">
-<title id="bt6lpz4-t">Anthropic</title>
-<defs><clipPath id="bt6lpz4-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bt6lpz4-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-268}}.bt6lpz4-trace{stroke-dasharray:48.24 219.76;animation:bt6lpz4-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bt6lpz4-anim{animation:none!important}}</style>
-<g clip-path="url(#bt6lpz4-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="brwd0yp-t">
+<title id="brwd0yp-t">Anthropic</title>
+<defs><clipPath id="brwd0yp-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes brwd0yp-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-268}}.brwd0yp-trace{stroke-dasharray:48.24 219.76;animation:brwd0yp-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.brwd0yp-anim{animation:none!important}}</style>
+<g clip-path="url(#brwd0yp-clip)">
   <rect width="102" height="34" fill="#151b25"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#696969"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#878787">Anthropic</text>
+  
 </g>
-<rect x=".5" y=".5" width="101" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="48.24 219.76" class="bt6lpz4-trace bt6lpz4-anim"/>
+<rect x=".5" y=".5" width="101" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="48.24 219.76" class="brwd0yp-trace brwd0yp-anim"/>
 </svg>

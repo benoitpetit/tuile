@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="89" height="34" viewBox="0 0 89 34" role="img" aria-labelledby="b7a6zxm-t">
+<title id="b7a6zxm-t">Haskell</title>
+<defs><clipPath id="b7a6zxm-clip"><rect width="89" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b7a6zxm-spin{to{transform:rotate(360deg)}}.b7a6zxm-spin{animation:b7a6zxm-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b7a6zxm-anim{animation:none!important}}</style>
+<g clip-path="url(#b7a6zxm-clip)">
+  <rect width="89" height="34" fill="#ffffff"/>
+  
+    <g class="b7a6zxm-spin b7a6zxm-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#5d4f85"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M0 3.535L5.647 12 0 20.465h4.235L9.883 12 4.235 3.535zm5.647 0L11.294 12l-5.647 8.465h4.235l3.53-5.29 3.53 5.29h4.234L9.883 3.535zm8.941 4.938l1.883 2.822H24V8.473zm2.824 4.232l1.882 2.822H24v-2.822z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Haskell</text>
+  
+</g>
+<rect x=".5" y=".5" width="88" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

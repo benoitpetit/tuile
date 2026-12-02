@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="blsac70-t">
-<title id="blsac70-t">Releases</title>
-<defs><clipPath id="blsac70-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes blsac70-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-260}}.blsac70-trace{stroke-dasharray:46.8 213.2;animation:blsac70-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.blsac70-anim{animation:none!important}}</style>
-<g clip-path="url(#blsac70-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="b88aq3x-t">
+<title id="b88aq3x-t">Releases</title>
+<defs><clipPath id="b88aq3x-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b88aq3x-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-260}}.b88aq3x-trace{stroke-dasharray:46.8 213.2;animation:b88aq3x-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b88aq3x-anim{animation:none!important}}</style>
+<g clip-path="url(#b88aq3x-clip)">
   <rect width="98" height="34" fill="#ffffff"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#00a23b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 11.5 3H20v8.5L11.5 20 3 11.5Z"/><circle cx="16" cy="8" r="1.4"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#008922">Releases</text>
+  
 </g>
-<rect x=".5" y=".5" width="97" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="46.8 213.2" class="blsac70-trace blsac70-anim"/>
+<rect x=".5" y=".5" width="97" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="46.8 213.2" class="b88aq3x-trace b88aq3x-anim"/>
 </svg>

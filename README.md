@@ -20,7 +20,7 @@
 
 An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations are rendered on demand by a small Cloudflare Worker.
 
-- 231 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 108 real brand logos from simple-icons in a dark and a light version.
+- 272 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 134 real brand logos from simple-icons in a dark and a light version.
 - 150 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools), score/metrics layouts, build/deploy status panels and data dashboards. All are 960 × 200 px with the same thin border, in a dark and a light version.
 - Dedicated **AI & Agents** and **Stats** badge categories: Claude Code, Gemini, LangChain, MCP, RAG, eval scores, stars, forks, followers, contributors, plus modern tooling (Deno, Vitest, Biome, OpenTelemetry, Kafka…).
 - A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.

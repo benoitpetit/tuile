@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="73" height="34" viewBox="0 0 73 34" role="img" aria-labelledby="booigki-t">
-<title id="booigki-t">MCP</title>
-<defs><clipPath id="booigki-clip"><rect width="73" height="34" rx="4"/></clipPath></defs>
-<style>@media(prefers-reduced-motion:reduce){.booigki-anim{animation:none!important}}</style>
-<g clip-path="url(#booigki-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="73" height="34" viewBox="0 0 73 34" role="img" aria-labelledby="bwcx087-t">
+<title id="bwcx087-t">MCP</title>
+<defs><clipPath id="bwcx087-clip"><rect width="73" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.bwcx087-anim{animation:none!important}}</style>
+<g clip-path="url(#bwcx087-clip)">
   <rect width="73" height="34" fill="#151b25"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">MCP</text>
+  
 </g>
 <rect x=".5" y=".5" width="72" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

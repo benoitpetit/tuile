@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="boj0ps4-t">
-<title id="boj0ps4-t">Sentry</title>
-<defs><clipPath id="boj0ps4-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes boj0ps4-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.boj0ps4-breath{animation:boj0ps4-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.boj0ps4-anim{animation:none!important}}</style>
-<g clip-path="url(#boj0ps4-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="bvyfkb9-t">
+<title id="bvyfkb9-t">Sentry</title>
+<defs><clipPath id="bvyfkb9-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bvyfkb9-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bvyfkb9-breath{animation:bvyfkb9-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bvyfkb9-anim{animation:none!important}}</style>
+<g clip-path="url(#bvyfkb9-clip)">
   <rect width="84" height="34" fill="#222b39"/>
   
-    <g class="boj0ps4-breath boj0ps4-anim">
+    <g class="bvyfkb9-breath bvyfkb9-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#252b3e"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#776e9a"><path d="M13.91 2.505c-.873-1.448-2.972-1.448-3.844 0L6.904 7.92a15.478 15.478 0 0 1 8.53 12.811h-2.221A13.301 13.301 0 0 0 5.784 9.814l-2.926 5.06a7.65 7.65 0 0 1 4.435 5.848H2.194a.365.365 0 0 1-.298-.534l1.413-2.402a5.16 5.16 0 0 0-1.614-.913L.296 19.275a2.182 2.182 0 0 0 .812 2.999 2.24 2.24 0 0 0 1.086.288h6.983a9.322 9.322 0 0 0-3.845-8.318l1.11-1.922a11.47 11.47 0 0 1 4.95 10.24h5.915a17.242 17.242 0 0 0-7.885-15.28l2.244-3.845a.37.37 0 0 1 .504-.13c.255.14 9.75 16.708 9.928 16.9a.365.365 0 0 1-.327.543h-2.287c.029.612.029 1.223 0 1.831h2.297a2.206 2.206 0 0 0 1.922-3.31z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Sentry</text>
+  
 </g>
 <rect x=".5" y=".5" width="83" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

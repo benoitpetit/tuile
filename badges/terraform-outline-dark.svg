@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b70rexe-t">
-<title id="b70rexe-t">Terraform</title>
-<defs><clipPath id="b70rexe-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b70rexe-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b70rexe-pulse{animation:b70rexe-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b70rexe-anim{animation:none!important}}</style>
-<g clip-path="url(#b70rexe-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b2r0ydz-t">
+<title id="b2r0ydz-t">Terraform</title>
+<defs><clipPath id="b2r0ydz-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b2r0ydz-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b2r0ydz-pulse{animation:b2r0ydz-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b2r0ydz-anim{animation:none!important}}</style>
+<g clip-path="url(#b2r0ydz-clip)">
   <rect width="104" height="34" fill="#151b25"/>
   
-    <g class="b70rexe-pulse b70rexe-anim">
+    <g class="b2r0ydz-pulse b2r0ydz-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#212037"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#8a51cb"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#a36ae4">Terraform</text>
+  
 </g>
 <rect x=".5" y=".5" width="103" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

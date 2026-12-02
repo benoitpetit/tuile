@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="70" height="34" viewBox="0 0 70 34" role="img" aria-labelledby="bc4r2mb-t">
-<title id="bc4r2mb-t">LLM</title>
-<defs><clipPath id="bc4r2mb-clip"><rect width="70" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bc4r2mb-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bc4r2mb-breath{animation:bc4r2mb-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bc4r2mb-anim{animation:none!important}}</style>
-<g clip-path="url(#bc4r2mb-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="34" viewBox="0 0 70 34" role="img" aria-labelledby="b1pz7n20-t">
+<title id="b1pz7n20-t">LLM</title>
+<defs><clipPath id="b1pz7n20-clip"><rect width="70" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1pz7n20-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1pz7n20-breath{animation:b1pz7n20-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1pz7n20-anim{animation:none!important}}</style>
+<g clip-path="url(#b1pz7n20-clip)">
   <rect width="70" height="34" fill="#f6ede4"/>
   
-    <g class="bc4r2mb-breath bc4r2mb-anim">
+    <g class="b1pz7n20-breath b1pz7n20-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e6d7e7"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.6 9l6.4 2.6-6.4 2.6L12 20.5 9.4 14.2 3 11.6 9.4 9 12 2.5Z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">LLM</text>
+  
 </g>
 <rect x=".5" y=".5" width="69" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

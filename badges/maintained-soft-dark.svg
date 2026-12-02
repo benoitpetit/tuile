@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b1e0n12m-t">
-<title id="b1e0n12m-t">Maintained</title>
-<defs><clipPath id="b1e0n12m-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1e0n12m-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-282}}.b1e0n12m-trace{stroke-dasharray:50.76 231.24;animation:b1e0n12m-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1e0n12m-anim{animation:none!important}}</style>
-<g clip-path="url(#b1e0n12m-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b1a1bur-t">
+<title id="b1a1bur-t">Maintained</title>
+<defs><clipPath id="b1a1bur-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1a1bur-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-282}}.b1a1bur-trace{stroke-dasharray:50.76 231.24;animation:b1a1bur-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1a1bur-anim{animation:none!important}}</style>
+<g clip-path="url(#b1a1bur-clip)">
   <rect width="109" height="34" fill="#222b39"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Maintained</text>
+  
 </g>
-<rect x=".5" y=".5" width="108" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="50.76 231.24" class="b1e0n12m-trace b1e0n12m-anim"/>
+<rect x=".5" y=".5" width="108" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="50.76 231.24" class="b1a1bur-trace b1a1bur-anim"/>
 </svg>

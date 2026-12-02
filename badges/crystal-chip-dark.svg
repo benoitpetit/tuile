@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="87" height="34" viewBox="0 0 87 34" role="img" aria-labelledby="b1if48ae-t">
+<title id="b1if48ae-t">Crystal</title>
+<defs><clipPath id="b1if48ae-clip"><rect width="87" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.b1if48ae-anim{animation:none!important}}</style>
+<g clip-path="url(#b1if48ae-clip)">
+  <rect width="87" height="34" fill="#151b25"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#000000"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M23.964 15.266l-8.687 8.669c-.034.035-.086.052-.121.035L3.29 20.79c-.052-.017-.087-.052-.087-.086L.007 8.856c-.018-.053 0-.087.035-.122L8.728.065c.035-.035.087-.052.121-.035l11.866 3.18c.052.017.087.052.087.086l3.18 11.848c.034.053.016.087-.018.122zm-11.64-9.433L.667 8.943c-.017 0-.035.034-.017.052l8.53 8.512c.017.017.052.017.052-.017l3.127-11.64c.017 0-.018-.035-.035-.017Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Crystal</text>
+  
+</g>
+<rect x=".5" y=".5" width="86" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

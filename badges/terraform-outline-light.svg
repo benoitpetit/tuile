@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b16z3rdc-t">
-<title id="b16z3rdc-t">Terraform</title>
-<defs><clipPath id="b16z3rdc-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b16z3rdc-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b16z3rdc-pulse{animation:b16z3rdc-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b16z3rdc-anim{animation:none!important}}</style>
-<g clip-path="url(#b16z3rdc-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b5lebch-t">
+<title id="b5lebch-t">Terraform</title>
+<defs><clipPath id="b5lebch-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b5lebch-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b5lebch-pulse{animation:b5lebch-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b5lebch-anim{animation:none!important}}</style>
+<g clip-path="url(#b5lebch-clip)">
   <rect width="104" height="34" fill="#ffffff"/>
   
-    <g class="b16z3rdc-pulse b16z3rdc-anim">
+    <g class="b5lebch-pulse b5lebch-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#efe8f7"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#7b42bc"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#7b42bc">Terraform</text>
+  
 </g>
 <rect x=".5" y=".5" width="103" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

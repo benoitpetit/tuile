@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="b1eg40ib-t">
-<title id="b1eg40ib-t">Netlify</title>
-<defs><clipPath id="b1eg40ib-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1eg40ib-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1eg40ib-pulse{animation:b1eg40ib-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1eg40ib-anim{animation:none!important}}</style>
-<g clip-path="url(#b1eg40ib-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="bh34wso-t">
+<title id="bh34wso-t">Netlify</title>
+<defs><clipPath id="bh34wso-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bh34wso-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bh34wso-pulse{animation:bh34wso-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bh34wso-anim{animation:none!important}}</style>
+<g clip-path="url(#bh34wso-clip)">
   <rect width="84" height="34" fill="#000000"/>
   
-    <g class="b1eg40ib-pulse b1eg40ib-anim">
+    <g class="bh34wso-pulse bh34wso-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#000000"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="m9.793 12.405 10.299 3.13c.347.106.561.053.775-.161l2.943-2.916a.616.616 0 0 0 0-.91l-2.943-2.915c-.214-.214-.428-.268-.776-.161l-10.298 3.13c-.428.133-.428.668 0 .802m-1.846 1.391L7.92 19.36c0 .562.107.855.374 1.123l3.29 3.316c.268.268.589.268.83 0l2.835-2.835c.268-.267.268-.562 0-.83l-6.607-6.606c-.294-.295-.695-.134-.695.267m0-3.585c-.027.402.401.562.696.268l6.607-6.607c.267-.268.267-.589 0-.83L12.415.18c-.24-.24-.562-.24-.83 0l-3.29 3.317c-.267.267-.374.481-.374.83zm-4.092 5.03c-.268.268-.562.268-.83 0L.19 12.405c-.267-.24-.267-.562 0-.83L3.025 8.74c.268-.267.562-.267.83 0l2.835 2.835c.267.268.267.589 0 .83z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">Netlify</text>
+  
 </g>
 <rect x=".5" y=".5" width="83" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

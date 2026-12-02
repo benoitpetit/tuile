@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="34" viewBox="0 0 86 34" role="img" aria-labelledby="bjcuv12-t">
+<title id="bjcuv12-t">Gemini</title>
+<defs><clipPath id="bjcuv12-clip"><rect width="86" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.bjcuv12-anim{animation:none!important}}</style>
+<g clip-path="url(#bjcuv12-clip)">
+  <rect width="86" height="34" fill="#151b25"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#8e75b2"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Gemini</text>
+  
+</g>
+<rect x=".5" y=".5" width="85" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

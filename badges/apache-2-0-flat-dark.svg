@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="112" height="34" viewBox="0 0 112 34" role="img" aria-labelledby="b31464b-t">
-<title id="b31464b-t">Apache 2.0</title>
-<defs><clipPath id="b31464b-clip"><rect width="112" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b31464b-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-288}}.b31464b-trace{stroke-dasharray:51.84 236.16;animation:b31464b-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b31464b-anim{animation:none!important}}</style>
-<g clip-path="url(#b31464b-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="34" viewBox="0 0 112 34" role="img" aria-labelledby="b137xq7k-t">
+<title id="b137xq7k-t">Apache 2.0</title>
+<defs><clipPath id="b137xq7k-clip"><rect width="112" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b137xq7k-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-288}}.b137xq7k-trace{stroke-dasharray:51.84 236.16;animation:b137xq7k-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b137xq7k-anim{animation:none!important}}</style>
+<g clip-path="url(#b137xq7k-clip)">
   <rect width="112" height="34" fill="#d22128"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">Apache 2.0</text>
+  
 </g>
-<rect x=".5" y=".5" width="111" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="51.84 236.16" class="b31464b-trace b31464b-anim"/>
+<rect x=".5" y=".5" width="111" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="51.84 236.16" class="b137xq7k-trace b137xq7k-anim"/>
 </svg>

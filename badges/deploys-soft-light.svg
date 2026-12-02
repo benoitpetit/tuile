@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="b18pgr5l-t">
+<title id="b18pgr5l-t">Deploys</title>
+<defs><clipPath id="b18pgr5l-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b18pgr5l-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b18pgr5l-float{animation:b18pgr5l-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b18pgr5l-anim{animation:none!important}}</style>
+<g clip-path="url(#b18pgr5l-clip)">
+  <rect width="93" height="34" fill="#f6ede4"/>
+  
+    <g class="b18pgr5l-float b18pgr5l-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e6d7e7"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4.5 4.5 0 0 0 .3-9A6 6 0 0 0 6 10.2 4 4 0 0 0 7 18Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Deploys</text>
+  
+</g>
+<rect x=".5" y=".5" width="92" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

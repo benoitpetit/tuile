@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="130" height="34" viewBox="0 0 130 34" role="img" aria-labelledby="b1xlnbwg-t">
-<title id="b1xlnbwg-t">Response time</title>
-<defs><clipPath id="b1xlnbwg-clip"><rect width="130" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1xlnbwg-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1xlnbwg-wobble{animation:b1xlnbwg-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1xlnbwg-anim{animation:none!important}}</style>
-<g clip-path="url(#b1xlnbwg-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="34" viewBox="0 0 130 34" role="img" aria-labelledby="b1r46fdt-t">
+<title id="b1r46fdt-t">Response time</title>
+<defs><clipPath id="b1r46fdt-clip"><rect width="130" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1r46fdt-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1r46fdt-wobble{animation:b1r46fdt-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1r46fdt-anim{animation:none!important}}</style>
+<g clip-path="url(#b1r46fdt-clip)">
   <rect width="130" height="34" fill="#222b39"/>
   
-    <g class="b1xlnbwg-wobble b1xlnbwg-anim">
+    <g class="b1r46fdt-wobble b1r46fdt-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1f3d53"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Response time</text>
+  
 </g>
 <rect x=".5" y=".5" width="129" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

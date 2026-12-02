@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="bpccw87-t">
-<title id="bpccw87-t">Changelog</title>
-<defs><clipPath id="bpccw87-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bpccw87-spin{to{transform:rotate(360deg)}}.bpccw87-spin{animation:bpccw87-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bpccw87-anim{animation:none!important}}</style>
-<g clip-path="url(#bpccw87-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b26yegs-t">
+<title id="b26yegs-t">Changelog</title>
+<defs><clipPath id="b26yegs-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b26yegs-spin{to{transform:rotate(360deg)}}.b26yegs-spin{animation:b26yegs-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b26yegs-anim{animation:none!important}}</style>
+<g clip-path="url(#b26yegs-clip)">
   <rect width="109" height="34" fill="#ffffff"/>
   
-    <g class="bpccw87-spin bpccw87-anim">
+    <g class="b26yegs-spin b26yegs-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#64748b"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Changelog</text>
+  
 </g>
 <rect x=".5" y=".5" width="108" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

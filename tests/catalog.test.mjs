@@ -23,6 +23,36 @@ test('every catalog entry resolves its icon, style and animation', () => {
   }
 });
 
+test('badge catalog uses the canonical breath animation, never the shimmer alias', () => {
+  assert.equal(BADGES.filter((b) => b.config.animation === 'shimmer').length, 0);
+  assert.ok(BADGES.some((b) => b.config.animation === 'breath'));
+});
+
+test('new language, framework, tool and AI badges are present', () => {
+  const labels = (category) => BADGES.filter((b) => b.category === category).map((b) => b.label);
+  for (const label of ['C', 'Haskell', 'Julia', 'R', 'Nim', 'Perl', 'Erlang', 'F#', 'Crystal', 'Solidity']) {
+    assert.ok(labels('Languages').includes(label), `missing ${label} language badge`);
+  }
+  for (const label of ['Laravel', 'Rails', 'Flutter', '.NET', 'htmx']) {
+    assert.ok(labels('Frameworks').includes(label), `missing ${label} framework badge`);
+  }
+  for (const label of ['Cloudflare', 'Jenkins', 'CircleCI', 'Helm', 'Ansible', 'Neovim', 'Obsidian']) {
+    assert.ok(labels('Tools').includes(label), `missing ${label} tool badge`);
+  }
+  for (const label of ['vLLM', 'Qwen', 'Perplexity', 'OpenRouter', 'Pydantic AI']) {
+    assert.ok(labels('AI & Agents').includes(label), `missing ${label} AI badge`);
+  }
+  for (const label of ['Deploys', 'Lighthouse', 'Issues closed', 'Packages']) {
+    assert.ok(labels('Stats').includes(label), `missing ${label} stats badge`);
+  }
+  for (const label of ['Python', 'JavaScript', 'C++', 'Ruby', 'PHP', 'Node.js', 'Kubernetes', 'Terraform', 'Vite', 'Gemini']) {
+    const entry = BADGES.find((b) => b.category === 'Static' && b.label === label);
+    assert.ok(entry, `missing static ${label} badge`);
+    assert.equal(entry.config.style, 'chip');
+    assert.equal(entry.config.animation, 'none');
+  }
+});
+
 test('new Stats category and technical badges are present', () => {
   assert.ok(BADGE_CATEGORIES.includes('Stats'));
   assert.ok(CATEGORIES.includes('AI & Agents'));

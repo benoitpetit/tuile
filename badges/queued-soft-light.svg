@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="91" height="34" viewBox="0 0 91 34" role="img" aria-labelledby="b11obfhn-t">
-<title id="b11obfhn-t">Queued</title>
-<defs><clipPath id="b11obfhn-clip"><rect width="91" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b11obfhn-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b11obfhn-breath{animation:b11obfhn-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b11obfhn-anim{animation:none!important}}</style>
-<g clip-path="url(#b11obfhn-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="91" height="34" viewBox="0 0 91 34" role="img" aria-labelledby="bua3dls-t">
+<title id="bua3dls-t">Queued</title>
+<defs><clipPath id="bua3dls-clip"><rect width="91" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bua3dls-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bua3dls-breath{animation:bua3dls-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bua3dls-anim{animation:none!important}}</style>
+<g clip-path="url(#bua3dls-clip)">
   <rect width="91" height="34" fill="#f6ede4"/>
   
-    <g class="b11obfhn-breath b11obfhn-anim">
+    <g class="bua3dls-breath bua3dls-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e0dbd7"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Queued</text>
+  
 </g>
 <rect x=".5" y=".5" width="90" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

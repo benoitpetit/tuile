@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="71" height="34" viewBox="0 0 71 34" role="img" aria-labelledby="bkhtq8h-t">
-<title id="bkhtq8h-t">RAG</title>
-<defs><clipPath id="bkhtq8h-clip"><rect width="71" height="34" rx="4"/></clipPath></defs>
-<style>@media(prefers-reduced-motion:reduce){.bkhtq8h-anim{animation:none!important}}</style>
-<g clip-path="url(#bkhtq8h-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="71" height="34" viewBox="0 0 71 34" role="img" aria-labelledby="blw266y-t">
+<title id="blw266y-t">RAG</title>
+<defs><clipPath id="blw266y-clip"><rect width="71" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.blw266y-anim{animation:none!important}}</style>
+<g clip-path="url(#blw266y-clip)">
   <rect width="71" height="34" fill="#ffffff"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">RAG</text>
+  
 </g>
 <rect x=".5" y=".5" width="70" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

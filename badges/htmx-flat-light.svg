@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="34" viewBox="0 0 75 34" role="img" aria-labelledby="bwgnpvs-t">
+<title id="bwgnpvs-t">htmx</title>
+<defs><clipPath id="bwgnpvs-clip"><rect width="75" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bwgnpvs-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-214}}.bwgnpvs-trace{stroke-dasharray:38.52 175.48;animation:bwgnpvs-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bwgnpvs-anim{animation:none!important}}</style>
+<g clip-path="url(#bwgnpvs-clip)">
+  <rect width="75" height="34" fill="#3366cc"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1548ae"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M0 13.01v-2l7.09-2.98.58 1.94-5.1 2.05 5.16 2.05-.63 1.9Zm16.37 1.03 5.18-2-5.16-2.09.65-1.88L24 10.95v2.12L17 16zm-2.85-9.98H16l-5.47 15.88H8.05Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">htmx</text>
+  
+</g>
+<rect x=".5" y=".5" width="74" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="38.52 175.48" class="bwgnpvs-trace bwgnpvs-anim"/>
+</svg>

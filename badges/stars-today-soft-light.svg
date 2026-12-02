@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="111" height="34" viewBox="0 0 111 34" role="img" aria-labelledby="b121y1ij-t">
-<title id="b121y1ij-t">Stars today</title>
-<defs><clipPath id="b121y1ij-clip"><rect width="111" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b121y1ij-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b121y1ij-pulse{animation:b121y1ij-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b121y1ij-anim{animation:none!important}}</style>
-<g clip-path="url(#b121y1ij-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="111" height="34" viewBox="0 0 111 34" role="img" aria-labelledby="b12pwmn4-t">
+<title id="b12pwmn4-t">Stars today</title>
+<defs><clipPath id="b12pwmn4-clip"><rect width="111" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b12pwmn4-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b12pwmn4-pulse{animation:b12pwmn4-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b12pwmn4-anim{animation:none!important}}</style>
+<g clip-path="url(#b12pwmn4-clip)">
   <rect width="111" height="34" fill="#f6ede4"/>
   
-    <g class="b121y1ij-pulse b121y1ij-anim">
+    <g class="b12pwmn4-pulse b12pwmn4-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f4e4c3"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ae7700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Stars today</text>
+  
 </g>
 <rect x=".5" y=".5" width="110" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

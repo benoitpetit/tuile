@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="b1cwftnj-t">
-<title id="b1cwftnj-t">Vercel</title>
-<defs><clipPath id="b1cwftnj-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1cwftnj-spin{to{transform:rotate(360deg)}}.b1cwftnj-spin{animation:b1cwftnj-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1cwftnj-anim{animation:none!important}}</style>
-<g clip-path="url(#b1cwftnj-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="brrfl84-t">
+<title id="brrfl84-t">Vercel</title>
+<defs><clipPath id="brrfl84-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes brrfl84-spin{to{transform:rotate(360deg)}}.brrfl84-spin{animation:brrfl84-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.brrfl84-anim{animation:none!important}}</style>
+<g clip-path="url(#brrfl84-clip)">
   <rect width="84" height="34" fill="#ffffff"/>
   
-    <g class="b1cwftnj-spin b1cwftnj-anim">
+    <g class="brrfl84-spin brrfl84-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#000000"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="m12 1.608 12 20.784H0Z"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Vercel</text>
+  
 </g>
 <rect x=".5" y=".5" width="83" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
 </svg>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="103" height="34" viewBox="0 0 103 34" role="img" aria-labelledby="bx9ss9a-t">
-<title id="bx9ss9a-t">Unlicense</title>
-<defs><clipPath id="bx9ss9a-clip"><rect width="103" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bx9ss9a-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-270}}.bx9ss9a-trace{stroke-dasharray:48.6 221.4;animation:bx9ss9a-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bx9ss9a-anim{animation:none!important}}</style>
-<g clip-path="url(#bx9ss9a-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="34" viewBox="0 0 103 34" role="img" aria-labelledby="by4bv1f-t">
+<title id="by4bv1f-t">Unlicense</title>
+<defs><clipPath id="by4bv1f-clip"><rect width="103" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes by4bv1f-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-270}}.by4bv1f-trace{stroke-dasharray:48.6 221.4;animation:by4bv1f-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.by4bv1f-anim{animation:none!important}}</style>
+<g clip-path="url(#by4bv1f-clip)">
   <rect width="103" height="34" fill="#ffffff"/>
   
     <g>
@@ -10,6 +10,7 @@
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
     </g>
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#6b7280">Unlicense</text>
+  
 </g>
-<rect x=".5" y=".5" width="102" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="48.6 221.4" class="bx9ss9a-trace bx9ss9a-anim"/>
+<rect x=".5" y=".5" width="102" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="48.6 221.4" class="by4bv1f-trace by4bv1f-anim"/>
 </svg>

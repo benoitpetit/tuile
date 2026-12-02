@@ -37,7 +37,13 @@ const slugs = [
 
   // Nouvelles langues, frameworks et outils
   'gleam', 'ocaml', 'markdown', 'yaml', 'json', 'solid', 'qwik', 'remix',
-  'githubactions', 'cloudflarepages', 'sqlite'
+  'githubactions', 'cloudflarepages', 'sqlite',
+
+  // Extensions du catalogue
+  'c', 'haskell', 'julia', 'r', 'nim', 'perl', 'erlang', 'fsharp', 'crystal',
+  'solidity', 'laravel', 'rubyonrails', 'flutter', 'dotnet', 'htmx', 'cloudflare',
+  'jenkins', 'circleci', 'helm', 'ansible', 'neovim', 'obsidian', 'vllm', 'qwen',
+  'perplexity', 'openrouter', 'pydantic'
 ];
 
 const out = {};

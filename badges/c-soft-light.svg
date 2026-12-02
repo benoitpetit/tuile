@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="55" height="34" viewBox="0 0 55 34" role="img" aria-labelledby="bdsc6ff-t">
+<title id="bdsc6ff-t">C</title>
+<defs><clipPath id="bdsc6ff-clip"><rect width="55" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bdsc6ff-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.bdsc6ff-wobble{animation:bdsc6ff-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bdsc6ff-anim{animation:none!important}}</style>
+<g clip-path="url(#bdsc6ff-clip)">
+  <rect width="55" height="34" fill="#f6ede4"/>
+  
+    <g class="bdsc6ff-wobble bdsc6ff-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#eae5e0"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#718295"><path d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">C</text>
+  
+</g>
+<rect x=".5" y=".5" width="54" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

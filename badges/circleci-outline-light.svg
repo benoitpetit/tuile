@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="34" viewBox="0 0 92 34" role="img" aria-labelledby="b1mgedhf-t">
+<title id="b1mgedhf-t">CircleCI</title>
+<defs><clipPath id="b1mgedhf-clip"><rect width="92" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1mgedhf-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1mgedhf-breath{animation:b1mgedhf-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1mgedhf-anim{animation:none!important}}</style>
+<g clip-path="url(#b1mgedhf-clip)">
+  <rect width="92" height="34" fill="#ffffff"/>
+  
+    <g class="b1mgedhf-breath b1mgedhf-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e7e7e7"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#343434"><path d="M8.963 12c0-1.584 1.284-2.855 2.855-2.855 1.572 0 2.856 1.284 2.856 2.855 0 1.572-1.284 2.856-2.856 2.856-1.57 0-2.855-1.284-2.855-2.856zm2.855-12C6.215 0 1.522 3.84.19 9.025c-.01.036-.01.07-.01.12 0 .313.252.576.575.576H5.59c.23 0 .433-.13.517-.333.997-2.16 3.18-3.672 5.712-3.672 3.466 0 6.286 2.82 6.286 6.287 0 3.47-2.82 6.29-6.29 6.29-2.53 0-4.714-1.5-5.71-3.673-.097-.19-.29-.336-.517-.336H.755c-.312 0-.575.253-.575.576 0 .037.014.072.014.12C1.514 20.16 6.214 24 11.818 24c6.624 0 12-5.375 12-12 0-6.623-5.376-12-12-12z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#343434">CircleCI</text>
+  
+</g>
+<rect x=".5" y=".5" width="91" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>
