@@ -25,13 +25,13 @@ function compact(value) {
   return String(n);
 }
 
-function authHeaders(env) {
+function authHeaders(env, authenticated) {
   const headers = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'tuile-charts',
     'X-GitHub-Api-Version': '2022-11-28'
   };
-  if (env.GITHUB_TOKEN) headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
+  if (authenticated && env.GITHUB_TOKEN) headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
   return headers;
 }
 
@@ -46,6 +46,21 @@ async function getJSON(fetchImpl, url, headers) {
   return res.json();
 }
 
+/** Token d'abord, puis repli sur l'API publique (60 req/h) si GitHub le refuse. */
+async function requestJSON(fetchImpl, path, env) {
+  const token = env.GITHUB_TOKEN ? String(env.GITHUB_TOKEN) : '';
+  const attempts = token ? [true, false] : [false];
+  let lastError = null;
+  for (const authenticated of attempts) {
+    try {
+      return await getJSON(fetchImpl, `https://api.github.com${path}`, authHeaders(env, authenticated));
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError || new Error('GitHub API unavailable');
+}
+
 /**
  * @returns {{title: string, subtitle: string, labels: string[], values: number[]}}
  */
@@ -56,11 +71,8 @@ export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = f
   const repoName = String(repo || '').trim();
   if (needsRepo && !/^[A-Za-z0-9._-]{1,100}$/.test(repoName)) throw new Error('Invalid repository name');
 
-  const headers = authHeaders(env);
-  const api = (path) => `https://api.github.com${path}`;
-
   if (type === 'activity') {
-    const weeks = await getJSON(fetchImpl, api(`/repos/${login}/${repoName}/stats/commit_activity`), headers);
+    const weeks = await requestJSON(fetchImpl, `/repos/${login}/${repoName}/stats/commit_activity`, env);
     if (!Array.isArray(weeks)) throw new Error('Commit activity is still computing');
     return {
       title: 'Commit activity',
@@ -71,7 +83,7 @@ export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = f
   }
 
   if (type === 'languages') {
-    const raw = await getJSON(fetchImpl, api(`/repos/${login}/${repoName}/languages`), headers);
+    const raw = await requestJSON(fetchImpl, `/repos/${login}/${repoName}/languages`, env);
     const entries = Object.entries(raw || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
     return {
       title: 'Languages',
@@ -82,7 +94,7 @@ export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = f
   }
 
   if (type === 'top-repos') {
-    const repos = await getJSON(fetchImpl, api(`/users/${login}/repos?sort=stars&per_page=10&type=owner`), headers);
+    const repos = await requestJSON(fetchImpl, `/users/${login}/repos?sort=stars&per_page=10&type=owner`, env);
     const own = (Array.isArray(repos) ? repos : []).filter((r) => !r.fork).slice(0, 5);
     return {
       title: 'Top repositories',
@@ -93,7 +105,7 @@ export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = f
   }
 
   if (type === 'events') {
-    const events = await getJSON(fetchImpl, api(`/users/${login}/events/public?per_page=100`), headers);
+    const events = await requestJSON(fetchImpl, `/users/${login}/events/public?per_page=100`, env);
     const values = new Array(14).fill(0);
     const dayIndex = (date) => Math.floor(Date.UTC(
       date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()
@@ -107,7 +119,7 @@ export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = f
   }
 
   if (type === 'contributors') {
-    const people = await getJSON(fetchImpl, api(`/repos/${login}/${repoName}/contributors?per_page=8`), headers);
+    const people = await requestJSON(fetchImpl, `/repos/${login}/${repoName}/contributors?per_page=8`, env);
     const list = Array.isArray(people) ? people : [];
     return {
       title: 'Contributors',

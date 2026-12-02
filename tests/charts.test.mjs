@@ -52,6 +52,20 @@ test('events chart groups public events by day', async () => {
   assert.equal(data.values.reduce((a, b) => a + b, 0), 20);
 });
 
+test('chart data falls back to the public API when the token is refused', async () => {
+  const calls = [];
+  const fakeFetch = async (url, options) => {
+    calls.push(!!options?.headers?.Authorization);
+    if (options?.headers?.Authorization) return new Response('rate limited', { status: 403 });
+    return response([{ name: 'tuile', stargazers_count: 12, fork: false }]);
+  };
+  const data = await fetchChartData({
+    type: 'top-repos', user: 'benoitpetit', env: { GITHUB_TOKEN: 'test-token' }, fetchImpl: fakeFetch
+  });
+  assert.deepEqual(data.values, [12]);
+  assert.deepEqual(calls, [true, false]);
+});
+
 test('charts render as valid SVG in dark and light with labels', () => {
   const data = { title: 'Languages', subtitle: 'hello', labels: ['TypeScript', 'CSS'], values: [9000, 1000] };
   const dark = renderChart('languages', data, 'dark', { user: 'octocat', repo: 'hello' });
