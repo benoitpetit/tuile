@@ -28,9 +28,14 @@ test('new Stats category and technical badges are present', () => {
   assert.ok(CATEGORIES.includes('AI & Agents'));
   const stats = BADGES.filter((b) => b.category === 'Stats');
   assert.ok(stats.length >= 11);
-  for (const label of ['GitHub stars', 'Forks', 'Followers', 'Contributors', 'Live stats']) {
+  for (const label of [
+    'GitHub stars', 'Forks', 'Followers', 'Contributors', 'Live stats',
+    'Stars today', 'Star growth', 'Watchers', 'Merged PRs', 'Uptime',
+    'Code size', 'Response time', 'Total stars'
+  ]) {
     assert.ok(stats.some((b) => b.label === label), `missing ${label} badge`);
   }
+  assert.ok(stats.length >= 20);
   for (const label of ['Deno', 'Vitest', 'Biome', 'OpenTelemetry', 'WebAssembly', 'Kafka']) {
     assert.ok(BADGES.some((b) => b.label === label), `missing ${label} badge`);
   }

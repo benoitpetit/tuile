@@ -20,7 +20,7 @@
 
 An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations are rendered on demand by a small Cloudflare Worker.
 
-- 162 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 98 real brand logos from simple-icons in a dark and a light version.
+- 176 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 98 real brand logos from simple-icons in a dark and a light version.
 - 105 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools), score/metrics layouts and build/deploy status panels (state, percentage and step timeline). All are 960 × 200 px with the same thin border, in a dark and a light version.
 - Dedicated **AI & Agents** and **Stats** badge categories: Claude Code, Gemini, LangChain, MCP, RAG, eval scores, stars, forks, followers, contributors, plus modern tooling (Deno, Vitest, Biome, OpenTelemetry, Kafka…).
 - A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.
@@ -89,7 +89,7 @@ The [charts page](https://benoitpetit.github.io/tuile/charts.html) renders repos
 ![Languages](https://tuile-svg.devbyben.workers.dev/chart?type=languages&user=benoitpetit&repo=tuile&theme=dark)
 ```
 
-Three visual styles are available with `style=bars` (default), `style=line` (time series: activity and events) and `style=donut` (breakdowns: languages, top repositories and contributors). Incompatible styles fall back to bars. A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts). Results are cached for one hour; GitHub endpoints that return `202` while computing are retried once.
+Five visual styles are available with `style=bars` (default), `style=line` and `style=area` (time series: activity and events), `style=donut` and `style=stacked` (breakdowns: languages, top repositories and contributors). Incompatible styles fall back to bars. A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts). Results are cached for one hour; GitHub endpoints that return `202` while computing are retried once.
 
 ## Run locally
 

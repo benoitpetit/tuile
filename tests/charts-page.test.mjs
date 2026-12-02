@@ -23,6 +23,8 @@ test('charts page offers line and donut styles', async () => {
   assert.match(html, /id="style"/);
   assert.match(html, /value="line"/);
   assert.match(html, /value="donut"/);
+  assert.match(html, /value="area"/);
+  assert.match(html, /value="stacked"/);
   assert.match(js, /SERIES_TYPES/);
   assert.match(js, /style/);
 });

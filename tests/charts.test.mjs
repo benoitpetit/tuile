@@ -65,6 +65,20 @@ test('line and donut styles add two distinct chart shapes', () => {
   assert.match(donut, /stroke="#d4d4ce"/);
 });
 
+test('area and stacked styles add two more chart shapes', () => {
+  const series = { title: 'Activity', subtitle: 'last 14 days', labels: [], values: [3, 6, 2, 9, 5] };
+  const area = renderChart('events', series, 'dark', { style: 'area' });
+  const stacked = renderChart('languages', {
+    title: 'Languages', subtitle: 'bytes', labels: ['TS', 'CSS', 'HTML'], values: [6000, 3000, 1000]
+  }, 'light', { style: 'stacked' });
+  assert.match(area, /GITHUB \/ AREA/);
+  assert.match(area, /<path/);
+  assert.match(stacked, /GITHUB \/ STACKED/);
+  assert.match(stacked, /TS/);
+  assert.match(stacked, /CSS/);
+  assert.match(stacked, /stroke="#d4d4ce"/);
+});
+
 test('invalid styles fall back to bars', () => {
   const data = { title: 'Activity', subtitle: '', labels: [], values: [1, 2, 3] };
   const svg = renderChart('events', data, 'dark', { style: 'unknown' });

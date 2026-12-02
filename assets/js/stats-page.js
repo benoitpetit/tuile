@@ -37,8 +37,15 @@ function update() {
   const light = urlFor(user, view, 'light');
   setStatus('Loading…');
   images.forEach((img) => {
+    let tries = 0;
     img.onload = () => setStatus(null);
-    img.onerror = () => setStatus('Profile not found or GitHub API unavailable.');
+    img.onerror = () => {
+      if (tries++ < 2) {
+        img.src = `${dark}&retry=${Date.now()}-${tries}`;
+        return;
+      }
+      setStatus('Profile not found or GitHub API unavailable.');
+    };
     img.src = dark;
   });
 

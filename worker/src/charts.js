@@ -141,10 +141,17 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   const horizontal = ['languages', 'top-repos', 'contributors'].includes(type);
   const style = meta.style || 'bars';
   const donut = style === 'donut' && horizontal && values.length > 0;
+  const stacked = style === 'stacked' && horizontal && values.length > 0;
   const line = style === 'line' && !horizontal && values.length > 1;
+  const area = style === 'area' && !horizontal && values.length > 1;
   const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
   const sans = "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
   const max = Math.max(1, ...values);
+
+  let defs = '';
+  if (area) {
+    defs = `<linearGradient id="gc-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.accent}" stop-opacity=".45"/><stop offset="1" stop-color="${p.accent}" stop-opacity=".02"/></linearGradient>`;
+  }
 
   let body;
   if (donut) {
@@ -165,7 +172,23 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
         + `<text x="316" y="${y + 4}" font-family="${mono}" font-size="12" fill="${p.text}">${esc(String(labels[i] || '').slice(0, 16))} · ${pct}%</text>`;
     }).join('\n  ');
     body = `${segments}\n  ${legend}`;
-  } else if (line) {
+  } else if (stacked) {
+    const total = values.reduce((a, b) => a + b, 0) || 1;
+    let x = 34;
+    const segments = values.slice(0, 6).map((value, i) => {
+      const w = Math.round(892 * value / total);
+      const rect = `<rect x="${num(x)}" y="92" width="${w}" height="24" fill="${colors[i % colors.length]}"/>`;
+      x += w;
+      return rect;
+    }).join('');
+    const legend = values.slice(0, 6).map((value, i) => {
+      const lx = 34 + (i % 3) * 300;
+      const ly = 140 + Math.floor(i / 3) * 22;
+      return `<circle cx="${lx}" cy="${ly}" r="5" fill="${colors[i % colors.length]}"/>`
+        + `<text x="${lx + 12}" y="${ly + 4}" font-family="${mono}" font-size="11" fill="${p.text}">${esc(String(labels[i] || '').slice(0, 14))} · ${compact(value)}</text>`;
+    }).join('\n  ');
+    body = `${segments}\n  ${legend}`;
+  } else if (line || area) {
     const points = values.map((value, i) => {
       const x = 40 + i * 880 / (values.length - 1);
       const y = 165 - 80 * value / max;
@@ -173,7 +196,9 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
     });
     const poly = points.map(([x, y]) => `${x},${y}`).join(' ');
     const dots = points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${p.accent2}"/>`).join('');
-    body = `<path d="M40,170 L${poly} L920,170 Z" fill="${p.accent}" fill-opacity=".14"/>`
+    const fill = area ? 'url(#gc-area)' : p.accent;
+    const opacity = area ? '' : ' fill-opacity=".14"';
+    body = `<path d="M40,170 L${poly} L920,170 Z" fill="${fill}"${opacity}/>`
       + `<polyline points="${poly}" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-linejoin="round"/>`
       + dots;
   } else if (horizontal) {
@@ -198,11 +223,12 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="gc-title gc-desc">
 <title id="gc-title">${esc(data.title)}</title>
 <desc id="gc-desc">${esc(subtitle)}</desc>
+<defs>${defs}</defs>
 <rect width="960" height="200" fill="${p.bg}"/>
 <circle cx="930" cy="0" r="170" fill="${p.accent}" fill-opacity=".07"/>
 <text x="34" y="36" font-family="${sans}" font-size="22" font-weight="700" fill="${p.text}">${esc(data.title)}</text>
 <text x="34" y="60" font-family="${sans}" font-size="13" fill="${p.muted}">${esc(subtitle)}</text>
-<text x="926" y="36" text-anchor="end" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">GITHUB / CHART</text>
+<text x="926" y="36" text-anchor="end" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">GITHUB / ${style.toUpperCase().slice(0, 12)}</text>
   ${body}
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="${p.line}" stroke-width="1"/>
 </svg>`;

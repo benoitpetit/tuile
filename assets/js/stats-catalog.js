@@ -1,4 +1,5 @@
 import { STATS_BASE } from './site.js';
+import { retryAll } from './resilient-image.js';
 
 /** Profils et formats proposés en exemple sur la page d'accueil. */
 const EXAMPLES = [
@@ -27,4 +28,5 @@ if (container) {
       <div class="meta"><h3>@${escapeHtml(example.label)}</h3><span class="cat">Live</span></div>
     </a>`;
   }).join('');
+  retryAll(container);
 }

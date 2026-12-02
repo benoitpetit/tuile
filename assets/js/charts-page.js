@@ -30,8 +30,10 @@ function update() {
   const repo = $('repo').value.trim();
   $('repo-field').hidden = !REPO_TYPES.includes(type);
   for (const option of $('style').options) {
-    option.disabled = (option.value === 'line' && !SERIES_TYPES.includes(type))
-      || (option.value === 'donut' && SERIES_TYPES.includes(type));
+    const seriesOnly = ['line', 'area'].includes(option.value);
+    const breakdownOnly = ['donut', 'stacked'].includes(option.value);
+    option.disabled = (seriesOnly && !SERIES_TYPES.includes(type))
+      || (breakdownOnly && SERIES_TYPES.includes(type));
   }
   if ($('style').selectedOptions[0]?.disabled) $('style').value = 'bars';
   const style = $('style').value;
@@ -47,8 +49,15 @@ function update() {
   const light = urlFor(type, user, repo, style, 'light');
   setStatus('Loading…');
   images.forEach((img) => {
+    let tries = 0;
     img.onload = () => setStatus(null);
-    img.onerror = () => setStatus('No data available for this chart.');
+    img.onerror = () => {
+      if (tries++ < 2) {
+        img.src = `${dark}&retry=${Date.now()}-${tries}`;
+        return;
+      }
+      setStatus('No data available for this chart.');
+    };
     img.src = dark;
   });
 

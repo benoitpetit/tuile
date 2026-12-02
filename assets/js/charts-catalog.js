@@ -1,4 +1,5 @@
 import { CHART_BASE } from './site.js';
+import { retryAll } from './resilient-image.js';
 
 const EXAMPLES = [
   { type: 'top-repos', user: 'benoitpetit', label: 'Top repositories' },
@@ -26,4 +27,5 @@ if (container) {
       <div class="card-body"><div class="card-top"><h3>${escapeHtml(example.label)}</h3><span class="tag">Live</span></div></div>
     </a>`;
   }).join('');
+  retryAll(container);
 }

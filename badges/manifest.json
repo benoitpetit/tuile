@@ -1456,6 +1456,230 @@
     }
   },
   {
+    "id": "stars-today-soft",
+    "name": "Stars today",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · star",
+    "dark": "stars-today-soft-dark.svg",
+    "light": "stars-today-soft-light.svg",
+    "config": {
+      "label": "Stars today",
+      "icon": "star",
+      "accent": "#eab308",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "star-growth-outline",
+    "name": "Star growth",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "outline · chart",
+    "dark": "star-growth-outline-dark.svg",
+    "light": "star-growth-outline-light.svg",
+    "config": {
+      "label": "Star growth",
+      "icon": "chart",
+      "accent": "#22c55e",
+      "style": "outline",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "watchers-chip",
+    "name": "Watchers",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · eye",
+    "dark": "watchers-chip-dark.svg",
+    "light": "watchers-chip-light.svg",
+    "config": {
+      "label": "Watchers",
+      "icon": "eye",
+      "accent": "#64748b",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "forks-today-soft",
+    "name": "Forks today",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · branch",
+    "dark": "forks-today-soft-dark.svg",
+    "light": "forks-today-soft-light.svg",
+    "config": {
+      "label": "Forks today",
+      "icon": "branch",
+      "accent": "#8b5cf6",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "merged-prs-flat",
+    "name": "Merged PRs",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "flat · check",
+    "dark": "merged-prs-flat-dark.svg",
+    "light": "merged-prs-flat-light.svg",
+    "config": {
+      "label": "Merged PRs",
+      "icon": "check",
+      "accent": "#16a34a",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "open-prs-outline",
+    "name": "Open PRs",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "outline · branch",
+    "dark": "open-prs-outline-dark.svg",
+    "light": "open-prs-outline-light.svg",
+    "config": {
+      "label": "Open PRs",
+      "icon": "branch",
+      "accent": "#a855f7",
+      "style": "outline",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "discussions-chip",
+    "name": "Discussions",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · globe",
+    "dark": "discussions-chip-dark.svg",
+    "light": "discussions-chip-light.svg",
+    "config": {
+      "label": "Discussions",
+      "icon": "globe",
+      "accent": "#0ea5e9",
+      "style": "chip",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "gists-soft",
+    "name": "Gists",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · code",
+    "dark": "gists-soft-dark.svg",
+    "light": "gists-soft-light.svg",
+    "config": {
+      "label": "Gists",
+      "icon": "code",
+      "accent": "#475569",
+      "style": "soft",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "code-size-outline",
+    "name": "Code size",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "outline · database",
+    "dark": "code-size-outline-dark.svg",
+    "light": "code-size-outline-light.svg",
+    "config": {
+      "label": "Code size",
+      "icon": "database",
+      "accent": "#3b82f6",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "build-time-chip",
+    "name": "Build time",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · clock",
+    "dark": "build-time-chip-dark.svg",
+    "light": "build-time-chip-light.svg",
+    "config": {
+      "label": "Build time",
+      "icon": "clock",
+      "accent": "#f59e0b",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "response-time-soft",
+    "name": "Response time",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · bolt",
+    "dark": "response-time-soft-dark.svg",
+    "light": "response-time-soft-light.svg",
+    "config": {
+      "label": "Response time",
+      "icon": "bolt",
+      "accent": "#0ea5e9",
+      "style": "soft",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "uptime-flat",
+    "name": "Uptime",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "flat · shield",
+    "dark": "uptime-flat-dark.svg",
+    "light": "uptime-flat-light.svg",
+    "config": {
+      "label": "Uptime",
+      "icon": "shield",
+      "accent": "#22c55e",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "total-stars-flat",
+    "name": "Total stars",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "flat · star",
+    "dark": "total-stars-flat-dark.svg",
+    "light": "total-stars-flat-light.svg",
+    "config": {
+      "label": "Total stars",
+      "icon": "star",
+      "accent": "#eab308",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "commits-today-chip",
+    "name": "Commits today",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · code",
+    "dark": "commits-today-chip-dark.svg",
+    "light": "commits-today-chip-light.svg",
+    "config": {
+      "label": "Commits today",
+      "icon": "code",
+      "accent": "#6366f1",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
     "id": "build-pending-chip",
     "name": "Build pending",
     "category": "Status",
