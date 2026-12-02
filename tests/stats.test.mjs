@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   formatCount, fetchGitHubStats, renderStatsTile, renderStatsBadge,
-  renderStatsCard, renderStatsCompact, renderUnavailable
+  renderStatsCard, renderStatsCompact, renderStatsSpark, renderUnavailable
 } from '../worker/src/stats.js';
 import { liveConfig } from '../worker/src/live-config.js';
 
@@ -144,6 +144,57 @@ test('stats badge is a real engine badge with the star count', () => {
   assert.match(svg, /<title/);
   assert.match(svg, /width="[0-9]+" height="34"/);
 });
+test('trace animates the tile frame only, never the counters', () => {
+  const svg = renderStatsTile(sample, 'dark', liveConfig(new URLSearchParams('animation=trace')));
+  assert.match(svg, /<rect x="\.5" y="\.5"[^>]*class="gs-trace gs-anim"/);
+  assert.doesNotMatch(svg, /<text[^>]*stroke-dasharray/);
+  assert.doesNotMatch(svg, /<circle[^>]*class=/);
+});
+
+test('shimmer adds a shine sweep over the tile', () => {
+  const svg = renderStatsTile(sample, 'dark', liveConfig(new URLSearchParams('animation=shimmer')));
+  assert.match(svg, /<linearGradient id="gs-shine"/);
+  assert.match(svg, /<rect x="-960" y="0" width="960" height="200" fill="url\(#gs-shine\)" class="gs-shimmer gs-anim" style="animation:gs-sweep /);
+  assert.match(svg, /@keyframes gs-sweep\{to\{transform:translateX\(1920px\)\}\}/);
+});
+
+test('blink adds a live dot beside the GITHUB / LIVE label', () => {
+  const svg = renderStatsTile(sample, 'dark', liveConfig(new URLSearchParams('animation=blink')));
+  assert.match(svg, /<circle cx="26" cy="26" r="3"[^>]*class="gs-blink gs-anim"\/>/);
+  assert.match(svg, /<text x="44" y="30"[^>]*>GITHUB \/ LIVE<\/text>/);
+  const still = renderStatsTile(sample, 'dark');
+  assert.doesNotMatch(still, /r="3"/);
+  assert.match(still, /<text x="34" y="30"[^>]*>GITHUB \/ LIVE<\/text>/);
+});
+
+test('pulse and breath glow the accent circles, float wraps the icon', () => {
+  const cfg = (animation) => liveConfig(new URLSearchParams(`animation=${animation}&icon=star`));
+  const card = renderStatsCard(sample, 'dark', cfg('pulse'));
+  assert.match(card, /<circle cx="58" cy="56" r="28"[^>]*class="gs-pulse gs-anim"\/>/);
+  const compact = renderStatsCompact(sample, 'dark', cfg('breath'));
+  assert.match(compact, /<circle cx="920" cy="0" r="140"[^>]*class="gs-breath gs-anim"\/>/);
+  const spark = renderStatsSpark(sample, 'dark', cfg('float'));
+  assert.match(spark, /<g class="gs-float gs-anim"><g transform=/);
+  assert.doesNotMatch(spark, /<circle[^>]*class=/);
+});
+
+test('metric values never carry the animation class', () => {
+  for (const animation of ['pulse', 'shimmer', 'spin']) {
+    const cfg = liveConfig(new URLSearchParams(`animation=${animation}`));
+    assert.doesNotMatch(renderStatsCompact(sample, 'dark', cfg), /font-size="30"[^>]*class=/, animation);
+    assert.doesNotMatch(renderStatsSpark(sample, 'dark', cfg), /font-size="30"[^>]*class=/, animation);
+  }
+});
+
+test('animation none leaves no empty class attributes', () => {
+  for (const svg of [
+    renderStatsTile(sample, 'dark'), renderStatsCard(sample, 'dark'),
+    renderStatsCompact(sample, 'dark'), renderStatsSpark(sample, 'dark')
+  ]) {
+    assert.doesNotMatch(svg, /class=""/);
+  }
+});
+
 test('a custom stats metric badge preserves its live value when the label changes', () => {
   const config = liveConfig(new URLSearchParams({ metric: 'followers', title: 'Community' }));
   const svg = renderStatsBadge({ followers: 42, stars: 900 }, 'light', config);
