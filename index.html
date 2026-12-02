@@ -146,7 +146,7 @@
       <div class="section-head">
         <span class="section-index">01 / CATALOG</span>
         <h2>Technical badges</h2>
-        <p>Languages, frameworks, tools, statuses and licenses. Every badge has a stable public URL you can paste into a README.</p>
+        <p>Static labels for languages, frameworks, tools, licenses and project milestones. For values that update automatically, use <a href="#status">Live Status</a> or <a href="#stats">GitHub stats</a>.</p>
       </div>
 
       <div class="gallery-tools">
@@ -169,10 +169,14 @@
       <div class="section-head">
         <span class="section-index">02 / HEADERS</span>
         <h2>Header tiles</h2>
-        <p>Wider animated banners with gradients, a terminal window, neon, paper, chips, orbit, progress, AI agents, metrics and live build states. Each one has a public link and a dark and light version.</p>
+        <p>Wide, customizable banners for projects, technology stacks, metrics and milestones. Each preset has dark and light SVGs and opens in the header configurator.</p>
       </div>
 
       <div class="gallery-tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="tile-search" type="search" placeholder="Search headers…" aria-label="Search headers">
+        </div>
         <div class="filters" id="tile-filters"></div>
         <div class="preview-toggle" role="group" aria-label="Dark or light header preview">
           <button data-preview-target="tile" data-preview-theme="dark" aria-pressed="true">Dark</button>
@@ -198,6 +202,13 @@
           <img src="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&amp;kind=tile&amp;theme=dark" alt="@benoitpetit GitHub stats: followers, repositories and stars">
         </picture>
       </div>
+      <div class="gallery-tools">
+        <div class="filters" id="stats-filters" aria-label="Stats formats" role="group"></div>
+        <div class="preview-toggle" role="group" aria-label="Stats preview theme">
+          <button data-preview-target="stats" data-preview-theme="dark" aria-pressed="true">Dark</button>
+          <button data-preview-target="stats" data-preview-theme="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
       <div class="badge-gallery" id="stats-gallery"></div>
       <p style="margin-top:18px"><a class="btn btn-primary" href="stats.html">Build your own →</a></p>
     </section>
@@ -208,14 +219,38 @@
         <h2>Charts from real data</h2>
         <p>Commit activity, language mix, top repositories, public events and contributors — rendered from the GitHub API as SVG. Pick an example or build your own.</p>
       </div>
+      <div class="gallery-tools">
+        <div class="filters" id="charts-filters" aria-label="Chart data" role="group"></div>
+        <div class="preview-toggle" role="group" aria-label="Chart preview theme">
+          <button data-preview-target="charts" data-preview-theme="dark" aria-pressed="true">Dark</button>
+          <button data-preview-target="charts" data-preview-theme="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
       <div class="gallery" id="charts-gallery"></div>
       <p style="margin-top:18px"><a class="btn btn-primary" href="charts.html">Build a chart →</a></p>
+    </section>
+
+    <section id="status">
+      <div class="section-head">
+        <span class="section-index">05 / LIVE STATUS</span>
+        <h2>Live Status badges</h2>
+        <p>CI and coverage, releases and deployments, GitHub service health, issues, pull requests, repository state and license. Every card opens a configurable badge using the source shown.</p>
+      </div>
+      <div class="gallery-tools">
+        <div class="filters" id="status-filters" aria-label="Status families" role="group"></div>
+        <div class="preview-toggle" role="group" aria-label="Status preview theme">
+          <button data-preview-target="status" data-preview-theme="dark" aria-pressed="true">Dark</button>
+          <button data-preview-target="status" data-preview-theme="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
+      <div class="badge-gallery" id="status-gallery"></div>
+      <p style="margin-top:18px"><a class="btn btn-primary" href="status.html">Build a status badge →</a></p>
     </section>
 
     <section id="agents">
       <div class="deploy">
         <div>
-          <span class="section-index">05 / AGENT READY</span>
+          <span class="section-index">06 / AGENT READY</span>
           <h2>Built for AI agents too.</h2>
           <p>Point your coding agent at the <strong>tuile</strong> skill and it will pick the right badge or header, configure it, and paste a working README snippet — no invented URLs, no 404s.</p>
           <div class="hero-actions" style="margin-top:18px">
@@ -236,25 +271,6 @@
       </div>
     </section>
 
-    <section id="status">
-      <div class="section-head">
-        <span class="section-index">06 / LIVE STATUS</span>
-        <h2>Badges that follow the build.</h2>
-        <p>Four live states — build, checks, release and issues — with labels, colors, icons and animations driven by the repository. Shields-style URLs included.</p>
-      </div>
-      <p align="center">
-        <img src="https://tuile-svg.devbyben.workers.dev/status?type=build&amp;user=benoitpetit&amp;repo=tuile&amp;theme=dark" alt="Live build status">
-        <img src="https://tuile-svg.devbyben.workers.dev/status?type=checks&amp;user=benoitpetit&amp;repo=tuile&amp;theme=dark" alt="Live checks status">
-        <img src="https://tuile-svg.devbyben.workers.dev/status?type=release&amp;user=benoitpetit&amp;repo=tuile&amp;theme=dark" alt="Latest release">
-        <img src="https://tuile-svg.devbyben.workers.dev/status?type=issues&amp;user=benoitpetit&amp;repo=tuile&amp;theme=dark" alt="Open issues">
-      </p>
-      <div class="code-block">
-        <div class="code-head"><span>Shields-style badge</span><button type="button" data-copy-code>Copy</button></div>
-        <pre class="code code-pre"><code>![build: passing](https://tuile-svg.devbyben.workers.dev/badge/build-passing-green)</code></pre>
-      </div>
-      <p style="margin-top:18px"><a class="btn btn-primary" href="status.html">Build a status badge →</a></p>
-    </section>
-
     <section id="usage">
       <div class="section-head">
         <span class="section-index">07 / USAGE</span>
@@ -270,6 +286,7 @@
         <div class="step">
           <div class="step-num">02</div>
           <h3>Copy the link</h3>
+          <p>Static badge URLs can also use <a href="https://tuile-svg.devbyben.workers.dev/badge/build-passing-green">Shields-style syntax</a>.</p>
           <p>Every card shows its public URL. Paste it into a Markdown image, or copy the full snippet.</p>
         </div>
         <div class="step">
@@ -329,6 +346,7 @@ git add badges/ &amp;&amp; git commit -m "new badge"</code></pre>
 
 <script type="module" src="assets/js/stats-catalog.js"></script>
 <script type="module" src="assets/js/charts-catalog.js"></script>
+<script type="module" src="assets/js/status-gallery.js"></script>
 <script type="module" src="assets/js/gallery.js"></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.devbyben.fr/js/pa-5EcTcDF3u_Z7YLBMLisbP.js"></script>

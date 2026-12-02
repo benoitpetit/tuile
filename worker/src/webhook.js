@@ -41,11 +41,6 @@ export async function readSecret(kv, user, repo) {
   return await kv.get(secretKey(user, repo));
 }
 
-/** Repli sur le secret global pour les webhooks déjà configurés. */
-export async function resolveSecret(env, user, repo) {
-  return (await readSecret(env.BUILD_STATE, user, repo)) || env.BUILD_TOKEN || null;
-}
-
 export async function storeStatus(kv, user, repo, state) {
   if (!kv) return false;
   await kv.put(statusKey(user, repo), JSON.stringify({ ...state, at: Date.now() }), {

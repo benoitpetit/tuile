@@ -5,11 +5,12 @@ import {
 } from './stats.js';
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 import { liveConfig } from './live-config.js';
-import { renderDynamicBadge, NAMED_COLORS } from './live-badge.js';
-import { STATUS_TYPES, fetchStatus } from './status.js';
+import { renderDynamicBadge } from './live-badge.js';
+import { fetchStatus, statusTarget } from './status.js';
+import { renderStatusBadge, statusState } from '../../assets/js/status-design.js';
 import {
   verifySignature, readStatus, storeStatus, stateFromWebhook,
-  resolveSecret, writeSecret
+  readSecret, writeSecret
 } from './webhook.js';
 
 const CACHE_TTL = 3600;
@@ -97,22 +98,17 @@ async function statsResponse(request, url, env) {
   return response;
 }
 
-/** Aliases de chemins façon shields.io : /github/actions/workflow/status/u/r … */
 export function shieldsStatusPath(pathname) {
-  const parts = String(pathname || '').split('/').filter(Boolean);
-  if (parts[0] !== 'github') return null;
-  if (parts[1] === 'actions' && parts.includes('status')) {
-    const index = parts.indexOf('status');
-    if (parts[index + 1] && parts[index + 2]) {
-      return { type: 'build', user: parts[index + 1], repo: parts[index + 2] };
-    }
+  const build = /^\/github\/actions\/workflow\/status\/([^/]+)\/([^/]+)(?:\/([^/]+))?\/?$/.exec(pathname);
+  if (build) {
+    const [, user, repo, workflow] = build;
+    return { type: 'build', user, repo, ...(workflow ? { workflow } : {}) };
   }
-  if (parts[1] === 'v' && parts[2] === 'release' && parts[3] && parts[4]) {
-    return { type: 'release', user: parts[3], repo: parts[4] };
-  }
-  if ((parts[1] === 'issues' || parts[1] === 'checks') && parts[2] && parts[3]) {
-    return { type: parts[1], user: parts[2], repo: parts[3] };
-  }
+  const match = /^\/github\/(v\/release|issues|checks|issues-pr|deployments|license)\/([^/]+)\/([^/]+)\/?$/.exec(pathname);
+  if (match) return {
+    type: { 'v/release': 'release', 'issues-pr': 'pulls', deployments: 'deployment' }[match[1]] || match[1],
+    user: match[2], repo: match[3]
+  };
   return null;
 }
 
@@ -126,44 +122,33 @@ async function badgeResponse(request, url) {
 
 async function statusResponse(request, url, env) {
   const type = url.searchParams.get('type') || 'build';
-  const user = (url.searchParams.get('user') || '').replace(/^@/, '');
-  const repo = url.searchParams.get('repo') || '';
   const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
-  if (!STATUS_TYPES.includes(type)) return textResponse('Invalid status type', 400);
-
-  const cached = await caches.default.match(url);
-  if (cached) return cached;
-
-  let state = null;
-  if (type === 'build') state = await readStatus(env.BUILD_STATE, user, repo);
-  if (!state) {
-    try {
-      state = await fetchStatus({ type, user, repo, env });
-    } catch {
-      return textResponse('GitHub status unavailable', 502);
-    }
+  let target;
+  try {
+    target = statusTarget(type, Object.fromEntries(url.searchParams));
+  } catch (error) {
+    return textResponse(error.message, 400);
   }
 
-  const color = NAMED_COLORS[state.color] || NAMED_COLORS.grey;
-  const params = new URLSearchParams(url.searchParams);
-  params.delete('label');
-  params.delete('message');
-  const styled = renderBadgeWithState(state, color, params, theme);
-  const response = imageResponse(styled, request.method, state.cacheTTL || 300);
-  await caches.default.put(url, response.clone());
-  return response;
-}
+  const cached = await caches.default.match(url);
+  if (cached) return request.method === 'HEAD' ? new Response(null, cached) : cached;
 
-/** Applique l'état au badge rendu en remplaçant le libellé et la couleur. */
-function renderBadgeWithState(state, color, params, theme) {
-  return renderDynamicBadge(new URLSearchParams({
-    ...Object.fromEntries(params),
-    label: params.get('label') || params.get('title') || state.label,
-    message: state.message,
-    color,
-    logo: params.get('logo') || state.icon,
-    animation: params.get('animation') || state.animation
-  }), theme);
+  let state;
+  try {
+    const webhook = type === 'build' && !target.workflow && !target.branch
+      ? await readStatus(env.BUILD_STATE, target.user, target.repo) : null;
+    state = await fetchStatus({ type, ...target, env, webhook });
+  } catch (error) {
+    const label = type === 'service' ? 'github' : type;
+    const message = error.status === 404 ? 'not found' : 'unavailable';
+    const svg = renderStatusBadge(statusState(label, message), url.searchParams, theme);
+    return imageResponse(svg, request.method, 30);
+  }
+
+  const svg = renderStatusBadge(state, url.searchParams, theme);
+  const response = imageResponse(svg, request.method, state.cacheTTL);
+  if (request.method === 'GET') await caches.default.put(url, response.clone());
+  return response;
 }
 
 async function webhookResponse(request, env) {
@@ -174,11 +159,11 @@ async function webhookResponse(request, env) {
   } catch {
     return textResponse('Invalid JSON', 400);
   }
-  const repo = payload.repository || {};
+  const repo = payload?.repository || {};
   const owner = repo.owner?.login || '';
   const name = repo.name || '';
-  const secret = await resolveSecret(env, owner, name);
-  if (!secret) return textResponse('Webhook secret not configured', 503);
+  const secret = await readSecret(env.BUILD_STATE, owner, name);
+  if (!secret) return textResponse('Invalid signature', 401);
 
   const valid = await verifySignature(body, request.headers.get('X-Hub-Signature-256'), secret);
   if (!valid) return textResponse('Invalid signature', 401);
@@ -188,7 +173,6 @@ async function webhookResponse(request, env) {
   const state = stateFromWebhook(payload);
   if (!state) return textResponse('No workflow run in payload', 202);
   await storeStatus(env.BUILD_STATE, owner, name, state);
-  await caches.default.delete(new URL('/status?type=build', request.url));
   return textResponse('OK', 200);
 }
 
@@ -225,13 +209,13 @@ export default {
     if (url.pathname === '/webhook/setup' && request.method === 'POST') {
       return setupResponse(request, env);
     }
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return textResponse('Method not allowed', 405);
+    }
     const shields = shieldsStatusPath(url.pathname);
     if (shields) {
       for (const [key, value] of Object.entries(shields)) url.searchParams.set(key, value);
       return statusResponse(request, url, env);
-    }
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
-      return textResponse('Method not allowed', 405);
     }
 
     if (url.pathname === '/stats') {

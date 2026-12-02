@@ -2,9 +2,14 @@ import './site.js';
 import { copy, PUBLIC_BASE } from './site.js';
 import { CATEGORIES } from './presets.js';
 import { BADGE_CATEGORIES } from './badges.js';
+import { LIVE_STATUS_BY_LABEL } from './status-catalog.js';
 import { configToHash, badgeConfigToHash } from './tile-engine.js';
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const categoryLabel = (target, category) => (
+  target === 'badge' && category === 'Stats' ? 'Metric labels' :
+    category === 'Status' ? 'Static status' : category
+);
 
 function markdownFor(item, folder) {
   const base = PUBLIC_BASE + folder + '/';
@@ -30,7 +35,7 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
   for (const cat of categories) {
     const btn = document.createElement('button');
     btn.className = 'filter';
-    btn.textContent = cat;
+    btn.textContent = categoryLabel(target, cat);
     btn.setAttribute('aria-pressed', String(cat === category));
     btn.addEventListener('click', () => {
       category = cat;
@@ -114,7 +119,7 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
         open();
       });
       cardEl.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
+      if (event.target === cardEl && (event.key === 'Enter' || event.key === ' ')) {
           event.preventDefault();
           open();
         }
@@ -141,15 +146,17 @@ setup({
   card: (item, theme, base) => {
     const src = theme === 'light' ? item.light : item.dark;
     const publicUrl = base + item.dark;
+    const liveType = LIVE_STATUS_BY_LABEL.get(item.name);
     return `<article class="badge-card" role="link" tabindex="0" aria-label="Customize ${escapeHtml(item.name)}" data-config-url="configurator.html?mode=badge#c=${badgeConfigToHash(item.config)}">
-      <div class="preview"><img src="badges/${src}" alt="${escapeHtml(item.name)}" loading="lazy"></div>
-      <div class="meta"><h3>${escapeHtml(item.name)}</h3><span class="cat">${escapeHtml(item.category)}</span></div>
+      <div class="preview" data-gallery-theme="${theme}"><img src="badges/${src}" alt="${escapeHtml(item.name)}" loading="lazy"></div>
+      <div class="meta"><h3>${escapeHtml(item.name)}</h3><span class="cat">${escapeHtml(categoryLabel('badge', item.category))}</span></div>
       <div class="link-row">
         <input readonly value="${escapeHtml(publicUrl)}" aria-label="Public link for ${escapeHtml(item.name)}">
         <button type="button" data-copy-url>Copy</button>
       </div>
       <div class="card-actions">
         <button class="btn btn-ghost" data-copy-md="${item.id}">Copy Markdown</button>
+        ${liveType ? `<a class="btn btn-ghost" href="status.html?type=${liveType}">Live version</a>` : ''}
       </div>
     </article>`;
   }
@@ -182,6 +189,8 @@ setup({
   target: 'tile',
   containerId: 'tile-gallery',
   filtersId: 'tile-filters',
+  searchId: 'tile-search',
+  searchable: true,
   categories: CATEGORIES,
   url: 'tiles/manifest.json',
   folder: 'tiles',
@@ -190,10 +199,11 @@ setup({
   card: (item, theme, base) => {
     const src = theme === 'light' ? item.light : item.dark;
     const publicUrl = base + item.dark;
+    const liveType = LIVE_STATUS_BY_LABEL.get(item.name);
     return `<article class="card" role="link" tabindex="0" aria-label="Customize ${escapeHtml(item.name)}" data-config-url="configurator.html#c=${configToHash(item.config)}">
-      <div class="card-preview"><img src="tiles/${src}" alt="${escapeHtml(item.name)} preview" loading="lazy"></div>
+      <div class="card-preview" data-gallery-theme="${theme}"><img src="tiles/${src}" alt="${escapeHtml(item.name)} preview" loading="lazy"></div>
       <div class="card-body">
-        <div class="card-top"><h3>${escapeHtml(item.name)}</h3><span class="tag">${escapeHtml(item.category)}</span></div>
+        <div class="card-top"><h3>${escapeHtml(item.name)}</h3><span class="tag">${escapeHtml(categoryLabel('tile', item.category))}</span></div>
         <p>${escapeHtml(item.description)}</p>
         <div class="link-row">
           <input readonly value="${escapeHtml(publicUrl)}" aria-label="Public link for ${escapeHtml(item.name)}">
@@ -201,9 +211,9 @@ setup({
         </div>
         <div class="card-actions">
           <button class="btn btn-ghost" data-copy-md="${item.id}">Copy Markdown</button>
+          ${liveType ? `<a class="btn btn-ghost" href="status.html?type=${liveType}">Live badge</a>` : ''}
         </div>
       </div>
     </article>`;
   }
 });
-

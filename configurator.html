@@ -119,6 +119,12 @@
         <label for="subtitle">Subtitle</label>
         <input id="subtitle" type="text" maxlength="80" value="Built with care, shared freely">
       </div>
+      <div class="field" data-mode-visible="badge" hidden>
+        <label for="badge-message">Badge message (optional)</label>
+        <input id="badge-message" type="text" maxlength="28" placeholder="e.g. 2.4.0">
+        <label for="badge-layout" style="margin-top:12px">Message layout</label>
+        <select id="badge-layout"><option value="inline">Inline</option><option value="split">Colored segment</option></select>
+      </div>
       <div class="field">
         <label>Icon</label>
         <input id="icon-search" type="search" placeholder="Search icons and logos…" aria-label="Search icons and logos">
@@ -130,12 +136,12 @@
         <input id="custom-icon" type="text" placeholder="e.g. M12 2 4 12l8 10 8-10z">
         <span class="hint">Just the <code>d</code> attribute of a &lt;path&gt; in a 24×24 grid. Leave empty to use the icon selected above.</span>
       </div>
-      <div class="field" data-mode-visible="tile">
-        <label for="chips">Chips (Stack style)</label>
+      <div class="field" data-mode-visible="tile" id="header-chips">
+        <label for="chips" id="header-chips-label">Technology chips</label>
         <input id="chips" type="text" value="React, TS, Node, CSS" placeholder="Comma separated">
       </div>
-      <div class="field" data-mode-visible="tile">
-        <label for="progress">Progress: <output id="progress-out">72%</output></label>
+      <div class="field" data-mode-visible="tile" id="header-progress">
+        <label for="progress"><span id="header-progress-label">Progress</span>: <output id="progress-out">72%</output></label>
         <div class="range-row"><input id="progress" type="range" min="0" max="100" value="72"></div>
       </div>
 
@@ -154,7 +160,7 @@
           <option value="trace">Trace: drawn outline</option>
           <option value="agent">Agent: AI hub and tools</option>
           <option value="metrics">Metrics: score and activity</option>
-          <option value="status">Status: build or deploy state</option>
+          <option value="status">Status: manually set build or deploy stage</option>
         </select>
       </div>
       <div class="field" data-mode-visible="badge">

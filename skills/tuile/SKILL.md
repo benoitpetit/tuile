@@ -25,16 +25,16 @@ tuile serves SVG images for READMEs. Catalog files are static on GitHub Pages; c
 | GitHub profile stats | `https://tuile-svg.devbyben.workers.dev/stats?user=<login>&view=<tile,card,compact,badge>&theme=…` |
 | GitHub data chart | `https://tuile-svg.devbyben.workers.dev/chart?type=<activity,languages,top-repos,events,contributors>&user=…&theme=…` |
 | Shields-style badge | `https://tuile-svg.devbyben.workers.dev/badge/<label>-<message>-<color>` or `/badge?label=…&message=…&color=…` |
-| Live repo status | `https://tuile-svg.devbyben.workers.dev/status?type=<build,checks,release,issues>&user=…&repo=…&theme=…` |
+| Live status | `https://tuile-svg.devbyben.workers.dev/status?type=<build,checks,coverage,deployment,release,service,issues,pulls,repository,license>&user=…&repo=…&theme=…` |
 
 ## Rules
 
 1. **Catalog first.** Prefer an existing badge/tile id; it needs no Worker and no configuration.
 2. **Custom config = hash.** Build it with `configToHash(normalizeConfig(config))` from `assets/js/tile-engine.js` (or `badgeConfigToHash` for badges). The hash is the same one used by configurator share links.
 3. **Two URLs per image.** Always emit `<picture>` with a `prefers-color-scheme: light` source and a dark default `<img>`. Escape `&` as `&amp;` inside HTML attributes.
-4. **Stats/charts are live.** They read the GitHub API server-side and are cached for an hour. Use `view` for stats shape, `type` for chart data, `style` for chart look.
+4. **Stats/charts are live.** They read the GitHub API server-side and are cached for an hour. Use `view` for stats shape, `metric=stars|followers|repos|forks|gists` for a stats badge, `type` for chart data, and `style` for chart appearance.
 5. **Same options everywhere.** Stats, charts, status and `/badge` accept `font` (sans/mono/serif), `animation`, `speed`, `accent`, `accent2`, `icon` and `finish` (chip/soft/outline/flat) — like the configurator.
-6. **Status is state-driven.** Do not hardcode "passing": use `/status?type=build|checks|release|issues` or the shields-style aliases `/github/actions/workflow/status/<owner>/<repo>`, `/github/checks/…`, `/github/v/release/…`, `/github/issues/…`. A signed `workflow_run` webhook pushes exact timing into KV; otherwise the API fallback is used. Each repo has its own secret (`POST /webhook/setup`); never trust an unsigned webhook.
+6. **Status is state-driven.** Use `/status` for real values. `build` accepts `workflow` and `branch`, `checks` accepts `branch`, `deployment` accepts `environment`, `release` accepts `channel=stable|prerelease|tag`, and `pulls` accepts `pr`. `coverage` comes from public Codecov; `service` shows GitHub health and doesn't need a repository. Use `layout=split|inline`; custom styling doesn't replace the message or its semantic color. A signed `workflow_run` webhook can provide a recent unfiltered build state; the API supplies all other states.
 7. **Never use a `data:` URI as an image URL.** GitHub strips SVG data URIs; link a real URL instead.
 
 ## Example

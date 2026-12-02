@@ -36,6 +36,7 @@ const SERIES_TYPES = ['activity', 'events'];
 
 function paramsFor(theme) {
   return liveParams((key) => {
+    if ($(key)?.closest('[hidden]')) return '';
     if (key === 'user') return $('user').value.trim().replace(/^@/, '');
     if (key === 'theme') return theme;
     return $(key)?.value;
@@ -54,7 +55,7 @@ function setStatus(message) {
 function update() {
   const type = $('type').value;
   const user = $('user').value.trim().replace(/^@/, '');
-  const repo = $('repo').value.trim();
+  const repo = REPO_TYPES.includes(type) ? $('repo').value.trim() : '';
   const images = [$('chart-img'), $('mobile-chart-img')].filter(Boolean);
   $('repo-field').hidden = !REPO_TYPES.includes(type);
   $('speed-out').textContent = Number($('speed').value).toFixed(1) + '×';
@@ -75,18 +76,21 @@ function update() {
 
   const dark = `${CHART_BASE}?${paramsFor('dark').toString()}`;
   const light = `${CHART_BASE}?${paramsFor('light').toString()}`;
+  const theme = $('theme').value;
+  const active = theme === 'light' ? light : dark;
+  for (const stage of document.querySelectorAll('.preview-stage, .mobile-preview-frame')) stage.dataset.previewTheme = theme;
   setStatus('Loading…');
   images.forEach((img) => {
     let tries = 0;
     img.onload = () => setStatus(null);
     img.onerror = () => {
       if (tries++ < 2) {
-        img.src = `${dark}&retry=${Date.now()}-${tries}`;
+        img.src = `${active}&retry=${Date.now()}-${tries}`;
         return;
       }
       setStatus('No data available for this chart.');
     };
-    img.src = dark;
+    img.src = active;
   });
 
   const snippets = buildSnippets({

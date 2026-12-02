@@ -75,7 +75,7 @@ The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any publi
 </p>
 ```
 
-Five views are available through `view`: `tile` (960 × 200), `card` (480 × 200), `compact` (960 × 120), `spark` (960 × 100) and `badge` (34 px). `kind=badge` still works as an alias. When a profile does not exist or GitHub is down, the Worker returns a readable SVG placeholder instead of a broken image.
+Five views are available through `view`: `tile` (960 × 200), `card` (480 × 200), `compact` (960 × 120), `spark` (minimal counters, 960 × 100) and `badge` (34 px). For badge view, choose `metric=stars|followers|repos|forks|gists` to keep the live number beside an optional custom `title`. `kind=badge` still works as an alias. When a profile does not exist or GitHub is down, the Worker returns a readable SVG placeholder instead of a broken image.
 
 The Worker uses the `GITHUB_TOKEN` secret (5000 requests/hour) and falls back to the public API (60 requests/hour) if the token is refused. To deploy your own, run `npm run deploy:worker` and set the secret with `wrangler secret put GITHUB_TOKEN`.
 
@@ -97,16 +97,31 @@ Six visual styles are available with `style=bars` (default), `style=line` and `s
 
 ## Live status badges
 
-The [status page](https://benoitpetit.github.io/tuile/status.html) makes shields-style badges that follow a repository's real state. Four genres are available with `type=build|checks|release|issues`; the label, color, icon and animation come from GitHub (queued/building/passing/failing, latest tag, open-issue count).
+The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and its [configurator](https://benoitpetit.github.io/tuile/status.html) generate badges from public data:
+
+| Family | `type=` | Source and options |
+|---|---|---|
+| CI & quality | `build` | Latest GitHub Actions run; optional `workflow` filename or ID and `branch` |
+| | `checks` | Check runs for the latest commit; optional `branch` |
+| | `coverage` | Public Codecov report for the default branch; green ≥90%, amber ≥70%, red below 70% |
+| Delivery & health | `deployment` | Latest GitHub deployment and its status; optional `environment` |
+| | `release` | Latest published GitHub release, falling back to a tag; optional `channel=stable`, `prerelease` or `tag` |
+| | `service` | Current GitHub service health, including maintenance and outages; no `user` or `repo` |
+| Repository | `issues` | Open issues excluding pull requests |
+| | `pulls` | Open pull request count; optional `pr` number to show its state |
+| | `repository` | Active, archived or disabled status |
+| | `license` | Detected SPDX identifier, custom license or no license |
+
+Use the **Preview possible states** section to compare appearances. The exported badge always uses the live source. `layout=split` colors the status segment; `layout=inline` colors its text. Both keep the status color when you set your own label (`title`), accent, icon, finish, font or motion. The configurator copies dark/light README snippets and a link that retains your settings. Technical badge and header presets remain static and keep their original URLs.
 
 ```markdown
 ![Build](https://tuile-svg.devbyben.workers.dev/status?type=build&user=benoitpetit&repo=tuile&theme=dark)
 ![Build](https://tuile-svg.devbyben.workers.dev/badge/build-passing-green)
 ```
 
-`/badge/<label>-<message>-<color>` accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. Shields-style aliases are also available: `/github/actions/workflow/status/<owner>/<repo>`, `/github/checks/<owner>/<repo>`, `/github/v/release/<owner>/<repo>` and `/github/issues/<owner>/<repo>`.
+`/badge/<label>-<message>-<color>` is a custom static badge. It accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. Live aliases include `/github/actions/workflow/status/<owner>/<repo>/<workflow>` (workflow optional), `/github/checks/<owner>/<repo>`, `/github/v/release/<owner>/<repo>`, `/github/issues/<owner>/<repo>`, `/github/issues-pr/<owner>/<repo>`, `/github/deployments/<owner>/<repo>` and `/github/license/<owner>/<repo>`.
 
-The Worker prefers state pushed by a signed `workflow_run` webhook into the `BUILD_STATE` KV namespace, and falls back to the GitHub API with per-state caching (30 s while running, 300 s when terminal). Each repository has **its own webhook secret**, stored in KV under `secret:<owner>/<repo>`; there is no shared secret between projects. To onboard a repository, `POST /webhook/setup` with the maintainer's `BUILD_TOKEN` as a bearer token and `{"owner":"…","repo":"…"}` as the body — the response contains the secret to paste into GitHub's webhook settings. The webhook URL is `/webhook/github` with content type `application/json` and the `workflow_run` event. The fallback global `BUILD_TOKEN` remains accepted for webhooks configured before per-repo secrets existed.
+Readers of public badges need no token. The Worker caches active and waiting states for 30 seconds, other states for up to five minutes. Unfiltered build badges can pick up a recent signed `workflow_run` event from the `BUILD_STATE` KV namespace; the GitHub API supplies the state when a fresh event is unavailable. GitHub's README image cache can delay what readers see. To onboard a webhook, the maintainer calls `POST /webhook/setup` with the `BUILD_TOKEN` bearer token and `{"owner":"…","repo":"…"}`; use the returned repository secret for the `workflow_run` event at `/webhook/github` with content type `application/json`.
 
 ## Run locally
 

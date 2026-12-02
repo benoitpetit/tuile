@@ -1,5 +1,5 @@
 import { STATS_BASE } from './site.js';
-import { retryAll } from './resilient-image.js';
+import { mountLiveGallery } from './live-gallery.js';
 
 /** Exemples montrant les différents formats, couleurs et icônes. */
 const EXAMPLES = [
@@ -11,29 +11,16 @@ const EXAMPLES = [
   { user: 'yyx990803', label: 'yyx990803', accent: '#eab308', animation: 'pulse' },
   { user: 'kentcdodds', label: 'kentcdodds · card', view: 'card' },
   { user: 'addyosmani', label: 'addyosmani · compact', view: 'compact', accent: '#0ea5e9' },
-  { user: 'benoitpetit', label: 'mono · serif', view: 'tile', font: 'serif', icon: 'globe' },
+  { user: 'benoitpetit', label: 'Serif header', view: 'tile', font: 'serif', icon: 'globe' },
+  { user: 'benoitpetit', label: 'Minimal counters', view: 'spark', accent: '#0ea5e9', icon: 'chart' },
   { user: 'torvalds', label: 'outline badge', finish: 'outline', icon: 'heart', accent: '#ec4899' },
   { user: 'octocat', label: 'flat badge', finish: 'flat', accent: '#f59e0b', animation: 'blink' },
-  { user: 'benoitpetit', label: 'custom labels', chips: 'FANS, DEPOTS, ETOILES', accent: '#10b981' }
+  { user: 'benoitpetit', label: 'Custom metric labels', view: 'compact', chips: 'FANS, DEPOTS, ETOILES', accent: '#10b981' },
+  { user: 'benoitpetit', label: 'Followers · custom label', metric: 'followers', title: 'Community' }
 ];
 
-const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-}[c]));
-
-const container = document.getElementById('stats-gallery');
-if (container) {
-  container.innerHTML = EXAMPLES.map((example) => {
-    const params = new URLSearchParams({ user: example.user });
-    for (const [key, value] of Object.entries(example)) {
-      if (key !== 'user' && key !== 'label') params.set(key, value);
-    }
-    const imageParams = new URLSearchParams(params);
-    imageParams.set('theme', 'dark');
-    return `<a class="badge-card" href="stats.html?${params.toString()}" aria-label="Live GitHub stats for @${escapeHtml(example.user)}">
-      <div class="preview"><img src="${STATS_BASE}?${imageParams.toString()}" alt="@${escapeHtml(example.user)} GitHub stats" loading="lazy"></div>
-      <div class="meta"><h3>${escapeHtml(example.label)}</h3><span class="cat">Live</span></div>
-    </a>`;
-  }).join('');
-  retryAll(container);
-}
+const groups = { badge: 'Badges', tile: 'Headers', card: 'Cards', compact: 'Headers', spark: 'Minimal' };
+mountLiveGallery({
+  id: 'stats', base: STATS_BASE, page: 'stats.html',
+  entries: EXAMPLES.map(({ view = 'badge', ...entry }) => ({ ...entry, view, group: groups[view] }))
+});

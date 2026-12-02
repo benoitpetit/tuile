@@ -10,7 +10,9 @@ test('build states map to four readable genres', () => {
   assert.equal(mapBuildState({ status: 'completed', conclusion: 'success' }).icon, 'check');
   assert.equal(mapBuildState({ status: 'completed', conclusion: 'failure' }).color, 'red');
   assert.equal(mapBuildState(null).message, 'no runs');
-  assert.equal(STATUS_TYPES.length, 4);
+  for (const type of ['deployment', 'coverage', 'pulls', 'repository', 'license', 'service']) {
+    assert.ok(STATUS_TYPES.includes(type), type);
+  }
 });
 
 test('checks, releases and issues map to stable badges', () => {
@@ -28,6 +30,7 @@ test('checks are fetched from the commit check-runs endpoint', async () => {
   const json = (body) => new Response(JSON.stringify(body), { status: 200 });
   const fakeFetch = async (url) => {
     calls.push(url);
+    if (url.endsWith('/repos/u/r')) return json({ private: false });
     if (url.endsWith('/commits?per_page=1')) return json([{ sha: 'abc' }]);
     if (url.includes('/commits/abc/check-runs')) {
       return json({ check_runs: [{ status: 'completed', conclusion: 'success' }] });
@@ -40,18 +43,106 @@ test('checks are fetched from the commit check-runs endpoint', async () => {
 });
 
 test('running states get a short cache, terminal states a long one', async () => {
-  const fakeFetch = async () => new Response(JSON.stringify({
+  const fakeFetch = async (url) => new Response(JSON.stringify(url.endsWith('/repos/u/r') ? { private: false } : {
     workflow_runs: [{ status: 'in_progress', conclusion: null, head_sha: 'abc', head_branch: 'main' }]
   }), { status: 200 });
   const running = await fetchStatus({ type: 'build', user: 'u', repo: 'r', fetchImpl: fakeFetch });
   assert.equal(running.cacheTTL, 30);
   assert.equal(running.detail.sha, 'abc');
 
-  const doneFetch = async () => new Response(JSON.stringify({
+  const doneFetch = async (url) => new Response(JSON.stringify(url.endsWith('/repos/u/r') ? { private: false } : {
     workflow_runs: [{ status: 'completed', conclusion: 'success' }]
   }), { status: 200 });
   const done = await fetchStatus({ type: 'build', user: 'u', repo: 'r', fetchImpl: doneFetch });
   assert.equal(done.cacheTTL, 300);
+});
+
+test('workflow states distinguish blocked, timed out, skipped and unknown', () => {
+  for (const [run, message, color] of [
+    [{ status: 'waiting' }, 'waiting', 'yellow'],
+    [{ status: 'completed', conclusion: 'action_required' }, 'action required', 'yellow'],
+    [{ status: 'completed', conclusion: 'timed_out' }, 'timed out', 'red'],
+    [{ status: 'completed', conclusion: 'skipped' }, 'skipped', 'grey'],
+    [{ status: 'something_new' }, 'unknown', 'grey']
+  ]) {
+    assert.equal(mapBuildState(run).message, message);
+    assert.equal(mapBuildState(run).color, color);
+  }
+});
+
+test('checks distinguish skipped, cancelled and queued from passing', () => {
+  for (const [checks, message] of [
+    [[{ status: 'completed', conclusion: 'skipped' }], 'skipped'],
+    [[{ status: 'completed', conclusion: 'cancelled' }], 'cancelled'],
+    [[{ status: 'queued' }, { status: 'completed', conclusion: 'success' }], 'queued'],
+    [[{ status: 'completed', conclusion: 'neutral' }], 'neutral']
+  ]) assert.equal(mapChecksState(checks).message, message);
+});
+
+test('deployment is scoped to the requested environment and uses its latest status', async () => {
+  const state = await fetchStatus({
+    type: 'deployment', user: 'u', repo: 'r', environment: 'Preview / EU',
+    fetchImpl: async (url) => {
+      if (url.endsWith('/repos/u/r')) return Response.json({ private: false });
+      if (url.includes('/deployments?')) {
+        assert.equal(new URL(url).searchParams.get('environment'), 'Preview / EU');
+        return Response.json([{ id: 21 }]);
+      }
+      assert.match(url, /deployments\/21\/statuses/);
+      return Response.json([{ state: 'in_progress' }]);
+    }
+  });
+  assert.equal(state.message, 'deploying');
+  assert.equal(state.cacheTTL, 30);
+});
+
+test('issue count excludes pull requests and private repository status is withheld', async () => {
+  const state = await fetchStatus({
+    type: 'issues', user: 'u', repo: 'r',
+    fetchImpl: async (url) => url.endsWith('/repos/u/r')
+      ? Response.json({ private: false, has_issues: true, open_issues_count: 77 })
+      : Response.json({ total_count: 0 })
+  });
+  assert.equal(state.message, 'none');
+  await assert.rejects(() => fetchStatus({
+    type: 'build', user: 'u', repo: 'r',
+    fetchImpl: async () => Response.json({ private: true })
+  }), /public/);
+});
+
+test('coverage and service health use bounded public providers', async () => {
+  const coverage = await fetchStatus({
+    type: 'coverage', user: 'u', repo: 'r',
+    fetchImpl: async (url) => url.endsWith('/repos/u/r')
+      ? Response.json({ private: false })
+      : Response.json({ private: false, totals: { coverage: 82.4 } })
+  });
+  assert.equal(coverage.message, '82.4%');
+  const service = await fetchStatus({
+    type: 'service',
+    fetchImpl: async (url) => {
+      assert.equal(url, 'https://www.githubstatus.com/api/v2/status.json');
+      return Response.json({ status: { indicator: 'critical' } });
+    }
+  });
+  assert.equal(service.message, 'major outage');
+});
+
+test('prerelease badges ignore stable releases and drafts', async () => {
+  const state = await fetchStatus({
+    type: 'release', user: 'u', repo: 'r', channel: 'prerelease',
+    fetchImpl: async (url) => {
+      if (url.endsWith('/repos/u/r')) return Response.json({ private: false });
+      assert.match(url, /\/releases\?/);
+      return Response.json([
+        { tag_name: 'v3-preview', prerelease: true, draft: true },
+        { tag_name: 'v2', prerelease: false },
+        { tag_name: 'v2.1-rc.1', prerelease: true, draft: false }
+      ]);
+    }
+  });
+  assert.equal(state.message, 'v2.1-rc.1');
+  assert.equal(state.color, 'yellow');
 });
 
 test('invalid repositories are rejected before any API call', async () => {

@@ -4,20 +4,46 @@ import { buildSnippets } from './snippet.js';
 import { liveParams, wireColor } from './live-options.js';
 import { createIconPicker } from './icon-picker.js';
 import { createZoom } from './zoom.js';
+import { STATUS_CATALOG, STATUS_GROUPS, STATUS_BASE as BASE } from './status-catalog.js';
+import { renderStatusBadge, statusState } from './status-design.js';
 
 const $ = (id) => document.getElementById(id);
-const BASE = 'https://tuile-svg.devbyben.workers.dev/status';
+const fields = ['type', 'user', 'repo', 'theme', 'finish', 'title', 'font', 'animation',
+  'accent', 'accent2', 'icon', 'speed', 'layout', 'workflow', 'branch', 'environment', 'pr', 'channel'];
+const sourceFields = [...document.querySelectorAll('[data-status-field]')];
+for (const name of STATUS_GROUPS) {
+  const group = document.createElement('optgroup');
+  group.label = name;
+  for (const { type, name: label } of STATUS_CATALOG.filter((entry) => entry.group === name)) {
+    group.append(new Option(label, type));
+  }
+  $('type').append(group);
+}
 const query = new URLSearchParams(location.search);
-for (const key of ['type', 'user', 'repo', 'theme', 'finish', 'title', 'font', 'animation', 'accent', 'accent2', 'icon', 'speed']) {
-  if (query.get(key) && $(key)) $(key).value = query.get(key);
+if (!STATUS_CATALOG.some(({ type }) => type === query.get('type'))) query.delete('type');
+const example = STATUS_CATALOG.find(({ type }) => type === query.get('type'));
+if (example?.owner && !query.has('user') && !query.has('repo')) {
+  $('user').value = example.owner;
+  $('repo').value = example.repo;
+}
+for (const key of fields) {
+  const value = query.get(key);
+  const field = $(key);
+  if (value && (field.tagName !== 'SELECT' || [...field.options].some((option) => option.value === value))) {
+    field.value = value;
+  }
 }
 
 for (const id of ['accent', 'accent2']) wireColor(id);
-createIconPicker({
+const picker = createIconPicker({
   generic: $('icon-grid'), brand: $('brand-grid'), pager: $('brand-pagination'),
   label: $('brand-label'), search: $('icon-search'), input: $('icon'),
   initial: $('icon').value,
   onSelect: () => update()
+});
+$('reset-icon').addEventListener('click', () => {
+  picker.setSelected('');
+  update();
 });
 createZoom({
   images: [$('status-img'), $('mobile-status-img')],
@@ -26,13 +52,12 @@ createZoom({
 });
 
 function paramsFor(theme) {
-  const params = liveParams((key) => {
+  return liveParams((key) => {
+    if ($(key)?.closest('[hidden]')) return '';
     if (key === 'user') return $('user').value.trim().replace(/^@/, '');
     if (key === 'theme') return theme;
     return $(key)?.value;
   });
-  params.set('type', $('type').value);
-  return params;
 }
 
 function setStatus(message) {
@@ -45,44 +70,73 @@ function setStatus(message) {
 }
 
 function update() {
+  const entry = STATUS_CATALOG.find(({ type }) => type === $('type').value);
+  $('status-source').textContent = entry.source;
+  $('repository-target').hidden = entry.type === 'service';
+  for (const field of sourceFields) field.hidden = !entry.fields?.includes(field.dataset.statusField);
+  const theme = $('theme').value;
+  $('preview').dataset.previewTheme = theme;
+  document.querySelector('.mobile-preview-frame').dataset.previewTheme = theme;
+  $('status-examples').dataset.previewTheme = theme;
+  const examples = $('status-examples');
+  if (examples.parentElement.open) {
+    const params = paramsFor(theme);
+    const label = entry.type === 'service' ? 'github' : entry.type === 'pulls' && params.has('pr')
+      ? 'pull request' : entry.type;
+    const states = { ...entry.examples, unknown: 'neutral', unavailable: 'neutral' };
+    examples.replaceChildren(...Object.entries(states).map(([message, tone]) => {
+      const img = document.createElement('img');
+      img.alt = message;
+      img.src = `data:image/svg+xml,${encodeURIComponent(renderStatusBadge(statusState(label, message, tone), params, theme))}`;
+      return img;
+    }));
+  }
   const user = $('user').value.trim().replace(/^@/, '');
   const repo = $('repo').value.trim();
   const images = [$('status-img'), $('mobile-status-img')].filter(Boolean);
   $('speed-out').textContent = Number($('speed').value).toFixed(1) + '×';
-  if (!/^[A-Za-z0-9-]{1,39}$/.test(user) || !/^[A-Za-z0-9._-]{1,100}$/.test(repo)) {
-    setStatus('Enter a valid username and repository.');
+  const validRepo = /^[A-Za-z0-9-]{1,39}$/.test(user) && /^[A-Za-z0-9._-]{1,100}$/.test(repo) && !['.', '..'].includes(repo);
+  const params = paramsFor(theme);
+  const workflow = params.get('workflow');
+  const pr = params.get('pr');
+  const error = entry.type !== 'service' && !validRepo ? 'Enter a valid owner and repository.'
+    : workflow && (!/^[\w.-]+$/.test(workflow) || ['.', '..'].includes(workflow)) ? 'Enter a workflow file name or ID.'
+    : pr && !/^[1-9]\d{0,14}$/.test(pr) ? 'Enter a valid pull request number.'
+    : '';
+  if (error) {
+    setStatus(error);
     images.forEach((img) => img.removeAttribute('src'));
+    for (const id of ['status-md', 'status-html', 'share-url']) $(id).value = '';
     return;
   }
   const dark = `${BASE}?${paramsFor('dark').toString()}`;
   const light = `${BASE}?${paramsFor('light').toString()}`;
-  setStatus('Loading…');
+  const previewURL = theme === 'light' ? light : dark;
   images.forEach((img) => {
-    let tries = 0;
+    if (img.getAttribute('src') === previewURL) return;
+    setStatus('Loading…');
     img.onload = () => setStatus(null);
-    img.onerror = () => {
-      if (tries++ < 2) { img.src = `${dark}&retry=${Date.now()}-${tries}`; return; }
-      setStatus('Status data unavailable.');
-    };
-    img.src = dark;
+    img.onerror = () => setStatus('Status preview unavailable.');
+    img.src = previewURL;
   });
 
+  const target = entry.type === 'service' ? 'GitHub' : `${user}/${repo}`;
   const snippets = buildSnippets({
-    name: `${user}-${repo}-${$('type').value}`,
-    alt: `${$('type').value} status for ${user}/${repo}`,
+    name: `${target.replace('/', '-')}-${entry.type}`,
+    alt: `${entry.name} for ${target}`,
     publicDark: dark,
     publicLight: light,
     source: 'public'
   });
   $('status-md').value = snippets.markdown;
   $('status-html').value = snippets.html;
-  $('share-url').value = `${location.origin}${location.pathname}?${paramsFor($('theme').value).toString()}`;
+  $('share-url').value = `${location.origin}${location.pathname}?${params.toString()}`;
 }
 
-for (const id of ['type', 'user', 'repo', 'theme', 'finish', 'font', 'animation', 'accent', 'accent2', 'speed']) {
-  $(id)?.addEventListener('input', update);
-  $(id)?.addEventListener('change', update);
+for (const id of fields.filter((id) => id !== 'icon')) {
+  $(id).addEventListener('input', update);
 }
+$('status-examples').parentElement.addEventListener('toggle', update);
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => copy($(btn.dataset.copy).value, 'Copied!'));
 });

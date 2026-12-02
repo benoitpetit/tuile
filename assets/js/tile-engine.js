@@ -806,6 +806,13 @@ export function renderBadge(input = {}, override = {}) {
     outline: { bg: p.surface, fg: readable(cfg.accent, p.surface, 4.5), tile: outlineTile, icon: readable(cfg.accent, outlineTile, 3) },
     flat: { bg: cfg.accent, fg: contrast('#ffffff', cfg.accent) >= 4.5 ? '#ffffff' : '#101010', tile: flatTile, icon: onTile(flatTile) }
   }[cfg.style];
+  const segment = cfg.message && /^#[0-9a-f]{6}$/i.test(cfg.segmentColor || '') ? cfg.segmentColor : '';
+  const tint = /^#[0-9a-f]{6}$/i.test(cfg.surfaceTint || '') ? cfg.surfaceTint : '';
+  const background = tint && cfg.style !== 'flat' ? composite(tint, finish.bg, .12) : finish.bg;
+  const messageX = num(tx + labelW + 10);
+  const segmentX = num(messageX - 5);
+  const messageFill = segment ? readable('#101010', segment, 4.5)
+    : cfg.messageColor ? readable(cfg.messageColor, background, 4.5) : finish.fg;
 
   const css = [];
   const on = cfg.animation !== 'none';
@@ -862,10 +869,10 @@ export function renderBadge(input = {}, override = {}) {
 <defs>${clip}</defs>
 <style>${css.join('')}</style>
 <g clip-path="url(#${u}-clip)">
-  <rect width="${W}" height="${H}" fill="${finish.bg}"/>
+  <rect width="${W}" height="${H}" fill="${background}"/>${segment ? `\n  <rect x="${segmentX}" width="${num(W - segmentX)}" height="${H}" fill="${segment}"/>` : ''}
   ${iconNode}
-  <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="600" letter-spacing="-.2" fill="${finish.fg}">${esc(label)}</text>
-  ${cfg.message ? `<text x="${num(tx + labelW + 10)}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="700" letter-spacing="-.2" fill="${cfg.messageColor || finish.fg}">${esc(cfg.message)}</text>` : ''}
+  <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="600" letter-spacing="-.2" fill="${tint ? readable(finish.fg, background, 4.5) : finish.fg}">${esc(label)}</text>
+  ${cfg.message ? `<text x="${messageX}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="700" letter-spacing="-.2" fill="${messageFill}">${esc(cfg.message)}</text>` : ''}
 </g>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${radius}" fill="none" stroke="${p.line}" stroke-width="1"${outlineDash}/>
 </svg>`;

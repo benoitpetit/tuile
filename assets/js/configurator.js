@@ -165,6 +165,7 @@ function setMode(next, rerender = true) {
   document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   document.querySelectorAll('[data-mode-visible]').forEach((el) => { el.hidden = el.dataset.modeVisible !== mode; });
   $('title-label').textContent = mode === 'badge' ? 'Badge label' : 'Title';
+  $('title').maxLength = mode === 'badge' ? 28 : 42;
 
   refreshAnimationOptions();
 
@@ -187,10 +188,16 @@ function readConfig() {
     speed: Number($('speed').value)
   };
   if (mode === 'badge') {
+    const message = $('badge-message').value;
+    const split = $('badge-layout').value === 'split';
+    const { accent } = normalizeBadge(common);
     return {
       ...common,
       label: $('title').value,
-      style: $('badge-style').value
+      style: $('badge-style').value,
+      message,
+      ...(common.accent2 ? { surfaceTint: common.accent2 } : {}),
+      ...(split ? { segmentColor: accent } : {})
     };
   }
   return {
@@ -219,6 +226,8 @@ function writeConfig(c) {
 
   if (isBadge) {
     $('badge-style').value = BADGE_STYLES.includes(base.style) ? base.style : 'chip';
+    $('badge-message').value = base.message || '';
+    $('badge-layout').value = base.segmentColor ? 'split' : 'inline';
   } else {
     $('subtitle').value = base.subtitle;
     $('chips').value = (base.chips || []).join(', ');
@@ -244,6 +253,12 @@ function writeConfig(c) {
 
 function syncOutputs() {
   const set = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+  const style = $('style').value;
+  const chips = { stack: 'Technology chips', agent: 'Agent tools', metrics: 'Score label', status: 'Status and steps' }[style];
+  $('header-chips').hidden = mode !== 'tile' || !chips;
+  if (chips) set('header-chips-label', chips);
+  $('header-progress').hidden = mode !== 'tile' || !['progress', 'metrics', 'status'].includes(style);
+  set('header-progress-label', style === 'metrics' ? 'Score' : 'Progress');
   set('speed-out', Number($('speed').value).toFixed(1) + '×');
   set('size-label', mode === 'badge'
     ? `${BADGE_SIZE.height} px · width auto`
@@ -273,6 +288,7 @@ function update() {
   current = readConfig();
   const render = mode === 'badge' ? renderBadge : renderTile;
   const svg = render(current);
+  for (const stage of document.querySelectorAll('.preview-stage, .mobile-preview-frame')) stage.dataset.previewTheme = current.theme;
   preview.innerHTML = svg;
   svgOutput.value = svg;
   const mobileImg = document.getElementById('mobile-preview-img');

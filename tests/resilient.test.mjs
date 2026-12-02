@@ -11,11 +11,13 @@ test('dynamic image previews retry on a transient 404', async () => {
   const charts = await read('assets/js/charts-page.js');
   const statsCatalog = await read('assets/js/stats-catalog.js');
   const chartsCatalog = await read('assets/js/charts-catalog.js');
+  const statusGallery = await read('assets/js/status-gallery.js');
+  const liveGallery = await read('assets/js/live-gallery.js');
   assert.match(helper, /searchParams\.set\('retry'/);
   for (const source of [stats, charts]) {
     assert.match(source, /tries\+\+ < 2/);
     assert.match(source, /&retry=\$\{Date\.now\(\)\}/);
   }
-  assert.match(statsCatalog, /retryAll/);
-  assert.match(chartsCatalog, /retryAll/);
+  for (const gallery of [statsCatalog, chartsCatalog, statusGallery]) assert.match(gallery, /mountLiveGallery/);
+  assert.match(liveGallery, /retryAll\(gallery\)/);
 });

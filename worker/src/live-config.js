@@ -25,6 +25,7 @@ export function liveConfig(params) {
     animation: ANIMATIONS.includes(animation) ? animation : 'none',
     speed: Number.isFinite(speed) && speed > 0 ? clamp(speed, .25, 4) : 1,
     title: String(params.get('title') || '').slice(0, 42),
+    metric: params.get('metric') || '',
     subtitle: String(params.get('subtitle') || '').slice(0, 80),
     chips,
     icon: (ICONS[icon] || BRAND_ICONS[icon]) ? icon : '',

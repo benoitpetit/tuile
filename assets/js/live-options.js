@@ -1,7 +1,8 @@
 /** Options partagées par les pages stats et charts pour rester au niveau du configurateur. */
 
 const FIELDS = ['user', 'repo', 'view', 'type', 'style', 'finish', 'title', 'subtitle',
-  'font', 'animation', 'accent', 'accent2', 'icon', 'chips'];
+  'font', 'animation', 'accent', 'accent2', 'icon', 'chips', 'theme',
+  'workflow', 'branch', 'environment', 'pr', 'layout', 'channel', 'metric'];
 
 /** Construit les paramètres d'URL en n'envoyant que les valeurs non vides. */
 export function liveParams(get) {
@@ -11,7 +12,7 @@ export function liveParams(get) {
     if (value) params.set(key, value);
   }
   const speed = Number(get('speed'));
-  if (Number.isFinite(speed) && speed !== 1) params.set('speed', String(speed));
+  if (Number.isFinite(speed) && speed > 0 && speed !== 1) params.set('speed', String(speed));
   return params;
 }
 

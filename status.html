@@ -50,7 +50,7 @@
   <div style="padding-top:34px">
     <span class="eyebrow">Live status</span>
     <h1 style="font-size:clamp(2rem,3.5vw,2.9rem);margin:14px 0 6px">A badge that knows.</h1>
-    <p class="lead" style="margin:0">Build, checks, latest release and open issues — the badge changes label, color, icon and animation with the real state of the repository.</p>
+    <p class="lead" style="margin:0">Create a README badge for CI, delivery, service health or repository state. Each badge is backed by the source shown in the configurator.</p>
     <a class="back-link" href="index.html">Back to catalog</a>
   </div>
 
@@ -71,25 +71,46 @@
 
   <div class="config-layout">
     <div class="panel">
-      <div class="panel-head">Repository</div>
+      <div class="panel-head">Data source</div>
       <div class="field">
         <label for="type">Status type</label>
-        <select id="type">
-          <option value="build">Build · GitHub Actions run</option>
-          <option value="checks">Checks · check runs</option>
-          <option value="release">Release · latest tag</option>
-          <option value="issues">Issues · open count</option>
-        </select>
+        <select id="type"></select>
+        <span class="hint" id="status-source"></span>
       </div>
-      <div class="field field-row">
+      <div class="field field-row" id="repository-target">
         <div>
-          <label for="user">GitHub username</label>
+          <label for="user">GitHub owner</label>
           <input id="user" type="text" maxlength="39" value="benoitpetit" autocomplete="off">
         </div>
         <div>
           <label for="repo">Repository</label>
           <input id="repo" type="text" maxlength="100" value="tuile" autocomplete="off">
         </div>
+      </div>
+      <div class="field" data-status-field="workflow" hidden>
+        <label for="workflow">Workflow file or ID (optional)</label>
+        <input id="workflow" type="text" maxlength="255" placeholder="ci.yml">
+      </div>
+      <div class="field" data-status-field="branch" hidden>
+        <label for="branch">Branch (optional)</label>
+        <input id="branch" type="text" maxlength="255" placeholder="main">
+      </div>
+      <div class="field" data-status-field="environment" hidden>
+        <label for="environment">Environment (optional)</label>
+        <input id="environment" type="text" maxlength="255" placeholder="production">
+      </div>
+      <div class="field" data-status-field="pr" hidden>
+        <label for="pr">Pull request number (optional)</label>
+        <input id="pr" type="text" inputmode="numeric" maxlength="15" placeholder="leave blank for the open count">
+      </div>
+      <div class="field" data-status-field="channel" hidden>
+        <label for="channel">Release channel</label>
+        <select id="channel">
+          <option value="">Latest stable release or tag</option>
+          <option value="stable">Stable releases only</option>
+          <option value="prerelease">Prereleases only</option>
+          <option value="tag">Repository tags only</option>
+        </select>
       </div>
       <div class="field field-row">
         <div>
@@ -102,9 +123,13 @@
         </div>
       </div>
       <div class="field">
+        <label for="layout">Badge layout</label>
+        <select id="layout"><option value="split">Split · colored status segment</option><option value="inline">Inline · colored status text</option></select>
+      </div>
+      <div class="field">
         <label for="title">Custom label</label>
-        <input id="title" type="text" maxlength="42" placeholder="default: status type">
-        <span class="hint">The message part always comes from GitHub.</span>
+        <input id="title" type="text" maxlength="28" placeholder="default: status type">
+        <span class="hint">The status message always comes from the data source.</span>
       </div>
       <div class="field field-row">
         <div>
@@ -115,18 +140,19 @@
           <label for="animation">Animation override</label>
           <select id="animation">
             <option value="">Follow state</option><option value="none">None</option>
-            <option value="pulse">Pulse</option><option value="blink">Blink</option>
-            <option value="breath">Breathing</option><option value="float">Float</option>
+            <option value="pulse">Pulse</option><option value="breath">Breathing</option>
+            <option value="float">Float</option><option value="trace">Trace</option>
+            <option value="wobble">Wobble</option><option value="spin">Spin</option>
           </select>
         </div>
       </div>
       <div class="field">
-        <label>Primary color</label>
+        <label for="accent">Label and icon accent</label>
         <div class="color-row">
           <input id="accent-color" type="color" value="#e08a63">
           <input id="accent" type="text" placeholder="empty = state color">
         </div>
-        <label style="margin-top:12px">Secondary color</label>
+        <label for="accent2" style="margin-top:12px">Label background tint (non-solid finishes)</label>
         <div class="color-row">
           <input id="accent2-color" type="color" value="#f3bd75">
           <input id="accent2" type="text" placeholder="empty = theme color">
@@ -144,7 +170,7 @@
         <div class="icon-grid" id="brand-grid"></div>
         <div class="pagination icon-pagination" id="brand-pagination" role="navigation" aria-label="Brand logo pages"></div>
         <input id="icon" type="hidden">
-        <span class="hint">Leave the default icon to follow the state (check, bolt, clock, eye).</span>
+        <button type="button" class="btn btn-ghost" id="reset-icon">Follow state</button>
       </div>
     </div>
 
@@ -161,6 +187,11 @@
         <p class="hint" id="preview-error" hidden></p>
         <img id="status-img" alt="Status badge preview" style="max-width:100%;height:auto">
       </div>
+      <details class="status-samples">
+        <summary>Preview possible states</summary>
+        <p class="hint">Design examples. The copied URLs always display live data.</p>
+        <div id="status-examples" class="status-examples"></div>
+      </details>
       <div class="output-wrap">
         <textarea class="output-area" id="status-md" readonly spellcheck="false" aria-label="Markdown snippet"></textarea>
         <div class="output-actions"><button class="btn btn-ghost" data-copy="status-md">Copy Markdown</button></div>
@@ -180,7 +211,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <span><strong>tuile</strong>: status badges that follow the build.</span>
-    <span>State from GitHub Actions, check runs, releases and issues · cached by state</span>
+    <span>Public data from GitHub, GitHub Status and Codecov · cached by state</span>
     <span>Made with love by <a href="https://devbyben.fr" target="_blank" rel="noopener">benoitpetit</a></span>
   </div>
 </footer>

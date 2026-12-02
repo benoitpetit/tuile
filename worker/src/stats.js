@@ -262,9 +262,16 @@ export function renderUnavailable(kind, theme = 'dark', message = 'Unavailable')
 /** Petit badge 34 px avec le nombre d'étoiles, rendu par le moteur commun. */
 export function renderStatsBadge(stats, theme = 'dark', cfg) {
   const conf = cfg || defaults();
+  const metrics = {
+    stars: ['stars', 'star'], followers: ['followers', 'heart'], repos: ['repositories', 'code'],
+    forks: ['forks', 'branch'], gists: ['gists', 'book']
+  };
+  const selected = Object.hasOwn(metrics, conf.metric);
+  const [label, icon] = selected ? metrics[conf.metric] : metrics.stars;
   return renderBadge({
-    label: conf.title || `${formatCount(stats.stars)} stars`,
-    icon: conf.icon || 'star',
+    label: conf.title || (selected ? label : `${formatCount(stats.stars)} stars`),
+    message: selected ? formatCount(stats[conf.metric]) : '',
+    icon: conf.icon || icon,
     accent: conf.accent || '#eab308',
     style: conf.finish,
     font: conf.font,

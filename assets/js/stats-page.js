@@ -8,7 +8,7 @@ import { createZoom } from './zoom.js';
 const $ = (id) => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 for (const key of ['user', 'view', 'theme', 'title', 'subtitle', 'chips', 'font',
-  'animation', 'accent', 'accent2', 'icon', 'finish', 'speed']) {
+  'animation', 'accent', 'accent2', 'icon', 'finish', 'speed', 'metric']) {
   if (query.get(key) && $(key)) $(key).value = query.get(key);
 }
 
@@ -33,6 +33,7 @@ createZoom({
 
 function paramsFor(theme) {
   return liveParams((key) => {
+    if ($(key)?.closest('[hidden]')) return '';
     if (key === 'user') return $('user').value.trim().replace(/^@/, '');
     if (key === 'theme') return theme;
     return $(key)?.value;
@@ -53,6 +54,10 @@ function update() {
   const view = $('view').value;
   const images = [$('stats-img'), $('mobile-stats-img')].filter(Boolean);
   $('finish-field').hidden = view !== 'badge';
+  $('stats-description-field').hidden = view === 'badge';
+  $('stats-secondary').hidden = view !== 'tile';
+  $('title-label').textContent = view === 'badge' ? 'Custom label' : 'Custom title';
+  $('title').placeholder = view === 'badge' ? 'default: metric name' : 'default: @username';
   $('speed-out').textContent = Number($('speed').value).toFixed(1) + '×';
 
   if (!/^[A-Za-z0-9-]{1,39}$/.test(user)) {
@@ -63,18 +68,21 @@ function update() {
 
   const dark = `${STATS_BASE}?${paramsFor('dark').toString()}`;
   const light = `${STATS_BASE}?${paramsFor('light').toString()}`;
+  const theme = $('theme').value;
+  const active = theme === 'light' ? light : dark;
+  for (const stage of document.querySelectorAll('.preview-stage, .mobile-preview-frame')) stage.dataset.previewTheme = theme;
   setStatus('Loading…');
   images.forEach((img) => {
     let tries = 0;
     img.onload = () => setStatus(null);
     img.onerror = () => {
       if (tries++ < 2) {
-        img.src = `${dark}&retry=${Date.now()}-${tries}`;
+        img.src = `${active}&retry=${Date.now()}-${tries}`;
         return;
       }
       setStatus('Profile not found or GitHub API unavailable.');
     };
-    img.src = dark;
+    img.src = active;
   });
 
   const snippets = buildSnippets({
@@ -90,7 +98,7 @@ function update() {
 }
 
 for (const id of ['user', 'view', 'theme', 'title', 'subtitle', 'chips', 'font',
-  'animation', 'accent', 'accent2', 'speed', 'icon', 'finish']) {
+  'animation', 'accent', 'accent2', 'speed', 'icon', 'finish', 'metric']) {
   $(id)?.addEventListener('input', update);
   $(id)?.addEventListener('change', update);
 }

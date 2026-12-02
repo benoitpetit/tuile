@@ -144,3 +144,8 @@ test('stats badge is a real engine badge with the star count', () => {
   assert.match(svg, /<title/);
   assert.match(svg, /width="[0-9]+" height="34"/);
 });
+test('a custom stats metric badge preserves its live value when the label changes', () => {
+  const config = liveConfig(new URLSearchParams({ metric: 'followers', title: 'Community' }));
+  const svg = renderStatsBadge({ followers: 42, stars: 900 }, 'light', config);
+  assert.match(svg, /<title[^>]*>Community: 42<\/title>/);
+});
