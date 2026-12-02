@@ -76,57 +76,83 @@ function refreshAnimationOptions(preferred) {
 }
 
 /* ---------- Bibliothèque d'icônes ---------- */
-const iconGrid = $('icon-grid');
-const brandGrid = $('brand-grid');
+const iconPicker = $('icon-picker');
+const iconPager = $('icon-pagination');
+const ICON_PAGE_SIZE = 32;
+let iconPage = 1;
 
-function addIconChoice(key, path, title, brand = false) {
-  const btn = document.createElement('button');
-  btn.className = 'icon-choice';
-  btn.type = 'button';
-  btn.dataset.icon = key;
-  btn.dataset.search = (key + ' ' + title).toLowerCase();
-  btn.title = title;
-  btn.setAttribute('aria-label', `Icône ${title}`);
-  // Les logos simple-icons sont pleins ; les icônes génériques sont au trait.
-  const attrs = brand
+const escAttr = (value) => String(value).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const iconItems = [
+  ...Object.entries(ICONS).map(([key, path]) => ({ key, path, title: key === 'none' ? 'No icon' : key, brand: false })),
+  ...Object.entries(BRAND_ICONS).map(([key, icon]) => ({ key, path: `<path d="${icon.path}"/>`, title: icon.title, brand: true }))
+];
+
+function iconButtonHTML(item) {
+  const attrs = item.brand
     ? 'fill="currentColor"'
     : 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
-  btn.innerHTML = path
-    ? `<svg viewBox="0 0 24 24" ${attrs}>${path}</svg>`
+  const svg = item.path
+    ? `<svg viewBox="0 0 24 24" ${attrs}>${item.path}</svg>`
     : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5h14v14H5z"/></svg>';
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.icon-choice').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    if (brand && BRAND_ICONS[key]) {
-      $('accent').value = BRAND_ICONS[key].hex;
-      $('accent-color').value = BRAND_ICONS[key].hex;
+  const selected = document.querySelector('.icon-choice[aria-pressed="true"]')?.dataset.icon === item.key;
+  return `<button type="button" class="icon-choice" data-icon="${item.key}" aria-pressed="${selected}" title="${escAttr(item.title)}" aria-label="Icon ${escAttr(item.title)}">${svg}</button>`;
+}
+
+function renderIcons() {
+  const query = ($('icon-search').value || '').trim().toLowerCase();
+  const list = iconItems.filter((item) => !query || (item.key + ' ' + item.title).toLowerCase().includes(query));
+  const pages = Math.max(1, Math.ceil(list.length / ICON_PAGE_SIZE));
+  if (iconPage > pages) iconPage = pages;
+  const slice = list.slice((iconPage - 1) * ICON_PAGE_SIZE, iconPage * ICON_PAGE_SIZE);
+
+  let html = '';
+  let brandStarted = false;
+  for (const item of slice) {
+    if (item.brand && !brandStarted) {
+      html += '<div class="icon-group-label">BRAND LOGOS</div>';
+      brandStarted = true;
     }
-    update();
-  });
-  (brand ? brandGrid : iconGrid).appendChild(btn);
-}
+    html += iconButtonHTML(item);
+  }
+  iconPicker.innerHTML = html || '<div class="icon-group-label">No icons found</div>';
 
-for (const [key, path] of Object.entries(ICONS)) {
-  addIconChoice(key, path, key === 'none' ? 'No icon' : key);
-}
-
-for (const [key, icon] of Object.entries(BRAND_ICONS)) {
-  addIconChoice(key, `<path d="${icon.path}"/>`, icon.title, true);
-}
-
-const iconSearch = $('icon-search');
-if (iconSearch) {
-  iconSearch.addEventListener('input', () => {
-    const query = iconSearch.value.trim().toLowerCase();
-    let brandMatches = 0;
-    document.querySelectorAll('#icon-grid .icon-choice, #brand-grid .icon-choice').forEach((btn) => {
-      const visible = !query || btn.dataset.search.includes(query);
-      btn.hidden = !visible;
-      if (visible && btn.closest('#brand-grid')) brandMatches++;
+  if (pages <= 1) { iconPager.innerHTML = ''; return; }
+  const start = Math.max(1, Math.min(iconPage - 2, pages - 4));
+  const end = Math.min(pages, start + 4);
+  let pager = `<button type="button" data-page="prev" aria-label="Previous page"${iconPage === 1 ? ' disabled' : ''}>Prev</button>`;
+  for (let n = start; n <= end; n++) {
+    pager += `<button type="button" data-page="${n}"${n === iconPage ? ' aria-current="page"' : ''}>${n}</button>`;
+  }
+  pager += `<span class="page-info">${iconPage} / ${pages}</span>`;
+  pager += `<button type="button" data-page="next" aria-label="Next page"${iconPage === pages ? ' disabled' : ''}>Next</button>`;
+  iconPager.innerHTML = pager;
+  iconPager.querySelectorAll('button[data-page]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.page;
+      iconPage = value === 'prev' ? Math.max(1, iconPage - 1)
+        : value === 'next' ? Math.min(pages, iconPage + 1)
+        : Number(value);
+      renderIcons();
     });
-    const groupLabel = document.querySelector('.icon-group-label');
-    if (groupLabel) groupLabel.hidden = brandMatches === 0;
   });
 }
+
+iconPicker.addEventListener('click', (event) => {
+  const btn = event.target.closest('.icon-choice');
+  if (!btn) return;
+  iconPicker.querySelectorAll('.icon-choice').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  const item = iconItems.find((i) => i.key === btn.dataset.icon);
+  if (item?.brand && BRAND_ICONS[item.key]) {
+    $('accent').value = BRAND_ICONS[item.key].hex;
+    $('accent-color').value = BRAND_ICONS[item.key].hex;
+  }
+  update();
+});
+
+$('icon-search').addEventListener('input', () => {
+  iconPage = 1;
+  renderIcons();
+});
 
 /* ---------- Mode ---------- */
 function setMode(next, rerender = true) {
@@ -293,6 +319,8 @@ $('reset').addEventListener('click', () => {
 });
 
 /* ---------- Initialisation ---------- */
+renderIcons();
+
 const hash = location.hash.slice(1);
 const shared = hash.startsWith('c=') ? hashToConfig(hash.slice(2)) : null;
 const queryMode = new URLSearchParams(location.search).get('mode');
