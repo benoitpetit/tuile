@@ -40,9 +40,27 @@ test('mobile navigation and its resize behavior share the 1100px breakpoint', as
 
   assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-toggle\s*\{[^}]*display:\s*flex/s);
   assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav\s*\{[^}]*display:\s*none/s);
-  assert.match(css, /\.nav\.open\s*\{\s*display:\s*flex/);
+  assert.match(css, /\.nav\.open\s*\{\s*display:\s*grid/);
+  assert.match(css, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /\.nav a\s*\{[^}]*white-space:\s*nowrap/s);
   assert.match(site, /window\.innerWidth\s*>\s*1100/);
   assert.match(css, /section\[id\]\s*\{[^}]*scroll-margin-top:/);
+  assert.match(css, /\.nav\s*\{[^}]*max-height:\s*calc\(100(?:d)?vh\s*-\s*62px\)[^}]*overflow-y:\s*auto/s);
+});
+
+test('all pages expose the same ordered navigation destinations', async () => {
+  const pages = ['index.html', 'configurator.html', 'stats.html', 'charts.html', 'status.html'];
+  const expected = ['#collections', '#badges', '#headers', '#stats', '#charts', '#status', '#usage', '#agents', '#hosting', 'configurator.html', 'https://github.com/benoitpetit/tuile'];
+  for (const page of pages) {
+    const html = await read(page);
+    const nav = html.match(/<nav\b(?=[^>]*\bid="site-nav")[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, `${page} has navigation`);
+    const links = [...nav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(([, href]) => href.replace(/^index\.html(?=#)/, ''));
+    assert.deepEqual(links, expected, `${page} navigation matches the landing page`);
+    for (const link of links.filter((href) => href.startsWith('#'))) {
+      assert.match(await read('index.html'), new RegExp(`id="${link.slice(1)}"`));
+    }
+  }
 });
 
 test('live example galleries have 15 uniquely named models each', async () => {
