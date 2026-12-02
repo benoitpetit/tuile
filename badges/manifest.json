@@ -3978,7 +3978,7 @@
     "config": {
       "label": "Jenkins",
       "icon": "jenkins",
-      "accent": "#d24939",
+      "accent": "#bf3b2c",
       "style": "flat",
       "animation": "pulse"
     }
@@ -4138,7 +4138,7 @@
     "config": {
       "label": "Pydantic AI",
       "icon": "pydantic",
-      "accent": "#e92063",
+      "accent": "#c81d5a",
       "style": "flat",
       "animation": "breath"
     }
