@@ -18,34 +18,30 @@
 
 # tuile
 
-An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations are rendered on demand by a small Cloudflare Worker.
+An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations and live GitHub data are rendered on demand by a small Cloudflare Worker.
 
-- 310 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses, community projects, social networks and donations. They share one geometry and four finishes (surface, tinted, outline, solid), with 177 real brand logos from simple-icons in a dark and a light version. LinkedIn is not included: simple-icons removed it for trademark reasons.
-- 175 header tiles in 14 styles: gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools), score/metrics layouts, build/deploy status panels, sparklines, contribution heatmaps and data dashboards. They come in 14 colour palettes. All are 960 × 200 px with the same thin border, in a dark and a light version.
-- Dedicated **AI & Agents** and **Stats** badge categories: Claude Code, Gemini, LangChain, MCP, RAG, eval scores, stars, forks, followers, contributors, plus modern tooling (Deno, Vitest, Biome, OpenTelemetry, Kafka…).
-- A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.
-- A standalone SVG file you host in your own repository, with no third-party URL to break.
-- Each tile has a `<title>`, stays readable without animation and respects `prefers-reduced-motion`.
+**Live catalog: [benoitpetit.github.io/tuile](https://benoitpetit.github.io/tuile/)** — every card shows the URL to paste.
 
-All animations are **continuous loops inside the SVG** (breathing, pulse, rotation, floating, border trace, shimmer, orbit, scan). There are no entrance animations. Every tile style supports all seven tile animations: `shimmer`, `pulse`, `float`, `orbit`, `scan`, `blink` and `trace`.
+## What's inside
 
-## Animation names
+- 310 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses, community projects, social networks and donations. They share one geometry and four finishes (surface, tinted, outline, solid), with 177 real brand logos from simple-icons in a dark and a light version. Badge categories: Languages, Frameworks, Tools, AI & Agents, Stats, Status, Licenses, Community, Social, Donations, Static.
+- 175 header tiles in 14 styles (gradient, terminal, neon, paper, chips, orbit, progress, activity bars, traced outline, AI agent topology, metrics, build status, sparkline, contribution heatmap) and 14 colour palettes. All are 960 × 200 px with the same thin border, in a dark and a light version. Tile categories: Projects, Technologies, AI & Agents, Status, Data, Community, Social, Donations, Quotes.
+- **Live services** on a Cloudflare Worker: GitHub profile stats, data charts, status badges for builds, releases, packages and sites — all rendered server-side and cached.
+- A **configurator** for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview and dark/light snippets.
+- A **standalone SVG file** you host in your own repository, with no third-party URL to break.
+- Every image carries a `<title>`, stays readable without animation and respects `prefers-reduced-motion`.
 
-Tiles, badges and live endpoints use one shared vocabulary. Canonical names are what the configurator writes; the aliases below are still accepted so existing links keep working.
+## Animations
+
+All animations are **continuous loops inside the SVG** — breathing, pulse, rotation, floating, border trace, shimmer, orbit, scan. There are no entrance animations, and every image cuts its motion under `prefers-reduced-motion`.
+
+Every tile style supports all seven tile animations; badge and live animations are global. Canonical names are what the configurator writes; aliases are still accepted so existing links keep working.
 
 | Vocabulary | Canonical names | Accepted aliases |
 |---|---|---|
 | Tiles | `none`, `shimmer`, `pulse`, `float`, `orbit`, `scan`, `blink`, `trace` | `wobble`→`float`, `spin`→`orbit`, `breath`→`pulse`, `typing`→`scan`, `reveal`→`shimmer`, `grow`→`shimmer`, `draw`→`pulse`, `pop`→`float` |
 | Badges | `none`, `breath`, `pulse`, `trace`, `wobble`, `float`, `spin` | `shimmer`→`breath`, `reveal`→`breath`, `typing`→`breath`, `blink`→`pulse`, `orbit`→`spin`, `scan`→`trace`, `draw`→`trace` |
 | Live (`/stats`, `/chart`, `/status`, `/badge`) | `none`, `pulse`, `blink`, `shimmer`, `float`, `trace`, `breath`, `orbit`, `wobble`, `spin` | `scan`→`shimmer` |
-
-## Agent ready
-
-An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the three URL families (static catalog, custom `/svg` hash, live `/stats` and `/chart`), the shared configuration options, and the dark/light `<picture>` pattern.
-
-## Live catalog
-
-The site is published at **https://benoitpetit.github.io/tuile/**.
 
 ## Use a badge
 
@@ -62,9 +58,11 @@ Every card in the catalog shows its public URL. Two ways to use it:
 </picture>
 ```
 
-The **Copy Markdown** button generates the second version directly. Catalog links point to the public GitHub Pages URL.
+The **Copy Markdown** button on each card generates the second version directly. Catalog ids are listed in `badges/manifest.json` and `tiles/manifest.json`.
 
-A **custom badge** from the configurator has no static file on GitHub Pages. Pick `Image source` before copying:
+### Custom badge from the configurator
+
+A custom configuration has no static file on GitHub Pages. Pick `Image source` before copying:
 
 - **Public URL** (default) — the snippet points to the tuile image service, a Cloudflare Worker that renders your exact configuration on the fly from the URL. Paste it straight into a README: it works like a catalog badge, in dark and light, with no file to host. The service lives in `worker/` (`npm run deploy:worker` after changing `SVG_BASE` in `assets/js/site.js`).
 - **Hosted file** — download the dark and light SVGs, commit them to your repository, then paste their folder URL in `Image folder URL` (leave it empty to reference files stored next to your README). Fully self-hosted, with no third-party URL to break.
@@ -107,7 +105,7 @@ Six visual styles are available with `style=bars` (default), `style=line` and `s
 
 ## Live status badges
 
-The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and its [configurator](https://benoitpetit.github.io/tuile/status.html) generate badges from public data:
+The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and its [configurator](https://benoitpetit.github.io/tuile/status.html) generate badges from public data. Sixteen types in four families:
 
 | Family | `type=` | Source and options |
 |---|---|---|
@@ -128,7 +126,7 @@ The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and it
 | Packages & sites | `package` | Latest version from npm, PyPI or crates.io; `package` name and `registry=npm\|pypi\|crates` (default `npm`) |
 | | `uptime` | Reachability of an `https://` site through a HEAD request, up or down; `site` address |
 
-Use the **Preview possible states** section to compare appearances. The exported badge always uses the live source. `layout=split` colors the status segment; `layout=inline` colors its text. Both keep the status color when you set your own label (`title`), accent, icon, finish, font or motion. The configurator copies dark/light README snippets and a link that retains your settings. Technical badge and header presets remain static and keep their original URLs.
+Use the **Preview possible states** section to compare appearances. The exported badge always uses the live source. `layout=split` colors the status segment; `layout=inline` colors its text. Both keep the status color when you set your own label (`title`), accent, icon, finish, font or motion. The configurator copies dark/light README snippets and a link that retains your settings; the package and uptime inputs come prefilled with example values, and an incomplete target previews a readable placeholder badge. Technical badge and header presets remain static and keep their original URLs.
 
 ```markdown
 ![Build](https://tuile-svg.devbyben.workers.dev/status?type=build&user=benoitpetit&repo=tuile&theme=dark)
@@ -138,6 +136,10 @@ Use the **Preview possible states** section to compare appearances. The exported
 `/badge/<label>-<message>-<color>` is a custom static badge. It accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. Live aliases include `/github/actions/workflow/status/<owner>/<repo>/<workflow>` (workflow optional), `/github/checks/<owner>/<repo>`, `/github/v/release/<owner>/<repo>`, `/github/issues/<owner>/<repo>`, `/github/issues-pr/<owner>/<repo>`, `/github/deployments/<owner>/<repo>`, `/github/license/<owner>/<repo>`, `/github/stars/<owner>/<repo>`, `/github/forks/<owner>/<repo>`, `/github/contributors/<owner>/<repo>` and `/github/last-commit/<owner>/<repo>`. Package versions use `/npm/v/<package>`, `/crates/v/<package>` and `/pypi/v/<package>`.
 
 Readers of public badges need no token. The Worker caches active and waiting states for 30 seconds, other states for up to five minutes. Unfiltered build badges can pick up a recent signed `workflow_run` event from the `BUILD_STATE` KV namespace; the GitHub API supplies the state when a fresh event is unavailable. GitHub's README image cache can delay what readers see. To onboard a webhook, the maintainer calls `POST /webhook/setup` with the `BUILD_TOKEN` bearer token and `{"owner":"…","repo":"…"}`; use the returned repository secret for the `workflow_run` event at `/webhook/github` with content type `application/json`.
+
+## Agent ready
+
+An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the three URL families (static catalog, custom `/svg` hash, live `/stats`, `/chart`, `/status` and `/badge`), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
 
 ## Run locally
 
@@ -153,7 +155,7 @@ The included workflow `.github/workflows/deploy.yml` publishes the site on every
 
 You can also enable Pages manually with **Source: Deploy from a branch**, `main` / `/(root)`.
 
-Links copied from the catalog are built from `PUBLIC_BASE` in `assets/js/site.js`. After a fork, change that single constant to your own Pages URL. The same approach works with Gitea Pages or GitLab Pages.
+Links copied from the catalog are built from `PUBLIC_BASE` in `assets/js/site.js`. After a fork, change that single constant to your own Pages URL. The same approach works with Gitea Pages or GitLab Pages. The live services deploy separately with `npm run deploy:worker`.
 
 ## Add a badge to the catalog
 
@@ -164,27 +166,37 @@ Links copied from the catalog are built from `PUBLIC_BASE` in `assets/js/site.js
    npm run presets
    ```
 
-3. The SVGs and `badges/manifest.json` are updated; SVGs removed from the catalog are deleted automatically.
+3. The SVGs and `badges/manifest.json` are updated; SVGs removed from the catalog are deleted automatically. The README counts are test-enforced — keep them in sync.
 
 Brand logos are extracted from `simple-icons` with `npm run icons` and committed to `assets/js/brand-icons.js`. LinkedIn is absent because simple-icons removed it for trademark reasons. The site has no runtime dependency.
 
 ## Layout
 
 ```
-index.html                 Catalog (badges + headers)
-configurator.html          Live editor (2 modes)
+index.html                 Catalog (badges + headers + live galleries)
+configurator.html          Custom badge and tile editor
+stats.html                 Live GitHub stats configurator
+charts.html                GitHub data charts configurator
+status.html                Live status configurator
 assets/css/style.css       Site styles
 assets/js/tile-engine.js   SVG engine: renderBadge() + renderTile()
-assets/js/badges.js        Badge catalog
-assets/js/presets.js       Header catalog
+assets/js/badges.js        Badge catalog (11 categories)
+assets/js/presets.js       Header catalog (14 styles, 14 palettes)
+assets/js/status-catalog.js   Live status types shared by UI and Worker
+assets/js/status-design.js    Status tones and badge rendering
 assets/js/site.js          Theme, copy, download, public base URL
-assets/js/gallery.js       Gallery logic
+assets/js/gallery.js       Catalog galleries
 assets/js/configurator.js  Configurator logic
-scripts/generate-icons.mjs Extract simple-icons paths
-scripts/generate-presets.mjs  Generate static SVGs
+assets/js/*-page.js        stats / charts / status page logic
+assets/js/live-options.js  Shared live URL parameters
+assets/js/brand-icons.js   Extracted simple-icons paths (generated)
+scripts/generate-icons.mjs    Extract simple-icons paths
+scripts/generate-presets.mjs  Generate static SVGs + manifests
+scripts/audit-contrast.mjs    WCAG contrast audit of the catalog
 badges/                    Public badges + manifest.json
-tiles/                     Public headers + manifest.json
-worker/                    Cloudflare Worker: SVG on demand for custom configs
+tiles/                     Public tiles + manifest.json
+worker/                    Cloudflare Worker: stats, charts, status, custom SVGs
+worker/src/                index (routing) · stats · charts · status · live-badge · live-config · webhook
 tests/                     Unit tests (npm test)
 skills/tuile/SKILL.md      Portable skill for AI agents
 .github/workflows/         Pages deployment
