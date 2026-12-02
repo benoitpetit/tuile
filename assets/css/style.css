@@ -331,6 +331,9 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 }
 .section-head p { margin: 0; color: var(--muted); max-width: 46em; }
 
+#stats-gallery .badge-card .preview { height: 76px; }
+#stats-gallery .badge-card .preview img { max-height: 66px; }
+
 .stats-feature { margin-bottom: 18px; }
 .stats-feature img {
   display: block; width: 100%; max-width: 960px; height: auto;

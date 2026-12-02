@@ -4,11 +4,13 @@ import { buildSnippets } from './snippet.js';
 
 const $ = (id) => document.getElementById(id);
 
-const initialUser = new URLSearchParams(location.search).get('user');
+const initialQuery = new URLSearchParams(location.search);
+const initialUser = initialQuery.get('user');
 if (initialUser) $('user').value = initialUser.replace(/^@/, '');
+if (initialQuery.get('view')) $('view').value = initialQuery.get('view');
 
-const urlFor = (user, kind, theme) =>
-  `${STATS_BASE}?user=${encodeURIComponent(user)}&kind=${kind}&theme=${theme}`;
+const urlFor = (user, view, theme) =>
+  `${STATS_BASE}?user=${encodeURIComponent(user)}&view=${view}&theme=${theme}`;
 
 function setStatus(message) {
   for (const id of ['preview-error', 'mobile-preview-error']) {
@@ -21,7 +23,7 @@ function setStatus(message) {
 
 function update() {
   const user = $('user').value.trim().replace(/^@/, '');
-  const kind = $('kind').value;
+  const view = $('view').value;
   const theme = $('theme').value;
   const images = [$('stats-img'), $('mobile-stats-img')].filter(Boolean);
 
@@ -31,8 +33,8 @@ function update() {
     return;
   }
 
-  const dark = urlFor(user, kind, 'dark');
-  const light = urlFor(user, kind, 'light');
+  const dark = urlFor(user, view, 'dark');
+  const light = urlFor(user, view, 'light');
   setStatus('Loading…');
   images.forEach((img) => {
     img.onload = () => setStatus(null);
@@ -51,7 +53,7 @@ function update() {
   $('stats-html').value = snippets.html;
 }
 
-for (const id of ['user', 'kind', 'theme']) {
+for (const id of ['user', 'view', 'theme']) {
   $(id).addEventListener('input', update);
   $(id).addEventListener('change', update);
 }

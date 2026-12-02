@@ -19,7 +19,18 @@ test('the homepage has a live stats catalog section', async () => {
   assert.match(html, /id="stats-gallery"/);
   assert.match(html, /stats-catalog\.js/);
   assert.match(js, /STATS_BASE/);
-  assert.match(js, /kind=badge/);
+  assert.match(js, /view:/);
+});
+
+test('stats offers several views and the catalog uses valid profiles', async () => {
+  const html = await readFile(new URL('stats.html', root), 'utf8');
+  const catalog = await readFile(new URL('assets/js/stats-catalog.js', root), 'utf8');
+  assert.match(html, /id="view"/);
+  assert.match(html, /value="card"/);
+  assert.match(html, /value="compact"/);
+  assert.doesNotMatch(catalog, /sarahdrasner/);
+  assert.match(catalog, /addyosmani/);
+  assert.match(catalog, /view: 'card'/);
 });
 
 test('the stats page can be opened for a specific profile', async () => {

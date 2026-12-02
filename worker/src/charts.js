@@ -139,12 +139,44 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   const labels = Array.isArray(data.labels) ? data.labels : [];
   const colors = [p.accent, p.accent2, '#38bdf8', '#a78bfa', '#f472b6', '#34d399'];
   const horizontal = ['languages', 'top-repos', 'contributors'].includes(type);
+  const style = meta.style || 'bars';
+  const donut = style === 'donut' && horizontal && values.length > 0;
+  const line = style === 'line' && !horizontal && values.length > 1;
   const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
   const sans = "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
   const max = Math.max(1, ...values);
 
   let body;
-  if (horizontal) {
+  if (donut) {
+    const total = values.reduce((a, b) => a + b, 0) || 1;
+    const circumference = 2 * Math.PI * 58;
+    let offset = 0;
+    const segments = values.map((value, i) => {
+      const length = circumference * value / total;
+      const dash = `${num(length)} ${num(circumference - length)}`;
+      const arc = `<circle cx="180" cy="130" r="58" fill="none" stroke="${colors[i % colors.length]}" stroke-width="22" stroke-dasharray="${dash}" stroke-dashoffset="${num(-offset)}" transform="rotate(-90 180 130)"/>`;
+      offset += length;
+      return arc;
+    }).join('');
+    const legend = values.slice(0, 6).map((value, i) => {
+      const y = 82 + i * 20;
+      const pct = Math.round(value / total * 100);
+      return `<circle cx="300" cy="${y}" r="5" fill="${colors[i % colors.length]}"/>`
+        + `<text x="316" y="${y + 4}" font-family="${mono}" font-size="12" fill="${p.text}">${esc(String(labels[i] || '').slice(0, 16))} · ${pct}%</text>`;
+    }).join('\n  ');
+    body = `${segments}\n  ${legend}`;
+  } else if (line) {
+    const points = values.map((value, i) => {
+      const x = 40 + i * 880 / (values.length - 1);
+      const y = 165 - 80 * value / max;
+      return [num(x), num(y)];
+    });
+    const poly = points.map(([x, y]) => `${x},${y}`).join(' ');
+    const dots = points.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${p.accent2}"/>`).join('');
+    body = `<path d="M40,170 L${poly} L920,170 Z" fill="${p.accent}" fill-opacity=".14"/>`
+      + `<polyline points="${poly}" fill="none" stroke="${p.accent}" stroke-width="2.5" stroke-linejoin="round"/>`
+      + dots;
+  } else if (horizontal) {
     body = values.slice(0, 6).map((value, i) => {
       const y = 84 + i * 18;
       const w = Math.round(500 * value / max);

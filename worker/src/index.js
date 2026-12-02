@@ -1,5 +1,8 @@
 import { renderFromSearchParams } from './handler.js';
-import { fetchGitHubStats, renderStatsTile, renderStatsBadge } from './stats.js';
+import {
+  fetchGitHubStats, renderStatsTile, renderStatsBadge,
+  renderStatsCard, renderStatsCompact, renderUnavailable
+} from './stats.js';
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 
 const CACHE_TTL = 3600;
@@ -26,21 +29,25 @@ async function chartResponse(request, url, env) {
   const type = url.searchParams.get('type') || '';
   const user = url.searchParams.get('user') || '';
   const repo = url.searchParams.get('repo') || '';
+  const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
   if (!CHART_TYPES.includes(type)) return textResponse('Invalid chart type', 400);
 
   const cached = await caches.default.match(url);
   if (cached) return cached;
 
+  const unavailable = (message) => imageResponse(
+    renderUnavailable('tile', theme, message), request.method, 300
+  );
   let data;
   try {
     data = await fetchChartData({ type, user, repo, env });
-  } catch (error) {
-    return textResponse(`Chart data unavailable: ${error?.message || 'unknown error'}`, 502);
+  } catch {
+    return unavailable('Chart data unavailable');
   }
-  if (!data.values.length) return textResponse('No data for this chart', 404);
+  if (!data.values.length) return unavailable('No data for this chart');
 
-  const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
-  const svg = renderChart(type, data, theme, { user, repo });
+  const style = url.searchParams.get('style') || 'bars';
+  const svg = renderChart(type, data, theme, { user, repo, style });
   const response = imageResponse(svg, request.method, CACHE_TTL);
   await caches.default.put(url, response.clone());
   return response;
@@ -52,7 +59,13 @@ async function statsResponse(request, url, env) {
     return textResponse('Invalid GitHub username', 400);
   }
   const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
-  const kind = url.searchParams.get('kind') === 'badge' ? 'badge' : 'tile';
+  const requested = url.searchParams.get('view')
+    || (url.searchParams.get('kind') === 'badge' ? 'badge' : 'tile');
+  const view = ['tile', 'card', 'compact', 'badge'].includes(requested) ? requested : 'tile';
+
+  const unavailable = (message) => imageResponse(
+    renderUnavailable(view, theme, message), request.method, 300
+  );
 
   const cached = await caches.default.match(url);
   if (cached) return cached;
@@ -60,14 +73,16 @@ async function statsResponse(request, url, env) {
   let stats;
   try {
     stats = await fetchGitHubStats(user, env);
-  } catch (error) {
-    return textResponse(`GitHub API unavailable: ${error?.message || 'unknown error'}`, 502);
+  } catch {
+    return unavailable('GitHub API unavailable');
   }
-  if (!stats) return textResponse('GitHub user not found', 404);
+  if (!stats) return unavailable('Profile not found');
 
-  const svg = kind === 'badge'
-    ? renderStatsBadge(stats, theme)
-    : renderStatsTile(stats, theme);
+  const renderers = {
+    tile: renderStatsTile, card: renderStatsCard,
+    compact: renderStatsCompact, badge: renderStatsBadge
+  };
+  const svg = renderers[view](stats, theme);
   const response = imageResponse(svg, request.method, CACHE_TTL);
   await caches.default.put(url, response.clone());
   return response;

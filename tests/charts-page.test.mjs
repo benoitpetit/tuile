@@ -17,6 +17,16 @@ test('charts page has a mobile preview and drives both images', async () => {
   assert.match(js, /URLSearchParams/);
 });
 
+test('charts page offers line and donut styles', async () => {
+  const html = await read('charts.html');
+  const js = await read('assets/js/charts-page.js');
+  assert.match(html, /id="style"/);
+  assert.match(html, /value="line"/);
+  assert.match(html, /value="donut"/);
+  assert.match(js, /SERIES_TYPES/);
+  assert.match(js, /style/);
+});
+
 test('homepage has a live chart catalog', async () => {
   const html = await read('index.html');
   const js = await read('assets/js/charts-catalog.js');

@@ -78,6 +78,15 @@
         </select>
       </div>
       <div class="field">
+        <label for="style">Chart style</label>
+        <select id="style">
+          <option value="bars">Bars · default</option>
+          <option value="line">Line · time series</option>
+          <option value="donut">Donut · breakdowns</option>
+        </select>
+        <span class="hint">Line works with activity and events; donut with languages, repositories and contributors.</span>
+      </div>
+      <div class="field">
         <label for="user">GitHub username</label>
         <input id="user" type="text" maxlength="39" value="benoitpetit" placeholder="octocat" autocomplete="off">
       </div>

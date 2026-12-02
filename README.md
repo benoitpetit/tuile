@@ -71,7 +71,9 @@ The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any publi
 </p>
 ```
 
-Use `kind=badge` for the 34 px variant. The Worker uses the `GITHUB_TOKEN` secret (5000 requests/hour) and falls back to the public API (60 requests/hour) if the token is refused. To deploy your own, run `npm run deploy:worker` and set the secret with `wrangler secret put GITHUB_TOKEN`.
+Four views are available through `view`: `tile` (960 × 200), `card` (480 × 200), `compact` (960 × 120) and `badge` (34 px). `kind=badge` still works as an alias. When a profile does not exist or GitHub is down, the Worker returns a readable SVG placeholder instead of a broken image.
+
+The Worker uses the `GITHUB_TOKEN` secret (5000 requests/hour) and falls back to the public API (60 requests/hour) if the token is refused. To deploy your own, run `npm run deploy:worker` and set the secret with `wrangler secret put GITHUB_TOKEN`.
 
 ## Charts from GitHub data
 
@@ -87,7 +89,7 @@ The [charts page](https://benoitpetit.github.io/tuile/charts.html) renders repos
 ![Languages](https://tuile-svg.devbyben.workers.dev/chart?type=languages&user=benoitpetit&repo=tuile&theme=dark)
 ```
 
-A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts). Results are cached for one hour; GitHub endpoints that return `202` while computing are retried once.
+Three visual styles are available with `style=bars` (default), `style=line` (time series: activity and events) and `style=donut` (breakdowns: languages, top repositories and contributors). Incompatible styles fall back to bars. A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts). Results are cached for one hour; GitHub endpoints that return `202` while computing are retried once.
 
 ## Run locally
 

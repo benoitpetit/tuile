@@ -1,8 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  formatCount, fetchGitHubStats, renderStatsTile, renderStatsBadge
+  formatCount, fetchGitHubStats, renderStatsTile, renderStatsBadge,
+  renderStatsCard, renderStatsCompact, renderUnavailable
 } from '../worker/src/stats.js';
+
+const sample = {
+  login: 'benoitpetit', name: 'Benoit', bio: 'Developer',
+  followers: 1200, repos: 42, stars: 12500, forks: 320, gists: 7
+};
 
 test('formatCount keeps small numbers and compacts large ones', () => {
   assert.equal(formatCount(0), '0');
@@ -89,6 +95,25 @@ test('stats tile shows the username and live counters in both themes', () => {
   }
   assert.notEqual(dark, light);
   assert.match(light, /stroke="#d4d4ce"/);
+});
+
+test('card and compact views give the collection two more shapes', () => {
+  const card = renderStatsCard(sample, 'dark');
+  const compact = renderStatsCompact(sample, 'light');
+  assert.match(card, /width="480" height="200"/);
+  assert.match(card, /@benoitpetit/);
+  assert.match(card, /1\.2k/);
+  assert.match(compact, /width="960" height="120"/);
+  assert.match(compact, /12\.5k/);
+  assert.match(compact, /stroke="#d4d4ce"/);
+});
+
+test('unavailable profiles render a readable SVG instead of a broken image', () => {
+  for (const kind of ['tile', 'card', 'compact', 'badge']) {
+    const svg = renderUnavailable(kind, 'dark', 'Profile not found');
+    assert.match(svg, /^<svg xmlns=/);
+    assert.match(svg, /Profile not found/);
+  }
 });
 
 test('stats badge is a real engine badge with the star count', () => {

@@ -52,6 +52,26 @@ test('events chart groups public events by day', async () => {
   assert.equal(data.values.reduce((a, b) => a + b, 0), 20);
 });
 
+test('line and donut styles add two distinct chart shapes', () => {
+  const series = { title: 'Activity', subtitle: 'last 14 days', labels: [], values: [2, 5, 3, 8, 4, 7] };
+  const line = renderChart('events', series, 'dark', { style: 'line' });
+  const donut = renderChart('languages', {
+    title: 'Languages', subtitle: 'bytes', labels: ['TS', 'CSS'], values: [9000, 1000]
+  }, 'light', { style: 'donut' });
+  assert.match(line, /<polyline/);
+  assert.match(line, /Activity/);
+  assert.match(donut, /<circle/);
+  assert.match(donut, /TS/);
+  assert.match(donut, /stroke="#d4d4ce"/);
+});
+
+test('invalid styles fall back to bars', () => {
+  const data = { title: 'Activity', subtitle: '', labels: [], values: [1, 2, 3] };
+  const svg = renderChart('events', data, 'dark', { style: 'unknown' });
+  assert.doesNotMatch(svg, /<polyline/);
+  assert.match(svg, /<rect/);
+});
+
 test('chart data falls back to the public API when the token is refused', async () => {
   const calls = [];
   const fakeFetch = async (url, options) => {

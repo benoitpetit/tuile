@@ -7,11 +7,13 @@ const query = new URLSearchParams(location.search);
 if (query.get('user')) $('user').value = query.get('user').replace(/^@/, '');
 if (query.get('repo')) $('repo').value = query.get('repo');
 if (query.get('type')) $('type').value = query.get('type');
+if (query.get('style')) $('style').value = query.get('style');
 
 const REPO_TYPES = ['activity', 'languages', 'contributors'];
-const urlFor = (type, user, repo, theme) =>
+const SERIES_TYPES = ['activity', 'events'];
+const urlFor = (type, user, repo, style, theme) =>
   `${CHART_BASE}?type=${encodeURIComponent(type)}&user=${encodeURIComponent(user)}`
-  + `${repo ? '&repo=' + encodeURIComponent(repo) : ''}&theme=${theme}`;
+  + `${repo ? '&repo=' + encodeURIComponent(repo) : ''}&style=${style}&theme=${theme}`;
 
 function setStatus(message) {
   for (const id of ['preview-error', 'mobile-preview-error']) {
@@ -27,6 +29,12 @@ function update() {
   const user = $('user').value.trim().replace(/^@/, '');
   const repo = $('repo').value.trim();
   $('repo-field').hidden = !REPO_TYPES.includes(type);
+  for (const option of $('style').options) {
+    option.disabled = (option.value === 'line' && !SERIES_TYPES.includes(type))
+      || (option.value === 'donut' && SERIES_TYPES.includes(type));
+  }
+  if ($('style').selectedOptions[0]?.disabled) $('style').value = 'bars';
+  const style = $('style').value;
   const images = [$('chart-img'), $('mobile-chart-img')].filter(Boolean);
 
   if (!/^[A-Za-z0-9-]{1,39}$/.test(user) || (REPO_TYPES.includes(type) && !/^[A-Za-z0-9._-]{1,100}$/.test(repo))) {
@@ -35,8 +43,8 @@ function update() {
     return;
   }
 
-  const dark = urlFor(type, user, repo, 'dark');
-  const light = urlFor(type, user, repo, 'light');
+  const dark = urlFor(type, user, repo, style, 'dark');
+  const light = urlFor(type, user, repo, style, 'light');
   setStatus('Loading…');
   images.forEach((img) => {
     img.onload = () => setStatus(null);
@@ -55,7 +63,7 @@ function update() {
   $('chart-html').value = snippets.html;
 }
 
-for (const id of ['user', 'repo', 'type']) {
+for (const id of ['user', 'repo', 'type', 'style']) {
   $(id).addEventListener('input', update);
   $(id).addEventListener('change', update);
 }
