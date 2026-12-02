@@ -31,6 +31,19 @@ test('hosted: a custom folder URL is used, with exactly one trailing slash', () 
   assert.match(withoutSlash.markdown, /src="\.\/assets\/devbyben-fr-dark\.svg"/);
 });
 
+test('public: the Worker URL is used for both themes, with no local file', () => {
+  const { markdown, html } = buildSnippets({
+    name: 'devbyben-fr', alt: 'DEVBYBEN.FR',
+    publicDark: 'https://tuile-svg.devbyben.workers.dev/svg?c=abc&theme=dark',
+    publicLight: 'https://tuile-svg.devbyben.workers.dev/svg?c=abc&theme=light',
+    darkSvg, lightSvg, source: 'public'
+  });
+  assert.match(markdown, /src="https:\/\/tuile-svg\.devbyben\.workers\.dev\/svg\?c=abc&amp;theme=dark"/);
+  assert.match(markdown, /srcset="https:\/\/tuile-svg\.devbyben\.workers\.dev\/svg\?c=abc&amp;theme=light"/);
+  assert.match(html, /src="https:\/\/tuile-svg\.devbyben\.workers\.dev\/svg\?c=abc&amp;theme=dark"/);
+  assert.doesNotMatch(markdown, /devbyben-fr-(dark|light)\.svg/);
+});
+
 test('inline: both themes are embedded as data URIs, with no external URL', () => {
   const { markdown, html } = buildSnippets({
     name: 'devbyben-fr', alt: 'DEVBYBEN.FR', base: 'ignored/', darkSvg, lightSvg, source: 'inline'

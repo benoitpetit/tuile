@@ -3,6 +3,9 @@
 /** URL publique de destination, même pendant le développement local. */
 export const PUBLIC_BASE = 'https://benoitpetit.github.io/tuile/';
 
+/** Service de rendu à la volée des configurations personnalisées (Worker Cloudflare). */
+export const SVG_BASE = 'https://tuile-svg.devbyben.workers.dev/svg';
+
 const root = document.documentElement;
 const systemTheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 const storedTheme = localStorage.getItem('tuile-theme');

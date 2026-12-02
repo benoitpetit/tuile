@@ -18,7 +18,7 @@
 
 # tuile
 
-An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. No server, no API, no runtime dependencies.
+An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations are rendered on demand by a small Cloudflare Worker.
 
 - 98 badges for languages, frameworks, tools, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 63 real brand logos from simple-icons in a dark and a light version.
 - 82 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars and traced outlines. All are 960 × 200 px with the same thin border, in a dark and a light version.
@@ -49,12 +49,13 @@ Every card in the catalog shows its public URL. Two ways to use it:
 
 The **Copy Markdown** button generates the second version directly. Catalog links point to the public GitHub Pages URL.
 
-A **custom badge** from the configurator has no public file: the site is static, so it cannot publish an SVG for every possible configuration. Pick `Image source` before copying:
+A **custom badge** from the configurator has no static file on GitHub Pages. Pick `Image source` before copying:
 
-- **Hosted file** — download the dark and light SVGs, commit them to your repository, then paste their folder URL in `Image folder URL` (leave it empty to reference files stored next to your README). The snippet then points at files you control, with no third-party URL to break.
-- **Embedded SVG** — the SVG is inlined as a data URI, so nothing needs hosting. Some Markdown renderers, including GitHub, may strip data URIs, so hosted files are the safer choice there.
+- **Public URL** (default) — the snippet points to the tuile image service, a Cloudflare Worker that renders your exact configuration on the fly from the URL. Paste it straight into a README: it works like a catalog badge, in dark and light, with no file to host. The service lives in `worker/` (`npm run deploy:worker` after changing `SVG_BASE` in `assets/js/site.js`).
+- **Hosted file** — download the dark and light SVGs, commit them to your repository, then paste their folder URL in `Image folder URL` (leave it empty to reference files stored next to your README). Fully self-hosted, with no third-party URL to break.
+- **Embedded SVG** — the SVG is inlined as a data URI. Some Markdown renderers, including GitHub, strip data URIs, so prefer one of the two options above there.
 
-The **Copy link** field is a shareable configuration link: opening it restores every setting in the editor. It is not an image URL.
+The **Copy link** field is a shareable configuration link: opening it restores every setting in the editor. It uses the same encoded configuration as the public image URL.
 
 ## Run locally
 
@@ -101,6 +102,8 @@ scripts/generate-icons.mjs Extract simple-icons paths
 scripts/generate-presets.mjs  Generate static SVGs
 badges/                    Public badges + manifest.json
 tiles/                     Public headers + manifest.json
+worker/                    Cloudflare Worker: SVG on demand for custom configs
+tests/                     Unit tests (npm test)
 .github/workflows/         Pages deployment
 ```
 

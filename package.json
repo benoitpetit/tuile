@@ -8,6 +8,7 @@
     "icons": "node scripts/generate-icons.mjs",
     "presets": "node scripts/generate-presets.mjs",
     "test": "node --test tests/*.test.mjs",
+    "deploy:worker": "cd worker && wrangler deploy",
     "dev": "python3 -m http.server 4173"
   },
   "devDependencies": {

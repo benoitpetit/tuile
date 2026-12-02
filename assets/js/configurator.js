@@ -1,5 +1,5 @@
 import './site.js';
-import { copy, download, toast, PUBLIC_BASE } from './site.js';
+import { copy, download, toast, PUBLIC_BASE, SVG_BASE } from './site.js';
 import {
   ICONS, DEFAULTS, BADGE_DEFAULTS, BADGE_STYLES, BADGE_ANIMATIONS,
   renderTile, renderBadge, configToHash, hashToConfig, badgeConfigToHash,
@@ -67,7 +67,7 @@ const HEADER_ANIM_BY_STYLE = {
 };
 
 let mode = 'tile';
-let snippetSource = 'hosted'; // 'hosted' = fichiers hébergés, 'inline' = SVG en data URI
+let snippetSource = 'public'; // 'public' = URL du Worker, 'hosted' = fichiers hébergés, 'inline' = data URI
 
 function refreshAnimationOptions(preferred) {
   const allowed = HEADER_ANIM_BY_STYLE[$('style').value] || ['shimmer'];
@@ -254,7 +254,12 @@ let current = null;
 function syncSnippetOptions() {
   const tab = document.querySelector('.tabs button[aria-selected="true"]')?.dataset.tab;
   $('snippet-options').hidden = tab === 'svg';
-  $('host-field').hidden = snippetSource === 'inline';
+  $('host-field').hidden = snippetSource !== 'hosted';
+  $('snippet-hint').textContent = {
+    public: 'Public URL works in any README: the SVG is generated on the fly from your settings.',
+    hosted: 'Download the dark and light SVGs, commit them to your repository, then paste the folder URL above.',
+    inline: "Embedded SVG needs no hosting, but GitHub's Markdown sanitizer may strip data URIs."
+  }[snippetSource];
   document.querySelectorAll('[data-source]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.source === snippetSource));
   });
@@ -272,6 +277,8 @@ function update() {
   const mobileSize = document.getElementById('mobile-size');
   if (mobileSize) mobileSize.textContent = document.getElementById('size-label').textContent;
 
+  const config = 'c=' + (mode === 'badge' ? badgeConfigToHash(current) : configToHash(current));
+  const hash = '#' + config;
   const name = slug(current.label || current.title);
   const inlineSvgs = snippetSource === 'inline'
     ? { darkSvg: render(current, { theme: 'dark' }), lightSvg: render(current, { theme: 'light' }) }
@@ -280,13 +287,14 @@ function update() {
     name,
     alt: current.label || current.title,
     base: $('host-base').value,
+    publicDark: `${SVG_BASE}?${config}&theme=dark`,
+    publicLight: `${SVG_BASE}?${config}&theme=light`,
     ...inlineSvgs,
     source: snippetSource
   });
   mdOutput.value = snippets.markdown;
   htmlOutput.value = snippets.html;
 
-  const hash = '#c=' + (mode === 'badge' ? badgeConfigToHash(current) : configToHash(current));
   const url = PUBLIC_BASE + 'configurator.html' + (mode === 'badge' ? '?mode=badge' : '') + hash;
   shareUrl.value = url;
   shareUrl.scrollLeft = 0;
@@ -323,7 +331,7 @@ document.querySelectorAll('.tabs button').forEach((tab) => tab.addEventListener(
 }));
 
 document.querySelectorAll('[data-source]').forEach((btn) => btn.addEventListener('click', () => {
-  snippetSource = btn.dataset.source === 'inline' ? 'inline' : 'hosted';
+  snippetSource = ['public', 'hosted', 'inline'].includes(btn.dataset.source) ? btn.dataset.source : 'public';
   syncSnippetOptions();
   update();
 }));
