@@ -4,31 +4,41 @@ import { buildSnippets } from './snippet.js';
 
 const $ = (id) => document.getElementById(id);
 
+const initialUser = new URLSearchParams(location.search).get('user');
+if (initialUser) $('user').value = initialUser.replace(/^@/, '');
+
 const urlFor = (user, kind, theme) =>
   `${STATS_BASE}?user=${encodeURIComponent(user)}&kind=${kind}&theme=${theme}`;
+
+function setStatus(message) {
+  for (const id of ['preview-error', 'mobile-preview-error']) {
+    const el = $(id);
+    if (!el) continue;
+    el.hidden = !message;
+    if (message) el.textContent = message;
+  }
+}
 
 function update() {
   const user = $('user').value.trim().replace(/^@/, '');
   const kind = $('kind').value;
   const theme = $('theme').value;
+  const images = [$('stats-img'), $('mobile-stats-img')].filter(Boolean);
 
   if (!/^[A-Za-z0-9-]{1,39}$/.test(user)) {
-    $('preview-error').hidden = false;
-    $('stats-img').removeAttribute('src');
+    setStatus('Enter a valid GitHub username.');
+    images.forEach((img) => img.removeAttribute('src'));
     return;
   }
-  $('preview-error').hidden = true;
 
   const dark = urlFor(user, kind, 'dark');
   const light = urlFor(user, kind, 'light');
-  $('stats-img').onload = () => { $('preview-error').hidden = true; };
-  $('stats-img').onerror = () => {
-    $('preview-error').hidden = false;
-    $('preview-error').textContent = 'Profile not found or GitHub API unavailable.';
-  };
-  $('preview-error').hidden = false;
-  $('preview-error').textContent = 'Loading…';
-  $('stats-img').src = dark;
+  setStatus('Loading…');
+  images.forEach((img) => {
+    img.onload = () => setStatus(null);
+    img.onerror = () => setStatus('Profile not found or GitHub API unavailable.');
+    img.src = dark;
+  });
 
   const snippets = buildSnippets({
     name: user.toLowerCase(),

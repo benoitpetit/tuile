@@ -68,7 +68,7 @@
       <a href="#badges">Badges</a>
       <a href="#headers">Headers</a>
       <a href="configurator.html">Configurator</a>
-      <a href="stats.html">GitHub stats</a>
+      <a href="#stats">GitHub stats</a>
       <a href="#hosting">Hosting</a>
       <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
     </nav>
@@ -180,11 +180,27 @@
       <div class="pagination" id="tile-pagination" role="navigation" aria-label="Header pages"></div>
     </section>
 
+    <section id="stats">
+      <div class="section-head">
+        <span class="section-index">03 / STATS</span>
+        <h2>Live GitHub stats</h2>
+        <p>Followers, repositories and total stars for any public profile, rendered as SVG for dark and light themes. Pick an example below, or build your own.</p>
+      </div>
+      <div class="stats-feature">
+        <picture>
+          <source media="(prefers-color-scheme: light)" srcset="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&amp;kind=tile&amp;theme=light">
+          <img src="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&amp;kind=tile&amp;theme=dark" alt="@benoitpetit GitHub stats: followers, repositories and stars">
+        </picture>
+      </div>
+      <div class="badge-gallery" id="stats-gallery"></div>
+      <p style="margin-top:18px"><a class="btn btn-primary" href="stats.html">Build your own →</a></p>
+    </section>
+
     <section id="usage">
       <div class="section-head">
-        <span class="section-index">03 / USAGE</span>
+        <span class="section-index">04 / USAGE</span>
         <h2>Three steps</h2>
-        <p>No account, no build, no API. Each badge is a plain SVG file you can host yourself.</p>
+        <p>Catalog badges need no account, build or API. Live stats are rendered on demand; everything else is a plain SVG file you can host yourself.</p>
       </div>
       <div class="steps">
         <div class="step">
@@ -216,7 +232,7 @@
     <section id="hosting">
       <div class="deploy">
         <div>
-          <span class="section-index">04 / HOSTING</span>
+          <span class="section-index">05 / HOSTING</span>
           <h2>Your site, your repository.</h2>
           <p><code>tuile</code> is a static site. Push it to GitHub Pages, enable Pages in the repository settings, and your links are live.</p>
           <ol>
@@ -252,6 +268,7 @@ git add badges/ &amp;&amp; git commit -m "new badge"</code></pre>
   </div>
 </footer>
 
+<script type="module" src="assets/js/stats-catalog.js"></script>
 <script type="module" src="assets/js/gallery.js"></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.devbyben.fr/js/pa-5EcTcDF3u_Z7YLBMLisbP.js"></script>

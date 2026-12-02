@@ -60,7 +60,7 @@ The **Copy link** field is a shareable configuration link: opening it restores e
 
 ## Live GitHub stats
 
-The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any public GitHub profile into a header tile or a badge showing followers, repositories and total stars. The Worker calls the GitHub API server-side — an SVG loaded as an image cannot do it itself — and caches each result for one hour.
+The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any public GitHub profile into a header tile or a badge showing followers, repositories and total stars. A live catalog of example profiles is also on the [homepage](https://benoitpetit.github.io/tuile/#stats). The Worker calls the GitHub API server-side — an SVG loaded as an image cannot do it itself — and caches each result for one hour.
 
 ```markdown
 <p align="center">
