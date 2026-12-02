@@ -151,7 +151,10 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   const p = palette(PALETTES[theme] || PALETTES.dark, conf);
   const sans = fontFamily(conf.font);
   const motion = animationCss('gc', conf);
-  if (conf.animation === 'shimmer') motion.splice(-1, 0, '@keyframes gc-sweep{to{transform:translateX(1920px)}}');
+  if (conf.animation === 'shimmer') {
+    motion.splice(motion.findIndex((rule) => rule.includes('prefers-reduced-motion')), 0,
+      '@keyframes gc-sweep{to{transform:translateX(1920px)}}');
+  }
   const css = `<style>${motion.join('')}</style>`;
   const anim = animationClass('gc', conf);
   const animAttr = anim ? ` class="${anim}"` : '';

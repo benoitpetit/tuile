@@ -4,6 +4,36 @@ import {
   configToHash, badgeConfigToHash, BADGE_DEFAULTS
 } from '../assets/js/tile-engine.js';
 import { renderFromSearchParams } from '../worker/src/handler.js';
+import worker from '../worker/src/index.js';
+
+test('stats badge merges open issue counts from the search API', async () => {
+  const previousCaches = globalThis.caches;
+  const previousFetch = globalThis.fetch;
+  globalThis.caches = { default: { async match() { return null; }, async put() {} } };
+  globalThis.fetch = async (input) => {
+    const url = new URL(input);
+    if (url.hostname !== 'api.github.com') throw new Error(`Unexpected request: ${url}`);
+    if (url.pathname === '/users/u') return Response.json({ login: 'u', followers: 1 });
+    if (url.pathname === '/users/u/repos') return Response.json([]);
+    if (url.pathname === '/search/issues') {
+      const isIssue = url.searchParams.get('q').includes('is:issue');
+      return Response.json({ total_count: isIssue ? 7 : 3 });
+    }
+    throw new Error(`Unexpected request: ${url}`);
+  };
+  try {
+    const response = await worker.fetch(
+      new Request('https://worker.test/stats?user=u&view=badge&metric=issues'), {}
+    );
+    const svg = await response.text();
+    assert.match(svg, /open issues/);
+    assert.match(svg, />7</);
+  } finally {
+    if (previousCaches === undefined) delete globalThis.caches;
+    else globalThis.caches = previousCaches;
+    globalThis.fetch = previousFetch;
+  }
+});
 
 test('a shared badge config renders as a valid SVG', () => {
   const hash = badgeConfigToHash({

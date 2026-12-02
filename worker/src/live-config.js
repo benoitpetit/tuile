@@ -23,7 +23,8 @@ export function liveConfig(params) {
     accent: hex(String(params.get('accent') || '').trim()),
     accent2: hex(String(params.get('accent2') || '').trim()),
     font: FONTS[font] ? font : 'sans',
-    animation: ANIM_ALIASES[animation] || (ANIMATIONS.includes(animation) ? animation : 'none'),
+    animation: Object.hasOwn(ANIM_ALIASES, animation) ? ANIM_ALIASES[animation]
+      : (ANIMATIONS.includes(animation) ? animation : 'none'),
     speed: Number.isFinite(speed) && speed > 0 ? clamp(speed, .25, 4) : 1,
     title: String(params.get('title') || '').slice(0, 42),
     metric: params.get('metric') || '',

@@ -240,8 +240,8 @@ export function normalizeConfig(input = {}) {
   c.font = FONTS[c.font] ? c.font : 'sans';
   c.icon = isIcon(c.icon) ? c.icon : 'none';
   c.customIcon = String(c.customIcon || '').replace(/[^MmLlHhVvCcSsQqTtAaZz0-9.,\s\-+]/g, '').slice(0, 400);
-  c.animation = ANIM_ALIASES[c.animation]
-    || (ANIMATIONS.includes(c.animation) ? c.animation : 'none');
+  c.animation = Object.hasOwn(ANIM_ALIASES, c.animation) ? ANIM_ALIASES[c.animation]
+    : (ANIMATIONS.includes(c.animation) ? c.animation : 'none');
   c.title = String(c.title || '').slice(0, 42) || DEFAULTS.title;
   c.subtitle = String(c.subtitle || '').slice(0, 80);
   c.accent = /^#[0-9a-f]{6}$/i.test(c.accent || '') ? c.accent.toLowerCase() : '';
@@ -795,7 +795,7 @@ STYLES.heatmap = (ctx) => {
       return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${accent}" fill-opacity="${fills[level]}"/>`;
     }).join('');
     const colCls = on && cfg.animation === 'shimmer' ? `${u}-shimmer ${u}-anim` : '';
-    const delay = on && cfg.animation === 'shimmer' ? ` style="animation-delay:${num(-c * period / cols)}s"` : '';
+    const delay = on && cfg.animation === 'shimmer' ? ` style="animation-delay:${num(-(cols - c) * period / cols)}s"` : '';
     return `<g class="${colCls}"${delay}>${cells}</g>`;
   }).join('');
 
@@ -952,8 +952,8 @@ export function normalizeBadge(input = {}) {
   c.theme = c.theme === 'light' ? 'light' : 'dark';
   c.font = FONTS[c.font] ? c.font : 'sans';
   c.icon = isIcon(c.icon) ? c.icon : 'none';
-  c.animation = BADGE_ANIM_ALIASES[c.animation]
-    || (BADGE_ANIMATIONS.includes(c.animation) ? c.animation : 'none');
+  c.animation = Object.hasOwn(BADGE_ANIM_ALIASES, c.animation) ? BADGE_ANIM_ALIASES[c.animation]
+    : (BADGE_ANIMATIONS.includes(c.animation) ? c.animation : 'none');
   c.label = String(c.label || '').slice(0, 28) || BADGE_DEFAULTS.label;
   c.message = String(c.message || '').slice(0, 28);
   c.messageColor = /^#[0-9a-f]{6}$/i.test(c.messageColor || '') ? c.messageColor.toLowerCase() : '';

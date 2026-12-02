@@ -51,7 +51,8 @@ function resolve(theme, cfg) {
 function stylesheet(conf, width) {
   const rules = animationCss('gs', conf);
   if (conf.animation === 'shimmer') {
-    rules.splice(-1, 0, `@keyframes gs-sweep{to{transform:translateX(${width * 2}px)}}`);
+    rules.splice(rules.findIndex((rule) => rule.includes('prefers-reduced-motion')), 0,
+      `@keyframes gs-sweep{to{transform:translateX(${width * 2}px)}}`);
   }
   return `<style>${rules.join('')}</style>`;
 }
