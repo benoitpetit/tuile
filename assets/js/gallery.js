@@ -2,7 +2,7 @@ import './site.js';
 import { copy, PUBLIC_BASE } from './site.js';
 import { CATEGORIES } from './presets.js';
 import { BADGE_CATEGORIES } from './badges.js';
-import { configToHash } from './tile-engine.js';
+import { configToHash, badgeConfigToHash } from './tile-engine.js';
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -140,7 +140,7 @@ setup({
   card: (item, theme, base) => {
     const src = theme === 'light' ? item.light : item.dark;
     const publicUrl = base + item.dark;
-    return `<article class="badge-card" role="link" tabindex="0" aria-label="Customize ${escapeHtml(item.name)}" data-config-url="configurator.html?mode=badge#c=${configToHash(item.config)}">
+    return `<article class="badge-card" role="link" tabindex="0" aria-label="Customize ${escapeHtml(item.name)}" data-config-url="configurator.html?mode=badge#c=${badgeConfigToHash(item.config)}">
       <div class="preview"><img src="badges/${src}" alt="${escapeHtml(item.name)}" loading="lazy"></div>
       <div class="meta"><h3>${escapeHtml(item.name)}</h3><span class="cat">${escapeHtml(item.category)}</span></div>
       <div class="link-row">
@@ -161,7 +161,7 @@ fetch('badges/manifest.json')
     document.querySelectorAll('.badge-showcase img[data-badge]').forEach((img) => {
       const item = items.find((x) => x.id === img.dataset.badge);
       if (!item) return;
-      const href = `configurator.html?mode=badge#c=${configToHash(item.config)}`;
+      const href = `configurator.html?mode=badge#c=${badgeConfigToHash(item.config)}`;
       img.setAttribute('role', 'link');
       img.setAttribute('tabindex', '0');
       img.setAttribute('aria-label', `Customize ${item.name}`);

@@ -2,7 +2,8 @@ import './site.js';
 import { copy, download, toast, PUBLIC_BASE } from './site.js';
 import {
   ICONS, DEFAULTS, BADGE_DEFAULTS, BADGE_STYLES, BADGE_ANIMATIONS,
-  renderTile, renderBadge, configToHash, hashToConfig, normalizeBadge, normalizeConfig,
+  renderTile, renderBadge, configToHash, hashToConfig, badgeConfigToHash,
+  decodeHashConfig, normalizeBadge, normalizeConfig,
   BADGE_SIZE, HEADER_SIZE
 } from './tile-engine.js';
 import { BRAND_ICONS } from './brand-icons.js';
@@ -258,7 +259,7 @@ function update() {
   mdOutput.value = `<p align="center">\n  <picture>\n    <source media="(prefers-color-scheme: light)" srcset="${base}${name}-light.svg">\n    <img src="${base}${name}-dark.svg" alt="${alt}">\n  </picture>\n</p>`;
   htmlOutput.value = `<picture>\n  <source media="(prefers-color-scheme: light)" srcset="${base}${name}-light.svg">\n  <img src="${base}${name}-dark.svg" alt="${alt}" style="max-width:100%;height:auto">\n</picture>`;
 
-  const hash = '#c=' + configToHash(current);
+  const hash = '#c=' + (mode === 'badge' ? badgeConfigToHash(current) : configToHash(current));
   const url = PUBLIC_BASE + 'configurator.html' + (mode === 'badge' ? '?mode=badge' : '') + hash;
   shareUrl.value = url;
   history.replaceState(null, '', (mode === 'badge' ? '?mode=badge' : location.pathname) + hash);
@@ -319,7 +320,10 @@ $('reset').addEventListener('click', () => {
 renderIcons();
 
 const hash = location.hash.slice(1);
-const shared = hash.startsWith('c=') ? hashToConfig(hash.slice(2)) : null;
+const rawShared = hash.startsWith('c=') ? decodeHashConfig(hash.slice(2)) : null;
+const shared = rawShared
+  ? (typeof rawShared.label === 'string' ? normalizeBadge(rawShared) : normalizeConfig(rawShared))
+  : null;
 const queryMode = new URLSearchParams(location.search).get('mode');
 const initialMode = (shared && typeof shared.label === 'string') || queryMode === 'badge' ? 'badge' : 'tile';
 setMode(initialMode, false);

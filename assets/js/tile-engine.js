@@ -724,16 +724,35 @@ export function renderBadge(input = {}, override = {}) {
 </svg>`;
 }
 
-export function configToHash(cfg) {
-  const json = JSON.stringify(normalizeConfig(cfg));
+function hashConfig(cfg) {
+  const json = JSON.stringify(cfg);
   return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-export function hashToConfig(hash) {
+export function configToHash(cfg) {
+  return hashConfig(normalizeConfig(cfg));
+}
+
+/** Hash d'une vignette : la configuration doit être normalisée comme un badge. */
+export function badgeConfigToHash(cfg) {
+  return hashConfig(normalizeBadge(cfg));
+}
+
+export function decodeHashConfig(hash) {
   try {
     const b64 = String(hash).replace(/-/g, '+').replace(/_/g, '/');
-    return normalizeConfig(JSON.parse(decodeURIComponent(escape(atob(b64)))));
+    return JSON.parse(decodeURIComponent(escape(atob(b64))));
   } catch {
     return null;
   }
+}
+
+export function hashToConfig(hash) {
+  const raw = decodeHashConfig(hash);
+  return raw ? normalizeConfig(raw) : null;
+}
+
+export function hashToBadgeConfig(hash) {
+  const raw = decodeHashConfig(hash);
+  return raw ? normalizeBadge(raw) : null;
 }
