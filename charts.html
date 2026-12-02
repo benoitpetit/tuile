@@ -56,7 +56,11 @@
   <div class="mobile-preview mobile-preview-stats">
     <div class="mobile-preview-head">
       <span>Live preview</span>
-      <span>GitHub chart</span>
+      <span class="zoom-controls">
+        <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+        <span id="mobile-zoom-label">100%</span>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </span>
     </div>
     <div class="mobile-preview-frame">
       <p class="hint" id="mobile-preview-error" hidden></p>
@@ -142,8 +146,14 @@
         <div class="range-row"><input id="speed" type="range" min="0.3" max="3" step="0.1" value="1"></div>
       </div>
       <div class="field">
-        <label for="icon">Icon</label>
-        <select id="icon"></select>
+        <label for="icon-search">Icon</label>
+        <input id="icon-search" type="search" placeholder="Search icons and logos…" aria-label="Search icons and logos">
+        <div class="icon-grid" id="icon-grid"></div>
+        <div class="icon-group-label" id="brand-label">BRAND LOGOS</div>
+        <div class="icon-grid" id="brand-grid"></div>
+        <div class="pagination icon-pagination" id="brand-pagination" role="navigation" aria-label="Brand logo pages"></div>
+        <input id="icon" type="hidden">
+        <span class="hint">Click an icon to use it. Brand logos set the accent color automatically.</span>
       </div>
       <div class="field">
         <span class="hint">Data comes from the public GitHub API, cached for one hour. Charts follow the reader's color scheme in the copied snippet.</span>
@@ -151,7 +161,14 @@
     </div>
 
     <div class="panel preview-panel">
-      <div class="panel-head">Live preview</div>
+      <div class="panel-head">
+        <span>Live preview</span>
+        <span class="zoom-controls">
+          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+          <span id="zoom-label">100%</span>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
+      </div>
       <div class="preview-stage" id="preview">
         <p class="hint" id="preview-error" hidden></p>
         <img id="chart-img" alt="GitHub chart preview" style="max-width:100%;height:auto">

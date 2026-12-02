@@ -55,7 +55,11 @@
   <div class="mobile-preview mobile-preview-stats">
     <div class="mobile-preview-head">
       <span>Live preview</span>
-      <span>GitHub stats</span>
+      <span class="zoom-controls">
+        <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+        <span id="mobile-zoom-label">100%</span>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </span>
     </div>
     <div class="mobile-preview-frame">
       <p class="hint" id="mobile-preview-error" hidden></p>
@@ -124,15 +128,19 @@
         <label for="speed">Speed: <output id="speed-out">1.0×</output></label>
         <div class="range-row"><input id="speed" type="range" min="0.3" max="3" step="0.1" value="1"></div>
       </div>
-      <div class="field field-row">
-        <div>
-          <label for="icon">Icon</label>
-          <select id="icon"></select>
-        </div>
-        <div id="finish-field">
-          <label for="finish">Badge finish</label>
-          <select id="finish"><option value="chip">Surface</option><option value="soft">Tinted</option><option value="outline">Outline</option><option value="flat">Solid</option></select>
-        </div>
+      <div class="field">
+        <label for="icon-search">Icon</label>
+        <input id="icon-search" type="search" placeholder="Search icons and logos…" aria-label="Search icons and logos">
+        <div class="icon-grid" id="icon-grid"></div>
+        <div class="icon-group-label" id="brand-label">BRAND LOGOS</div>
+        <div class="icon-grid" id="brand-grid"></div>
+        <div class="pagination icon-pagination" id="brand-pagination" role="navigation" aria-label="Brand logo pages"></div>
+        <input id="icon" type="hidden">
+        <span class="hint">Click an icon to use it. Brand logos set the accent color automatically.</span>
+      </div>
+      <div class="field" id="finish-field">
+        <label for="finish">Badge finish</label>
+        <select id="finish"><option value="chip">Surface</option><option value="soft">Tinted</option><option value="outline">Outline</option><option value="flat">Solid</option></select>
       </div>
       <div class="field">
         <span class="hint">The copied snippet includes both dark and light URLs, so it follows the reader's color scheme automatically.</span>
@@ -140,7 +148,14 @@
     </div>
 
     <div class="panel preview-panel">
-      <div class="panel-head">Live preview</div>
+      <div class="panel-head">
+        <span>Live preview</span>
+        <span class="zoom-controls">
+          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+          <span id="zoom-label">100%</span>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
+      </div>
       <div class="preview-stage" id="preview">
         <p class="hint" id="preview-error" hidden></p>
         <img id="stats-img" alt="GitHub stats preview" style="max-width:100%;height:auto">

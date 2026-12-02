@@ -1,7 +1,9 @@
 import './site.js';
 import { copy, STATS_BASE } from './site.js';
 import { buildSnippets } from './snippet.js';
-import { fillIconSelect, liveParams, wireColor } from './live-options.js';
+import { liveParams, wireColor } from './live-options.js';
+import { createIconPicker, brandAccent } from './icon-picker.js';
+import { createZoom } from './zoom.js';
 
 const $ = (id) => document.getElementById(id);
 const query = new URLSearchParams(location.search);
@@ -10,8 +12,24 @@ for (const key of ['user', 'view', 'theme', 'title', 'subtitle', 'chips', 'font'
   if (query.get(key) && $(key)) $(key).value = query.get(key);
 }
 
-fillIconSelect($('icon'));
 for (const id of ['accent', 'accent2']) wireColor(id);
+
+createIconPicker({
+  generic: $('icon-grid'), brand: $('brand-grid'), pager: $('brand-pagination'),
+  label: $('brand-label'), search: $('icon-search'), input: $('icon'),
+  initial: $('icon').value,
+  onSelect: (key) => {
+    const accent = brandAccent(key);
+    if (accent) { $('accent').value = accent; $('accent-color').value = accent; }
+    update();
+  }
+});
+
+createZoom({
+  images: [$('stats-img'), $('mobile-stats-img')],
+  labels: [$('zoom-label'), $('mobile-zoom-label')],
+  buttons: [...document.querySelectorAll('[data-zoom]')]
+});
 
 function paramsFor(theme) {
   return liveParams((key) => {

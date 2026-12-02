@@ -1,20 +1,4 @@
 /** Options partagées par les pages stats et charts pour rester au niveau du configurateur. */
-import { ICONS } from './tile-engine.js';
-import { BRAND_ICONS } from './brand-icons.js';
-
-const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-}[c]));
-
-export function fillIconSelect(select) {
-  if (!select) return;
-  const generic = Object.keys(ICONS).filter((key) => key !== 'none')
-    .map((key) => [key, key]);
-  const brands = Object.entries(BRAND_ICONS).map(([key, icon]) => [key, icon.title]);
-  select.innerHTML = '<option value="">Default icon</option>'
-    + generic.map(([key, title]) => `<option value="${key}">${escapeHtml(title)}</option>`).join('')
-    + brands.map(([key, title]) => `<option value="${key}">${escapeHtml(title)}</option>`).join('');
-}
 
 const FIELDS = ['user', 'repo', 'view', 'type', 'style', 'finish', 'title', 'subtitle',
   'font', 'animation', 'accent', 'accent2', 'icon', 'chips'];
@@ -36,11 +20,19 @@ export function wireColor(id, inputId) {
   const color = document.getElementById(id + '-color');
   const input = document.getElementById(inputId || id);
   if (!color || !input) return;
+
+  // Le champ texte est la source de vérité : un lien partagé ou une valeur
+  // pré-remplie doit aussi mettre à jour le sélecteur de couleur.
+  function sync() {
+    const value = input.value.trim();
+    if (/^#[0-9a-f]{6}$/i.test(value)) color.value = value;
+  }
+  sync();
+
   color.addEventListener('input', () => {
     input.value = color.value;
     input.dispatchEvent(new Event('input', { bubbles: true }));
   });
-  input.addEventListener('input', () => {
-    if (/^#[0-9a-f]{6}$/i.test(input.value)) color.value = input.value;
-  });
+  input.addEventListener('input', sync);
+  input.addEventListener('change', sync);
 }
