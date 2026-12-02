@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tgtav61-title tgtav61-desc">
+<title id="tgtav61-title">Open Collective</title>
+<desc id="tgtav61-desc">Open Collective — Fund the project, transparently</desc>
+<defs></defs>
+<style>@keyframes tgtav61-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.tgtav61-float{animation:tgtav61-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.tgtav61-anim{animation:none!important}}</style>
+<clipPath id="tgtav61-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tgtav61-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="900" cy="0" r="160" fill="#059669" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="#059669"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">Open Collective</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">Fund the project, transparently</text>
+    <g class="tgtav61-float tgtav61-anim" style="animation-delay:0s,0s"><rect x="742" y="82" width="96.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="755" cy="100" r="3.5" fill="#059669"/><text x="766" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">backers</text></g><g class="tgtav61-float tgtav61-anim" style="animation-delay:0.12s,-0.4s"><rect x="848.5" y="82" width="77.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="861.5" cy="100" r="3.5" fill="#6ee7b7"/><text x="872.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">goals</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

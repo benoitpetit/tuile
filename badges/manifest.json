@@ -3504,6 +3504,342 @@
     }
   },
   {
+    "id": "paypal-chip",
+    "name": "PayPal",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · paypal",
+    "dark": "paypal-chip-dark.svg",
+    "light": "paypal-chip-light.svg",
+    "config": {
+      "label": "PayPal",
+      "icon": "paypal",
+      "accent": "#002991",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "liberapay-flat",
+    "name": "Liberapay",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "flat · liberapay",
+    "dark": "liberapay-flat-dark.svg",
+    "light": "liberapay-flat-light.svg",
+    "config": {
+      "label": "Liberapay",
+      "icon": "liberapay",
+      "accent": "#f6c915",
+      "style": "flat",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "open-collective-soft",
+    "name": "Open Collective",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "soft · opencollective",
+    "dark": "open-collective-soft-dark.svg",
+    "light": "open-collective-soft-light.svg",
+    "config": {
+      "label": "Open Collective",
+      "icon": "opencollective",
+      "accent": "#7fadf2",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "github-sponsors-flat",
+    "name": "GitHub Sponsors",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "flat · githubsponsors",
+    "dark": "github-sponsors-flat-dark.svg",
+    "light": "github-sponsors-flat-light.svg",
+    "config": {
+      "label": "GitHub Sponsors",
+      "icon": "githubsponsors",
+      "accent": "#ea4aaa",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "polar-chip",
+    "name": "Polar",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · polars",
+    "dark": "polar-chip-dark.svg",
+    "light": "polar-chip-light.svg",
+    "config": {
+      "label": "Polar",
+      "icon": "polars",
+      "accent": "#0075ff",
+      "style": "chip",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "stripe-soft",
+    "name": "Stripe",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "soft · stripe",
+    "dark": "stripe-soft-dark.svg",
+    "light": "stripe-soft-light.svg",
+    "config": {
+      "label": "Stripe",
+      "icon": "stripe",
+      "accent": "#635bff",
+      "style": "soft",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "buy-me-a-coffee-chip",
+    "name": "Buy Me a Coffee",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · buymeacoffee",
+    "dark": "buy-me-a-coffee-chip-dark.svg",
+    "light": "buy-me-a-coffee-chip-light.svg",
+    "config": {
+      "label": "Buy Me a Coffee",
+      "icon": "buymeacoffee",
+      "accent": "#ffdd00",
+      "style": "chip",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "ko-fi-flat",
+    "name": "Ko-fi",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "flat · kofi",
+    "dark": "ko-fi-flat-dark.svg",
+    "light": "ko-fi-flat-light.svg",
+    "config": {
+      "label": "Ko-fi",
+      "icon": "kofi",
+      "accent": "#ff5e5b",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "patreon-chip",
+    "name": "Patreon",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · patreon",
+    "dark": "patreon-chip-dark.svg",
+    "light": "patreon-chip-light.svg",
+    "config": {
+      "label": "Patreon",
+      "icon": "patreon",
+      "accent": "#000000",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "visa-outline",
+    "name": "Visa",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "outline · visa",
+    "dark": "visa-outline-dark.svg",
+    "light": "visa-outline-light.svg",
+    "config": {
+      "label": "Visa",
+      "icon": "visa",
+      "accent": "#1a1f71",
+      "style": "outline",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "mastercard-chip",
+    "name": "Mastercard",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · mastercard",
+    "dark": "mastercard-chip-dark.svg",
+    "light": "mastercard-chip-light.svg",
+    "config": {
+      "label": "Mastercard",
+      "icon": "mastercard",
+      "accent": "#eb001b",
+      "style": "chip",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "apple-pay-soft",
+    "name": "Apple Pay",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "soft · applepay",
+    "dark": "apple-pay-soft-dark.svg",
+    "light": "apple-pay-soft-light.svg",
+    "config": {
+      "label": "Apple Pay",
+      "icon": "applepay",
+      "accent": "#000000",
+      "style": "soft",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "google-pay-chip",
+    "name": "Google Pay",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · googlepay",
+    "dark": "google-pay-chip-dark.svg",
+    "light": "google-pay-chip-light.svg",
+    "config": {
+      "label": "Google Pay",
+      "icon": "googlepay",
+      "accent": "#4285f4",
+      "style": "chip",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "venmo-flat",
+    "name": "Venmo",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "flat · venmo",
+    "dark": "venmo-flat-dark.svg",
+    "light": "venmo-flat-light.svg",
+    "config": {
+      "label": "Venmo",
+      "icon": "venmo",
+      "accent": "#008cff",
+      "style": "flat",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "cash-app-soft",
+    "name": "Cash App",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "soft · cashapp",
+    "dark": "cash-app-soft-dark.svg",
+    "light": "cash-app-soft-light.svg",
+    "config": {
+      "label": "Cash App",
+      "icon": "cashapp",
+      "accent": "#00c244",
+      "style": "soft",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "alipay-chip",
+    "name": "Alipay",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · alipay",
+    "dark": "alipay-chip-dark.svg",
+    "light": "alipay-chip-light.svg",
+    "config": {
+      "label": "Alipay",
+      "icon": "alipay",
+      "accent": "#1677ff",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "payoneer-outline",
+    "name": "Payoneer",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "outline · payoneer",
+    "dark": "payoneer-outline-dark.svg",
+    "light": "payoneer-outline-light.svg",
+    "config": {
+      "label": "Payoneer",
+      "icon": "payoneer",
+      "accent": "#ff4800",
+      "style": "outline",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "wise-flat",
+    "name": "Wise",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "flat · wise",
+    "dark": "wise-flat-dark.svg",
+    "light": "wise-flat-light.svg",
+    "config": {
+      "label": "Wise",
+      "icon": "wise",
+      "accent": "#9fe870",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "revolut-chip",
+    "name": "Revolut",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · revolut",
+    "dark": "revolut-chip-dark.svg",
+    "light": "revolut-chip-light.svg",
+    "config": {
+      "label": "Revolut",
+      "icon": "revolut",
+      "accent": "#191c1f",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "bitcoin-chip",
+    "name": "Bitcoin",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "chip · bitcoin",
+    "dark": "bitcoin-chip-dark.svg",
+    "light": "bitcoin-chip-light.svg",
+    "config": {
+      "label": "Bitcoin",
+      "icon": "bitcoin",
+      "accent": "#f7931a",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "monero-soft",
+    "name": "Monero",
+    "category": "Donations",
+    "kind": "badge",
+    "description": "soft · monero",
+    "dark": "monero-soft-dark.svg",
+    "light": "monero-soft-light.svg",
+    "config": {
+      "label": "Monero",
+      "icon": "monero",
+      "accent": "#ff6600",
+      "style": "soft",
+      "animation": "breath"
+    }
+  },
+  {
     "id": "completed-chip",
     "name": "Completed",
     "category": "Status",

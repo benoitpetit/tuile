@@ -39,6 +39,11 @@ const slugs = [
   'gleam', 'ocaml', 'markdown', 'yaml', 'json', 'solid', 'qwik', 'remix',
   'githubactions', 'cloudflarepages', 'sqlite',
 
+  // Dons et paiements (CB absente de simple-icons ; Visa/Mastercard couvrent la carte)
+  'paypal', 'liberapay', 'opencollective', 'githubsponsors', 'polars',
+  'stripe', 'visa', 'mastercard', 'applepay', 'googlepay', 'venmo',
+  'cashapp', 'alipay', 'payoneer', 'wise', 'revolut', 'bitcoin', 'monero',
+
   // Extensions du catalogue
   'c', 'haskell', 'julia', 'r', 'nim', 'perl', 'erlang', 'fsharp', 'crystal',
   'solidity', 'laravel', 'rubyonrails', 'flutter', 'dotnet', 'htmx', 'cloudflare',

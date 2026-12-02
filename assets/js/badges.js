@@ -5,7 +5,7 @@
  * Chaque vignette est générée en clair et en sombre dans badges/.
  */
 
-export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'AI & Agents', 'Stats', 'Status', 'Licenses', 'Community', 'Social', 'Static'];
+export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'AI & Agents', 'Stats', 'Status', 'Licenses', 'Community', 'Social', 'Donations', 'Static'];
 
 const RAW = [
   // ---------------- Langages ----------------
@@ -252,6 +252,29 @@ const RAW = [
   ['Social', 'Patreon', 'patreon', '#000000', 'flat', 'trace'],
   ['Social', 'Substack', 'substack', '#ff6719', 'outline', 'wobble'],
   ['Social', 'RSS', 'rss', '#ffa500', 'chip', 'spin'],
+
+  // ---------------- Dons et paiements ----------------
+  ['Donations', 'PayPal', 'paypal', '#002991', 'chip', 'breath'],
+  ['Donations', 'Liberapay', 'liberapay', '#f6c915', 'flat', 'float'],
+  ['Donations', 'Open Collective', 'opencollective', '#7fadf2', 'soft', 'pulse'],
+  ['Donations', 'GitHub Sponsors', 'githubsponsors', '#ea4aaa', 'flat', 'breath'],
+  ['Donations', 'Polar', 'polars', '#0075ff', 'chip', 'trace'],
+  ['Donations', 'Stripe', 'stripe', '#635bff', 'soft', 'wobble'],
+  ['Donations', 'Buy Me a Coffee', 'buymeacoffee', '#ffdd00', 'chip', 'float'],
+  ['Donations', 'Ko-fi', 'kofi', '#ff5e5b', 'flat', 'pulse'],
+  ['Donations', 'Patreon', 'patreon', '#000000', 'chip', 'breath'],
+  ['Donations', 'Visa', 'visa', '#1a1f71', 'outline', 'none'],
+  ['Donations', 'Mastercard', 'mastercard', '#eb001b', 'chip', 'trace'],
+  ['Donations', 'Apple Pay', 'applepay', '#000000', 'soft', 'none'],
+  ['Donations', 'Google Pay', 'googlepay', '#4285f4', 'chip', 'float'],
+  ['Donations', 'Venmo', 'venmo', '#008cff', 'flat', 'wobble'],
+  ['Donations', 'Cash App', 'cashapp', '#00c244', 'soft', 'breath'],
+  ['Donations', 'Alipay', 'alipay', '#1677ff', 'chip', 'pulse'],
+  ['Donations', 'Payoneer', 'payoneer', '#ff4800', 'outline', 'float'],
+  ['Donations', 'Wise', 'wise', '#9fe870', 'flat', 'trace'],
+  ['Donations', 'Revolut', 'revolut', '#191c1f', 'chip', 'none'],
+  ['Donations', 'Bitcoin', 'bitcoin', '#f7931a', 'chip', 'pulse'],
+  ['Donations', 'Monero', 'monero', '#ff6600', 'soft', 'breath'],
 
   // ---------------- Nouveaux états ----------------
   ['Status', 'Completed', 'check', '#22c55e', 'chip', 'breath'],

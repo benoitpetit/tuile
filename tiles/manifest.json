@@ -4557,5 +4557,222 @@
       "chips": [],
       "progress": 72
     }
+  },
+  {
+    "id": "donate-solstice-rose",
+    "name": "Donate",
+    "category": "Donations",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: rose. Icon: heart.",
+    "tags": [
+      "donations",
+      "donate",
+      "support"
+    ],
+    "dark": "donate-solstice-rose-dark.svg",
+    "light": "donate-solstice-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Donate",
+      "subtitle": "Every contribution keeps this alive",
+      "icon": "heart",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "liberapay-orbit-amber",
+    "name": "Liberapay",
+    "category": "Donations",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: amber. Icon: liberapay.",
+    "tags": [
+      "donations",
+      "donate",
+      "liberapay"
+    ],
+    "dark": "liberapay-orbit-amber-dark.svg",
+    "light": "liberapay-orbit-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "Liberapay",
+      "subtitle": "Recurring donations, open platform",
+      "icon": "liberapay",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "open-collective-stack-emerald",
+    "name": "Open Collective",
+    "category": "Donations",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: emerald. Icon: opencollective.",
+    "tags": [
+      "donations",
+      "donate"
+    ],
+    "dark": "open-collective-stack-emerald-dark.svg",
+    "light": "open-collective-stack-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Open Collective",
+      "subtitle": "Fund the project, transparently",
+      "icon": "opencollective",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "float",
+      "chips": [
+        "backers",
+        "goals"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "github-sponsors-solstice-rose",
+    "name": "GitHub Sponsors",
+    "category": "Donations",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: rose. Icon: githubsponsors.",
+    "tags": [
+      "donations",
+      "donate",
+      "github"
+    ],
+    "dark": "github-sponsors-solstice-rose-dark.svg",
+    "light": "github-sponsors-solstice-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "GitHub Sponsors",
+      "subtitle": "Sponsor the work where you code",
+      "icon": "githubsponsors",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "buy-me-a-coffee-paper-clay",
+    "name": "Buy me a coffee",
+    "category": "Donations",
+    "kind": "tile",
+    "description": "Minimal paper. Palette: clay. Icon: buymeacoffee.",
+    "tags": [
+      "donations",
+      "donate",
+      "coffee"
+    ],
+    "dark": "buy-me-a-coffee-paper-clay-dark.svg",
+    "light": "buy-me-a-coffee-paper-clay-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "paper",
+      "title": "Buy me a coffee",
+      "subtitle": "One coffee keeps one bug away",
+      "icon": "buymeacoffee",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "ko-fi-neon-rose",
+    "name": "Ko-fi",
+    "category": "Donations",
+    "kind": "tile",
+    "description": "Neon halo. Palette: rose. Icon: kofi.",
+    "tags": [
+      "donations",
+      "donate",
+      "kofi"
+    ],
+    "dark": "ko-fi-neon-rose-dark.svg",
+    "light": "ko-fi-neon-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Ko-fi",
+      "subtitle": "Small support, warm feeling",
+      "icon": "kofi",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "bitcoin-solstice-gold",
+    "name": "Bitcoin",
+    "category": "Donations",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: gold. Icon: bitcoin.",
+    "tags": [
+      "donations",
+      "donate",
+      "crypto"
+    ],
+    "dark": "bitcoin-solstice-gold-dark.svg",
+    "light": "bitcoin-solstice-gold-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Bitcoin",
+      "subtitle": "On-chain support, no middleman",
+      "icon": "bitcoin",
+      "accent": "#a16207",
+      "accent2": "#fcd34d",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "stripe-trace-indigo",
+    "name": "Stripe",
+    "category": "Donations",
+    "kind": "tile",
+    "description": "Traced outline. Palette: indigo. Icon: stripe.",
+    "tags": [
+      "donations",
+      "payments"
+    ],
+    "dark": "stripe-trace-indigo-dark.svg",
+    "light": "stripe-trace-indigo-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "trace",
+      "title": "Payments",
+      "subtitle": "Checkout handled by Stripe",
+      "icon": "stripe",
+      "accent": "#4f46e5",
+      "accent2": "#818cf8",
+      "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
   }
 ]

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="34" viewBox="0 0 85 34" role="img" aria-labelledby="b1dfif3f-t">
+<title id="b1dfif3f-t">PayPal</title>
+<defs><clipPath id="b1dfif3f-clip"><rect width="85" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1dfif3f-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1dfif3f-breath{animation:b1dfif3f-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1dfif3f-anim{animation:none!important}}</style>
+<g clip-path="url(#b1dfif3f-clip)">
+  <rect width="85" height="34" fill="#ffffff"/>
+  
+    <g class="b1dfif3f-breath b1dfif3f-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#002991"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">PayPal</text>
+  
+</g>
+<rect x=".5" y=".5" width="84" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -9,7 +9,7 @@
  * [catégorie, nom, style, icône, palette, titre, sous-titre, animation, tags?, puces?, progression?]
  */
 
-export const CATEGORIES = ['All', 'Projects', 'Technologies', 'AI & Agents', 'Status', 'Data', 'Community', 'Social', 'Quotes'];
+export const CATEGORIES = ['All', 'Projects', 'Technologies', 'AI & Agents', 'Status', 'Data', 'Community', 'Social', 'Donations', 'Quotes'];
 
 export const PALETTES = {
   clay: ['#c2663f', '#e2a15e'],
@@ -241,7 +241,17 @@ const RAW = [
   ['Social', 'TikTok', 'neon', 'tiktok', 'slate', 'TikTok', 'Short clips, every week', 'scan', ['social', 'video']],
   ['Social', 'Twitch', 'neon', 'twitch', 'violet', 'Twitch', 'Live coding, come along', 'pulse', ['social', 'live']],
   ['Social', 'Newsletter Substack', 'paper', 'substack', 'amber', 'Newsletter', 'One letter, every week, on Substack', 'trace', ['social', 'newsletter']],
-  ['Social', 'Support Patreon', 'solstice', 'patreon', 'rose', 'Support me', 'Keep the projects coming on Patreon', 'orbit', ['social', 'support']]
+  ['Social', 'Support Patreon', 'solstice', 'patreon', 'rose', 'Support me', 'Keep the projects coming on Patreon', 'orbit', ['social', 'support']],
+
+  // ---------------- Dons et paiements ----------------
+  ['Donations', 'Donate', 'solstice', 'heart', 'rose', 'Donate', 'Every contribution keeps this alive', 'shimmer', ['donate', 'support']],
+  ['Donations', 'Liberapay', 'orbit', 'liberapay', 'amber', 'Liberapay', 'Recurring donations, open platform', 'orbit', ['donate', 'liberapay']],
+  ['Donations', 'Open Collective', 'stack', 'opencollective', 'emerald', 'Open Collective', 'Fund the project, transparently', 'float', ['donate'], ['backers', 'goals']],
+  ['Donations', 'GitHub Sponsors', 'solstice', 'githubsponsors', 'rose', 'GitHub Sponsors', 'Sponsor the work where you code', 'pulse', ['donate', 'github']],
+  ['Donations', 'Buy me a coffee', 'paper', 'buymeacoffee', 'clay', 'Buy me a coffee', 'One coffee keeps one bug away', 'float', ['donate', 'coffee']],
+  ['Donations', 'Ko-fi', 'neon', 'kofi', 'rose', 'Ko-fi', 'Small support, warm feeling', 'pulse', ['donate', 'kofi']],
+  ['Donations', 'Bitcoin', 'solstice', 'bitcoin', 'gold', 'Bitcoin', 'On-chain support, no middleman', 'shimmer', ['donate', 'crypto']],
+  ['Donations', 'Stripe', 'trace', 'stripe', 'indigo', 'Payments', 'Checkout handled by Stripe', 'trace', ['payments']]
 ];
 
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

@@ -105,6 +105,22 @@ test('social collection is registered in badges and tiles', () => {
   assert.ok(!BADGES.some((b) => b.label === 'LinkedIn'), 'LinkedIn is not in the catalog');
 });
 
+test('donations collection is registered in badges and tiles', () => {
+  assert.ok(BADGE_CATEGORIES.includes('Donations'));
+  assert.ok(CATEGORIES.includes('Donations'));
+  const donationBadges = BADGES.filter((b) => b.category === 'Donations');
+  const donationTiles = PRESETS.filter((p) => p.category === 'Donations');
+  assert.ok(donationBadges.length >= 12, `donation badges: ${donationBadges.length}`);
+  assert.ok(donationTiles.length >= 4, `donation tiles: ${donationTiles.length}`);
+  for (const label of ['PayPal', 'Liberapay', 'Open Collective', 'Ko-fi', 'Bitcoin']) {
+    assert.ok(donationBadges.some((b) => b.label === label), `missing ${label} donation badge`);
+  }
+  for (const badge of donationBadges) {
+    assert.ok(hasIcon(badge.config.icon), `donation icon ${badge.config.icon}`);
+  }
+  assert.ok(!BADGES.some((b) => b.label === 'CB'), 'CB is not in simple-icons');
+});
+
 test('spark and heatmap styles, five palettes and balance presets are registered', async () => {
   const { STYLE_LABELS, PALETTES } = await import('../assets/js/presets.js');
   assert.ok(STYLE_IDS.includes('spark'));
