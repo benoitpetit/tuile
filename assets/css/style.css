@@ -630,6 +630,23 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 }
 .tabs button[aria-selected="true"] { color: var(--signal); border-color: var(--signal); }
 
+.snippet-options { padding: 12px 12px 0; border-bottom: 1px solid var(--line); }
+.snippet-options[hidden] { display: none; }
+.snippet-source { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.snippet-source > span {
+  color: var(--muted); font-family: var(--mono); font-size: .66rem;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.snippet-source button {
+  min-height: 30px; padding: 0 10px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: var(--paper); color: var(--muted);
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.snippet-source button[aria-pressed="true"] { color: var(--signal); border-color: var(--signal); }
+.snippet-options .field { margin-top: 10px; border: 1px solid var(--line); border-radius: var(--radius); }
+.snippet-options .field[hidden] { display: none; }
+.snippet-hint { display: block; margin: 8px 0 12px; color: var(--muted); font-size: .72rem; }
+
 .output-wrap { padding: 12px; }
 .output-wrap[hidden] { display: none; }
 .output-area {

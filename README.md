@@ -47,7 +47,14 @@ Every card in the catalog shows its public URL. Two ways to use it:
 </picture>
 ```
 
-The **Copy Markdown** button generates the second version directly. Links copied from the configurator also point to the public GitHub Pages URL.
+The **Copy Markdown** button generates the second version directly. Catalog links point to the public GitHub Pages URL.
+
+A **custom badge** from the configurator has no public file: the site is static, so it cannot publish an SVG for every possible configuration. Pick `Image source` before copying:
+
+- **Hosted file** — download the dark and light SVGs, commit them to your repository, then paste their folder URL in `Image folder URL` (leave it empty to reference files stored next to your README). The snippet then points at files you control, with no third-party URL to break.
+- **Embedded SVG** — the SVG is inlined as a data URI, so nothing needs hosting. Some Markdown renderers, including GitHub, may strip data URIs, so hosted files are the safer choice there.
+
+The **Copy link** field is a shareable configuration link: opening it restores every setting in the editor. It is not an image URL.
 
 ## Run locally
 

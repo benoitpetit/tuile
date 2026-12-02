@@ -7,6 +7,7 @@ import {
   BADGE_SIZE, HEADER_SIZE
 } from './tile-engine.js';
 import { BRAND_ICONS } from './brand-icons.js';
+import { buildSnippets } from './snippet.js';
 
 const $ = (id) => document.getElementById(id);
 const preview = $('preview');
@@ -66,6 +67,7 @@ const HEADER_ANIM_BY_STYLE = {
 };
 
 let mode = 'tile';
+let snippetSource = 'hosted'; // 'hosted' = fichiers hébergés, 'inline' = SVG en data URI
 
 function refreshAnimationOptions(preferred) {
   const allowed = HEADER_ANIM_BY_STYLE[$('style').value] || ['shimmer'];
@@ -249,10 +251,20 @@ const slug = (s) => String(s || 'tuile').toLowerCase().normalize('NFD').replace(
 
 let current = null;
 
+function syncSnippetOptions() {
+  const tab = document.querySelector('.tabs button[aria-selected="true"]')?.dataset.tab;
+  $('snippet-options').hidden = tab === 'svg';
+  $('host-field').hidden = snippetSource === 'inline';
+  document.querySelectorAll('[data-source]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.source === snippetSource));
+  });
+}
+
 function update() {
   syncOutputs();
   current = readConfig();
-  const svg = mode === 'badge' ? renderBadge(current) : renderTile(current);
+  const render = mode === 'badge' ? renderBadge : renderTile;
+  const svg = render(current);
   preview.innerHTML = svg;
   svgOutput.value = svg;
   const mobileImg = document.getElementById('mobile-preview-img');
@@ -261,10 +273,18 @@ function update() {
   if (mobileSize) mobileSize.textContent = document.getElementById('size-label').textContent;
 
   const name = slug(current.label || current.title);
-  const alt = (current.label || current.title).replace(/"/g, '&quot;');
-  const base = PUBLIC_BASE + (mode === 'badge' ? 'badges/' : 'tiles/');
-  mdOutput.value = `<p align="center">\n  <picture>\n    <source media="(prefers-color-scheme: light)" srcset="${base}${name}-light.svg">\n    <img src="${base}${name}-dark.svg" alt="${alt}">\n  </picture>\n</p>`;
-  htmlOutput.value = `<picture>\n  <source media="(prefers-color-scheme: light)" srcset="${base}${name}-light.svg">\n  <img src="${base}${name}-dark.svg" alt="${alt}" style="max-width:100%;height:auto">\n</picture>`;
+  const inlineSvgs = snippetSource === 'inline'
+    ? { darkSvg: render(current, { theme: 'dark' }), lightSvg: render(current, { theme: 'light' }) }
+    : { darkSvg: '', lightSvg: '' };
+  const snippets = buildSnippets({
+    name,
+    alt: current.label || current.title,
+    base: $('host-base').value,
+    ...inlineSvgs,
+    source: snippetSource
+  });
+  mdOutput.value = snippets.markdown;
+  htmlOutput.value = snippets.html;
 
   const hash = '#c=' + (mode === 'badge' ? badgeConfigToHash(current) : configToHash(current));
   const url = PUBLIC_BASE + 'configurator.html' + (mode === 'badge' ? '?mode=badge' : '') + hash;
@@ -299,6 +319,13 @@ $('anim-toggle').addEventListener('click', () => {
 document.querySelectorAll('.tabs button').forEach((tab) => tab.addEventListener('click', () => {
   document.querySelectorAll('.tabs button').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
   ['svg', 'markdown', 'html'].forEach((name) => { $('output-' + name).hidden = name !== tab.dataset.tab; });
+  syncSnippetOptions();
+}));
+
+document.querySelectorAll('[data-source]').forEach((btn) => btn.addEventListener('click', () => {
+  snippetSource = btn.dataset.source === 'inline' ? 'inline' : 'hosted';
+  syncSnippetOptions();
+  update();
 }));
 
 document.querySelectorAll('[data-action]').forEach((btn) => btn.addEventListener('click', () => {
@@ -326,6 +353,7 @@ $('reset').addEventListener('click', () => {
 
 /* ---------- Initialisation ---------- */
 renderIcons();
+syncSnippetOptions();
 
 const hash = location.hash.slice(1);
 const rawShared = hash.startsWith('c=') ? decodeHashConfig(hash.slice(2)) : null;

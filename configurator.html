@@ -234,6 +234,19 @@
         <button role="tab" data-tab="markdown" aria-selected="false">Markdown</button>
         <button role="tab" data-tab="html" aria-selected="false">HTML</button>
       </div>
+      <div class="snippet-options" id="snippet-options" hidden>
+        <div class="snippet-source" role="group" aria-label="Image source">
+          <span>Image source</span>
+          <button type="button" data-source="hosted" aria-pressed="true">Hosted file</button>
+          <button type="button" data-source="inline" aria-pressed="false">Embedded SVG</button>
+        </div>
+        <div class="field" id="host-field">
+          <label for="host-base">Image folder URL</label>
+          <input id="host-base" type="text" placeholder="https://you.github.io/repo/badges/ or ./assets/">
+          <span class="hint">Download the dark and light SVGs, commit them to your repository, then paste the folder URL here. Leave empty to reference files stored next to your README.</span>
+        </div>
+        <span class="hint snippet-hint">Embedded SVG needs no hosting, but GitHub's Markdown sanitizer may strip data URIs.</span>
+      </div>
       <div class="output-wrap" id="output-svg">
         <textarea class="output-area" id="svg-output" readonly spellcheck="false"></textarea>
         <div class="output-actions">
