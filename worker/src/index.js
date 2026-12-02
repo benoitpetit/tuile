@@ -7,7 +7,10 @@ import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 import { liveConfig } from './live-config.js';
 import { renderDynamicBadge, NAMED_COLORS } from './live-badge.js';
 import { STATUS_TYPES, fetchStatus } from './status.js';
-import { verifySignature, readStatus, storeStatus, stateFromWebhook } from './webhook.js';
+import {
+  verifySignature, readStatus, storeStatus, stateFromWebhook,
+  resolveSecret, writeSecret
+} from './webhook.js';
 
 const CACHE_TTL = 3600;
 
@@ -94,6 +97,25 @@ async function statsResponse(request, url, env) {
   return response;
 }
 
+/** Aliases de chemins façon shields.io : /github/actions/workflow/status/u/r … */
+export function shieldsStatusPath(pathname) {
+  const parts = String(pathname || '').split('/').filter(Boolean);
+  if (parts[0] !== 'github') return null;
+  if (parts[1] === 'actions' && parts.includes('status')) {
+    const index = parts.indexOf('status');
+    if (parts[index + 1] && parts[index + 2]) {
+      return { type: 'build', user: parts[index + 1], repo: parts[index + 2] };
+    }
+  }
+  if (parts[1] === 'v' && parts[2] === 'release' && parts[3] && parts[4]) {
+    return { type: 'release', user: parts[3], repo: parts[4] };
+  }
+  if ((parts[1] === 'issues' || parts[1] === 'checks') && parts[2] && parts[3]) {
+    return { type: parts[1], user: parts[2], repo: parts[3] };
+  }
+  return null;
+}
+
 async function badgeResponse(request, url) {
   const params = new URLSearchParams(url.searchParams);
   params.set('path', url.pathname);
@@ -145,26 +167,53 @@ function renderBadgeWithState(state, color, params, theme) {
 }
 
 async function webhookResponse(request, env) {
-  if (!env.BUILD_TOKEN) return textResponse('Webhook secret not configured', 503);
   const body = await request.text();
-  const valid = await verifySignature(body, request.headers.get('X-Hub-Signature-256'), env.BUILD_TOKEN);
-  if (!valid) return textResponse('Invalid signature', 401);
-
   let payload;
   try {
     payload = JSON.parse(body);
   } catch {
     return textResponse('Invalid JSON', 400);
   }
+  const repo = payload.repository || {};
+  const owner = repo.owner?.login || '';
+  const name = repo.name || '';
+  const secret = await resolveSecret(env, owner, name);
+  if (!secret) return textResponse('Webhook secret not configured', 503);
+
+  const valid = await verifySignature(body, request.headers.get('X-Hub-Signature-256'), secret);
+  if (!valid) return textResponse('Invalid signature', 401);
   if (request.headers.get('X-GitHub-Event') !== 'workflow_run') {
     return textResponse('Event ignored', 202);
   }
   const state = stateFromWebhook(payload);
   if (!state) return textResponse('No workflow run in payload', 202);
-  const repo = payload.repository || {};
-  await storeStatus(env.BUILD_STATE, repo.owner?.login || '', repo.name || '', state);
+  await storeStatus(env.BUILD_STATE, owner, name, state);
   await caches.default.delete(new URL('/status?type=build', request.url));
   return textResponse('OK', 200);
+}
+
+/** Réservé au mainteneur : crée le secret d'un dépôt à partir du secret global. */
+async function setupResponse(request, env) {
+  const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!env.BUILD_TOKEN || token !== env.BUILD_TOKEN) return textResponse('Unauthorized', 401);
+  let input;
+  try {
+    input = await request.json();
+  } catch {
+    return textResponse('Invalid JSON', 400);
+  }
+  const owner = String(input.owner || '').replace(/^@/, '');
+  const repo = String(input.repo || '');
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(owner) || !/^[A-Za-z0-9._-]{1,100}$/.test(repo)) {
+    return textResponse('Invalid repository', 400);
+  }
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  const secret = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
+  await writeSecret(env.BUILD_STATE, owner, repo, secret);
+  return new Response(JSON.stringify({
+    owner, repo, secret,
+    url: new URL('/webhook/github', request.url).toString()
+  }), { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 }
 
 export default {
@@ -172,6 +221,14 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/webhook/github' && request.method === 'POST') {
       return webhookResponse(request, env);
+    }
+    if (url.pathname === '/webhook/setup' && request.method === 'POST') {
+      return setupResponse(request, env);
+    }
+    const shields = shieldsStatusPath(url.pathname);
+    if (shields) {
+      for (const [key, value] of Object.entries(shields)) url.searchParams.set(key, value);
+      return statusResponse(request, url, env);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return textResponse('Method not allowed', 405);

@@ -104,7 +104,9 @@ The [status page](https://benoitpetit.github.io/tuile/status.html) makes shields
 ![Build](https://tuile-svg.devbyben.workers.dev/badge/build-passing-green)
 ```
 
-`/badge/<label>-<message>-<color>` accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. The Worker prefers state pushed by a signed `workflow_run` webhook into the `BUILD_STATE` KV namespace, and falls back to the GitHub API with per-state caching (30 s while running, 300 s when terminal). Configure the webhook at `/webhook/github` with the `BUILD_TOKEN` secret.
+`/badge/<label>-<message>-<color>` accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. Shields-style aliases are also available: `/github/actions/workflow/status/<owner>/<repo>`, `/github/checks/<owner>/<repo>`, `/github/v/release/<owner>/<repo>` and `/github/issues/<owner>/<repo>`.
+
+The Worker prefers state pushed by a signed `workflow_run` webhook into the `BUILD_STATE` KV namespace, and falls back to the GitHub API with per-state caching (30 s while running, 300 s when terminal). Each repository has **its own webhook secret**, stored in KV under `secret:<owner>/<repo>`; there is no shared secret between projects. To onboard a repository, `POST /webhook/setup` with the maintainer's `BUILD_TOKEN` as a bearer token and `{"owner":"…","repo":"…"}` as the body — the response contains the secret to paste into GitHub's webhook settings. The webhook URL is `/webhook/github` with content type `application/json` and the `workflow_run` event. The fallback global `BUILD_TOKEN` remains accepted for webhooks configured before per-repo secrets existed.
 
 ## Run locally
 

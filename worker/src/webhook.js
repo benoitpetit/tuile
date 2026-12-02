@@ -26,6 +26,26 @@ export async function verifySignature(body, header, secret) {
 export const statusKey = (user, repo) =>
   `status:${String(user).toLowerCase()}/${String(repo).toLowerCase()}`;
 
+export const secretKey = (user, repo) =>
+  `secret:${String(user).toLowerCase()}/${String(repo).toLowerCase()}`;
+
+/** Un secret par dépôt : plus besoin de partager un secret global entre projets. */
+export async function writeSecret(kv, user, repo, secret) {
+  if (!kv || !secret) return false;
+  await kv.put(secretKey(user, repo), String(secret));
+  return true;
+}
+
+export async function readSecret(kv, user, repo) {
+  if (!kv) return null;
+  return await kv.get(secretKey(user, repo));
+}
+
+/** Repli sur le secret global pour les webhooks déjà configurés. */
+export async function resolveSecret(env, user, repo) {
+  return (await readSecret(env.BUILD_STATE, user, repo)) || env.BUILD_TOKEN || null;
+}
+
 export async function storeStatus(kv, user, repo, state) {
   if (!kv) return false;
   await kv.put(statusKey(user, repo), JSON.stringify({ ...state, at: Date.now() }), {

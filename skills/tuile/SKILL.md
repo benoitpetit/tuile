@@ -34,7 +34,7 @@ tuile serves SVG images for READMEs. Catalog files are static on GitHub Pages; c
 3. **Two URLs per image.** Always emit `<picture>` with a `prefers-color-scheme: light` source and a dark default `<img>`. Escape `&` as `&amp;` inside HTML attributes.
 4. **Stats/charts are live.** They read the GitHub API server-side and are cached for an hour. Use `view` for stats shape, `type` for chart data, `style` for chart look.
 5. **Same options everywhere.** Stats, charts, status and `/badge` accept `font` (sans/mono/serif), `animation`, `speed`, `accent`, `accent2`, `icon` and `finish` (chip/soft/outline/flat) — like the configurator.
-6. **Status is state-driven.** Do not hardcode "passing": use `/status?type=build|checks|release|issues`. A `workflow_run` webhook can push exact timing to the Worker, which stores it in KV; otherwise the API fallback is used. Never trust an unsigned webhook.
+6. **Status is state-driven.** Do not hardcode "passing": use `/status?type=build|checks|release|issues` or the shields-style aliases `/github/actions/workflow/status/<owner>/<repo>`, `/github/checks/…`, `/github/v/release/…`, `/github/issues/…`. A signed `workflow_run` webhook pushes exact timing into KV; otherwise the API fallback is used. Each repo has its own secret (`POST /webhook/setup`); never trust an unsigned webhook.
 7. **Never use a `data:` URI as an image URL.** GitHub strips SVG data URIs; link a real URL instead.
 
 ## Example
