@@ -150,7 +150,7 @@ function publicSite(value) {
   if (!/^https:\/\/[^\s/]+$/.test(value)) return false;
   let host;
   try {
-    host = new URL(value).hostname;
+    host = new URL(value).hostname.replace(/\.+$/, '');
   } catch {
     return false;
   }
