@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  formatCount, fetchGitHubStats, renderStatsTile, renderStatsBadge,
+  formatCount, fetchGitHubStats, fetchOpenCounts, renderStatsTile, renderStatsBadge,
   renderStatsCard, renderStatsCompact, renderStatsSpark, renderUnavailable
 } from '../worker/src/stats.js';
 import { liveConfig } from '../worker/src/live-config.js';
@@ -199,4 +199,31 @@ test('a custom stats metric badge preserves its live value when the label change
   const config = liveConfig(new URLSearchParams({ metric: 'followers', title: 'Community' }));
   const svg = renderStatsBadge({ followers: 42, stars: 900 }, 'light', config);
   assert.match(svg, /<title[^>]*>Community: 42<\/title>/);
+});
+
+test('open issues and pull request counts come from the search API', async () => {
+  const calls = [];
+  const fakeFetch = async (url, init) => {
+    calls.push({ url, headers: init.headers });
+    return new Response(JSON.stringify({ total_count: calls.length === 1 ? 7 : 3 }), { status: 200 });
+  };
+  const counts = await fetchOpenCounts('benoitpetit', {}, fakeFetch);
+  assert.deepEqual(counts, { issues: 7, prs: 3 });
+  assert.equal(calls[0].url, 'https://api.github.com/search/issues?q=user%3Abenoitpetit+is%3Aissue+is%3Aopen&per_page=1');
+  assert.equal(calls[1].url, 'https://api.github.com/search/issues?q=user%3Abenoitpetit+is%3Apr+is%3Aopen&per_page=1');
+  assert.equal(calls[0].headers.Accept, 'application/vnd.github+json');
+  assert.equal(calls[0].headers['User-Agent'], 'tuile-stats');
+});
+
+test('open counts return null when the search API fails', async () => {
+  const fakeFetch = async () => new Response('nope', { status: 503 });
+  assert.equal(await fetchOpenCounts('benoitpetit', {}, fakeFetch), null);
+});
+
+test('stats badge shows open issues and falls back to stars without data', () => {
+  const config = liveConfig(new URLSearchParams('metric=issues'));
+  const withCount = renderStatsBadge({ stars: 900, issues: 7 }, 'dark', config);
+  assert.match(withCount, /<title[^>]*>open issues: 7<\/title>/);
+  const fallback = renderStatsBadge({ stars: 900 }, 'dark', config);
+  assert.match(fallback, /<title[^>]*>900 stars<\/title>/);
 });

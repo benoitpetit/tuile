@@ -1,6 +1,6 @@
 import { renderFromSearchParams } from './handler.js';
 import {
-  fetchGitHubStats, renderStatsTile, renderStatsBadge,
+  fetchGitHubStats, fetchOpenCounts, renderStatsTile, renderStatsBadge,
   renderStatsCard, renderStatsCompact, renderStatsSpark, renderUnavailable
 } from './stats.js';
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
@@ -148,6 +148,11 @@ async function statsResponse(request, url, env) {
     return unavailable('GitHub API unavailable');
   }
   if (!stats) return unavailable('Profile not found');
+
+  if (view === 'badge' && ['issues', 'prs'].includes(url.searchParams.get('metric'))) {
+    const counts = await fetchOpenCounts(user, env);
+    if (counts) Object.assign(stats, counts);
+  }
 
   const renderers = {
     tile: renderStatsTile, card: renderStatsCard,

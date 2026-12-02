@@ -146,6 +146,46 @@ export async function fetchGitHubStats(username, env = {}, fetchImpl = fetch) {
   };
 }
 
+/**
+ * Compte les issues et PR ouvertes d'un compte via l'API Search (per_page=1,
+ * seul total_count compte). Même repli token → anonyme que fetchGitHubStats.
+ * @returns {{issues: number, prs: number}|null} null si un des comptes échoue
+ */
+export async function fetchOpenCounts(login, env = {}, fetchImpl = fetch) {
+  const user = String(login || '').trim().replace(/^@/, '');
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(user)) return null;
+
+  const token = env.GITHUB_TOKEN ? String(env.GITHUB_TOKEN) : '';
+  const headersFor = (authenticated) => ({
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'tuile-stats',
+    'X-GitHub-Api-Version': '2022-11-28',
+    ...(authenticated && token ? { Authorization: `Bearer ${token}` } : {})
+  });
+  const countOf = async (kind, authenticated) => {
+    const query = new URLSearchParams({ q: `user:${user} is:${kind} is:open`, per_page: '1' });
+    const res = await fetchImpl(`https://api.github.com/search/issues?${query}`, {
+      headers: headersFor(authenticated)
+    });
+    if (!res.ok) throw new Error(`search ${kind} ${res.status}`);
+    const body = await res.json();
+    if (!Number.isFinite(body.total_count)) throw new Error(`search ${kind} payload`);
+    return body.total_count;
+  };
+  const attempts = token ? [true, false] : [false];
+
+  for (const authenticated of attempts) {
+    try {
+      const issues = await countOf('issue', authenticated);
+      const prs = await countOf('pr', authenticated);
+      return { issues, prs };
+    } catch {
+      // Repli sur la tentative anonyme, puis sur null.
+    }
+  }
+  return null;
+}
+
 /** Tuile d'en-tête 960 × 200 affichant les compteurs d'un profil. */
 export function renderStatsTile(stats, theme = 'dark', cfg) {
   const { conf, p, sans, mono, attr, glow, motion, frame, blink } = resolve(theme, cfg);
@@ -295,9 +335,11 @@ export function renderStatsBadge(stats, theme = 'dark', cfg) {
   const conf = cfg || defaults();
   const metrics = {
     stars: ['stars', 'star'], followers: ['followers', 'heart'], repos: ['repositories', 'code'],
-    forks: ['forks', 'branch'], gists: ['gists', 'book']
+    forks: ['forks', 'branch'], gists: ['gists', 'book'],
+    issues: ['open issues', 'eye'], prs: ['open PRs', 'branch']
   };
-  const selected = Object.hasOwn(metrics, conf.metric);
+  const missing = ['issues', 'prs'].includes(conf.metric) && typeof stats[conf.metric] !== 'number';
+  const selected = Object.hasOwn(metrics, conf.metric) && !missing;
   const [label, icon] = selected ? metrics[conf.metric] : metrics.stars;
   return renderBadge({
     label: conf.title || (selected ? label : `${formatCount(stats.stars)} stars`),
