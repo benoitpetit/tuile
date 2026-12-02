@@ -95,6 +95,17 @@ The [charts page](https://benoitpetit.github.io/tuile/charts.html) renders repos
 
 Six visual styles are available with `style=bars` (default), `style=line` and `style=area` (time series: activity and events), `style=donut`, `style=stacked` and `style=waterfall` (breakdowns: languages, top repositories and contributors). Incompatible styles fall back to bars. A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts). Results are cached for one hour; GitHub endpoints that return `202` while computing are retried with backoff and fall back to `/stats/participation` when needed.
 
+## Live status badges
+
+The [status page](https://benoitpetit.github.io/tuile/status.html) makes shields-style badges that follow a repository's real state. Four genres are available with `type=build|checks|release|issues`; the label, color, icon and animation come from GitHub (queued/building/passing/failing, latest tag, open-issue count).
+
+```markdown
+![Build](https://tuile-svg.devbyben.workers.dev/status?type=build&user=benoitpetit&repo=tuile&theme=dark)
+![Build](https://tuile-svg.devbyben.workers.dev/badge/build-passing-green)
+```
+
+`/badge/<label>-<message>-<color>` accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. The Worker prefers state pushed by a signed `workflow_run` webhook into the `BUILD_STATE` KV namespace, and falls back to the GitHub API with per-state caching (30 s while running, 300 s when terminal). Configure the webhook at `/webhook/github` with the `BUILD_TOKEN` secret.
+
 ## Run locally
 
 ```bash

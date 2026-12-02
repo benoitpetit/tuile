@@ -1,38 +1,62 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STYLE_IDS, renderTile } from '../assets/js/tile-engine.js';
-import { PRESETS, STYLE_LABELS } from '../assets/js/presets.js';
-import { BADGES } from '../assets/js/badges.js';
+import {
+  STATUS_TYPES, mapBuildState, mapChecksState, mapReleaseState, mapIssuesState, fetchStatus
+} from '../worker/src/status.js';
 
-test('the status style is registered and labelled', () => {
-  assert.ok(STYLE_IDS.includes('status'));
-  assert.ok(typeof STYLE_LABELS.status === 'string' && STYLE_LABELS.status.length > 0);
+test('build states map to four readable genres', () => {
+  assert.deepEqual(mapBuildState({ status: 'queued' }).message, 'queued');
+  assert.equal(mapBuildState({ status: 'in_progress' }).color, 'blue');
+  assert.equal(mapBuildState({ status: 'completed', conclusion: 'success' }).icon, 'check');
+  assert.equal(mapBuildState({ status: 'completed', conclusion: 'failure' }).color, 'red');
+  assert.equal(mapBuildState(null).message, 'no runs');
+  assert.equal(STATUS_TYPES.length, 4);
 });
 
-test('status tile renders the state, progress and animation', () => {
-  const svg = renderTile({
-    style: 'status', title: 'Build', subtitle: 'CI pipeline',
-    chips: ['building'], progress: 72, animation: 'pulse'
-  });
-  assert.match(svg, /BUILD \/ STATUS/);
-  assert.match(svg, />BUILDING</);
-  assert.match(svg, /72%/);
-  assert.match(svg, /-pulse/);
+test('checks, releases and issues map to stable badges', () => {
+  assert.equal(mapChecksState([{ status: 'completed', conclusion: 'failure' }]).message, 'failing');
+  assert.equal(mapChecksState([{ status: 'in_progress', conclusion: null }]).message, 'running');
+  assert.equal(mapChecksState([]).color, 'grey');
+  assert.equal(mapReleaseState({ tag_name: 'v2.4.0' }).message, 'v2.4.0');
+  assert.equal(mapReleaseState(null, { name: 'v1.0' }).message, 'v1.0');
+  assert.equal(mapIssuesState({ open_issues_count: 12 }).message, '12 open');
+  assert.equal(mapIssuesState({ open_issues_count: 0 }).color, 'green');
 });
 
-test('status tile falls back to a default state', () => {
-  const svg = renderTile({ style: 'status', title: 'Build', subtitle: '', chips: [] });
-  assert.match(svg, />PENDING</);
+test('checks are fetched from the commit check-runs endpoint', async () => {
+  const calls = [];
+  const json = (body) => new Response(JSON.stringify(body), { status: 200 });
+  const fakeFetch = async (url) => {
+    calls.push(url);
+    if (url.endsWith('/commits?per_page=1')) return json([{ sha: 'abc' }]);
+    if (url.includes('/commits/abc/check-runs')) {
+      return json({ check_runs: [{ status: 'completed', conclusion: 'success' }] });
+    }
+    return new Response('', { status: 404 });
+  };
+  const state = await fetchStatus({ type: 'checks', user: 'u', repo: 'r', fetchImpl: fakeFetch });
+  assert.equal(state.message, 'passing');
+  assert.ok(calls.some((url) => url.includes('/commits/abc/check-runs')));
 });
 
-test('status presets and badges exist in the catalog', () => {
-  const tiles = PRESETS.filter((p) => p.category === 'Status' && p.config.style === 'status');
-  assert.ok(tiles.length >= 6);
-  for (const name of ['Build pending', 'Building', 'Deploying', 'Shipped']) {
-    assert.ok(tiles.some((p) => p.name === name), `missing tile ${name}`);
-  }
-  const badges = BADGES.filter((b) => b.category === 'Status');
-  for (const label of ['Build pending', 'Building', 'Queued', 'Deploying', 'Blocked', 'Operational']) {
-    assert.ok(badges.some((b) => b.label === label), `missing badge ${label}`);
-  }
+test('running states get a short cache, terminal states a long one', async () => {
+  const fakeFetch = async () => new Response(JSON.stringify({
+    workflow_runs: [{ status: 'in_progress', conclusion: null, head_sha: 'abc', head_branch: 'main' }]
+  }), { status: 200 });
+  const running = await fetchStatus({ type: 'build', user: 'u', repo: 'r', fetchImpl: fakeFetch });
+  assert.equal(running.cacheTTL, 30);
+  assert.equal(running.detail.sha, 'abc');
+
+  const doneFetch = async () => new Response(JSON.stringify({
+    workflow_runs: [{ status: 'completed', conclusion: 'success' }]
+  }), { status: 200 });
+  const done = await fetchStatus({ type: 'build', user: 'u', repo: 'r', fetchImpl: doneFetch });
+  assert.equal(done.cacheTTL, 300);
+});
+
+test('invalid repositories are rejected before any API call', async () => {
+  let calls = 0;
+  const fakeFetch = async () => { calls++; return new Response('{}', { status: 200 }); };
+  await assert.rejects(() => fetchStatus({ type: 'build', user: 'bad repo', repo: 'r', fetchImpl: fakeFetch }));
+  assert.equal(calls, 0);
 });

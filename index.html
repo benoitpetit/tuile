@@ -70,6 +70,7 @@
       <a href="configurator.html">Configurator</a>
       <a href="#stats">GitHub stats</a>
       <a href="#charts">Charts</a>
+      <a href="#status">Live status</a>
       <a href="#agents">Agent ready</a>
       <a href="#hosting">Hosting</a>
       <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
@@ -235,9 +236,28 @@
       </div>
     </section>
 
+    <section id="status">
+      <div class="section-head">
+        <span class="section-index">06 / LIVE STATUS</span>
+        <h2>Badges that follow the build.</h2>
+        <p>Four live states — build, checks, release and issues — with labels, colors, icons and animations driven by the repository. Shields-style URLs included.</p>
+      </div>
+      <p align="center">
+        <img src="https://tuile-svg.devbyben.workers.dev/status?type=build&amp;user=benoitpetit&amp;repo=tuile&amp;theme=dark" alt="Live build status">
+        <img src="https://tuile-svg.devbyben.workers.dev/status?type=checks&amp;user=benoitpetit&amp;repo=tuile&amp;theme=dark" alt="Live checks status">
+        <img src="https://tuile-svg.devbyben.workers.dev/status?type=release&amp;user=benoitpetit&amp;repo=tuile&amp;theme=dark" alt="Latest release">
+        <img src="https://tuile-svg.devbyben.workers.dev/status?type=issues&amp;user=benoitpetit&amp;repo=tuile&amp;theme=dark" alt="Open issues">
+      </p>
+      <div class="code-block">
+        <div class="code-head"><span>Shields-style badge</span><button type="button" data-copy-code>Copy</button></div>
+        <pre class="code code-pre"><code>![build: passing](https://tuile-svg.devbyben.workers.dev/badge/build-passing-green)</code></pre>
+      </div>
+      <p style="margin-top:18px"><a class="btn btn-primary" href="status.html">Build a status badge →</a></p>
+    </section>
+
     <section id="usage">
       <div class="section-head">
-        <span class="section-index">06 / USAGE</span>
+        <span class="section-index">07 / USAGE</span>
         <h2>Three steps</h2>
         <p>Catalog badges need no account, build or API. Live stats are rendered on demand; everything else is a plain SVG file you can host yourself.</p>
       </div>
@@ -271,7 +291,7 @@
     <section id="hosting">
       <div class="deploy">
         <div>
-          <span class="section-index">07 / HOSTING</span>
+          <span class="section-index">08 / HOSTING</span>
           <h2>Your site, your repository.</h2>
           <p><code>tuile</code> is a static site. Push it to GitHub Pages, enable Pages in the repository settings, and your links are live.</p>
           <ol>

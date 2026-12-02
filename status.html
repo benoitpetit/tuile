@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tuile — live status badges</title>
+  <meta name="description" content="Shields-style status badges for a GitHub repository: build, checks, release and issues, with state-driven colors and animations.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://benoitpetit.github.io/tuile/status.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23101010'/><path d='M6 13 16 7l10 6-10 6-10-6Zm0 6 10 6 10-6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('tuile-theme');
+      var theme = (saved === 'light' || saved === 'dark')
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5Zm0 6 9 5 9-5"/></svg></span>
+      tuile
+    </a>
+    <nav class="nav" id="site-nav">
+      <a href="index.html#badges">Badges</a>
+      <a href="index.html#headers">Headers</a>
+      <a href="configurator.html">Configurator</a>
+      <a href="stats.html">GitHub stats</a>
+      <a href="charts.html">Charts</a>
+      <a href="status.html" aria-current="page">Live status</a>
+      <a href="index.html#hosting">Hosting</a>
+      <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme"></button>
+  </div>
+</header>
+
+<main class="container">
+  <div style="padding-top:34px">
+    <span class="eyebrow">Live status</span>
+    <h1 style="font-size:clamp(2rem,3.5vw,2.9rem);margin:14px 0 6px">A badge that knows.</h1>
+    <p class="lead" style="margin:0">Build, checks, latest release and open issues — the badge changes label, color, icon and animation with the real state of the repository.</p>
+    <a class="back-link" href="index.html">Back to catalog</a>
+  </div>
+
+  <div class="mobile-preview mobile-preview-stats">
+    <div class="mobile-preview-head">
+      <span>Live preview</span>
+      <span class="zoom-controls">
+        <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+        <span id="mobile-zoom-label">100%</span>
+        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      </span>
+    </div>
+    <div class="mobile-preview-frame">
+      <p class="hint" id="mobile-preview-error" hidden></p>
+      <img id="mobile-status-img" alt="Status badge preview">
+    </div>
+  </div>
+
+  <div class="config-layout">
+    <div class="panel">
+      <div class="panel-head">Repository</div>
+      <div class="field">
+        <label for="type">Status type</label>
+        <select id="type">
+          <option value="build">Build · GitHub Actions run</option>
+          <option value="checks">Checks · check runs</option>
+          <option value="release">Release · latest tag</option>
+          <option value="issues">Issues · open count</option>
+        </select>
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="user">GitHub username</label>
+          <input id="user" type="text" maxlength="39" value="benoitpetit" autocomplete="off">
+        </div>
+        <div>
+          <label for="repo">Repository</label>
+          <input id="repo" type="text" maxlength="100" value="tuile" autocomplete="off">
+        </div>
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="theme">Preview theme</label>
+          <select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+        </div>
+        <div>
+          <label for="finish">Finish</label>
+          <select id="finish"><option value="chip">Surface</option><option value="soft">Tinted</option><option value="outline">Outline</option><option value="flat">Solid</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="title">Custom label</label>
+        <input id="title" type="text" maxlength="42" placeholder="default: status type">
+        <span class="hint">The message part always comes from GitHub.</span>
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="font">Font</label>
+          <select id="font"><option value="sans">Sans-serif</option><option value="mono">Monospace</option><option value="serif">Serif</option></select>
+        </div>
+        <div>
+          <label for="animation">Animation override</label>
+          <select id="animation">
+            <option value="">Follow state</option><option value="none">None</option>
+            <option value="pulse">Pulse</option><option value="blink">Blink</option>
+            <option value="breath">Breathing</option><option value="float">Float</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Primary color</label>
+        <div class="color-row">
+          <input id="accent-color" type="color" value="#e08a63">
+          <input id="accent" type="text" placeholder="empty = state color">
+        </div>
+        <label style="margin-top:12px">Secondary color</label>
+        <div class="color-row">
+          <input id="accent2-color" type="color" value="#f3bd75">
+          <input id="accent2" type="text" placeholder="empty = theme color">
+        </div>
+      </div>
+      <div class="field">
+        <label for="speed">Speed: <output id="speed-out">1.0×</output></label>
+        <div class="range-row"><input id="speed" type="range" min="0.3" max="3" step="0.1" value="1"></div>
+      </div>
+      <div class="field">
+        <label for="icon-search">Icon</label>
+        <input id="icon-search" type="search" placeholder="Search icons and logos…" aria-label="Search icons and logos">
+        <div class="icon-grid" id="icon-grid"></div>
+        <div class="icon-group-label" id="brand-label">BRAND LOGOS</div>
+        <div class="icon-grid" id="brand-grid"></div>
+        <div class="pagination icon-pagination" id="brand-pagination" role="navigation" aria-label="Brand logo pages"></div>
+        <input id="icon" type="hidden">
+        <span class="hint">Leave the default icon to follow the state (check, bolt, clock, eye).</span>
+      </div>
+    </div>
+
+    <div class="panel preview-panel">
+      <div class="panel-head">
+        <span>Live preview</span>
+        <span class="zoom-controls">
+          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+          <span id="zoom-label">100%</span>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
+      </div>
+      <div class="preview-stage" id="preview">
+        <p class="hint" id="preview-error" hidden></p>
+        <img id="status-img" alt="Status badge preview" style="max-width:100%;height:auto">
+      </div>
+      <div class="output-wrap">
+        <textarea class="output-area" id="status-md" readonly spellcheck="false" aria-label="Markdown snippet"></textarea>
+        <div class="output-actions"><button class="btn btn-ghost" data-copy="status-md">Copy Markdown</button></div>
+      </div>
+      <div class="output-wrap">
+        <textarea class="output-area" id="status-html" readonly spellcheck="false" aria-label="HTML snippet"></textarea>
+        <div class="output-actions"><button class="btn btn-ghost" data-copy="status-html">Copy HTML</button></div>
+      </div>
+      <div class="share-row">
+        <input id="share-url" readonly aria-label="Share link">
+        <button class="btn btn-ghost" data-copy="share-url">Copy link</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>tuile</strong>: status badges that follow the build.</span>
+    <span>State from GitHub Actions, check runs, releases and issues · cached by state</span>
+    <span>Made with love by <a href="https://devbyben.fr" target="_blank" rel="noopener">benoitpetit</a></span>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/status-page.js"></script>
+<script async src="https://stats.devbyben.fr/js/pa-5EcTcDF3u_Z7YLBMLisbP.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</body>
+</html>

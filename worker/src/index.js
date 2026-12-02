@@ -5,6 +5,9 @@ import {
 } from './stats.js';
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 import { liveConfig } from './live-config.js';
+import { renderDynamicBadge, NAMED_COLORS } from './live-badge.js';
+import { STATUS_TYPES, fetchStatus } from './status.js';
+import { verifySignature, readStatus, storeStatus, stateFromWebhook } from './webhook.js';
 
 const CACHE_TTL = 3600;
 
@@ -91,9 +94,85 @@ async function statsResponse(request, url, env) {
   return response;
 }
 
+async function badgeResponse(request, url) {
+  const params = new URLSearchParams(url.searchParams);
+  params.set('path', url.pathname);
+  const theme = params.get('theme') === 'light' ? 'light' : 'dark';
+  const svg = renderDynamicBadge(params, theme);
+  return imageResponse(svg, request.method, 300);
+}
+
+async function statusResponse(request, url, env) {
+  const type = url.searchParams.get('type') || 'build';
+  const user = (url.searchParams.get('user') || '').replace(/^@/, '');
+  const repo = url.searchParams.get('repo') || '';
+  const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
+  if (!STATUS_TYPES.includes(type)) return textResponse('Invalid status type', 400);
+
+  const cached = await caches.default.match(url);
+  if (cached) return cached;
+
+  let state = null;
+  if (type === 'build') state = await readStatus(env.BUILD_STATE, user, repo);
+  if (!state) {
+    try {
+      state = await fetchStatus({ type, user, repo, env });
+    } catch {
+      return textResponse('GitHub status unavailable', 502);
+    }
+  }
+
+  const color = NAMED_COLORS[state.color] || NAMED_COLORS.grey;
+  const params = new URLSearchParams(url.searchParams);
+  params.delete('label');
+  params.delete('message');
+  const styled = renderBadgeWithState(state, color, params, theme);
+  const response = imageResponse(styled, request.method, state.cacheTTL || 300);
+  await caches.default.put(url, response.clone());
+  return response;
+}
+
+/** Applique l'état au badge rendu en remplaçant le libellé et la couleur. */
+function renderBadgeWithState(state, color, params, theme) {
+  return renderDynamicBadge(new URLSearchParams({
+    ...Object.fromEntries(params),
+    label: params.get('label') || params.get('title') || state.label,
+    message: state.message,
+    color,
+    logo: params.get('logo') || state.icon,
+    animation: params.get('animation') || state.animation
+  }), theme);
+}
+
+async function webhookResponse(request, env) {
+  if (!env.BUILD_TOKEN) return textResponse('Webhook secret not configured', 503);
+  const body = await request.text();
+  const valid = await verifySignature(body, request.headers.get('X-Hub-Signature-256'), env.BUILD_TOKEN);
+  if (!valid) return textResponse('Invalid signature', 401);
+
+  let payload;
+  try {
+    payload = JSON.parse(body);
+  } catch {
+    return textResponse('Invalid JSON', 400);
+  }
+  if (request.headers.get('X-GitHub-Event') !== 'workflow_run') {
+    return textResponse('Event ignored', 202);
+  }
+  const state = stateFromWebhook(payload);
+  if (!state) return textResponse('No workflow run in payload', 202);
+  const repo = payload.repository || {};
+  await storeStatus(env.BUILD_STATE, repo.owner?.login || '', repo.name || '', state);
+  await caches.default.delete(new URL('/status?type=build', request.url));
+  return textResponse('OK', 200);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/webhook/github' && request.method === 'POST') {
+      return webhookResponse(request, env);
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return textResponse('Method not allowed', 405);
     }
@@ -103,6 +182,12 @@ export default {
     }
     if (url.pathname === '/chart') {
       return chartResponse(request, url, env);
+    }
+    if (url.pathname === '/status') {
+      return statusResponse(request, url, env);
+    }
+    if (url.pathname === '/badge' || url.pathname.startsWith('/badge/')) {
+      return badgeResponse(request, url);
     }
 
     if (url.pathname !== '/' && url.pathname !== '/svg') {

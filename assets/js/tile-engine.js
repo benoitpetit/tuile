@@ -758,6 +758,8 @@ export function normalizeBadge(input = {}) {
   c.animation = BADGE_ANIM_ALIASES[c.animation]
     || (BADGE_ANIMATIONS.includes(c.animation) ? c.animation : 'none');
   c.label = String(c.label || '').slice(0, 28) || BADGE_DEFAULTS.label;
+  c.message = String(c.message || '').slice(0, 28);
+  c.messageColor = /^#[0-9a-f]{6}$/i.test(c.messageColor || '') ? c.messageColor.toLowerCase() : '';
   c.accent = /^#[0-9a-f]{6}$/i.test(c.accent || '') ? c.accent.toLowerCase() : PALETTES[c.theme].accent;
   c.customIcon = String(c.customIcon || '').replace(/[^MmLlHhVvCcSsQqTtAaZz0-9.,\s\-+]/g, '').slice(0, 400);
   c.speed = clamp(c.speed, .25, 4);
@@ -783,7 +785,10 @@ export function renderBadge(input = {}, override = {}) {
   const gap = logo ? num(H * .2) : 0;
   const fontSize = num(H * .35);
   const label = cfg.label;
-  const textW = num(measureText(label, fontSize, cfg.font === 'mono') + 1);
+  const monoText = cfg.font === 'mono';
+  const labelW = measureText(label, fontSize, monoText);
+  const messageW = cfg.message ? measureText(cfg.message, fontSize, monoText) : 0;
+  const textW = num(labelW + (cfg.message ? 10 + messageW : 0) + 1);
   const W = Math.ceil(pad * 2 + iconBox + gap + textW);
   const iconX = pad;
   const tx = num(pad + iconBox + gap);
@@ -853,13 +858,14 @@ export function renderBadge(input = {}, override = {}) {
     ? ` stroke-dasharray="${outlineDashLen} ${num(outlineLen - outlineDashLen)}" class="${u}-trace ${u}-anim"` : '';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${u}-t">
-<title id="${u}-t">${esc(cfg.label)}</title>
+<title id="${u}-t">${esc(cfg.message ? `${cfg.label}: ${cfg.message}` : cfg.label)}</title>
 <defs>${clip}</defs>
 <style>${css.join('')}</style>
 <g clip-path="url(#${u}-clip)">
   <rect width="${W}" height="${H}" fill="${finish.bg}"/>
   ${iconNode}
   <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="600" letter-spacing="-.2" fill="${finish.fg}">${esc(label)}</text>
+  ${cfg.message ? `<text x="${num(tx + labelW + 10)}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="700" letter-spacing="-.2" fill="${cfg.messageColor || finish.fg}">${esc(cfg.message)}</text>` : ''}
 </g>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${radius}" fill="none" stroke="${p.line}" stroke-width="1"${outlineDash}/>
 </svg>`;

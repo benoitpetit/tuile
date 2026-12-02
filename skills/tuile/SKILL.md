@@ -24,6 +24,8 @@ tuile serves SVG images for READMEs. Catalog files are static on GitHub Pages; c
 | Custom tile/badge | `https://tuile-svg.devbyben.workers.dev/svg?c=<hash>&theme={dark,light}` |
 | GitHub profile stats | `https://tuile-svg.devbyben.workers.dev/stats?user=<login>&view=<tile,card,compact,badge>&theme=…` |
 | GitHub data chart | `https://tuile-svg.devbyben.workers.dev/chart?type=<activity,languages,top-repos,events,contributors>&user=…&theme=…` |
+| Shields-style badge | `https://tuile-svg.devbyben.workers.dev/badge/<label>-<message>-<color>` or `/badge?label=…&message=…&color=…` |
+| Live repo status | `https://tuile-svg.devbyben.workers.dev/status?type=<build,checks,release,issues>&user=…&repo=…&theme=…` |
 
 ## Rules
 
@@ -31,8 +33,9 @@ tuile serves SVG images for READMEs. Catalog files are static on GitHub Pages; c
 2. **Custom config = hash.** Build it with `configToHash(normalizeConfig(config))` from `assets/js/tile-engine.js` (or `badgeConfigToHash` for badges). The hash is the same one used by configurator share links.
 3. **Two URLs per image.** Always emit `<picture>` with a `prefers-color-scheme: light` source and a dark default `<img>`. Escape `&` as `&amp;` inside HTML attributes.
 4. **Stats/charts are live.** They read the GitHub API server-side and are cached for an hour. Use `view` for stats shape, `type` for chart data, `style` for chart look.
-5. **Same options everywhere.** Stats and charts accept `title`, `subtitle`, `font` (sans/mono/serif), `animation` (none/pulse/blink/shimmer/float/breath), `speed`, `accent`, `accent2`, `icon`, `chips` — exactly like the configurator. Badges also accept `finish` (chip/soft/outline/flat).
-6. **Never use a `data:` URI as an image URL.** GitHub strips SVG data URIs; link a real URL instead.
+5. **Same options everywhere.** Stats, charts, status and `/badge` accept `font` (sans/mono/serif), `animation`, `speed`, `accent`, `accent2`, `icon` and `finish` (chip/soft/outline/flat) — like the configurator.
+6. **Status is state-driven.** Do not hardcode "passing": use `/status?type=build|checks|release|issues`. A `workflow_run` webhook can push exact timing to the Worker, which stores it in KV; otherwise the API fallback is used. Never trust an unsigned webhook.
+7. **Never use a `data:` URI as an image URL.** GitHub strips SVG data URIs; link a real URL instead.
 
 ## Example
 
