@@ -38,12 +38,14 @@ function authHeaders(env, authenticated) {
   return headers;
 }
 
-/** Les endpoints /stats répondent 202 le temps du calcul : on réessaie une fois. */
-async function getJSON(fetchImpl, url, headers) {
-  let res = await fetchImpl(url, { headers });
-  if (res.status === 202) {
-    await new Promise((resolve) => setTimeout(resolve, 400));
+/** Les endpoints /stats répondent 202 le temps du calcul : on réessaie 3 fois. */
+async function getJSON(fetchImpl, url, headers, attempts = 3) {
+  let res = null;
+  for (let i = 0; i < attempts; i++) {
     res = await fetchImpl(url, { headers });
+    const retryable = res.status === 202 || res.status >= 500;
+    if (!retryable || i === attempts - 1) break;
+    await new Promise((resolve) => setTimeout(resolve, 400 * (i + 1)));
   }
   if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
   return res.json();
@@ -75,7 +77,15 @@ export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = f
   if (needsRepo && !/^[A-Za-z0-9._-]{1,100}$/.test(repoName)) throw new Error('Invalid repository name');
 
   if (type === 'activity') {
-    const weeks = await requestJSON(fetchImpl, `/repos/${login}/${repoName}/stats/commit_activity`, env);
+    let weeks = await requestJSON(fetchImpl, `/repos/${login}/${repoName}/stats/commit_activity`, env);
+    if (!Array.isArray(weeks)) {
+      const participation = await requestJSON(
+        fetchImpl, `/repos/${login}/${repoName}/stats/participation`, env
+      );
+      if (participation && Array.isArray(participation.all)) {
+        weeks = participation.all.map((total) => ({ total }));
+      }
+    }
     if (!Array.isArray(weeks)) throw new Error('Commit activity is still computing');
     return {
       title: 'Commit activity',

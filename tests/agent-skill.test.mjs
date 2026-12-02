@@ -31,6 +31,12 @@ test('the landing page advertises the agent skill', async () => {
   assert.match(css, /\.agent-pill/);
 });
 
+test('chart catalog examples are known to expose data', async () => {
+  const js = await read('assets/js/charts-catalog.js');
+  assert.doesNotMatch(js, /sindresorhus\/sindresorhus/);
+  assert.match(js, /repo: 'ky'/);
+});
+
 test('an Agent ready badge exists in the AI catalog', async () => {
   const { BADGES } = await import('../assets/js/badges.js');
   assert.ok(BADGES.some((b) => b.label === 'Agent ready' && b.category === 'AI & Agents'));

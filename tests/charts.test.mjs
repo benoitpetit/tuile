@@ -101,6 +101,34 @@ test('invalid styles fall back to bars', () => {
   assert.match(svg, /<rect/);
 });
 
+test('activity falls back to participation when commit activity is still computing', async () => {
+  let call = 0;
+  const fakeFetch = async (url) => {
+    call++;
+    if (url.includes('commit_activity')) return response({ status: 'computing' }, 202);
+    if (url.includes('participation')) return response({ all: [1, 3, 2, 5], owner: [1, 2, 1, 4] });
+    throw new Error('unexpected URL ' + url);
+  };
+  const data = await fetchChartData({
+    type: 'activity', user: 'benoitpetit', repo: 'tuile', fetchImpl: fakeFetch
+  });
+  assert.deepEqual(data.values, [1, 3, 2, 5]);
+  assert.equal(call, 4);
+});
+
+test('a 202 response is retried before giving up', async () => {
+  let call = 0;
+  const fakeFetch = async () => {
+    call++;
+    return call < 3 ? response({}, 202) : response([{ stargazers_count: 4, fork: false }]);
+  };
+  const data = await fetchChartData({
+    type: 'top-repos', user: 'benoitpetit', fetchImpl: fakeFetch
+  });
+  assert.deepEqual(data.values, [4]);
+  assert.equal(call, 3);
+});
+
 test('chart data falls back to the public API when the token is refused', async () => {
   const calls = [];
   const fakeFetch = async (url, options) => {
