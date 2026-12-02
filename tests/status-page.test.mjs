@@ -34,6 +34,19 @@ test('status page has the live badge controls', async () => {
   assert.match(js, /createZoom/);
 });
 
+test('package and uptime prefills and placeholder behavior', async () => {
+  const pkg = STATUS_CATALOG.find(({ type }) => type === 'package');
+  const uptime = STATUS_CATALOG.find(({ type }) => type === 'uptime');
+  assert.equal(pkg.defaults.package, 'wrangler');
+  assert.match(uptime.defaults.site, /^https:\/\/[^\s/]+$/);
+  // A missing required value previews a readable placeholder badge, not a blank image.
+  const svg = renderBadge({ label: 'package', message: 'set a name', accent: '#6b7280', icon: 'package', theme: 'dark' });
+  assert.match(svg, /set a name/);
+  const js = await read('assets/js/status-page.js');
+  assert.match(js, /missingTarget/);
+  assert.match(js, /defaults/);
+});
+
 test('technical samples link to their matching live statuses', () => {
   for (const [label, expected] of [['Build passing', 'build'], ['Deploying', 'deployment'], ['Coverage 98%', 'coverage']]) {
     assert.equal(LIVE_STATUS_BY_LABEL.get(label), expected);

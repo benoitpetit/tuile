@@ -27,6 +27,9 @@ if (example?.owner && !query.has('user') && !query.has('repo')) {
   $('user').value = example.owner;
   $('repo').value = example.repo;
 }
+for (const [key, value] of Object.entries(example?.defaults || {})) {
+  if (!query.has(key) && !$(key).value) $(key).value = value;
+}
 for (const key of fields) {
   const value = query.get(key);
   const field = $(key);
@@ -102,15 +105,28 @@ function update() {
   const workflow = params.get('workflow');
   const pr = params.get('pr');
   const site = params.get('site');
+  // A missing required value shows a readable placeholder badge instead of an
+  // empty preview: the live URL would return 400 until the field is filled.
+  const missingTarget = entry.type === 'package' && !params.get('package') ? 'set a name'
+    : entry.type === 'uptime' && !/^https:\/\/[^\s/]+$/.test(site || '') ? 'set an https:// URL'
+    : '';
   const error = !repoless && !validRepo ? 'Enter a valid owner and repository.'
     : workflow && (!/^[\w.-]+$/.test(workflow) || ['.', '..'].includes(workflow)) ? 'Enter a workflow file name or ID.'
     : pr && !/^[1-9]\d{0,14}$/.test(pr) ? 'Enter a valid pull request number.'
-    : entry.type === 'package' && !params.get('package') ? 'Enter a package name.'
-    : entry.type === 'uptime' && !/^https:\/\/[^\s/]+$/.test(site || '') ? 'Enter an https:// site address.'
+    : missingTarget ? `Preview: ${missingTarget}.`
     : '';
   if (error) {
     setStatus(error);
-    images.forEach((img) => img.removeAttribute('src'));
+    const label = entry.type === 'service' ? 'github' : entry.type === 'pulls' && params.has('pr')
+      ? 'pull request' : entry.type;
+    if (missingTarget) {
+      const placeholder = `data:image/svg+xml,${encodeURIComponent(renderStatusBadge(statusState(label, missingTarget, 'neutral'), params, theme))}`;
+      images.forEach((img) => {
+        if (img.getAttribute('src') !== placeholder) img.src = placeholder;
+      });
+    } else {
+      images.forEach((img) => img.removeAttribute('src'));
+    }
     for (const id of ['status-md', 'status-html', 'share-url']) $(id).value = '';
     return;
   }

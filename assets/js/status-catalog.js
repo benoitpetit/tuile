@@ -29,8 +29,10 @@ export const STATUS_CATALOG = [
   { type: 'last-commit', group: 'Repository', name: 'Last commit', source: 'GitHub · latest commit on default branch',
     examples: { 'abcdef1 · 0d ago': 'info', 'abcdef1 · 3d ago': 'info', 'no commits': 'neutral', 'unknown': 'neutral' } },
   { type: 'package', group: 'Packages & sites', name: 'Package version', source: 'npm, PyPI or crates.io · latest version', fields: ['package', 'registry'],
+    defaults: { package: 'wrangler' },
     examples: { '1.3.0': 'info', '2.32.3': 'info', 'not found': 'neutral', 'unavailable': 'neutral' } },
   { type: 'uptime', group: 'Packages & sites', name: 'Uptime', source: 'HTTPS site · reachability', fields: ['site'],
+    defaults: { site: 'https://github.com' },
     examples: { up: 'good', down: 'bad', unavailable: 'neutral' } }
 ];
 
