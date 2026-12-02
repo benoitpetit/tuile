@@ -14,6 +14,67 @@ import {
 } from './webhook.js';
 
 const CACHE_TTL = 3600;
+const STATUS_SOURCE_FIELDS = ['user', 'repo', 'workflow', 'branch', 'environment', 'pr', 'channel'];
+const STATUS_PRESENTATION_FIELDS = [
+  'theme', 'title', 'label', 'accent', 'accent2', 'layout', 'finish', 'style',
+  'font', 'icon', 'logo', 'animation', 'speed'
+];
+
+function statusRenderParams(url, type, target, theme) {
+  const params = new URLSearchParams([['type', type]]);
+  for (const field of STATUS_SOURCE_FIELDS) {
+    if (target[field] !== undefined) params.set(field, String(target[field]));
+  }
+  for (const field of STATUS_PRESENTATION_FIELDS) {
+    if (field === 'theme') continue;
+    const value = url.searchParams.get(field);
+    if (value !== null) params.set(field, value);
+  }
+  params.set('theme', theme);
+  return params;
+}
+
+function statusCacheKeys(url, type, target, renderParams, webhookVersion) {
+  const responseKey = new URL('/status', url.origin);
+  responseKey.search = renderParams.toString();
+  if (webhookVersion) responseKey.searchParams.set('_webhook', webhookVersion);
+
+  const dataKey = new URL('/_internal/status-data', url.origin);
+  dataKey.searchParams.set('type', type);
+  for (const field of STATUS_SOURCE_FIELDS) {
+    if (target[field] !== undefined) dataKey.searchParams.set(field, String(target[field]));
+  }
+  if (webhookVersion) dataKey.searchParams.set('_webhook', webhookVersion);
+  return { responseKey, dataKey };
+}
+
+function statusCacheTTL(state) {
+  const ttl = Number(state?.cacheTTL);
+  return Number.isFinite(ttl) && ttl > 0 ? Math.min(Math.floor(ttl), CACHE_TTL) : 30;
+}
+
+async function cachedStatusState(key, fetchState) {
+  const cached = await caches.default.match(key);
+  if (cached) {
+    try {
+      const state = await cached.json();
+      if (state && typeof state.message === 'string') return state;
+    } catch {
+      // Ignore malformed cached data and refresh it from the provider.
+    }
+  }
+
+  const state = await fetchState();
+  const ttl = statusCacheTTL(state);
+  const response = new Response(JSON.stringify(state), {
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': `public, max-age=${ttl}`
+    }
+  });
+  await caches.default.put(key, response);
+  return state;
+}
 
 function imageResponse(svg, method, maxAge) {
   return new Response(method === 'HEAD' ? null : svg, {
@@ -130,24 +191,45 @@ async function statusResponse(request, url, env) {
     return textResponse(error.message, 400);
   }
 
-  const cached = await caches.default.match(url);
+  const renderParams = statusRenderParams(url, type, target, theme);
+  const webhookEligible = type === 'build' && !target.workflow && !target.branch;
+  let webhook = null;
+  if (webhookEligible) {
+    try {
+      webhook = await readStatus(env.BUILD_STATE, target.user, target.repo);
+    } catch {
+      const svg = renderStatusBadge(statusState(type, 'unavailable'), renderParams, theme);
+      return imageResponse(svg, request.method, 30);
+    }
+  }
+  const webhookVersion = webhook ? JSON.stringify(webhook) : '';
+  const { responseKey, dataKey } = statusCacheKeys(
+    url, type, target, renderParams, webhookVersion
+  );
+  const cached = await caches.default.match(responseKey);
   if (cached) return request.method === 'HEAD' ? new Response(null, cached) : cached;
 
   let state;
   try {
-    const webhook = type === 'build' && !target.workflow && !target.branch
-      ? await readStatus(env.BUILD_STATE, target.user, target.repo) : null;
-    state = await fetchStatus({ type, ...target, env, webhook });
+    state = await cachedStatusState(dataKey, async () => {
+      try {
+        return await fetchStatus({ type, ...target, env, webhook });
+      } catch (error) {
+        const label = type === 'service' ? 'github' : type;
+        const message = error.status === 404 ? 'not found' : 'unavailable';
+        return { ...statusState(label, message), cacheTTL: 30 };
+      }
+    });
   } catch (error) {
     const label = type === 'service' ? 'github' : type;
     const message = error.status === 404 ? 'not found' : 'unavailable';
-    const svg = renderStatusBadge(statusState(label, message), url.searchParams, theme);
+    const svg = renderStatusBadge(statusState(label, message), renderParams, theme);
     return imageResponse(svg, request.method, 30);
   }
 
-  const svg = renderStatusBadge(state, url.searchParams, theme);
-  const response = imageResponse(svg, request.method, state.cacheTTL);
-  if (request.method === 'GET') await caches.default.put(url, response.clone());
+  const svg = renderStatusBadge(state, renderParams, theme);
+  const response = imageResponse(svg, request.method, statusCacheTTL(state));
+  if (request.method === 'GET') await caches.default.put(responseKey, response.clone());
   return response;
 }
 
