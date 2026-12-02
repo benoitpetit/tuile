@@ -43,7 +43,13 @@ const slugs = [
   'c', 'haskell', 'julia', 'r', 'nim', 'perl', 'erlang', 'fsharp', 'crystal',
   'solidity', 'laravel', 'rubyonrails', 'flutter', 'dotnet', 'htmx', 'cloudflare',
   'jenkins', 'circleci', 'helm', 'ansible', 'neovim', 'obsidian', 'vllm', 'qwen',
-  'perplexity', 'openrouter', 'pydantic'
+  'perplexity', 'openrouter', 'pydantic',
+
+  // Réseaux sociaux (LinkedIn retiré de simple-icons pour des raisons de marque)
+  'x', 'mastodon', 'bluesky', 'facebook', 'tiktok', 'instagram', 'youtube',
+  'threads', 'twitch', 'reddit', 'whatsapp', 'telegram', 'snapchat', 'pinterest',
+  'dribbble', 'behance', 'medium', 'kofi', 'buymeacoffee', 'patreon', 'substack',
+  'rss', 'tumblr', 'vk', 'wechat'
 ];
 
 const out = {};

@@ -3232,6 +3232,278 @@
     }
   },
   {
+    "id": "x-chip",
+    "name": "X",
+    "category": "Social",
+    "kind": "badge",
+    "description": "chip · x",
+    "dark": "x-chip-dark.svg",
+    "light": "x-chip-light.svg",
+    "config": {
+      "label": "X",
+      "icon": "x",
+      "accent": "#000000",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "mastodon-soft",
+    "name": "Mastodon",
+    "category": "Social",
+    "kind": "badge",
+    "description": "soft · mastodon",
+    "dark": "mastodon-soft-dark.svg",
+    "light": "mastodon-soft-light.svg",
+    "config": {
+      "label": "Mastodon",
+      "icon": "mastodon",
+      "accent": "#6364ff",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "bluesky-flat",
+    "name": "Bluesky",
+    "category": "Social",
+    "kind": "badge",
+    "description": "flat · bluesky",
+    "dark": "bluesky-flat-dark.svg",
+    "light": "bluesky-flat-light.svg",
+    "config": {
+      "label": "Bluesky",
+      "icon": "bluesky",
+      "accent": "#1185fe",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "facebook-outline",
+    "name": "Facebook",
+    "category": "Social",
+    "kind": "badge",
+    "description": "outline · facebook",
+    "dark": "facebook-outline-dark.svg",
+    "light": "facebook-outline-light.svg",
+    "config": {
+      "label": "Facebook",
+      "icon": "facebook",
+      "accent": "#0866ff",
+      "style": "outline",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "tiktok-chip",
+    "name": "TikTok",
+    "category": "Social",
+    "kind": "badge",
+    "description": "chip · tiktok",
+    "dark": "tiktok-chip-dark.svg",
+    "light": "tiktok-chip-light.svg",
+    "config": {
+      "label": "TikTok",
+      "icon": "tiktok",
+      "accent": "#000000",
+      "style": "chip",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "instagram-flat",
+    "name": "Instagram",
+    "category": "Social",
+    "kind": "badge",
+    "description": "flat · instagram",
+    "dark": "instagram-flat-dark.svg",
+    "light": "instagram-flat-light.svg",
+    "config": {
+      "label": "Instagram",
+      "icon": "instagram",
+      "accent": "#ff0069",
+      "style": "flat",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "youtube-chip",
+    "name": "YouTube",
+    "category": "Social",
+    "kind": "badge",
+    "description": "chip · youtube",
+    "dark": "youtube-chip-dark.svg",
+    "light": "youtube-chip-light.svg",
+    "config": {
+      "label": "YouTube",
+      "icon": "youtube",
+      "accent": "#ff0000",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "threads-outline",
+    "name": "Threads",
+    "category": "Social",
+    "kind": "badge",
+    "description": "outline · threads",
+    "dark": "threads-outline-dark.svg",
+    "light": "threads-outline-light.svg",
+    "config": {
+      "label": "Threads",
+      "icon": "threads",
+      "accent": "#000000",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "twitch-soft",
+    "name": "Twitch",
+    "category": "Social",
+    "kind": "badge",
+    "description": "soft · twitch",
+    "dark": "twitch-soft-dark.svg",
+    "light": "twitch-soft-light.svg",
+    "config": {
+      "label": "Twitch",
+      "icon": "twitch",
+      "accent": "#9146ff",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "reddit-flat",
+    "name": "Reddit",
+    "category": "Social",
+    "kind": "badge",
+    "description": "flat · reddit",
+    "dark": "reddit-flat-dark.svg",
+    "light": "reddit-flat-light.svg",
+    "config": {
+      "label": "Reddit",
+      "icon": "reddit",
+      "accent": "#ff4500",
+      "style": "flat",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "telegram-chip",
+    "name": "Telegram",
+    "category": "Social",
+    "kind": "badge",
+    "description": "chip · telegram",
+    "dark": "telegram-chip-dark.svg",
+    "light": "telegram-chip-light.svg",
+    "config": {
+      "label": "Telegram",
+      "icon": "telegram",
+      "accent": "#26a5e4",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "whatsapp-soft",
+    "name": "WhatsApp",
+    "category": "Social",
+    "kind": "badge",
+    "description": "soft · whatsapp",
+    "dark": "whatsapp-soft-dark.svg",
+    "light": "whatsapp-soft-light.svg",
+    "config": {
+      "label": "WhatsApp",
+      "icon": "whatsapp",
+      "accent": "#25d366",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "pinterest-outline",
+    "name": "Pinterest",
+    "category": "Social",
+    "kind": "badge",
+    "description": "outline · pinterest",
+    "dark": "pinterest-outline-dark.svg",
+    "light": "pinterest-outline-light.svg",
+    "config": {
+      "label": "Pinterest",
+      "icon": "pinterest",
+      "accent": "#bd081c",
+      "style": "outline",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "medium-chip",
+    "name": "Medium",
+    "category": "Social",
+    "kind": "badge",
+    "description": "chip · medium",
+    "dark": "medium-chip-dark.svg",
+    "light": "medium-chip-light.svg",
+    "config": {
+      "label": "Medium",
+      "icon": "medium",
+      "accent": "#000000",
+      "style": "chip",
+      "animation": "none"
+    }
+  },
+  {
+    "id": "patreon-flat",
+    "name": "Patreon",
+    "category": "Social",
+    "kind": "badge",
+    "description": "flat · patreon",
+    "dark": "patreon-flat-dark.svg",
+    "light": "patreon-flat-light.svg",
+    "config": {
+      "label": "Patreon",
+      "icon": "patreon",
+      "accent": "#000000",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "substack-outline",
+    "name": "Substack",
+    "category": "Social",
+    "kind": "badge",
+    "description": "outline · substack",
+    "dark": "substack-outline-dark.svg",
+    "light": "substack-outline-light.svg",
+    "config": {
+      "label": "Substack",
+      "icon": "substack",
+      "accent": "#ff6719",
+      "style": "outline",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "rss-chip",
+    "name": "RSS",
+    "category": "Social",
+    "kind": "badge",
+    "description": "chip · rss",
+    "dark": "rss-chip-dark.svg",
+    "light": "rss-chip-light.svg",
+    "config": {
+      "label": "RSS",
+      "icon": "rss",
+      "accent": "#ffa500",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
     "id": "completed-chip",
     "name": "Completed",
     "category": "Status",

@@ -9,7 +9,7 @@
  * [catégorie, nom, style, icône, palette, titre, sous-titre, animation, tags?, puces?, progression?]
  */
 
-export const CATEGORIES = ['All', 'Projects', 'Technologies', 'AI & Agents', 'Status', 'Data', 'Community', 'Quotes'];
+export const CATEGORIES = ['All', 'Projects', 'Technologies', 'AI & Agents', 'Status', 'Data', 'Community', 'Social', 'Quotes'];
 
 export const PALETTES = {
   clay: ['#c2663f', '#e2a15e'],
@@ -230,7 +230,18 @@ const RAW = [
   ['Community', 'Ship together', 'stack', 'heart', 'teal', 'Ship together', 'Every contribution counts', 'float', ['github'], ['fork', 'pr', 'merge']],
   ['Community', 'Open circle', 'paper', 'globe', 'stone', 'Open circle', 'Quiet, shared, lasting', 'float', ['contact']],
   ['Quotes', 'Fresh take', 'neon', 'spark', 'fuchsia', 'Fresh take', 'Ideas with a little glow', 'pulse', ['fun']],
-  ['Quotes', 'Green light', 'orbit', 'check', 'lime', 'Green light', 'Everything is on track', 'orbit', ['fun']]
+  ['Quotes', 'Green light', 'orbit', 'check', 'lime', 'Green light', 'Everything is on track', 'orbit', ['fun']],
+
+  // ---------------- Réseaux sociaux ----------------
+  ['Social', 'Follow me on X', 'neon', 'x', 'slate', 'Follow me on X', 'Short posts, quick replies', 'pulse', ['social', 'x']],
+  ['Social', 'Mastodon', 'orbit', 'mastodon', 'violet', 'Mastodon', 'Find me in the fediverse', 'orbit', ['social', 'fediverse']],
+  ['Social', 'Bluesky', 'stack', 'bluesky', 'sky', 'Bluesky', 'Say hello on the open social web', 'float', ['social'], ['post', 'reply', 'repost']],
+  ['Social', 'YouTube', 'solstice', 'youtube', 'rose', 'YouTube', 'Videos, tutorials and demos', 'shimmer', ['social', 'video']],
+  ['Social', 'Instagram', 'solstice', 'instagram', 'fuchsia', 'Instagram', 'Behind the scenes, in pictures', 'blink', ['social', 'photo']],
+  ['Social', 'TikTok', 'neon', 'tiktok', 'slate', 'TikTok', 'Short clips, every week', 'scan', ['social', 'video']],
+  ['Social', 'Twitch', 'neon', 'twitch', 'violet', 'Twitch', 'Live coding, come along', 'pulse', ['social', 'live']],
+  ['Social', 'Newsletter Substack', 'paper', 'substack', 'amber', 'Newsletter', 'One letter, every week, on Substack', 'trace', ['social', 'newsletter']],
+  ['Social', 'Support Patreon', 'solstice', 'patreon', 'rose', 'Support me', 'Keep the projects coming on Patreon', 'orbit', ['social', 'support']]
 ];
 
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

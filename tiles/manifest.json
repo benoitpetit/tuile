@@ -4311,5 +4311,251 @@
       "chips": [],
       "progress": 72
     }
+  },
+  {
+    "id": "follow-me-on-x-neon-slate",
+    "name": "Follow me on X",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Neon halo. Palette: slate. Icon: x.",
+    "tags": [
+      "social",
+      "social",
+      "x"
+    ],
+    "dark": "follow-me-on-x-neon-slate-dark.svg",
+    "light": "follow-me-on-x-neon-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Follow me on X",
+      "subtitle": "Short posts, quick replies",
+      "icon": "x",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "mastodon-orbit-violet",
+    "name": "Mastodon",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: violet. Icon: mastodon.",
+    "tags": [
+      "social",
+      "social",
+      "fediverse"
+    ],
+    "dark": "mastodon-orbit-violet-dark.svg",
+    "light": "mastodon-orbit-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "Mastodon",
+      "subtitle": "Find me in the fediverse",
+      "icon": "mastodon",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "bluesky-stack-sky",
+    "name": "Bluesky",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: sky. Icon: bluesky.",
+    "tags": [
+      "social",
+      "social"
+    ],
+    "dark": "bluesky-stack-sky-dark.svg",
+    "light": "bluesky-stack-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Bluesky",
+      "subtitle": "Say hello on the open social web",
+      "icon": "bluesky",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "float",
+      "chips": [
+        "post",
+        "reply",
+        "repost"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "youtube-solstice-rose",
+    "name": "YouTube",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: rose. Icon: youtube.",
+    "tags": [
+      "social",
+      "social",
+      "video"
+    ],
+    "dark": "youtube-solstice-rose-dark.svg",
+    "light": "youtube-solstice-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "YouTube",
+      "subtitle": "Videos, tutorials and demos",
+      "icon": "youtube",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "instagram-solstice-fuchsia",
+    "name": "Instagram",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: fuchsia. Icon: instagram.",
+    "tags": [
+      "social",
+      "social",
+      "photo"
+    ],
+    "dark": "instagram-solstice-fuchsia-dark.svg",
+    "light": "instagram-solstice-fuchsia-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Instagram",
+      "subtitle": "Behind the scenes, in pictures",
+      "icon": "instagram",
+      "accent": "#c026d3",
+      "accent2": "#f0abfc",
+      "animation": "blink",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "tiktok-neon-slate",
+    "name": "TikTok",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Neon halo. Palette: slate. Icon: tiktok.",
+    "tags": [
+      "social",
+      "social",
+      "video"
+    ],
+    "dark": "tiktok-neon-slate-dark.svg",
+    "light": "tiktok-neon-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "TikTok",
+      "subtitle": "Short clips, every week",
+      "icon": "tiktok",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "twitch-neon-violet",
+    "name": "Twitch",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Neon halo. Palette: violet. Icon: twitch.",
+    "tags": [
+      "social",
+      "social",
+      "live"
+    ],
+    "dark": "twitch-neon-violet-dark.svg",
+    "light": "twitch-neon-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Twitch",
+      "subtitle": "Live coding, come along",
+      "icon": "twitch",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "newsletter-substack-paper-amber",
+    "name": "Newsletter Substack",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Minimal paper. Palette: amber. Icon: substack.",
+    "tags": [
+      "social",
+      "social",
+      "newsletter"
+    ],
+    "dark": "newsletter-substack-paper-amber-dark.svg",
+    "light": "newsletter-substack-paper-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "paper",
+      "title": "Newsletter",
+      "subtitle": "One letter, every week, on Substack",
+      "icon": "substack",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "support-patreon-solstice-rose",
+    "name": "Support Patreon",
+    "category": "Social",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: rose. Icon: patreon.",
+    "tags": [
+      "social",
+      "social",
+      "support"
+    ],
+    "dark": "support-patreon-solstice-rose-dark.svg",
+    "light": "support-patreon-solstice-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Support me",
+      "subtitle": "Keep the projects coming on Patreon",
+      "icon": "patreon",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
   }
 ]

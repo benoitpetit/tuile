@@ -5,7 +5,7 @@
  * Chaque vignette est générée en clair et en sombre dans badges/.
  */
 
-export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'AI & Agents', 'Stats', 'Status', 'Licenses', 'Community', 'Static'];
+export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'AI & Agents', 'Stats', 'Status', 'Licenses', 'Community', 'Social', 'Static'];
 
 const RAW = [
   // ---------------- Langages ----------------
@@ -233,6 +233,25 @@ const RAW = [
   ['Community', 'Help wanted', 'flag', '#f59e0b', 'soft', 'float'],
   ['Community', 'Good first issue', 'heart', '#22c55e', 'chip', 'breath'],
   ['Community', 'Code of conduct', 'book', '#8b5cf6', 'soft', 'trace'],
+
+  // ---------------- Réseaux sociaux ----------------
+  ['Social', 'X', 'x', '#000000', 'chip', 'none'],
+  ['Social', 'Mastodon', 'mastodon', '#6364ff', 'soft', 'float'],
+  ['Social', 'Bluesky', 'bluesky', '#1185fe', 'flat', 'breath'],
+  ['Social', 'Facebook', 'facebook', '#0866ff', 'outline', 'pulse'],
+  ['Social', 'TikTok', 'tiktok', '#000000', 'chip', 'wobble'],
+  ['Social', 'Instagram', 'instagram', '#ff0069', 'flat', 'spin'],
+  ['Social', 'YouTube', 'youtube', '#ff0000', 'chip', 'pulse'],
+  ['Social', 'Threads', 'threads', '#000000', 'outline', 'trace'],
+  ['Social', 'Twitch', 'twitch', '#9146ff', 'soft', 'float'],
+  ['Social', 'Reddit', 'reddit', '#ff4500', 'flat', 'wobble'],
+  ['Social', 'Telegram', 'telegram', '#26a5e4', 'chip', 'breath'],
+  ['Social', 'WhatsApp', 'whatsapp', '#25d366', 'soft', 'pulse'],
+  ['Social', 'Pinterest', 'pinterest', '#bd081c', 'outline', 'breath'],
+  ['Social', 'Medium', 'medium', '#000000', 'chip', 'none'],
+  ['Social', 'Patreon', 'patreon', '#000000', 'flat', 'trace'],
+  ['Social', 'Substack', 'substack', '#ff6719', 'outline', 'wobble'],
+  ['Social', 'RSS', 'rss', '#ffa500', 'chip', 'spin'],
 
   // ---------------- Nouveaux états ----------------
   ['Status', 'Completed', 'check', '#22c55e', 'chip', 'breath'],

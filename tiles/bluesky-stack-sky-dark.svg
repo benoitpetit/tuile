@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tsfteqv-title tsfteqv-desc">
+<title id="tsfteqv-title">Bluesky</title>
+<desc id="tsfteqv-desc">Bluesky — Say hello on the open social web</desc>
+<defs></defs>
+<style>@keyframes tsfteqv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.tsfteqv-float{animation:tsfteqv-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.tsfteqv-anim{animation:none!important}}</style>
+<clipPath id="tsfteqv-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tsfteqv-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="900" cy="0" r="160" fill="#0284c7" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="#0284c7"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#f3f6fa">Bluesky</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#93a1b3">Say hello on the open social web</text>
+    <g class="tsfteqv-float tsfteqv-anim" style="animation-delay:0s,0s"><rect x="673.5" y="82" width="68" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="686.5" cy="100" r="3.5" fill="#0284c7"/><text x="697.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">post</text></g><g class="tsfteqv-float tsfteqv-anim" style="animation-delay:0.12s,-0.4s"><rect x="751.5" y="82" width="77.5" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="764.5" cy="100" r="3.5" fill="#7dd3fc"/><text x="775.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">reply</text></g><g class="tsfteqv-float tsfteqv-anim" style="animation-delay:0.24s,-0.8s"><rect x="839" y="82" width="87" height="36" rx="11" fill="#151b25" stroke="#2c3748"/><circle cx="852" cy="100" r="3.5" fill="#0284c7"/><text x="863" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">repost</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

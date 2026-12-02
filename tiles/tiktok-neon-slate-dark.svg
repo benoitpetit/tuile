@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1j4x36j-title t1j4x36j-desc">
+<title id="t1j4x36j-title">TikTok</title>
+<desc id="t1j4x36j-desc">TikTok — Short clips, every week</desc>
+<defs></defs>
+<style>@keyframes t1j4x36j-scan{0%{transform:translateY(0)}100%{transform:translateY(400px)}}.t1j4x36j-scan{animation:t1j4x36j-scan 5s linear infinite}@media(prefers-reduced-motion:reduce){.t1j4x36j-anim{animation:none!important}}</style>
+<clipPath id="t1j4x36j-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1j4x36j-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <rect x="0" y="0" width="4" height="200" fill="#475569"/>
+    <g transform="translate(42 81) scale(1.08)" fill="#475569"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#f3f6fa">TikTok</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Short clips, every week</text>
+    <path d="M80 145H230" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">TUILE / NEON</text><rect x="0" y="-200" width="960" height="60" fill="#475569" fill-opacity=".05" class="t1j4x36j-scan t1j4x36j-anim"/></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

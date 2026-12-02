@@ -78,6 +78,22 @@ test('new Stats category and technical badges are present', () => {
   }
 });
 
+test('social collection is registered in badges and tiles', () => {
+  assert.ok(BADGE_CATEGORIES.includes('Social'));
+  assert.ok(CATEGORIES.includes('Social'));
+  const socialBadges = BADGES.filter((b) => b.category === 'Social');
+  const socialTiles = PRESETS.filter((p) => p.category === 'Social');
+  assert.ok(socialBadges.length >= 12, `social badges: ${socialBadges.length}`);
+  assert.ok(socialTiles.length >= 6, `social tiles: ${socialTiles.length}`);
+  for (const label of ['X', 'Mastodon', 'Bluesky', 'TikTok', 'YouTube']) {
+    assert.ok(socialBadges.some((b) => b.label === label), `missing ${label} social badge`);
+  }
+  for (const badge of socialBadges) {
+    assert.ok(BRAND_ICONS[badge.config.icon], `social badge ${badge.label} uses a brand logo`);
+  }
+  assert.ok(!BADGES.some((b) => b.label === 'LinkedIn'), 'LinkedIn is not in the catalog');
+});
+
 test('spark and heatmap styles, five palettes and balance presets are registered', async () => {
   const { STYLE_LABELS, PALETTES } = await import('../assets/js/presets.js');
   assert.ok(STYLE_IDS.includes('spark'));
