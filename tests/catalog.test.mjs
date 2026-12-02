@@ -4,7 +4,7 @@ import { BADGES, BADGE_CATEGORIES } from '../assets/js/badges.js';
 import { PRESETS, CATEGORIES } from '../assets/js/presets.js';
 import {
   ICONS, STYLE_IDS, ANIMATIONS, BADGE_STYLES, BADGE_ANIMATIONS,
-  normalizeConfig, normalizeBadge
+  normalizeConfig, normalizeBadge, renderTile, renderBadge
 } from '../assets/js/tile-engine.js';
 import { BRAND_ICONS } from '../assets/js/brand-icons.js';
 
@@ -21,6 +21,17 @@ test('every catalog entry resolves its icon, style and animation', () => {
     assert.ok(BADGE_ANIMATIONS.includes(normalizeBadge(badge.config).animation));
     assert.ok(hasIcon(badge.config.icon), `badge icon ${badge.config.icon}`);
   }
+});
+
+test('prototype keys in style and animation resolve to safe defaults', () => {
+  assert.equal(normalizeBadge({ style: 'constructor' }).style, 'chip');
+  assert.equal(normalizeConfig({ style: 'toString' }).style, 'solstice');
+  assert.equal(normalizeConfig({ style: 'papier' }).style, 'paper');
+
+  const badge = renderBadge({ style: 'constructor', animation: 'constructor' });
+  assert.ok(badge.startsWith('<svg'));
+  const tile = renderTile({ style: 'toString' });
+  assert.ok(tile.startsWith('<svg'));
 });
 
 test('badge catalog uses the canonical breath animation, never the shimmer alias', () => {

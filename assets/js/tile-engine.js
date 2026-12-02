@@ -235,7 +235,8 @@ function seededRandom(s) {
 export function normalizeConfig(input = {}) {
   const c = { ...DEFAULTS, ...input };
   const styleAliases = { papier: 'paper', orbite: 'orbit', progression: 'progress' };
-  c.style = styleAliases[c.style] || (STYLE_IDS.includes(c.style) ? c.style : DEFAULTS.style);
+  c.style = Object.hasOwn(styleAliases, c.style) ? styleAliases[c.style]
+    : (STYLE_IDS.includes(c.style) ? c.style : DEFAULTS.style);
   c.theme = c.theme === 'light' ? 'light' : 'dark';
   c.font = FONTS[c.font] ? c.font : 'sans';
   c.icon = isIcon(c.icon) ? c.icon : 'none';
@@ -948,7 +949,8 @@ export const BADGE_DEFAULTS = {
 
 export function normalizeBadge(input = {}) {
   const c = { ...BADGE_DEFAULTS, ...input };
-  c.style = BADGE_ALIASES[c.style] || (BADGE_STYLES.includes(c.style) ? c.style : 'chip');
+  c.style = Object.hasOwn(BADGE_ALIASES, c.style) ? BADGE_ALIASES[c.style]
+    : (BADGE_STYLES.includes(c.style) ? c.style : 'chip');
   c.theme = c.theme === 'light' ? 'light' : 'dark';
   c.font = FONTS[c.font] ? c.font : 'sans';
   c.icon = isIcon(c.icon) ? c.icon : 'none';
