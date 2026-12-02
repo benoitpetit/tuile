@@ -94,7 +94,7 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
     if (page > totalPages) page = totalPages;
     const visible = paginationEl ? list.slice((page - 1) * pageSize, page * pageSize) : list;
     container.innerHTML = visible.map((item) => card(item, theme, PUBLIC_BASE + folder + '/')).join('');
-    container.querySelectorAll('.link-row input').forEach((input) => { input.scrollLeft = 0; });
+    container.querySelectorAll('.link-row input').forEach((input) => { input.scrollLeft = input.scrollWidth; });
     if (paginationEl) renderPagination(totalPages);
 
     container.querySelectorAll('[data-copy-md]').forEach((btn) => {
