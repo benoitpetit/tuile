@@ -976,6 +976,486 @@
     }
   },
   {
+    "id": "deno-soft",
+    "name": "Deno",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · deno",
+    "dark": "deno-soft-dark.svg",
+    "light": "deno-soft-light.svg",
+    "config": {
+      "label": "Deno",
+      "icon": "deno",
+      "accent": "#000000",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "vitest-outline",
+    "name": "Vitest",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "outline · vitest",
+    "dark": "vitest-outline-dark.svg",
+    "light": "vitest-outline-light.svg",
+    "config": {
+      "label": "Vitest",
+      "icon": "vitest",
+      "accent": "#00ff74",
+      "style": "outline",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "jest-chip",
+    "name": "Jest",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · jest",
+    "dark": "jest-chip-dark.svg",
+    "light": "jest-chip-light.svg",
+    "config": {
+      "label": "Jest",
+      "icon": "jest",
+      "accent": "#c21325",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "biome-soft",
+    "name": "Biome",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · biome",
+    "dark": "biome-soft-dark.svg",
+    "light": "biome-soft-light.svg",
+    "config": {
+      "label": "Biome",
+      "icon": "biome",
+      "accent": "#60a5fa",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "eslint-flat",
+    "name": "ESLint",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · eslint",
+    "dark": "eslint-flat-dark.svg",
+    "light": "eslint-flat-light.svg",
+    "config": {
+      "label": "ESLint",
+      "icon": "eslint",
+      "accent": "#4b32c3",
+      "style": "flat",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "prettier-soft",
+    "name": "Prettier",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · prettier",
+    "dark": "prettier-soft-dark.svg",
+    "light": "prettier-soft-light.svg",
+    "config": {
+      "label": "Prettier",
+      "icon": "prettier",
+      "accent": "#f7b93e",
+      "style": "soft",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "storybook-outline",
+    "name": "Storybook",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "outline · storybook",
+    "dark": "storybook-outline-dark.svg",
+    "light": "storybook-outline-light.svg",
+    "config": {
+      "label": "Storybook",
+      "icon": "storybook",
+      "accent": "#ff4785",
+      "style": "outline",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "webassembly-chip",
+    "name": "WebAssembly",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · webassembly",
+    "dark": "webassembly-chip-dark.svg",
+    "light": "webassembly-chip-light.svg",
+    "config": {
+      "label": "WebAssembly",
+      "icon": "webassembly",
+      "accent": "#654ff0",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "elasticsearch-flat",
+    "name": "Elasticsearch",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · elasticsearch",
+    "dark": "elasticsearch-flat-dark.svg",
+    "light": "elasticsearch-flat-light.svg",
+    "config": {
+      "label": "Elasticsearch",
+      "icon": "elasticsearch",
+      "accent": "#005571",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "opentelemetry-outline",
+    "name": "OpenTelemetry",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "outline · opentelemetry",
+    "dark": "opentelemetry-outline-dark.svg",
+    "light": "opentelemetry-outline-light.svg",
+    "config": {
+      "label": "OpenTelemetry",
+      "icon": "opentelemetry",
+      "accent": "#000000",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "grafana-flat",
+    "name": "Grafana",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · grafana",
+    "dark": "grafana-flat-dark.svg",
+    "light": "grafana-flat-light.svg",
+    "config": {
+      "label": "Grafana",
+      "icon": "grafana",
+      "accent": "#f46800",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "prometheus-chip",
+    "name": "Prometheus",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · prometheus",
+    "dark": "prometheus-chip-dark.svg",
+    "light": "prometheus-chip-light.svg",
+    "config": {
+      "label": "Prometheus",
+      "icon": "prometheus",
+      "accent": "#e6522c",
+      "style": "chip",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "rabbitmq-soft",
+    "name": "RabbitMQ",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · rabbitmq",
+    "dark": "rabbitmq-soft-dark.svg",
+    "light": "rabbitmq-soft-light.svg",
+    "config": {
+      "label": "RabbitMQ",
+      "icon": "rabbitmq",
+      "accent": "#ff6600",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "kafka-outline",
+    "name": "Kafka",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "outline · apachekafka",
+    "dark": "kafka-outline-dark.svg",
+    "light": "kafka-outline-light.svg",
+    "config": {
+      "label": "Kafka",
+      "icon": "apachekafka",
+      "accent": "#231f20",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "sentry-soft",
+    "name": "Sentry",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · sentry",
+    "dark": "sentry-soft-dark.svg",
+    "light": "sentry-soft-light.svg",
+    "config": {
+      "label": "Sentry",
+      "icon": "sentry",
+      "accent": "#362d59",
+      "style": "soft",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "postman-chip",
+    "name": "Postman",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · postman",
+    "dark": "postman-chip-dark.svg",
+    "light": "postman-chip-light.svg",
+    "config": {
+      "label": "Postman",
+      "icon": "postman",
+      "accent": "#ff6c37",
+      "style": "chip",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "swagger-flat",
+    "name": "Swagger",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "flat · swagger",
+    "dark": "swagger-flat-dark.svg",
+    "light": "swagger-flat-light.svg",
+    "config": {
+      "label": "Swagger",
+      "icon": "swagger",
+      "accent": "#85ea2d",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "pypi-soft",
+    "name": "PyPI",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "soft · pypi",
+    "dark": "pypi-soft-dark.svg",
+    "light": "pypi-soft-light.svg",
+    "config": {
+      "label": "PyPI",
+      "icon": "pypi",
+      "accent": "#3775a9",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "homebrew-chip",
+    "name": "Homebrew",
+    "category": "Tools",
+    "kind": "badge",
+    "description": "chip · homebrew",
+    "dark": "homebrew-chip-dark.svg",
+    "light": "homebrew-chip-light.svg",
+    "config": {
+      "label": "Homebrew",
+      "icon": "homebrew",
+      "accent": "#fbb040",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "github-stars-flat",
+    "name": "GitHub stars",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "flat · star",
+    "dark": "github-stars-flat-dark.svg",
+    "light": "github-stars-flat-light.svg",
+    "config": {
+      "label": "GitHub stars",
+      "icon": "star",
+      "accent": "#eab308",
+      "style": "flat",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "forks-chip",
+    "name": "Forks",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · branch",
+    "dark": "forks-chip-dark.svg",
+    "light": "forks-chip-light.svg",
+    "config": {
+      "label": "Forks",
+      "icon": "branch",
+      "accent": "#8b5cf6",
+      "style": "chip",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "followers-soft",
+    "name": "Followers",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · heart",
+    "dark": "followers-soft-dark.svg",
+    "light": "followers-soft-light.svg",
+    "config": {
+      "label": "Followers",
+      "icon": "heart",
+      "accent": "#ec4899",
+      "style": "soft",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "contributors-chip",
+    "name": "Contributors",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · layers",
+    "dark": "contributors-chip-dark.svg",
+    "light": "contributors-chip-light.svg",
+    "config": {
+      "label": "Contributors",
+      "icon": "layers",
+      "accent": "#0ea5e9",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
+    "id": "releases-outline",
+    "name": "Releases",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "outline · tag",
+    "dark": "releases-outline-dark.svg",
+    "light": "releases-outline-light.svg",
+    "config": {
+      "label": "Releases",
+      "icon": "tag",
+      "accent": "#22c55e",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "downloads-flat",
+    "name": "Downloads",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "flat · download",
+    "dark": "downloads-flat-dark.svg",
+    "light": "downloads-flat-light.svg",
+    "config": {
+      "label": "Downloads",
+      "icon": "download",
+      "accent": "#3b82f6",
+      "style": "flat",
+      "animation": "wobble"
+    }
+  },
+  {
+    "id": "commits-chip",
+    "name": "Commits",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · code",
+    "dark": "commits-chip-dark.svg",
+    "light": "commits-chip-light.svg",
+    "config": {
+      "label": "Commits",
+      "icon": "code",
+      "accent": "#64748b",
+      "style": "chip",
+      "animation": "spin"
+    }
+  },
+  {
+    "id": "pull-requests-soft",
+    "name": "Pull requests",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "soft · branch",
+    "dark": "pull-requests-soft-dark.svg",
+    "light": "pull-requests-soft-light.svg",
+    "config": {
+      "label": "Pull requests",
+      "icon": "branch",
+      "accent": "#a855f7",
+      "style": "soft",
+      "animation": "float"
+    }
+  },
+  {
+    "id": "open-issues-outline",
+    "name": "Open issues",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "outline · eye",
+    "dark": "open-issues-outline-dark.svg",
+    "light": "open-issues-outline-light.svg",
+    "config": {
+      "label": "Open issues",
+      "icon": "eye",
+      "accent": "#f97316",
+      "style": "outline",
+      "animation": "trace"
+    }
+  },
+  {
+    "id": "sponsors-flat",
+    "name": "Sponsors",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "flat · heart",
+    "dark": "sponsors-flat-dark.svg",
+    "light": "sponsors-flat-light.svg",
+    "config": {
+      "label": "Sponsors",
+      "icon": "heart",
+      "accent": "#ec4899",
+      "style": "flat",
+      "animation": "pulse"
+    }
+  },
+  {
+    "id": "live-stats-chip",
+    "name": "Live stats",
+    "category": "Stats",
+    "kind": "badge",
+    "description": "chip · chart",
+    "dark": "live-stats-chip-dark.svg",
+    "light": "live-stats-chip-light.svg",
+    "config": {
+      "label": "Live stats",
+      "icon": "chart",
+      "accent": "#14b8a6",
+      "style": "chip",
+      "animation": "breath"
+    }
+  },
+  {
     "id": "claude-code-chip",
     "name": "Claude Code",
     "category": "AI & Agents",

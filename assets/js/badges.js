@@ -5,7 +5,7 @@
  * Chaque vignette est générée en clair et en sombre dans badges/.
  */
 
-export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'AI & Agents', 'Status', 'Licenses', 'Community', 'Static'];
+export const BADGE_CATEGORIES = ['All', 'Languages', 'Frameworks', 'Tools', 'AI & Agents', 'Stats', 'Status', 'Licenses', 'Community', 'Static'];
 
 const RAW = [
   // ---------------- Langages ----------------
@@ -74,6 +74,40 @@ const RAW = [
   ['Tools', 'Netlify', 'netlify', '#000000', 'flat', 'pulse'],
   ['Tools', 'Supabase', 'supabase', '#3fcf8e', 'soft', 'wobble'],
   ['Tools', 'Bun', 'bun', '#000000', 'chip', 'float'],
+
+  // ---------------- Nouveaux outils ----------------
+  ['Tools', 'Deno', 'deno', '#000000', 'soft', 'float'],
+  ['Tools', 'Vitest', 'vitest', '#00ff74', 'outline', 'pulse'],
+  ['Tools', 'Jest', 'jest', '#c21325', 'chip', 'breath'],
+  ['Tools', 'Biome', 'biome', '#60a5fa', 'soft', 'float'],
+  ['Tools', 'ESLint', 'eslint', '#4b32c3', 'flat', 'trace'],
+  ['Tools', 'Prettier', 'prettier', '#f7b93e', 'soft', 'wobble'],
+  ['Tools', 'Storybook', 'storybook', '#ff4785', 'outline', 'float'],
+  ['Tools', 'WebAssembly', 'webassembly', '#654ff0', 'chip', 'breath'],
+  ['Tools', 'Elasticsearch', 'elasticsearch', '#005571', 'flat', 'pulse'],
+  ['Tools', 'OpenTelemetry', 'opentelemetry', '#000000', 'outline', 'trace'],
+  ['Tools', 'Grafana', 'grafana', '#f46800', 'flat', 'breath'],
+  ['Tools', 'Prometheus', 'prometheus', '#e6522c', 'chip', 'pulse'],
+  ['Tools', 'RabbitMQ', 'rabbitmq', '#ff6600', 'soft', 'float'],
+  ['Tools', 'Kafka', 'apachekafka', '#231f20', 'outline', 'trace'],
+  ['Tools', 'Sentry', 'sentry', '#362d59', 'soft', 'breath'],
+  ['Tools', 'Postman', 'postman', '#ff6c37', 'chip', 'wobble'],
+  ['Tools', 'Swagger', 'swagger', '#85ea2d', 'flat', 'pulse'],
+  ['Tools', 'PyPI', 'pypi', '#3775a9', 'soft', 'float'],
+  ['Tools', 'Homebrew', 'homebrew', '#fbb040', 'chip', 'spin'],
+
+  // ---------------- Statistiques ----------------
+  ['Stats', 'GitHub stars', 'star', '#eab308', 'flat', 'breath'],
+  ['Stats', 'Forks', 'branch', '#8b5cf6', 'chip', 'float'],
+  ['Stats', 'Followers', 'heart', '#ec4899', 'soft', 'pulse'],
+  ['Stats', 'Contributors', 'layers', '#0ea5e9', 'chip', 'breath'],
+  ['Stats', 'Releases', 'tag', '#22c55e', 'outline', 'trace'],
+  ['Stats', 'Downloads', 'download', '#3b82f6', 'flat', 'wobble'],
+  ['Stats', 'Commits', 'code', '#64748b', 'chip', 'spin'],
+  ['Stats', 'Pull requests', 'branch', '#a855f7', 'soft', 'float'],
+  ['Stats', 'Open issues', 'eye', '#f97316', 'outline', 'trace'],
+  ['Stats', 'Sponsors', 'heart', '#ec4899', 'flat', 'pulse'],
+  ['Stats', 'Live stats', 'chart', '#14b8a6', 'chip', 'breath'],
 
   // ---------------- IA et agents ----------------
   ['AI & Agents', 'Claude Code', 'claudecode', '#d97757', 'chip', 'breath'],

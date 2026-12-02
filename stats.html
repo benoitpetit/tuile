@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tuile — live GitHub stats</title>
+  <meta name="description" content="Generate a live GitHub stats tile or badge for your README. Followers, repositories and stars, in dark and light.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://benoitpetit.github.io/tuile/stats.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23101010'/><path d='M6 13 16 7l10 6-10 6-10-6Zm0 6 10 6 10-6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('tuile-theme');
+      var theme = (saved === 'light' || saved === 'dark')
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5Zm0 6 9 5 9-5"/></svg></span>
+      tuile
+    </a>
+    <nav class="nav" id="site-nav">
+      <a href="index.html#badges">Badges</a>
+      <a href="index.html#headers">Headers</a>
+      <a href="configurator.html">Configurator</a>
+      <a href="stats.html" aria-current="page">GitHub stats</a>
+      <a href="index.html#hosting">Hosting</a>
+      <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme"></button>
+  </div>
+</header>
+
+<main class="container">
+  <div style="padding-top:34px">
+    <span class="eyebrow">GitHub stats</span>
+    <h1 style="font-size:clamp(2rem,3.5vw,2.9rem);margin:14px 0 6px">Live stats for your README.</h1>
+    <p class="lead" style="margin:0">Followers, repositories and stars for any public GitHub profile, rendered as a real SVG image. Copy the snippet and paste it into a README.</p>
+    <a class="back-link" href="index.html">Back to catalog</a>
+  </div>
+
+  <div class="config-layout">
+    <div class="panel">
+      <div class="panel-head">Profile</div>
+      <div class="field">
+        <label for="user">GitHub username</label>
+        <input id="user" type="text" maxlength="39" value="benoitpetit" placeholder="octocat" autocomplete="off">
+        <span class="hint">Public profiles only. The image is generated on the fly and cached for one hour.</span>
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="kind">Format</label>
+          <select id="kind">
+            <option value="tile">Header tile · 960 × 200</option>
+            <option value="badge">Badge · 34 px</option>
+          </select>
+        </div>
+        <div>
+          <label for="theme">Preview theme</label>
+          <select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <span class="hint">The copied snippet includes both dark and light URLs, so it follows the reader's color scheme automatically.</span>
+      </div>
+    </div>
+
+    <div class="panel preview-panel">
+      <div class="panel-head">Live preview</div>
+      <div class="preview-stage" id="preview">
+        <p class="hint" id="preview-error" hidden></p>
+        <img id="stats-img" alt="GitHub stats preview" style="max-width:100%;height:auto">
+      </div>
+      <div class="output-wrap">
+        <textarea class="output-area" id="stats-md" readonly spellcheck="false" aria-label="Markdown snippet"></textarea>
+        <div class="output-actions"><button class="btn btn-ghost" data-copy="stats-md">Copy Markdown</button></div>
+      </div>
+      <div class="output-wrap">
+        <textarea class="output-area" id="stats-html" readonly spellcheck="false" aria-label="HTML snippet"></textarea>
+        <div class="output-actions"><button class="btn btn-ghost" data-copy="stats-html">Copy HTML</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>tuile</strong>: live stats for GitHub profiles.</span>
+    <span>Rendered by the <a href="https://github.com/benoitpetit/tuile/tree/main/worker" target="_blank" rel="noopener">tuile Worker</a> · data from the public GitHub API</span>
+    <span>Made with love by <a href="https://devbyben.fr" target="_blank" rel="noopener">benoitpetit</a></span>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/stats-page.js"></script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://stats.devbyben.fr/js/pa-5EcTcDF3u_Z7YLBMLisbP.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</body>
+</html>

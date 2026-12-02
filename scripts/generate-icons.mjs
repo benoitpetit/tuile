@@ -28,7 +28,12 @@ const slugs = [
   // AI et agents
   'claude', 'claudecode', 'anthropic', 'googlegemini', 'langchain', 'crewai',
   'huggingface', 'ollama', 'deepseek', 'mistralai', 'cursor', 'windsurf',
-  'githubcopilot', 'aisdk', 'metaai', 'braintrust'
+  'githubcopilot', 'aisdk', 'metaai', 'braintrust',
+
+  // Outils de développement
+  'deno', 'vitest', 'jest', 'biome', 'eslint', 'prettier', 'storybook',
+  'webassembly', 'elasticsearch', 'opentelemetry', 'grafana', 'prometheus',
+  'rabbitmq', 'apachekafka', 'sentry', 'postman', 'swagger', 'pypi', 'homebrew'
 ];
 
 const out = {};

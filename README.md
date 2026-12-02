@@ -20,9 +20,9 @@
 
 An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations are rendered on demand by a small Cloudflare Worker.
 
-- 117 badges for languages, frameworks, tools, AI agents, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 79 real brand logos from simple-icons in a dark and a light version.
+- 147 badges for languages, frameworks, tools, AI agents, GitHub statistics, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 98 real brand logos from simple-icons in a dark and a light version.
 - 98 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools) and score/metrics layouts. All are 960 × 200 px with the same thin border, in a dark and a light version.
-- A dedicated **AI & Agents** category in both catalogs: Claude Code, Gemini, LangChain, CrewAI, MCP, RAG, prompts, skills, evals, local models and more.
+- Dedicated **AI & Agents** and **Stats** badge categories: Claude Code, Gemini, LangChain, MCP, RAG, eval scores, stars, forks, followers, contributors, plus modern tooling (Deno, Vitest, Biome, OpenTelemetry, Kafka…).
 - A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.
 - A standalone SVG file you host in your own repository, with no third-party URL to break.
 - Each tile has a `<title>`, stays readable without animation and respects `prefers-reduced-motion`.
@@ -57,6 +57,21 @@ A **custom badge** from the configurator has no static file on GitHub Pages. Pic
 - **Embedded SVG** — the SVG is inlined as a data URI. Some Markdown renderers, including GitHub, strip data URIs, so prefer one of the two options above there.
 
 The **Copy link** field is a shareable configuration link: opening it restores every setting in the editor. It uses the same encoded configuration as the public image URL.
+
+## Live GitHub stats
+
+The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any public GitHub profile into a header tile or a badge showing followers, repositories and total stars. The Worker calls the GitHub API server-side — an SVG loaded as an image cannot do it itself — and caches each result for one hour.
+
+```markdown
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&kind=tile&theme=light">
+    <img src="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&kind=tile&theme=dark" alt="@benoitpetit GitHub stats">
+  </picture>
+</p>
+```
+
+Use `kind=badge` for the 34 px variant. The Worker uses the `GITHUB_TOKEN` secret (5000 requests/hour) and falls back to the public API (60 requests/hour) if the token is refused. To deploy your own, run `npm run deploy:worker` and set the secret with `wrangler secret put GITHUB_TOKEN`.
 
 ## Run locally
 

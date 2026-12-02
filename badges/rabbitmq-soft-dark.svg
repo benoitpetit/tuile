@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="bbwqu1p-t">
+<title id="bbwqu1p-t">RabbitMQ</title>
+<defs><clipPath id="bbwqu1p-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bbwqu1p-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bbwqu1p-float{animation:bbwqu1p-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bbwqu1p-anim{animation:none!important}}</style>
+<g clip-path="url(#bbwqu1p-clip)">
+  <rect width="102" height="34" fill="#222b39"/>
+  
+    <g class="bbwqu1p-float bbwqu1p-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#433430"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ff6600"><path d="M23.035 9.601h-7.677a.956.956 0 01-.962-.962V.962a.956.956 0 00-.962-.956H10.56a.956.956 0 00-.962.956V8.64a.956.956 0 01-.962.962H5.762a.956.956 0 01-.961-.962V.962A.956.956 0 003.839 0H.959a.956.956 0 00-.956.962v22.076A.956.956 0 00.965 24h22.07a.956.956 0 00.962-.962V10.58a.956.956 0 00-.962-.98zm-3.86 8.152a1.437 1.437 0 01-1.437 1.443h-1.924a1.437 1.437 0 01-1.436-1.443v-1.917a1.437 1.437 0 011.436-1.443h1.924a1.437 1.437 0 011.437 1.443z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">RabbitMQ</text>
+</g>
+<rect x=".5" y=".5" width="101" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="105" height="34" viewBox="0 0 105 34" role="img" aria-labelledby="ba31wtz-t">
+<title id="ba31wtz-t">Storybook</title>
+<defs><clipPath id="ba31wtz-clip"><rect width="105" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes ba31wtz-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.ba31wtz-float{animation:ba31wtz-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.ba31wtz-anim{animation:none!important}}</style>
+<g clip-path="url(#ba31wtz-clip)">
+  <rect width="105" height="34" fill="#151b25"/>
+  
+    <g class="ba31wtz-float ba31wtz-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#312031"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ff4785"><path d="M16.71.243l-.12 2.71a.18.18 0 00.29.15l1.06-.8.9.7a.18.18 0 00.28-.14l-.1-2.76 1.33-.1a1.2 1.2 0 011.279 1.2v21.596a1.2 1.2 0 01-1.26 1.2l-16.096-.72a1.2 1.2 0 01-1.15-1.16l-.75-19.797a1.2 1.2 0 011.13-1.27L16.7.222zM13.64 9.3c0 .47 3.16.24 3.59-.08 0-3.2-1.72-4.89-4.859-4.89-3.15 0-4.899 1.72-4.899 4.29 0 4.45 5.999 4.53 5.999 6.959 0 .7-.32 1.1-1.05 1.1-.96 0-1.35-.49-1.3-2.16 0-.36-3.649-.48-3.769 0-.27 4.03 2.23 5.2 5.099 5.2 2.79 0 4.969-1.49 4.969-4.18 0-4.77-6.099-4.64-6.099-6.999 0-.97.72-1.1 1.13-1.1.45 0 1.25.07 1.19 1.87z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ff4785">Storybook</text>
+</g>
+<rect x=".5" y=".5" width="104" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>
