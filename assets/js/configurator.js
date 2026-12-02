@@ -262,6 +262,7 @@ function update() {
   const hash = '#c=' + (mode === 'badge' ? badgeConfigToHash(current) : configToHash(current));
   const url = PUBLIC_BASE + 'configurator.html' + (mode === 'badge' ? '?mode=badge' : '') + hash;
   shareUrl.value = url;
+  shareUrl.scrollLeft = 0;
   history.replaceState(null, '', (mode === 'badge' ? '?mode=badge' : location.pathname) + hash);
   applyZoom();
 }
