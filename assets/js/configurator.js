@@ -52,29 +52,11 @@ const BADGE_ANIM_LABELS = [
   ['wobble', 'Wobble'], ['float', 'Float'], ['spin', 'Spin']
 ];
 
-// Chaque style d'en-tête n'anime que certains éléments : on ne propose que
-// les effets qui ont réellement un effet visuel sur le style choisi.
-const HEADER_ANIM_BY_STYLE = {
-  solstice: ['shimmer', 'float'],
-  terminal: ['scan', 'blink'],
-  neon: ['pulse'],
-  paper: ['float'],
-  stack: ['float'],
-  orbit: ['orbit', 'pulse'],
-  progress: ['shimmer', 'pulse'],
-  bars: ['float', 'pulse'],
-  trace: ['trace'],
-  agent: ['pulse', 'trace', 'orbit'],
-  metrics: ['pulse', 'float'],
-  status: ['pulse', 'blink', 'shimmer']
-};
-
 let mode = 'tile';
 let snippetSource = 'public'; // 'public' = URL du Worker, 'hosted' = fichiers hébergés, 'inline' = data URI
 
 function refreshAnimationOptions(preferred) {
-  const allowed = HEADER_ANIM_BY_STYLE[$('style').value] || ['shimmer'];
-  const list = mode === 'badge' ? BADGE_ANIM_LABELS : TILE_ANIMATIONS.filter(([v]) => allowed.includes(v));
+  const list = mode === 'badge' ? BADGE_ANIM_LABELS : TILE_ANIMATIONS;
   const current = preferred ?? $('animation').value;
   $('animation').innerHTML = list.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
   $('animation').value = list.some(([v]) => v === current) ? current : list[0][0];
