@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { STATUS_CATALOG } from '../assets/js/status-catalog.js';
+import { statusGalleryEntries } from '../assets/js/status-gallery-entries.js';
+import { statusTarget } from '../worker/src/status.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
@@ -63,11 +65,18 @@ test('all pages expose the same ordered navigation destinations', async () => {
   }
 });
 
+test('status gallery preview targets are accepted by the live endpoint', () => {
+  for (const { label, group, description, type, ...values } of statusGalleryEntries()) {
+    const params = new URLSearchParams({ ...values, theme: 'dark' });
+    assert.doesNotThrow(() => statusTarget(type, Object.fromEntries(params)), `${label} preview URL is valid`);
+  }
+});
+
 test('live example galleries have uniquely named models', async () => {
   const [stats, charts, status] = await Promise.all([
     read('assets/js/stats-catalog.js'),
     read('assets/js/charts-catalog.js'),
-    read('assets/js/status-gallery.js')
+    read('assets/js/status-gallery-entries.js')
   ]);
   const labelsByCollection = [
     ['stats', exampleLabels(stats, 'EXAMPLES')],
