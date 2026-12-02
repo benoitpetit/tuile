@@ -43,7 +43,7 @@ document.querySelectorAll('[data-zoom]').forEach((btn) => {
 
 const TILE_ANIMATIONS = [
   ['shimmer', 'Shimmer'], ['pulse', 'Pulse'], ['float', 'Float'],
-  ['orbit', 'Orbit'], ['scan', 'Scan line'], ['blink', 'Cursor blink']
+  ['orbit', 'Orbit'], ['scan', 'Scan line'], ['blink', 'Cursor blink'], ['trace', 'Line trace']
 ];
 const BADGE_ANIM_LABELS = [
   ['breath', 'Breathing'], ['pulse', 'Pulse'], ['trace', 'Line trace'],
@@ -59,7 +59,9 @@ const HEADER_ANIM_BY_STYLE = {
   paper: ['float'],
   stack: ['float'],
   orbit: ['orbit', 'pulse'],
-  progress: ['shimmer', 'pulse']
+  progress: ['shimmer', 'pulse'],
+  bars: ['float', 'pulse'],
+  trace: ['trace']
 };
 
 let mode = 'tile';

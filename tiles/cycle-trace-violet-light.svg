@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1n9my42-title t1n9my42-desc">
+<title id="t1n9my42-title">Cycle</title>
+<desc id="t1n9my42-desc">Cycle — Every loop starts again</desc>
+<defs></defs>
+<style>@keyframes t1n9my42-trace{from{stroke-dashoffset:2316}to{stroke-dashoffset:0}}.t1n9my42-trace{stroke-dasharray:2316;animation:t1n9my42-trace 4s linear infinite}@media(prefers-reduced-motion:reduce){.t1n9my42-anim{animation:none!important}}</style>
+<clipPath id="t1n9my42-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1n9my42-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <g transform="translate(42 81) scale(1.08)" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><path d="M7 8v8M9.5 6.7c3.5.6 5 1.1 5 1.3"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#1d1b19">Cycle</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Every loop starts again</text>
+    <rect x="1" y="1" width="958" height="198" rx="6" fill="none" stroke="#7c3aed" stroke-width="1.5" class="t1n9my42-trace t1n9my42-anim"/></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

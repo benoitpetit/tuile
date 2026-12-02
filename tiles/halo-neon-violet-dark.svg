@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1xgy1u4-title t1xgy1u4-desc">
 <title id="t1xgy1u4-title">Halo</title>
 <desc id="t1xgy1u4-desc">Halo — A glow above the code</desc>
-<defs>
-    <linearGradient id="t1xgy1u4-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#171b21"/></linearGradient>
-    <filter id="t1xgy1u4-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<style>@keyframes t1xgy1u4-pulse{0%,100%{opacity:.55}50%{opacity:1}}.t1xgy1u4-pulse{animation:t1xgy1u4-pulse 2.4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.t1xgy1u4-anim{animation:none!important}}</style>
+<defs></defs>
+<style>@keyframes t1xgy1u4-pulse{0%,100%{transform:scaleY(.86);opacity:.7}50%{transform:scaleY(1);opacity:1}}.t1xgy1u4-pulse{animation:t1xgy1u4-pulse 2.4s ease-in-out infinite;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1xgy1u4-anim{animation:none!important}}</style>
 <clipPath id="t1xgy1u4-clip"><rect width="960" height="200" rx="6"/></clipPath>
 <g clip-path="url(#t1xgy1u4-clip)">
-    <rect width="960" height="200" fill="url(#t1xgy1u4-bg)"/>
-    <g stroke="#7c3aed" stroke-opacity=".13" stroke-width="1"><path d="M0 200L-90 116"/><path d="M44 200L-46 116"/><path d="M88 200L-2 116"/><path d="M132 200L42 116"/><path d="M176 200L86 116"/><path d="M220 200L130 116"/><path d="M264 200L174 116"/><path d="M308 200L218 116"/><path d="M352 200L262 116"/><path d="M396 200L306 116"/><path d="M440 200L350 116"/><path d="M484 200L394 116"/><path d="M528 200L438 116"/><path d="M572 200L482 116"/><path d="M616 200L526 116"/><path d="M660 200L570 116"/><path d="M704 200L614 116"/><path d="M748 200L658 116"/><path d="M792 200L702 116"/><path d="M836 200L746 116"/><path d="M880 200L790 116"/><path d="M924 200L834 116"/><path d="M0 120H960"/><path d="M0 132H960"/><path d="M0 152H960"/></g>
-    <g transform="translate(41 82) scale(1.17)" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></g>
-    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="none" stroke="#7c3aed" stroke-width="1.4" filter="url(#t1xgy1u4-glow)" class="t1xgy1u4-pulse t1xgy1u4-anim">Halo</text>
-    <text x="80" y="104" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#f3f6fa">Halo</text>
-    <text x="80" y="133" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">A glow above the code</text>
-    <path d="M38 147H922" stroke="#c4b5fd" stroke-width="2" class=""/></g>
+    <rect width="960" height="200" fill="#0d1117"/>
+    <rect x="0" y="0" width="4" height="200" fill="#7c3aed" class="t1xgy1u4-pulse t1xgy1u4-anim"/>
+    <g transform="translate(42 81) scale(1.08)" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#f3f6fa">Halo</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">A glow above the code</text>
+    <path d="M80 145H230" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">TUILE / NEON</text></g>
 <rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
 </svg>

@@ -79,9 +79,9 @@ export const ICONS = {
   upload: '<path d="M12 21V9m0 0 4 4m-4-4-4 4M4 5h16"/>'
 };
 
-export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress'];
+export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress', 'bars', 'trace'];
 /** Uniquement des boucles continues : aucune animation d'entrée. */
-export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'none'];
+export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace', 'none'];
 const ANIM_ALIASES = { typing: 'scan', reveal: 'shimmer', draw: 'pulse', pop: 'float', grow: 'shimmer' };
 
 /** Formats uniques du catalogue : aucune tuile ne change de dimensions. */
@@ -321,37 +321,28 @@ STYLES.terminal = (ctx) => {
 };
 
 /* ------------------------------------------------------------------ */
-/* Neon — halo, grille et tracé lumineux                               */
-/* ------------------------------------------------------------------ */
+/* Neon — surface sobre, barre d'accent pulsée */
 STYLES.neon = (ctx) => {
   const { cfg, p, accent, accent2, W, H, u, d, css, on } = ctx;
-  const ty = H / 2 + 4;
-  const sy = H / 2 + 33;
+  const ty = H / 2 + 2;
+  const sy = H / 2 + 31;
   const tx = ctx.iconSvg ? 80 : 38;
-  const defs = `
-    <linearGradient id="${u}-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.bg}"/><stop offset="1" stop-color="${shade(p.bg, 10)}"/></linearGradient>
-    <filter id="${u}-glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 
   if (on && cfg.animation === 'pulse') {
-    css.push(`@keyframes ${u}-pulse{0%,100%{opacity:.55}50%{opacity:1}}`);
-    css.push(`.${u}-pulse{animation:${u}-pulse ${d(2.4)}s ease-in-out infinite}`);
+    css.push(`@keyframes ${u}-pulse{0%,100%{transform:scaleY(.86);opacity:.7}50%{transform:scaleY(1);opacity:1}}`);
+    css.push(`.${u}-pulse{animation:${u}-pulse ${d(2.4)}s ease-in-out infinite;transform-origin:center}`);
   }
 
-  const grid = [];
-  for (let x = 0; x <= W; x += 44) grid.push(`<path d="M${x} ${H}L${num(x - 90)} ${num(H * .58)}"/>`);
-  for (let i = 1; i <= 3; i++) grid.push(`<path d="M0 ${num(H * .58 + i * i * 4)}H${W}"/>`);
-
-  return { defs, body: `
-    <rect width="${W}" height="${H}" fill="url(#${u}-bg)"/>
-    <g stroke="${accent}" stroke-opacity=".13" stroke-width="1">${grid.join('')}</g>
-    ${ctx.iconAt(55, ty - 8, 28, accent)}
-    <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="31" font-weight="700" fill="none" stroke="${accent}" stroke-width="1.4" filter="url(#${u}-glow)" class="${on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim` : ''}">${esc(cfg.title)}</text>
-    <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="31" font-weight="700" fill="${p.text}">${esc(cfg.title)}</text>
+  return { defs: '', body: `
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    <rect x="0" y="0" width="4" height="${H}" fill="${accent}"${on && cfg.animation === 'pulse' ? ` class="${u}-pulse ${u}-anim"` : ''}/>
+    ${ctx.iconAt(55, ty - 8, 26, accent)}
+    <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="30" font-weight="650" fill="${p.text}">${esc(cfg.title)}</text>
     <text x="${tx}" y="${sy}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
-    <path d="M38 ${num(sy + 14)}H${W - 38}" stroke="${accent2}" stroke-width="2" class=""/>` };
+    <path d="M${tx} ${num(sy + 14)}H${num(tx + 150)}" stroke="${accent2}" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>
+    <text x="${W - 30}" y="30" text-anchor="end" font-family="${FONTS.mono}" font-size="11" letter-spacing="2" fill="${p.muted}">TUILE / NEON</text>` };
 };
 
-/* ------------------------------------------------------------------ */
 /* Papier — minimalisme éditorial                                      */
 /* ------------------------------------------------------------------ */
 STYLES.paper = (ctx) => {
@@ -482,6 +473,65 @@ STYLES.progress = (ctx) => {
     <rect x="34" y="${barY}" width="${trackW}" height="13" rx="6.5" fill="${p.surface2}"/>
     <g class="${cls}"><rect x="34" y="${barY}" width="${fillW}" height="13" rx="6.5" fill="url(#${u}-fill)"/>
     ${on && cfg.animation === 'shimmer' && fillW > 20 ? `<rect x="34" y="${barY}" width="${num(Math.min(fillW, 60))}" height="13" rx="6.5" fill="url(#${u}-shine)" class="${u}-shimmer ${u}-anim" clip-path="url(#${u}-bar)"/>` : ''}</g>` };
+};
+
+/* ------------------------------------------------------------------ */
+/* Bars — petites barres d'activité en boucle                          */
+/* ------------------------------------------------------------------ */
+STYLES.bars = (ctx) => {
+  const { cfg, p, accent, accent2, W, H, u, d, css, on } = ctx;
+  const ty = H / 2 + 2;
+  const sy = H / 2 + 31;
+  const tx = ctx.iconSvg ? 80 : 38;
+  const barX = W - 172;
+  const barW = 10;
+  const gap = 9;
+  const heights = [26, 46, 34, 58, 40, 52, 30];
+
+  if (on && cfg.animation === 'float') {
+    css.push(`@keyframes ${u}-bar{0%,100%{transform:scaleY(.42)}50%{transform:scaleY(1)}}`);
+    css.push(`.${u}-bar{animation:${u}-bar ${d(2.4)}s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}`);
+  }
+  if (on && cfg.animation === 'pulse') {
+    css.push(`@keyframes ${u}-pulse{0%,100%{opacity:.4}50%{opacity:1}}`);
+    css.push(`.${u}-pulse{animation:${u}-pulse ${d(2.2)}s ease-in-out infinite}`);
+  }
+
+  const bars = heights.map((h, i) => {
+    const cls = on ? ` class="${u}-${cfg.animation} ${u}-anim" style="animation-delay:${num(i * -.16)}s"` : '';
+    return `<rect x="${barX + i * (barW + gap)}" y="${num(H / 2 + 30 - h)}" width="${barW}" height="${h}" rx="3" fill="${i % 2 ? accent2 : accent}"${cls}/>`;
+  }).join('');
+
+  return { defs: '', body: `
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    ${ctx.iconAt(55, ty - 8, 26, accent)}
+    <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="30" font-weight="650" fill="${p.text}">${esc(cfg.title)}</text>
+    <text x="${tx}" y="${sy}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
+    ${bars}
+    <text x="${W - 30}" y="30" text-anchor="end" font-family="${FONTS.mono}" font-size="11" letter-spacing="2" fill="${p.muted}">TUILE / SIGNAL</text>` };
+};
+
+/* ------------------------------------------------------------------ */
+/* Trace — contour dessiné en boucle                                   */
+/* ------------------------------------------------------------------ */
+STYLES.trace = (ctx) => {
+  const { cfg, p, accent, W, H, u, d, css, on } = ctx;
+  const ty = H / 2 + 2;
+  const sy = H / 2 + 31;
+  const tx = ctx.iconSvg ? 80 : 38;
+  const len = num(2 * (W - 1) + 2 * (H - 1));
+
+  if (on && cfg.animation === 'trace') {
+    css.push(`@keyframes ${u}-trace{from{stroke-dashoffset:${len}}to{stroke-dashoffset:0}}`);
+    css.push(`.${u}-trace{stroke-dasharray:${len};animation:${u}-trace ${d(4)}s linear infinite}`);
+  }
+
+  return { defs: '', body: `
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    ${ctx.iconAt(55, ty - 8, 26, accent)}
+    <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="30" font-weight="650" fill="${p.text}">${esc(cfg.title)}</text>
+    <text x="${tx}" y="${sy}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
+    <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="${cfg.radius}" fill="none" stroke="${accent}" stroke-width="1.5"${on && cfg.animation === 'trace' ? ` class="${u}-trace ${u}-anim"` : ''}/>` };
 };
 
 /* ------------------------------------------------------------------ */

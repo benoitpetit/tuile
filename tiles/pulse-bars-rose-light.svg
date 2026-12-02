@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t2orq0l-title t2orq0l-desc">
+<title id="t2orq0l-title">Pulse</title>
+<desc id="t2orq0l-desc">Pulse — Always on</desc>
+<defs></defs>
+<style>@keyframes t2orq0l-bar{0%,100%{transform:scaleY(.42)}50%{transform:scaleY(1)}}.t2orq0l-bar{animation:t2orq0l-bar 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}@media(prefers-reduced-motion:reduce){.t2orq0l-anim{animation:none!important}}</style>
+<clipPath id="t2orq0l-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t2orq0l-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <g transform="translate(42 81) scale(1.08)" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#1d1b19">Pulse</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Always on</text>
+    <rect x="788" y="104" width="10" height="26" rx="3" fill="#e11d48" class="t2orq0l-float t2orq0l-anim" style="animation-delay:0s"/><rect x="807" y="84" width="10" height="46" rx="3" fill="#fda4af" class="t2orq0l-float t2orq0l-anim" style="animation-delay:-0.16s"/><rect x="826" y="96" width="10" height="34" rx="3" fill="#e11d48" class="t2orq0l-float t2orq0l-anim" style="animation-delay:-0.32s"/><rect x="845" y="72" width="10" height="58" rx="3" fill="#fda4af" class="t2orq0l-float t2orq0l-anim" style="animation-delay:-0.48s"/><rect x="864" y="90" width="10" height="40" rx="3" fill="#e11d48" class="t2orq0l-float t2orq0l-anim" style="animation-delay:-0.64s"/><rect x="883" y="78" width="10" height="52" rx="3" fill="#fda4af" class="t2orq0l-float t2orq0l-anim" style="animation-delay:-0.8s"/><rect x="902" y="100" width="10" height="30" rx="3" fill="#e11d48" class="t2orq0l-float t2orq0l-anim" style="animation-delay:-0.96s"/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c">TUILE / SIGNAL</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

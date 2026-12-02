@@ -30,7 +30,9 @@ export const STYLE_LABELS = {
   paper: 'Minimal paper',
   stack: 'Stacked chips',
   orbit: 'Animated orbit',
-  progress: 'Progress bar'
+  progress: 'Progress bar',
+  bars: 'Activity bars',
+  trace: 'Traced outline'
 };
 
 const RAW = [
@@ -119,7 +121,14 @@ const RAW = [
   ['Quotes', 'Open by default', 'neon', 'eye', 'emerald', 'Open by default', 'Nothing to hide', 'pulse', ['fun']],
   ['Quotes', 'Small but mighty', 'progress', 'bolt', 'gold', 'Small but mighty', '88% power, 0% fat', 'pulse', ['fun'], [], 88],
   ['Quotes', 'Unpretentious', 'paper', 'tile', 'slate', 'Unpretentious', 'Just a tile, simply', 'float', ['fun']],
-  ['Quotes', 'Still in dev', 'terminal', 'code', 'amber', 'Still in dev', 'Never quite finished', 'scan', ['fun']]
+  ['Quotes', 'Still in dev', 'terminal', 'code', 'amber', 'Still in dev', 'Never quite finished', 'scan', ['fun']],
+
+  // ---------------- Nouveaux styles ----------------
+  ['Projects', 'Signal', 'bars', 'chart', 'sky', 'Signal', 'Small bars, steady rhythm', 'float', ['activity']],
+  ['Status', 'Live', 'bars', 'bolt', 'emerald', 'Live', 'Activity in real time', 'pulse', ['status'], [], 88],
+  ['Status', 'Pulse', 'bars', 'heart', 'rose', 'Pulse', 'Always on', 'float', ['status'], [], 96],
+  ['Community', 'Outline', 'trace', 'eye', 'slate', 'Outline', 'A clean frame around the work', 'trace', ['design']],
+  ['Technologies', 'Cycle', 'trace', 'branch', 'violet', 'Cycle', 'Every loop starts again', 'trace', ['devops']]
 ];
 
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

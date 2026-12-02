@@ -21,7 +21,7 @@
 An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. No server, no API, no runtime dependencies.
 
 - 98 badges for languages, frameworks, tools, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 63 real brand logos from simple-icons in a dark and a light version.
-- 77 header tiles with gradients, a terminal, neon, paper, chips, orbit and progress. All are 960 × 200 px with the same thin border, in a dark and a light version.
+- 82 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars and traced outlines. All are 960 × 200 px with the same thin border, in a dark and a light version.
 - A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.
 - A standalone SVG file you host in your own repository, with no third-party URL to break.
 - Each tile has a `<title>`, stays readable without animation and respects `prefers-reduced-motion`.

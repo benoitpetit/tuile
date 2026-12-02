@@ -2036,5 +2036,135 @@
       "chips": [],
       "progress": 72
     }
+  },
+  {
+    "id": "signal-bars-sky",
+    "name": "Signal",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Activity bars. Palette: sky. Icon: chart.",
+    "tags": [
+      "projects",
+      "activity"
+    ],
+    "dark": "signal-bars-sky-dark.svg",
+    "light": "signal-bars-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "bars",
+      "title": "Signal",
+      "subtitle": "Small bars, steady rhythm",
+      "icon": "chart",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "live-bars-emerald",
+    "name": "Live",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Activity bars. Palette: emerald. Icon: bolt.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "live-bars-emerald-dark.svg",
+    "light": "live-bars-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "bars",
+      "title": "Live",
+      "subtitle": "Activity in real time",
+      "icon": "bolt",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 88
+    }
+  },
+  {
+    "id": "pulse-bars-rose",
+    "name": "Pulse",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Activity bars. Palette: rose. Icon: heart.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "pulse-bars-rose-dark.svg",
+    "light": "pulse-bars-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "bars",
+      "title": "Pulse",
+      "subtitle": "Always on",
+      "icon": "heart",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "float",
+      "chips": [],
+      "progress": 96
+    }
+  },
+  {
+    "id": "outline-trace-slate",
+    "name": "Outline",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Traced outline. Palette: slate. Icon: eye.",
+    "tags": [
+      "community",
+      "design"
+    ],
+    "dark": "outline-trace-slate-dark.svg",
+    "light": "outline-trace-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "trace",
+      "title": "Outline",
+      "subtitle": "A clean frame around the work",
+      "icon": "eye",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "cycle-trace-violet",
+    "name": "Cycle",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Traced outline. Palette: violet. Icon: branch.",
+    "tags": [
+      "technologies",
+      "devops"
+    ],
+    "dark": "cycle-trace-violet-dark.svg",
+    "light": "cycle-trace-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "trace",
+      "title": "Cycle",
+      "subtitle": "Every loop starts again",
+      "icon": "branch",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
   }
 ]
