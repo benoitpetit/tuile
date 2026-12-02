@@ -64,15 +64,17 @@
       <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5Zm0 6 9 5 9-5"/></svg></span>
       tuile
     </a>
-    <nav class="nav" id="site-nav">
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <a href="#collections">Explore</a>
       <a href="#badges">Badges</a>
       <a href="#headers">Headers</a>
-      <a href="configurator.html">Configurator</a>
       <a href="#stats">GitHub stats</a>
       <a href="#charts">Charts</a>
       <a href="#status">Live status</a>
-      <a href="#agents">Agent ready</a>
+      <a href="#usage">How to use</a>
+      <a href="#agents">AI agents</a>
       <a href="#hosting">Hosting</a>
+      <a href="configurator.html">Build your own</a>
       <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
     </nav>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
@@ -108,9 +110,9 @@
           </span> at the top of your README.</h1>
           <p class="lead">Small SVG badges and wider header tiles for the top of a README. Pick one from the catalog or build your own, then copy a link that works on GitHub, Gitea and GitLab.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#badges">
+            <a class="btn btn-primary" href="#collections">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-              Browse badges
+              Browse collections
             </a>
             <a class="btn btn-ghost" href="configurator.html">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg>
@@ -142,9 +144,44 @@
       </div>
     </section>
 
+    <section id="collections" aria-labelledby="collections-title">
+      <div class="section-head">
+        <span class="section-index">01 / COLLECTIONS</span>
+        <h2 id="collections-title">Start with a working example</h2>
+        <p>Pick a collection to browse ready-to-use examples, then open any item to customize it for your README.</p>
+      </div>
+      <div class="collection-grid">
+        <a class="collection-card" href="#badges">
+          <span class="collection-number">02 / STATIC</span>
+          <span class="collection-copy"><strong>Technical badges</strong><small>Languages, frameworks, tools and releases.</small></span>
+          <span class="collection-action">Browse badges <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="collection-card" href="#headers">
+          <span class="collection-number">03 / WIDE</span>
+          <span class="collection-copy"><strong>Header tiles</strong><small>Wide covers for projects, teams and milestones.</small></span>
+          <span class="collection-action">Browse headers <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="collection-card" href="#stats">
+          <span class="collection-number">04 / PROFILES</span>
+          <span class="collection-copy"><strong>GitHub stats</strong><small>Followers, repositories and stars in several styles.</small></span>
+          <span class="collection-action">Browse stats <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="collection-card" href="#charts">
+          <span class="collection-number">05 / DATA</span>
+          <span class="collection-copy"><strong>GitHub charts</strong><small>Activity, language mix and top repositories.</small></span>
+          <span class="collection-action">Browse charts <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="collection-card" href="#status">
+          <span class="collection-number">06 / LIVE</span>
+          <span class="collection-copy"><strong>Live status</strong><small>Builds, deployments, releases and repository health.</small></span>
+          <span class="collection-action">Browse status <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+
     <section id="badges">
       <div class="section-head">
-        <span class="section-index">01 / CATALOG</span>
+        <span class="section-index">02 / BADGES</span>
         <h2>Technical badges</h2>
         <p>Static labels for languages, frameworks, tools, licenses and project milestones. For values that update automatically, use <a href="#status">Live Status</a> or <a href="#stats">GitHub stats</a>.</p>
       </div>
@@ -167,7 +204,7 @@
 
     <section id="headers">
       <div class="section-head">
-        <span class="section-index">02 / HEADERS</span>
+        <span class="section-index">03 / HEADERS</span>
         <h2>Header tiles</h2>
         <p>Wide, customizable banners for projects, technology stacks, metrics and milestones. Each preset has dark and light SVGs and opens in the header configurator.</p>
       </div>
@@ -190,7 +227,7 @@
 
     <section id="stats">
       <div class="section-head">
-        <span class="section-index">03 / STATS</span>
+        <span class="section-index">04 / STATS</span>
         <h2>Live GitHub stats</h2>
         <p>Followers, repositories and total stars for any public profile, rendered as SVG for dark and light themes. Pick an example below, or build your own.</p>
       </div>
@@ -215,7 +252,7 @@
 
     <section id="charts">
       <div class="section-head">
-        <span class="section-index">04 / CHARTS</span>
+        <span class="section-index">05 / CHARTS</span>
         <h2>Charts from real data</h2>
         <p>Commit activity, language mix, top repositories, public events and contributors — rendered from the GitHub API as SVG. Pick an example or build your own.</p>
       </div>
@@ -232,7 +269,7 @@
 
     <section id="status">
       <div class="section-head">
-        <span class="section-index">05 / LIVE STATUS</span>
+        <span class="section-index">06 / LIVE STATUS</span>
         <h2>Live Status badges</h2>
         <p>CI and coverage, releases and deployments, GitHub service health, issues, pull requests, repository state and license. Every card opens a configurable badge using the source shown.</p>
       </div>
@@ -245,30 +282,6 @@
       </div>
       <div class="badge-gallery" id="status-gallery"></div>
       <p style="margin-top:18px"><a class="btn btn-primary" href="status.html">Build a status badge →</a></p>
-    </section>
-
-    <section id="agents">
-      <div class="deploy">
-        <div>
-          <span class="section-index">06 / AGENT READY</span>
-          <h2>Built for AI agents too.</h2>
-          <p>Point your coding agent at the <strong>tuile</strong> skill and it will pick the right badge or header, configure it, and paste a working README snippet — no invented URLs, no 404s.</p>
-          <div class="hero-actions" style="margin-top:18px">
-            <a class="btn btn-primary" href="https://github.com/benoitpetit/tuile/blob/main/skills/tuile/SKILL.md" target="_blank" rel="noopener">Read the skill ↗</a>
-            <a class="btn btn-ghost" href="configurator.html">Open configurator</a>
-          </div>
-        </div>
-        <div class="deploy-code">
-          <div class="code-block">
-            <div class="code-head"><span>Install in your agent</span><button type="button" data-copy-code>Copy</button></div>
-            <pre class="code code-pre"><code>npx skills add benoitpetit/tuile</code></pre>
-          </div>
-          <div class="code-block">
-            <div class="code-head"><span>Or reference the file</span><button type="button" data-copy-code>Copy</button></div>
-            <pre class="code code-pre"><code>skills/tuile/SKILL.md</code></pre>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section id="usage">
@@ -305,10 +318,34 @@
       </div>
     </section>
 
+    <section id="agents">
+      <div class="deploy">
+        <div>
+          <span class="section-index">08 / AGENT READY</span>
+          <h2>Built for AI agents too.</h2>
+          <p>Point your coding agent at the <strong>tuile</strong> skill and it will pick the right badge or header, configure it, and paste a working README snippet — no invented URLs, no 404s.</p>
+          <div class="hero-actions" style="margin-top:18px">
+            <a class="btn btn-primary" href="https://github.com/benoitpetit/tuile/blob/main/skills/tuile/SKILL.md" target="_blank" rel="noopener">Read the skill ↗</a>
+            <a class="btn btn-ghost" href="configurator.html">Open configurator</a>
+          </div>
+        </div>
+        <div class="deploy-code">
+          <div class="code-block">
+            <div class="code-head"><span>Install in your agent</span><button type="button" data-copy-code>Copy</button></div>
+            <pre class="code code-pre"><code>npx skills add benoitpetit/tuile</code></pre>
+          </div>
+          <div class="code-block">
+            <div class="code-head"><span>Or reference the file</span><button type="button" data-copy-code>Copy</button></div>
+            <pre class="code code-pre"><code>skills/tuile/SKILL.md</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="hosting">
       <div class="deploy">
         <div>
-          <span class="section-index">08 / HOSTING</span>
+          <span class="section-index">09 / HOSTING</span>
           <h2>Your site, your repository.</h2>
           <p><code>tuile</code> is a static site. Push it to GitHub Pages, enable Pages in the repository settings, and your links are live.</p>
           <ol>

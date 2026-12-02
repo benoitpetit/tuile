@@ -131,3 +131,32 @@ test('presentation variants reuse cached upstream status data', async () => {
     mocks.restore();
   }
 });
+
+test('provider failures keep the fallback badge and log only safe diagnostics', async () => {
+  const mocks = installWorkerMocks(async () => {
+    const error = new Error('sensitive provider response must not be logged');
+    error.status = 503;
+    throw error;
+  });
+  const previousError = console.error;
+  const messages = [];
+  console.error = (message) => messages.push(String(message));
+
+  try {
+    const response = await worker.fetch(new Request(
+      'https://worker.test/status?type=repository&user=u&repo=r'
+    ), {});
+    assert.match(await response.text(), /unavailable/);
+    assert.equal(messages.length, 1);
+    assert.deepEqual(JSON.parse(messages[0]), {
+      event: 'status_provider_failed',
+      type: 'repository',
+      errorName: 'Error',
+      status: 503
+    });
+    assert.doesNotMatch(messages.join('\n'), /sensitive provider response/);
+  } finally {
+    console.error = previousError;
+    mocks.restore();
+  }
+});

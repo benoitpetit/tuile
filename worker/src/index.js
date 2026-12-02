@@ -215,6 +215,12 @@ async function statusResponse(request, url, env) {
       try {
         return await fetchStatus({ type, ...target, env, webhook });
       } catch (error) {
+        console.error(JSON.stringify({
+          event: 'status_provider_failed',
+          type,
+          errorName: error instanceof Error ? error.name : 'UnknownError',
+          status: Number.isInteger(error?.status) ? error.status : null
+        }));
         const label = type === 'service' ? 'github' : type;
         const message = error.status === 404 ? 'not found' : 'unavailable';
         return { ...statusState(label, message), cacheTTL: 30 };

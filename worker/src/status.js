@@ -11,7 +11,7 @@ export class StatusError extends Error {
 }
 
 async function publicJSON(fetchImpl, url, headers = { Accept: 'application/json' }) {
-  const response = await fetchImpl(url, { headers, redirect: 'error' });
+  const response = await fetchImpl(url, { headers, redirect: 'manual' });
   if (!response.ok) throw new StatusError(`Provider responded ${response.status}`, response.status);
   return response.json();
 }

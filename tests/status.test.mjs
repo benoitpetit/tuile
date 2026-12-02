@@ -25,6 +25,23 @@ test('checks, releases and issues map to stable badges', () => {
   assert.equal(mapIssuesState({ open_issues_count: 0 }).color, 'green');
 });
 
+test('provider redirects are rejected without relying on the error redirect mode', async () => {
+  const requests = [];
+  await assert.rejects(() => fetchStatus({
+    type: 'service',
+    fetchImpl: async (url, options) => {
+      requests.push({ url, redirect: options.redirect });
+      if (options.redirect === 'error') throw new TypeError('redirect mode unsupported');
+      return new Response(null, {
+        status: 302,
+        headers: { Location: 'https://redirected.example/status.json' }
+      });
+    }
+  }), /Provider responded 302/);
+  assert.equal(requests.length, 1, 'the redirect destination is never requested');
+  assert.equal(requests[0].redirect, 'manual');
+});
+
 test('checks are fetched from the commit check-runs endpoint', async () => {
   const calls = [];
   const json = (body) => new Response(JSON.stringify(body), { status: 200 });

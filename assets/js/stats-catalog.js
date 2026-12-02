@@ -16,7 +16,8 @@ const EXAMPLES = [
   { user: 'torvalds', label: 'outline badge', finish: 'outline', icon: 'heart', accent: '#ec4899' },
   { user: 'octocat', label: 'flat badge', finish: 'flat', accent: '#f59e0b', animation: 'blink' },
   { user: 'benoitpetit', label: 'Custom metric labels', view: 'compact', chips: 'FANS, DEPOTS, ETOILES', accent: '#10b981' },
-  { user: 'benoitpetit', label: 'Followers · custom label', metric: 'followers', title: 'Community' }
+  { user: 'benoitpetit', label: 'Followers · custom label', metric: 'followers', title: 'Community' },
+  { user: 'sindresorhus', label: 'Followers · soft badge', metric: 'followers', finish: 'soft', accent: '#e11d48', icon: 'heart' }
 ];
 
 const groups = { badge: 'Badges', tile: 'Headers', card: 'Cards', compact: 'Headers', spark: 'Minimal' };
