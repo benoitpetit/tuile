@@ -79,7 +79,7 @@ export const ICONS = {
   upload: '<path d="M12 21V9m0 0 4 4m-4-4-4 4M4 5h16"/>'
 };
 
-export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress', 'bars', 'trace', 'agent', 'metrics', 'status'];
+export const STYLE_IDS = ['solstice', 'terminal', 'neon', 'paper', 'stack', 'orbit', 'progress', 'bars', 'trace', 'agent', 'metrics', 'status', 'spark', 'heatmap'];
 /** Uniquement des boucles continues : aucune animation d'entrée. */
 export const ANIMATIONS = ['shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace', 'none'];
 const ANIM_ALIASES = {
@@ -99,7 +99,9 @@ export const STYLE_ANIMATIONS = {
   trace: ['trace'],
   agent: ['pulse', 'trace', 'orbit'],
   metrics: ['pulse', 'float'],
-  status: ['pulse', 'blink', 'shimmer']
+  status: ['pulse', 'blink', 'shimmer'],
+  spark: ['pulse', 'float'],
+  heatmap: ['shimmer', 'pulse']
 };
 
 /** Formats uniques du catalogue : aucune tuile ne change de dimensions. */
@@ -218,6 +220,15 @@ function hashStr(s) {
     h = Math.imul(h, 16777619);
   }
   return (h >>> 0).toString(36);
+}
+
+/** Suite pseudo-aléatoire déterministe : même titre, même dessin. */
+function seededRandom(s) {
+  let state = parseInt(hashStr(s), 36) >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
 }
 
 /** Remet une config brute dans des bornes sûres. */
@@ -694,6 +705,109 @@ STYLES.status = (ctx) => {
 };
 
 /* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
+/* Spark — titre à gauche, courbe d'activité à droite                  */
+/* ------------------------------------------------------------------ */
+STYLES.spark = (ctx) => {
+  const { cfg, p, accent, accent2, W, H, u, d, css, on } = ctx;
+  const ty = H / 2 + 2;
+  const sy = H / 2 + 31;
+  const tx = ctx.iconSvg ? 80 : 38;
+  const rand = seededRandom(cfg.title);
+  const x0 = W - 360;
+  const x1 = W - 110;
+  const yTop = 56;
+  const yBot = 150;
+  let value = 50 + rand() * 30;
+  const values = Array.from({ length: 16 }, (_, i) => {
+    if (i) value = Math.min(100, Math.max(30, value + (rand() - .5) * 34));
+    return value;
+  });
+  const step = (x1 - x0) / (values.length - 1);
+  const points = values.map((v, i) => [num(x0 + i * step), num(yBot - (v - 30) / 70 * (yBot - yTop))]);
+  const line = points.map(([x, y]) => `${x},${y}`).join(' ');
+  const area = `M${num(x0)} ${yBot}${points.map(([x, y]) => `L${x} ${y}`).join('')}L${num(x1)} ${yBot}Z`;
+  const last = points[points.length - 1];
+
+  if (on && cfg.animation === 'pulse') {
+    css.push(`@keyframes ${u}-pulse{0%,100%{opacity:.7;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}`);
+    css.push(`.${u}-pulse{animation:${u}-pulse ${d(2.4)}s ease-in-out infinite;transform-box:fill-box;transform-origin:center}`);
+  }
+  if (on && cfg.animation === 'float') {
+    css.push(`@keyframes ${u}-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}`);
+    css.push(`.${u}-float{animation:${u}-float ${d(5)}s ease-in-out infinite}`);
+  }
+
+  const groupCls = on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim`
+    : on && cfg.animation === 'float' ? `${u}-float ${u}-anim` : '';
+
+  return { defs: '', body: `
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    ${ctx.iconAt(55, ty - 8, 26, accent)}
+    <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="30" font-weight="650" fill="${p.text}">${esc(cfg.title)}</text>
+    <text x="${tx}" y="${sy}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
+    <g class="${groupCls}">
+      <path d="${area}" fill="${accent}" fill-opacity=".16"/>
+      <polyline points="${line}" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${accent2}"/>
+    </g>
+    <text x="${W - 30}" y="30" text-anchor="end" font-family="${FONTS.mono}" font-size="11" letter-spacing="2" fill="${p.muted}">TUILE / TREND</text>` };
+};
+
+/* ------------------------------------------------------------------ */
+/* Heatmap — grille 7 × 26 de cellules, intensité déterministe         */
+/* ------------------------------------------------------------------ */
+STYLES.heatmap = (ctx) => {
+  const { cfg, p, accent, accent2, W, H, u, d, css, on } = ctx;
+  const ty = H / 2 + 2;
+  const sy = H / 2 + 31;
+  const tx = ctx.iconSvg ? 80 : 38;
+  const rows = 7;
+  const cols = 26;
+  const cell = 14;
+  const gap = 6;
+  const pitch = cell + gap;
+  const gridW = cols * pitch - gap;
+  const gridH = rows * pitch - gap;
+  const gx = W - 40 - gridW;
+  const gy = (H - gridH) / 2;
+  const rand = seededRandom(cfg.title);
+  const fills = [0, .3, .55, .8];
+  const period = 3;
+
+  if (on && cfg.animation === 'shimmer') {
+    css.push(`@keyframes ${u}-shimmer{0%,100%{opacity:.35}4%{opacity:1}12%{opacity:.35}}`);
+    css.push(`.${u}-shimmer{animation:${u}-shimmer ${d(period)}s linear infinite}`);
+  }
+  if (on && cfg.animation === 'pulse') {
+    css.push(`@keyframes ${u}-pulse{0%,100%{opacity:.8;transform:scale(.98)}50%{opacity:1;transform:scale(1)}}`);
+    css.push(`.${u}-pulse{animation:${u}-pulse ${d(2.6)}s ease-in-out infinite;transform-box:fill-box;transform-origin:center}`);
+  }
+
+  const columns = Array.from({ length: cols }, (_, c) => {
+    const cells = Array.from({ length: rows }, (_, r) => {
+      const level = Math.min(4, Math.floor(Math.pow(rand(), 1.6) * 5));
+      const x = num(gx + c * pitch);
+      const y = num(gy + r * pitch);
+      if (level === 0) return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${p.surface2}"/>`;
+      if (level === 4) return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${accent2}"/>`;
+      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${accent}" fill-opacity="${fills[level]}"/>`;
+    }).join('');
+    const colCls = on && cfg.animation === 'shimmer' ? `${u}-shimmer ${u}-anim` : '';
+    const delay = on && cfg.animation === 'shimmer' ? ` style="animation-delay:${num(-c * period / cols)}s"` : '';
+    return `<g class="${colCls}"${delay}>${cells}</g>`;
+  }).join('');
+
+  const gridCls = on && cfg.animation === 'pulse' ? `${u}-pulse ${u}-anim` : '';
+
+  return { defs: '', body: `
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>
+    ${ctx.iconAt(55, ty - 8, 26, accent)}
+    <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="30" font-weight="650" fill="${p.text}">${esc(cfg.title)}</text>
+    <text x="${tx}" y="${sy}" font-family="${FONTS[cfg.font]}" font-size="15" fill="${p.muted}">${esc(cfg.subtitle)}</text>
+    <g class="${gridCls}">${columns}</g>` };
+};
 
 /**
  * Animations génériques : appliquées quand le style ne sait pas animer

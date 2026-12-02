@@ -20,7 +20,12 @@ export const PALETTES = {
   rose: ['#e11d48', '#fda4af'],
   slate: ['#475569', '#94a3b8'],
   gold: ['#a16207', '#fcd34d'],
-  indigo: ['#4f46e5', '#818cf8']
+  indigo: ['#4f46e5', '#818cf8'],
+  teal: ['#0d9488', '#5eead4'],
+  cyan: ['#0891b2', '#67e8f9'],
+  lime: ['#65a30d', '#bef264'],
+  fuchsia: ['#c026d3', '#f0abfc'],
+  stone: ['#57534e', '#d6d3d1']
 };
 
 export const STYLE_LABELS = {
@@ -35,7 +40,9 @@ export const STYLE_LABELS = {
   trace: 'Traced outline',
   agent: 'AI agent and tools',
   metrics: 'Score and activity',
-  status: 'Build or deploy state'
+  status: 'Build or deploy state',
+  spark: 'Sparkline panel',
+  heatmap: 'Contribution grid'
 };
 
 const RAW = [
@@ -99,7 +106,7 @@ const RAW = [
   ['Status', 'Deprecated', 'paper', 'eye', 'slate', 'Deprecated', 'See the next version', 'none', ['status']],
 
   // ---------------- Communauté ----------------
-  ['Community', 'Star', 'solstice', 'star', 'gold', 'Star ce repo', 'One click, and it motivates me', 'shimmer', ['github']],
+  ['Community', 'Star', 'solstice', 'star', 'gold', 'Star this repo', 'One click, and it motivates me', 'shimmer', ['github']],
   ['Community', 'Contribute', 'orbit', 'branch', 'violet', 'Contribute', 'PRs are welcome', 'orbit', ['github']],
   ['Community', 'Discord', 'neon', 'globe', 'violet', 'Discord', 'Let\'s talk together', 'pulse', ['chat']],
   ['Community', 'Documentation', 'paper', 'book', 'sky', 'Documentation', 'Everything is explained there', 'float', ['docs']],
@@ -213,7 +220,17 @@ const RAW = [
   ['Status', 'Live', 'bars', 'bolt', 'emerald', 'Live', 'Activity in real time', 'pulse', ['status'], [], 88],
   ['Status', 'Pulse', 'bars', 'heart', 'rose', 'Pulse', 'Always on', 'float', ['status'], [], 96],
   ['Community', 'Outline', 'trace', 'eye', 'slate', 'Outline', 'A clean frame around the work', 'trace', ['design']],
-  ['Technologies', 'Cycle', 'trace', 'branch', 'violet', 'Cycle', 'Every loop starts again', 'trace', ['devops']]
+  ['Technologies', 'Cycle', 'trace', 'branch', 'violet', 'Cycle', 'Every loop starts again', 'trace', ['devops']],
+
+  // ---------------- Courbes et grilles ----------------
+  ['Data', 'Weekly trend', 'spark', 'chart', 'teal', 'Weekly trend', 'Small steps, every week', 'float', ['data', 'charts']],
+  ['Data', 'Throughput', 'spark', 'bolt', 'cyan', 'Throughput', 'Requests handled per minute', 'pulse', ['data', 'perf']],
+  ['Data', 'Commit activity', 'heatmap', 'git', 'lime', 'Commit activity', 'Every push, a little square', 'shimmer', ['data', 'github']],
+  ['Data', 'Activity grid', 'heatmap', 'chart', 'fuchsia', 'Activity', 'A year of steady work', 'pulse', ['data']],
+  ['Community', 'Ship together', 'stack', 'heart', 'teal', 'Ship together', 'Every contribution counts', 'float', ['github'], ['fork', 'pr', 'merge']],
+  ['Community', 'Open circle', 'paper', 'globe', 'stone', 'Open circle', 'Quiet, shared, lasting', 'float', ['contact']],
+  ['Quotes', 'Fresh take', 'neon', 'spark', 'fuchsia', 'Fresh take', 'Ideas with a little glow', 'pulse', ['fun']],
+  ['Quotes', 'Green light', 'orbit', 'check', 'lime', 'Green light', 'Everything is on track', 'orbit', ['fun']]
 ];
 
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

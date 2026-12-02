@@ -1,21 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1v96ahz-title t1v96ahz-desc">
-<title id="t1v96ahz-title">Star ce repo</title>
-<desc id="t1v96ahz-desc">Star ce repo — One click, and it motivates me</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1239wy3-title t1239wy3-desc">
+<title id="t1239wy3-title">Star this repo</title>
+<desc id="t1239wy3-desc">Star this repo — One click, and it motivates me</desc>
 <defs>
-    <linearGradient id="t1v96ahz-bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="t1239wy3-bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#a16207"/>
       <stop offset=".55" stop-color="#a16207"/>
       <stop offset="1" stop-color="#986f00"/>
     </linearGradient>
-    <radialGradient id="t1v96ahz-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t1v96ahz-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-<style>@keyframes t1v96ahz-shimmer{0%{transform:translateX(-960px)}100%{transform:translateX(1920px)}}.t1v96ahz-shimmer{animation:t1v96ahz-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.t1v96ahz-anim{animation:none!important}}</style>
-<clipPath id="t1v96ahz-clip"><rect width="960" height="200" rx="6"/></clipPath>
-<g clip-path="url(#t1v96ahz-clip)">
-    <rect width="960" height="200" fill="url(#t1v96ahz-bg)"/>
-    <circle cx="810" cy="24" r="190" fill="url(#t1v96ahz-orb)" class=""/>
-    <circle cx="640" cy="190" r="140" fill="url(#t1v96ahz-orb)" class="" style="animation-delay:-2.5s"/>
-    <rect x="-960" y="0" width="960" height="200" fill="url(#t1v96ahz-shine)" class="t1v96ahz-shimmer t1v96ahz-anim" transform="rotate(18 480 100)"/>
+    <radialGradient id="t1239wy3-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t1239wy3-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes t1239wy3-shimmer{0%{transform:translateX(-960px)}100%{transform:translateX(1920px)}}.t1239wy3-shimmer{animation:t1239wy3-shimmer 4s linear infinite}@media(prefers-reduced-motion:reduce){.t1239wy3-anim{animation:none!important}}</style>
+<clipPath id="t1239wy3-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1239wy3-clip)">
+    <rect width="960" height="200" fill="url(#t1239wy3-bg)"/>
+    <circle cx="810" cy="24" r="190" fill="url(#t1239wy3-orb)" class=""/>
+    <circle cx="640" cy="190" r="140" fill="url(#t1239wy3-orb)" class="" style="animation-delay:-2.5s"/>
+    <rect x="-960" y="0" width="960" height="200" fill="url(#t1239wy3-shine)" class="t1239wy3-shimmer t1239wy3-anim" transform="rotate(18 480 100)"/>
     <g opacity=".92" class="">
       <rect x="752" y="52" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
       <rect x="776" y="64" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
@@ -23,7 +23,7 @@
       <g transform="translate(821 85) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></g>
     </g>
     <g class="">
-      <text x="38" y="95" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Star ce repo</text>
+      <text x="38" y="95" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">Star this repo</text>
       <text x="38" y="122" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">One click, and it motivates me</text>
       <rect x="38" y="134" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
     </g></g>

@@ -77,3 +77,20 @@ test('new Stats category and technical badges are present', () => {
     assert.ok(BADGES.some((b) => b.label === label), `missing ${label} badge`);
   }
 });
+
+test('spark and heatmap styles, five palettes and balance presets are registered', async () => {
+  const { STYLE_LABELS, PALETTES } = await import('../assets/js/presets.js');
+  assert.ok(STYLE_IDS.includes('spark'));
+  assert.ok(STYLE_IDS.includes('heatmap'));
+  assert.equal(STYLE_LABELS.spark, 'Sparkline panel');
+  assert.equal(STYLE_LABELS.heatmap, 'Contribution grid');
+  assert.deepEqual(PALETTES.teal, ['#0d9488', '#5eead4']);
+  assert.deepEqual(PALETTES.cyan, ['#0891b2', '#67e8f9']);
+  assert.deepEqual(PALETTES.lime, ['#65a30d', '#bef264']);
+  assert.deepEqual(PALETTES.fuchsia, ['#c026d3', '#f0abfc']);
+  assert.deepEqual(PALETTES.stone, ['#57534e', '#d6d3d1']);
+  assert.equal(PRESETS.filter((p) => p.config.style === 'spark').length, 2);
+  assert.equal(PRESETS.filter((p) => p.config.style === 'heatmap').length, 2);
+  assert.ok(PRESETS.some((p) => p.config.title === 'Star this repo'));
+  assert.ok(!PRESETS.some((p) => p.config.title === 'Star ce repo'));
+});

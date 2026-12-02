@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="thl5imx-title thl5imx-desc">
+<title id="thl5imx-title">Ship together</title>
+<desc id="thl5imx-desc">Ship together — Every contribution counts</desc>
+<defs></defs>
+<style>@keyframes thl5imx-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.thl5imx-float{animation:thl5imx-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.thl5imx-anim{animation:none!important}}</style>
+<clipPath id="thl5imx-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#thl5imx-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="900" cy="0" r="160" fill="#0d9488" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">Ship together</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">Every contribution counts</text>
+    <g class="thl5imx-float thl5imx-anim" style="animation-delay:0s,0s"><rect x="702.5" y="82" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="715.5" cy="100" r="3.5" fill="#0d9488"/><text x="726.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">fork</text></g><g class="thl5imx-float thl5imx-anim" style="animation-delay:0.12s,-0.4s"><rect x="780.5" y="82" width="58" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="793.5" cy="100" r="3.5" fill="#5eead4"/><text x="804.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">pr</text></g><g class="thl5imx-float thl5imx-anim" style="animation-delay:0.24s,-0.8s"><rect x="848.5" y="82" width="77.5" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="861.5" cy="100" r="3.5" fill="#0d9488"/><text x="872.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">merge</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

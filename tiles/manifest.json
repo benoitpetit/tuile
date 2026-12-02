@@ -1423,7 +1423,7 @@
     "height": 180,
     "config": {
       "style": "solstice",
-      "title": "Star ce repo",
+      "title": "Star this repo",
       "subtitle": "One click, and it motivates me",
       "icon": "star",
       "accent": "#a16207",
@@ -4093,6 +4093,221 @@
       "accent": "#7c3aed",
       "accent2": "#c4b5fd",
       "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "weekly-trend-spark-teal",
+    "name": "Weekly trend",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Sparkline panel. Palette: teal. Icon: chart.",
+    "tags": [
+      "data",
+      "data",
+      "charts"
+    ],
+    "dark": "weekly-trend-spark-teal-dark.svg",
+    "light": "weekly-trend-spark-teal-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "spark",
+      "title": "Weekly trend",
+      "subtitle": "Small steps, every week",
+      "icon": "chart",
+      "accent": "#0d9488",
+      "accent2": "#5eead4",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "throughput-spark-cyan",
+    "name": "Throughput",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Sparkline panel. Palette: cyan. Icon: bolt.",
+    "tags": [
+      "data",
+      "data",
+      "perf"
+    ],
+    "dark": "throughput-spark-cyan-dark.svg",
+    "light": "throughput-spark-cyan-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "spark",
+      "title": "Throughput",
+      "subtitle": "Requests handled per minute",
+      "icon": "bolt",
+      "accent": "#0891b2",
+      "accent2": "#67e8f9",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "commit-activity-heatmap-lime",
+    "name": "Commit activity",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Contribution grid. Palette: lime. Icon: git.",
+    "tags": [
+      "data",
+      "data",
+      "github"
+    ],
+    "dark": "commit-activity-heatmap-lime-dark.svg",
+    "light": "commit-activity-heatmap-lime-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "heatmap",
+      "title": "Commit activity",
+      "subtitle": "Every push, a little square",
+      "icon": "git",
+      "accent": "#65a30d",
+      "accent2": "#bef264",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "activity-grid-heatmap-fuchsia",
+    "name": "Activity grid",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Contribution grid. Palette: fuchsia. Icon: chart.",
+    "tags": [
+      "data",
+      "data"
+    ],
+    "dark": "activity-grid-heatmap-fuchsia-dark.svg",
+    "light": "activity-grid-heatmap-fuchsia-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "heatmap",
+      "title": "Activity",
+      "subtitle": "A year of steady work",
+      "icon": "chart",
+      "accent": "#c026d3",
+      "accent2": "#f0abfc",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "ship-together-stack-teal",
+    "name": "Ship together",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: teal. Icon: heart.",
+    "tags": [
+      "community",
+      "github"
+    ],
+    "dark": "ship-together-stack-teal-dark.svg",
+    "light": "ship-together-stack-teal-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Ship together",
+      "subtitle": "Every contribution counts",
+      "icon": "heart",
+      "accent": "#0d9488",
+      "accent2": "#5eead4",
+      "animation": "float",
+      "chips": [
+        "fork",
+        "pr",
+        "merge"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "open-circle-paper-stone",
+    "name": "Open circle",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Minimal paper. Palette: stone. Icon: globe.",
+    "tags": [
+      "community",
+      "contact"
+    ],
+    "dark": "open-circle-paper-stone-dark.svg",
+    "light": "open-circle-paper-stone-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "paper",
+      "title": "Open circle",
+      "subtitle": "Quiet, shared, lasting",
+      "icon": "globe",
+      "accent": "#57534e",
+      "accent2": "#d6d3d1",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "fresh-take-neon-fuchsia",
+    "name": "Fresh take",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Neon halo. Palette: fuchsia. Icon: spark.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "fresh-take-neon-fuchsia-dark.svg",
+    "light": "fresh-take-neon-fuchsia-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Fresh take",
+      "subtitle": "Ideas with a little glow",
+      "icon": "spark",
+      "accent": "#c026d3",
+      "accent2": "#f0abfc",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "green-light-orbit-lime",
+    "name": "Green light",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: lime. Icon: check.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "green-light-orbit-lime-dark.svg",
+    "light": "green-light-orbit-lime-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "Green light",
+      "subtitle": "Everything is on track",
+      "icon": "check",
+      "accent": "#65a30d",
+      "accent2": "#bef264",
+      "animation": "orbit",
       "chips": [],
       "progress": 72
     }

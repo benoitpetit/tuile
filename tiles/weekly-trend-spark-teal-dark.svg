@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t8rsu0w-title t8rsu0w-desc">
+<title id="t8rsu0w-title">Weekly trend</title>
+<desc id="t8rsu0w-desc">Weekly trend — Small steps, every week</desc>
+<defs></defs>
+<style>@keyframes t8rsu0w-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.t8rsu0w-float{animation:t8rsu0w-float 5s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.t8rsu0w-anim{animation:none!important}}</style>
+<clipPath id="t8rsu0w-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t8rsu0w-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <g transform="translate(42 81) scale(1.08)" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#f3f6fa">Weekly trend</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Small steps, every week</text>
+    <g class="t8rsu0w-float t8rsu0w-anim">
+      <path d="M600 150L600 114.4L616.67 128.96L633.33 142.77L650 150L666.67 146.91L683.33 150L700 141.23L716.67 150L733.33 141.18L750 134.4L766.67 141.18L783.33 128.32L800 114.83L816.67 127.27L833.33 125.66L850 117.35L850 150Z" fill="#0d9488" fill-opacity=".16"/>
+      <polyline points="600,114.4 616.67,128.96 633.33,142.77 650,150 666.67,146.91 683.33,150 700,141.23 716.67,150 733.33,141.18 750,134.4 766.67,141.18 783.33,128.32 800,114.83 816.67,127.27 833.33,125.66 850,117.35" fill="none" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="850" cy="117.35" r="4" fill="#5eead4"/>
+    </g>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">TUILE / TREND</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

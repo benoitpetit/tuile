@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t55v74k-title t55v74k-desc">
+<title id="t55v74k-title">Throughput</title>
+<desc id="t55v74k-desc">Throughput — Requests handled per minute</desc>
+<defs></defs>
+<style>@keyframes t55v74k-pulse{0%,100%{opacity:.7;transform:scale(.97)}50%{opacity:1;transform:scale(1)}}.t55v74k-pulse{animation:t55v74k-pulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t55v74k-anim{animation:none!important}}</style>
+<clipPath id="t55v74k-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t55v74k-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <g transform="translate(42 81) scale(1.08)" fill="none" stroke="#0891b2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#f3f6fa">Throughput</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Requests handled per minute</text>
+    <g class="t55v74k-pulse t55v74k-anim">
+      <path d="M600 150L600 99.06L616.67 80.28L633.33 99.61L650 106.7L666.67 104.66L683.33 116.64L700 129.63L716.67 138.24L733.33 150L750 132.57L766.67 134.9L783.33 124.69L800 141.4L816.67 149.36L833.33 141.32L850 150L850 150Z" fill="#0891b2" fill-opacity=".16"/>
+      <polyline points="600,99.06 616.67,80.28 633.33,99.61 650,106.7 666.67,104.66 683.33,116.64 700,129.63 716.67,138.24 733.33,150 750,132.57 766.67,134.9 783.33,124.69 800,141.4 816.67,149.36 833.33,141.32 850,150" fill="none" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="850" cy="150" r="4" fill="#67e8f9"/>
+    </g>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">TUILE / TREND</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>
