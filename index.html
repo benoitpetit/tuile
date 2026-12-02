@@ -69,6 +69,7 @@
       <a href="#headers">Headers</a>
       <a href="configurator.html">Configurator</a>
       <a href="#stats">GitHub stats</a>
+      <a href="#charts">Charts</a>
       <a href="#hosting">Hosting</a>
       <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
     </nav>
@@ -188,6 +189,8 @@
       </div>
       <div class="stats-feature">
         <picture>
+          <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&amp;kind=badge&amp;theme=light">
+          <source media="(max-width: 640px)" srcset="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&amp;kind=badge&amp;theme=dark">
           <source media="(prefers-color-scheme: light)" srcset="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&amp;kind=tile&amp;theme=light">
           <img src="https://tuile-svg.devbyben.workers.dev/stats?user=benoitpetit&amp;kind=tile&amp;theme=dark" alt="@benoitpetit GitHub stats: followers, repositories and stars">
         </picture>
@@ -196,9 +199,19 @@
       <p style="margin-top:18px"><a class="btn btn-primary" href="stats.html">Build your own →</a></p>
     </section>
 
+    <section id="charts">
+      <div class="section-head">
+        <span class="section-index">04 / CHARTS</span>
+        <h2>Charts from real data</h2>
+        <p>Commit activity, language mix, top repositories, public events and contributors — rendered from the GitHub API as SVG. Pick an example or build your own.</p>
+      </div>
+      <div class="gallery" id="charts-gallery"></div>
+      <p style="margin-top:18px"><a class="btn btn-primary" href="charts.html">Build a chart →</a></p>
+    </section>
+
     <section id="usage">
       <div class="section-head">
-        <span class="section-index">04 / USAGE</span>
+        <span class="section-index">05 / USAGE</span>
         <h2>Three steps</h2>
         <p>Catalog badges need no account, build or API. Live stats are rendered on demand; everything else is a plain SVG file you can host yourself.</p>
       </div>
@@ -232,7 +245,7 @@
     <section id="hosting">
       <div class="deploy">
         <div>
-          <span class="section-index">05 / HOSTING</span>
+          <span class="section-index">06 / HOSTING</span>
           <h2>Your site, your repository.</h2>
           <p><code>tuile</code> is a static site. Push it to GitHub Pages, enable Pages in the repository settings, and your links are live.</p>
           <ol>
@@ -269,6 +282,7 @@ git add badges/ &amp;&amp; git commit -m "new badge"</code></pre>
 </footer>
 
 <script type="module" src="assets/js/stats-catalog.js"></script>
+<script type="module" src="assets/js/charts-catalog.js"></script>
 <script type="module" src="assets/js/gallery.js"></script>
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://stats.devbyben.fr/js/pa-5EcTcDF3u_Z7YLBMLisbP.js"></script>

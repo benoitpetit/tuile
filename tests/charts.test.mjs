@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { fetchChartData, renderChart, CHART_TYPES } from '../worker/src/charts.js';
+
+const response = (body, status = 200) => new Response(JSON.stringify(body), { status });
+
+test('chart types are registered', () => {
+  assert.ok(CHART_TYPES.includes('activity'));
+  assert.ok(CHART_TYPES.includes('languages'));
+  assert.ok(CHART_TYPES.includes('top-repos'));
+  assert.ok(CHART_TYPES.includes('events'));
+});
+
+test('activity chart reads the 52-week commit activity of a repository', async () => {
+  const weeks = Array.from({ length: 52 }, (_, i) => ({ total: i }));
+  const fakeFetch = async (url) => {
+    if (url.includes('/stats/commit_activity')) return response(weeks);
+    throw new Error('unexpected URL ' + url);
+  };
+  const data = await fetchChartData({ type: 'activity', user: 'octocat', repo: 'hello', fetchImpl: fakeFetch });
+  assert.equal(data.values.length, 52);
+  assert.equal(data.values[51], 51);
+  assert.match(data.title, /commit activity/i);
+});
+
+test('languages chart uses byte counts from the repository', async () => {
+  const fakeFetch = async () => response({ TypeScript: 9000, CSS: 1000 });
+  const data = await fetchChartData({ type: 'languages', user: 'octocat', repo: 'hello', fetchImpl: fakeFetch });
+  assert.deepEqual(data.labels, ['TypeScript', 'CSS']);
+  assert.deepEqual(data.values, [9000, 1000]);
+});
+
+test('top-repos chart reads a profile repositories sorted by stars', async () => {
+  const fakeFetch = async (url) => {
+    assert.match(url, /sort=stars/);
+    return response([
+      { name: 'alpha', stargazers_count: 120, fork: false },
+      { name: 'beta', stargazers_count: 30, fork: false },
+      { name: 'alpha-fork', stargazers_count: 90, fork: true }
+    ]);
+  };
+  const data = await fetchChartData({ type: 'top-repos', user: 'octocat', fetchImpl: fakeFetch });
+  assert.deepEqual(data.labels, ['alpha', 'beta']);
+  assert.deepEqual(data.values, [120, 30]);
+});
+
+test('events chart groups public events by day', async () => {
+  const events = Array.from({ length: 20 }, () => ({ type: 'PushEvent', created_at: new Date().toISOString() }));
+  const fakeFetch = async () => response(events);
+  const data = await fetchChartData({ type: 'events', user: 'octocat', fetchImpl: fakeFetch });
+  assert.equal(data.values.length, 14);
+  assert.equal(data.values.reduce((a, b) => a + b, 0), 20);
+});
+
+test('charts render as valid SVG in dark and light with labels', () => {
+  const data = { title: 'Languages', subtitle: 'hello', labels: ['TypeScript', 'CSS'], values: [9000, 1000] };
+  const dark = renderChart('languages', data, 'dark', { user: 'octocat', repo: 'hello' });
+  const light = renderChart('languages', data, 'light', { user: 'octocat', repo: 'hello' });
+  assert.match(dark, /^<svg xmlns=/);
+  assert.match(dark, /TypeScript/);
+  assert.match(dark, /CSS/);
+  assert.match(light, /stroke="#d4d4ce"/);
+  assert.notEqual(dark, light);
+});

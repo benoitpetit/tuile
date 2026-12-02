@@ -9,6 +9,9 @@ export const SVG_BASE = 'https://tuile-svg.devbyben.workers.dev/svg';
 /** Statistiques GitHub en direct, servies par le même Worker. */
 export const STATS_BASE = 'https://tuile-svg.devbyben.workers.dev/stats';
 
+/** Graphiques d'activité et de données GitHub. */
+export const CHART_BASE = 'https://tuile-svg.devbyben.workers.dev/chart';
+
 const root = document.documentElement;
 const systemTheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 const storedTheme = localStorage.getItem('tuile-theme');

@@ -1,5 +1,6 @@
 import { renderFromSearchParams } from './handler.js';
 import { fetchGitHubStats, renderStatsTile, renderStatsBadge } from './stats.js';
+import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 
 const CACHE_TTL = 3600;
 
@@ -19,6 +20,30 @@ function textResponse(message, status) {
     status,
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
   });
+}
+
+async function chartResponse(request, url, env) {
+  const type = url.searchParams.get('type') || '';
+  const user = url.searchParams.get('user') || '';
+  const repo = url.searchParams.get('repo') || '';
+  if (!CHART_TYPES.includes(type)) return textResponse('Invalid chart type', 400);
+
+  const cached = await caches.default.match(url);
+  if (cached) return cached;
+
+  let data;
+  try {
+    data = await fetchChartData({ type, user, repo, env });
+  } catch (error) {
+    return textResponse(`Chart data unavailable: ${error?.message || 'unknown error'}`, 502);
+  }
+  if (!data.values.length) return textResponse('No data for this chart', 404);
+
+  const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
+  const svg = renderChart(type, data, theme, { user, repo });
+  const response = imageResponse(svg, request.method, CACHE_TTL);
+  await caches.default.put(url, response.clone());
+  return response;
 }
 
 async function statsResponse(request, url, env) {
@@ -57,6 +82,9 @@ export default {
 
     if (url.pathname === '/stats') {
       return statsResponse(request, url, env);
+    }
+    if (url.pathname === '/chart') {
+      return chartResponse(request, url, env);
     }
 
     if (url.pathname !== '/' && url.pathname !== '/svg') {

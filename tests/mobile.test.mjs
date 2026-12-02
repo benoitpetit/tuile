@@ -7,7 +7,7 @@ const root = new URL('../', import.meta.url);
 test('the stats page has a mobile preview that its script updates', async () => {
   const html = await readFile(new URL('stats.html', root), 'utf8');
   const js = await readFile(new URL('assets/js/stats-page.js', root), 'utf8');
-  assert.match(html, /class="mobile-preview"/);
+  assert.match(html, /class="mobile-preview[^"]*"/);
   assert.match(html, /id="mobile-stats-img"/);
   assert.match(js, /mobile-stats-img/);
 });

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tuile — GitHub charts</title>
+  <meta name="description" content="Turn GitHub repository and profile data into charts for your README: commit activity, languages, top repositories, public events and contributors.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://benoitpetit.github.io/tuile/charts.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='2' fill='%23101010'/><path d='M6 13 16 7l10 6-10 6-10-6Zm0 6 10 6 10-6' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/></svg>">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('tuile-theme');
+      var theme = (saved === 'light' || saved === 'dark')
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5Zm0 6 9 5 9-5"/></svg></span>
+      tuile
+    </a>
+    <nav class="nav" id="site-nav">
+      <a href="index.html#badges">Badges</a>
+      <a href="index.html#headers">Headers</a>
+      <a href="configurator.html">Configurator</a>
+      <a href="stats.html">GitHub stats</a>
+      <a href="charts.html" aria-current="page">Charts</a>
+      <a href="index.html#hosting">Hosting</a>
+      <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme"></button>
+  </div>
+</header>
+
+<main class="container">
+  <div style="padding-top:34px">
+    <span class="eyebrow">GitHub charts</span>
+    <h1 style="font-size:clamp(2rem,3.5vw,2.9rem);margin:14px 0 6px">Data, not decoration.</h1>
+    <p class="lead" style="margin:0">Commit activity, languages, top repositories, public events and contributors — as a 960 × 200 SVG you can paste into a README.</p>
+    <a class="back-link" href="index.html">Back to catalog</a>
+  </div>
+
+  <div class="mobile-preview mobile-preview-stats">
+    <div class="mobile-preview-head">
+      <span>Live preview</span>
+      <span>GitHub chart</span>
+    </div>
+    <div class="mobile-preview-frame">
+      <p class="hint" id="mobile-preview-error" hidden></p>
+      <img id="mobile-chart-img" alt="GitHub chart preview">
+    </div>
+  </div>
+
+  <div class="config-layout">
+    <div class="panel">
+      <div class="panel-head">Data</div>
+      <div class="field">
+        <label for="type">Chart</label>
+        <select id="type">
+          <option value="top-repos">Top repositories · stars</option>
+          <option value="events">Public activity · 14 days</option>
+          <option value="activity">Commit activity · 52 weeks</option>
+          <option value="languages">Languages · bytes of code</option>
+          <option value="contributors">Contributors · commits</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="user">GitHub username</label>
+        <input id="user" type="text" maxlength="39" value="benoitpetit" placeholder="octocat" autocomplete="off">
+      </div>
+      <div class="field" id="repo-field" hidden>
+        <label for="repo">Repository</label>
+        <input id="repo" type="text" maxlength="100" value="tuile" placeholder="tuile" autocomplete="off">
+        <span class="hint">Used by commit activity, languages and contributors.</span>
+      </div>
+      <div class="field">
+        <span class="hint">Data comes from the public GitHub API, cached for one hour. Charts follow the reader's color scheme in the copied snippet.</span>
+      </div>
+    </div>
+
+    <div class="panel preview-panel">
+      <div class="panel-head">Live preview</div>
+      <div class="preview-stage" id="preview">
+        <p class="hint" id="preview-error" hidden></p>
+        <img id="chart-img" alt="GitHub chart preview" style="max-width:100%;height:auto">
+      </div>
+      <div class="output-wrap">
+        <textarea class="output-area" id="chart-md" readonly spellcheck="false" aria-label="Markdown snippet"></textarea>
+        <div class="output-actions"><button class="btn btn-ghost" data-copy="chart-md">Copy Markdown</button></div>
+      </div>
+      <div class="output-wrap">
+        <textarea class="output-area" id="chart-html" readonly spellcheck="false" aria-label="HTML snippet"></textarea>
+        <div class="output-actions"><button class="btn btn-ghost" data-copy="chart-html">Copy HTML</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>tuile</strong>: charts for GitHub data.</span>
+    <span>Rendered by the <a href="https://github.com/benoitpetit/tuile/tree/main/worker" target="_blank" rel="noopener">tuile Worker</a> · data from the public GitHub API</span>
+    <span>Made with love by <a href="https://devbyben.fr" target="_blank" rel="noopener">benoitpetit</a></span>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/charts-page.js"></script>
+<script async src="https://stats.devbyben.fr/js/pa-5EcTcDF3u_Z7YLBMLisbP.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</body>
+</html>

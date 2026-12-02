@@ -1,0 +1,165 @@
+/* Graphiques de données GitHub, rendus côté Worker puis servis en SVG. */
+
+export const CHART_TYPES = ['activity', 'languages', 'top-repos', 'events', 'contributors'];
+
+const PALETTES = {
+  dark: {
+    bg: '#0d1117', surface: '#151b25', text: '#f3f6fa', muted: '#93a1b3',
+    line: '#32322f', accent: '#e08a63', accent2: '#f3bd75'
+  },
+  light: {
+    bg: '#fbf7f3', surface: '#ffffff', text: '#1d1b19', muted: '#6d645c',
+    line: '#d4d4ce', accent: '#c2663f', accent2: '#e2a15e'
+  }
+};
+
+const esc = (value) => String(value ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const num = (value) => String(Math.round(Number(value) * 100) / 100);
+
+function compact(value) {
+  const n = Number(value) || 0;
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
+  return String(n);
+}
+
+function authHeaders(env) {
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'tuile-charts',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  if (env.GITHUB_TOKEN) headers.Authorization = `Bearer ${env.GITHUB_TOKEN}`;
+  return headers;
+}
+
+/** Les endpoints /stats répondent 202 le temps du calcul : on réessaie une fois. */
+async function getJSON(fetchImpl, url, headers) {
+  let res = await fetchImpl(url, { headers });
+  if (res.status === 202) {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    res = await fetchImpl(url, { headers });
+  }
+  if (!res.ok) throw new Error(`GitHub API responded ${res.status}`);
+  return res.json();
+}
+
+/**
+ * @returns {{title: string, subtitle: string, labels: string[], values: number[]}}
+ */
+export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = fetch }) {
+  const login = String(user || '').trim().replace(/^@/, '');
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(login)) throw new Error('Invalid GitHub username');
+  const needsRepo = ['activity', 'languages', 'contributors'].includes(type);
+  const repoName = String(repo || '').trim();
+  if (needsRepo && !/^[A-Za-z0-9._-]{1,100}$/.test(repoName)) throw new Error('Invalid repository name');
+
+  const headers = authHeaders(env);
+  const api = (path) => `https://api.github.com${path}`;
+
+  if (type === 'activity') {
+    const weeks = await getJSON(fetchImpl, api(`/repos/${login}/${repoName}/stats/commit_activity`), headers);
+    if (!Array.isArray(weeks)) throw new Error('Commit activity is still computing');
+    return {
+      title: 'Commit activity',
+      subtitle: `${login}/${repoName} · last 52 weeks`,
+      labels: [],
+      values: weeks.map((week) => week.total || 0)
+    };
+  }
+
+  if (type === 'languages') {
+    const raw = await getJSON(fetchImpl, api(`/repos/${login}/${repoName}/languages`), headers);
+    const entries = Object.entries(raw || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    return {
+      title: 'Languages',
+      subtitle: `${login}/${repoName} · bytes of code`,
+      labels: entries.map(([name]) => name),
+      values: entries.map(([, bytes]) => bytes)
+    };
+  }
+
+  if (type === 'top-repos') {
+    const repos = await getJSON(fetchImpl, api(`/users/${login}/repos?sort=stars&per_page=10&type=owner`), headers);
+    const own = (Array.isArray(repos) ? repos : []).filter((r) => !r.fork).slice(0, 5);
+    return {
+      title: 'Top repositories',
+      subtitle: `@${login} · stars`,
+      labels: own.map((r) => r.name),
+      values: own.map((r) => r.stargazers_count || 0)
+    };
+  }
+
+  if (type === 'events') {
+    const events = await getJSON(fetchImpl, api(`/users/${login}/events/public?per_page=100`), headers);
+    const values = new Array(14).fill(0);
+    const dayIndex = (date) => Math.floor(Date.UTC(
+      date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()
+    ) / 86400000);
+    const today = dayIndex(new Date());
+    for (const event of Array.isArray(events) ? events : []) {
+      const days = today - dayIndex(new Date(event.created_at));
+      if (days >= 0 && days < 14) values[13 - days]++;
+    }
+    return { title: 'Public activity', subtitle: `@${login} · last 14 days`, labels: [], values };
+  }
+
+  if (type === 'contributors') {
+    const people = await getJSON(fetchImpl, api(`/repos/${login}/${repoName}/contributors?per_page=8`), headers);
+    const list = Array.isArray(people) ? people : [];
+    return {
+      title: 'Contributors',
+      subtitle: `${login}/${repoName} · commits`,
+      labels: list.map((c) => c.login),
+      values: list.map((c) => c.contributions || 0)
+    };
+  }
+
+  throw new Error('Unknown chart type');
+}
+
+/** Rendu 960 × 200 : barres verticales (séries) ou horizontales (classements). */
+export function renderChart(type, data, theme = 'dark', meta = {}) {
+  const p = PALETTES[theme] || PALETTES.dark;
+  const values = Array.isArray(data.values) ? data.values : [];
+  const labels = Array.isArray(data.labels) ? data.labels : [];
+  const colors = [p.accent, p.accent2, '#38bdf8', '#a78bfa', '#f472b6', '#34d399'];
+  const horizontal = ['languages', 'top-repos', 'contributors'].includes(type);
+  const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
+  const sans = "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+  const max = Math.max(1, ...values);
+
+  let body;
+  if (horizontal) {
+    body = values.slice(0, 6).map((value, i) => {
+      const y = 84 + i * 18;
+      const w = Math.round(500 * value / max);
+      return `<text x="34" y="${y + 9}" font-family="${mono}" font-size="12" fill="${p.text}">${esc(String(labels[i] || '').slice(0, 18))}</text>`
+        + `<rect x="230" y="${y}" width="${w}" height="11" rx="4" fill="${colors[i % colors.length]}"/>`
+        + `<text x="${230 + w + 8}" y="${y + 9}" font-family="${mono}" font-size="11" fill="${p.muted}">${compact(value)}</text>`;
+    }).join('\n  ');
+  } else {
+    const slot = 880 / Math.max(1, values.length);
+    const width = Math.max(3, slot - 3);
+    const bars = values.map((value, i) => {
+      const height = Math.max(2, Math.round(80 * value / max));
+      return `<rect x="${num(40 + i * slot)}" y="${172 - height}" width="${num(width)}" height="${height}" rx="2" fill="${i % 2 ? p.accent2 : p.accent}"/>`;
+    }).join('');
+    body = `<line x1="40" y1="173" x2="920" y2="173" stroke="${p.line}"/>\n  ${bars}`;
+  }
+
+  const subtitle = data.subtitle || `${meta.user || ''}${meta.repo ? '/' + meta.repo : ''}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="gc-title gc-desc">
+<title id="gc-title">${esc(data.title)}</title>
+<desc id="gc-desc">${esc(subtitle)}</desc>
+<rect width="960" height="200" fill="${p.bg}"/>
+<circle cx="930" cy="0" r="170" fill="${p.accent}" fill-opacity=".07"/>
+<text x="34" y="36" font-family="${sans}" font-size="22" font-weight="700" fill="${p.text}">${esc(data.title)}</text>
+<text x="34" y="60" font-family="${sans}" font-size="13" fill="${p.muted}">${esc(subtitle)}</text>
+<text x="926" y="36" text-anchor="end" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">GITHUB / CHART</text>
+  ${body}
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="${p.line}" stroke-width="1"/>
+</svg>`;
+}

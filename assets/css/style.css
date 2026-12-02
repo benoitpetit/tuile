@@ -336,6 +336,9 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
   display: block; width: 100%; max-width: 960px; height: auto;
   margin: 0 auto; border: 1px solid var(--line); border-radius: var(--radius);
 }
+@media (max-width: 640px) {
+  .stats-feature img { max-width: 320px; }
+}
 
 /* ---------- Outils de galerie ---------- */
 
@@ -718,6 +721,8 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
     display: block; max-width: 100%; max-height: 84px;
     object-fit: contain; transform-origin: center;
   }
+  .mobile-preview-stats .mobile-preview-frame { height: 140px; }
+  .mobile-preview-stats img { max-height: 120px; }
   .preview-stage { display: none; }
   .config-layout > .panel { order: 1; }
 }

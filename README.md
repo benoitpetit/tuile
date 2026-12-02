@@ -73,6 +73,22 @@ The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any publi
 
 Use `kind=badge` for the 34 px variant. The Worker uses the `GITHUB_TOKEN` secret (5000 requests/hour) and falls back to the public API (60 requests/hour) if the token is refused. To deploy your own, run `npm run deploy:worker` and set the secret with `wrangler secret put GITHUB_TOKEN`.
 
+## Charts from GitHub data
+
+The [charts page](https://benoitpetit.github.io/tuile/charts.html) renders repository and profile data as 960 × 200 SVGs. Five chart types are available:
+
+- `activity` — 52 weeks of commits (`/repos/{owner}/{repo}/stats/commit_activity`)
+- `languages` — bytes per language (`/repos/{owner}/{repo}/languages`)
+- `top-repos` — a profile's five most-starred repositories
+- `events` — public events over the last 14 days
+- `contributors` — commits per contributor
+
+```markdown
+![Languages](https://tuile-svg.devbyben.workers.dev/chart?type=languages&user=benoitpetit&repo=tuile&theme=dark)
+```
+
+A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts). Results are cached for one hour; GitHub endpoints that return `202` while computing are retried once.
+
 ## Run locally
 
 ```bash
