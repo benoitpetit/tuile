@@ -155,6 +155,7 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   const css = `<style>${motion.join('')}</style>`;
   const anim = animationClass('gc', conf);
   const animAttr = anim ? ` class="${anim}"` : '';
+  const frameAttr = conf.animation === 'trace' ? animAttr : '';
   const values = Array.isArray(data.values) ? data.values : [];
   const labels = Array.isArray(data.labels) ? data.labels : [];
   const colors = [p.accent, p.accent2, '#38bdf8', '#a78bfa', '#f472b6', '#34d399'];
@@ -295,6 +296,6 @@ ${icon}
 <text x="926" y="36" text-anchor="end" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">GITHUB / ${style.toUpperCase().slice(0, 12)}</text>
   ${body}
 ${sweep}
-<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="${p.line}" stroke-width="1"${animAttr}/>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="${p.line}" stroke-width="1"${frameAttr}/>
 </svg>`;
 }

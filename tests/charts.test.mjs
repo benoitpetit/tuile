@@ -185,6 +185,16 @@ test('shimmer adds a full-width shine sweep over the graph', () => {
   assert.match(svg, /@keyframes gc-sweep\{to\{transform:translateX\(1920px\)\}\}/);
 });
 
+test('only trace puts a class on the frame; other effects leave the border still', () => {
+  const data = { title: 'Languages', subtitle: 'bytes', labels: ['TS'], values: [9] };
+  for (const animation of ['spin', 'orbit', 'wobble', 'float', 'breath', 'pulse']) {
+    const svg = renderChart('languages', data, 'dark', {
+      style: 'bars', config: liveConfig(new URLSearchParams(`animation=${animation}`))
+    });
+    assert.doesNotMatch(svg, /<rect x="\.5"[^>]*class=/, animation);
+  }
+});
+
 test('animated accents and icon carry the animation class, not the body', () => {
   const data = { title: 'Languages', subtitle: 'bytes', labels: ['TS'], values: [9] };
   const cfg = liveConfig(new URLSearchParams('animation=spin&icon=chart'));
