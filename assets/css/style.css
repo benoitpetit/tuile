@@ -399,6 +399,18 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 .badge-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 1100px) { .badge-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .badge-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 20px; }
+.pagination button {
+  min-width: 32px; height: 32px; padding: 0 8px;
+  border: 1px solid var(--line); border-radius: 2px;
+  background: transparent; color: var(--muted);
+  font-family: var(--mono); font-size: .7rem;
+}
+.pagination button:hover:not(:disabled) { color: var(--ink); border-color: var(--ink); }
+.pagination button[aria-current="page"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pagination button:disabled { opacity: .35; cursor: default; }
+.pagination .page-info { margin: 0 6px; color: var(--muted); font-family: var(--mono); font-size: .66rem; }
+
 .badge-card {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -570,7 +582,16 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 .color-row input[type="color"] { width: 38px; height: 36px; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .color-row input[type="text"] { flex: 1; font-family: var(--mono); font-size: .76rem; }
 
-.icon-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  max-height: 208px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+.mode-switch button:focus-visible, .tabs button:focus-visible, .switch:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .icon-choice {
   aspect-ratio: 1; display: grid; place-items: center; padding: 0;
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -578,6 +599,7 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 }
 .icon-choice:hover { border-color: var(--ink); color: var(--ink); }
 .icon-choice[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+#icon-search { margin-bottom: 14px; }
 .icon-choice svg { width: 16px; height: 16px; }
 .icon-choice[hidden], .icon-group-label[hidden] { display: none; }
 .icon-group-label {

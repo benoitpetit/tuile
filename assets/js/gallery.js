@@ -14,8 +14,9 @@ function markdownFor(item, folder) {
   return `${direct}\n\n${picture}`;
 }
 
-function setup({ target, containerId, filtersId, searchId, categories, url, folder, card, searchable = false }) {
+function setup({ target, containerId, filtersId, searchId, categories, url, folder, card, searchable = false, paginationId = null, pageSize = 30 }) {
   const container = document.getElementById(containerId);
+  const paginationEl = paginationId ? document.getElementById(paginationId) : null;
   const filtersEl = document.getElementById(filtersId);
   const searchEl = searchId ? document.getElementById(searchId) : null;
   const toggles = document.querySelectorAll(`[data-preview-target="${target}"]`);
@@ -24,6 +25,7 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
   let category = 'Tous';
   let query = '';
   let theme = 'dark';
+  let page = 1;
 
   for (const cat of categories) {
     const btn = document.createElement('button');
@@ -32,6 +34,7 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
     btn.setAttribute('aria-pressed', String(cat === category));
     btn.addEventListener('click', () => {
       category = cat;
+      page = 1;
       filtersEl.querySelectorAll('.filter').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       render();
     });
@@ -44,7 +47,35 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
     render();
   }));
 
-  if (searchEl) searchEl.addEventListener('input', () => { query = searchEl.value.trim().toLowerCase(); render(); });
+  if (searchEl) searchEl.addEventListener('input', () => {
+    query = searchEl.value.trim().toLowerCase();
+    page = 1;
+    render();
+  });
+
+  function renderPagination(totalPages) {
+    if (totalPages <= 1) { paginationEl.innerHTML = ''; return; }
+    const start = Math.max(1, Math.min(page - 2, totalPages - 4));
+    const end = Math.min(totalPages, start + 4);
+    let html = `<button type="button" data-page="prev" aria-label="Previous page"${page === 1 ? ' disabled' : ''}>Prev</button>`;
+    for (let n = start; n <= end; n++) {
+      html += `<button type="button" data-page="${n}"${n === page ? ' aria-current="page"' : ''}>${n}</button>`;
+    }
+    html += `<span class="page-info">${page} / ${totalPages}</span>`;
+    html += `<button type="button" data-page="next" aria-label="Next page"${page === totalPages ? ' disabled' : ''}>Next</button>`;
+    paginationEl.innerHTML = html;
+    paginationEl.querySelectorAll('button[data-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const value = btn.dataset.page;
+        page = value === 'prev' ? Math.max(1, page - 1)
+          : value === 'next' ? Math.min(totalPages, page + 1)
+          : Number(value);
+        render();
+        const top = container.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  }
 
   function render() {
     const list = items.filter((item) => {
@@ -55,10 +86,15 @@ function setup({ target, containerId, filtersId, searchId, categories, url, fold
 
     if (!list.length) {
       container.innerHTML = '<div class="empty">No results for this search.</div>';
+      if (paginationEl) paginationEl.innerHTML = '';
       return;
     }
 
-    container.innerHTML = list.map((item) => card(item, theme, PUBLIC_BASE + folder + '/')).join('');
+    const totalPages = paginationEl ? Math.max(1, Math.ceil(list.length / pageSize)) : 1;
+    if (page > totalPages) page = totalPages;
+    const visible = paginationEl ? list.slice((page - 1) * pageSize, page * pageSize) : list;
+    container.innerHTML = visible.map((item) => card(item, theme, PUBLIC_BASE + folder + '/')).join('');
+    if (paginationEl) renderPagination(totalPages);
 
     container.querySelectorAll('[data-copy-md]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -99,6 +135,8 @@ setup({
   url: 'badges/manifest.json',
   folder: 'badges',
   searchable: true,
+  paginationId: 'badge-pagination',
+  pageSize: 30,
   card: (item, theme, base) => {
     const src = theme === 'light' ? item.light : item.dark;
     const publicUrl = base + item.dark;
