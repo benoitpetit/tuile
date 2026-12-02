@@ -76,8 +76,11 @@ test('line and donut styles add two distinct chart shapes', () => {
   assert.match(donut, /<circle/);
   assert.match(donut, /TS/);
   assert.match(donut, /stroke="#d4d4ce"/);
-  assert.match(donut, /r="44"/);
-  assert.doesNotMatch(donut, /r="58"/);
+  assert.match(donut, /r="36"/);
+  assert.doesNotMatch(donut, /r="44"/);
+  assert.match(donut, /<rect x="24" y="72" width="912" height="104"/);
+  assert.match(donut, /TOTAL/);
+  assert.doesNotMatch(donut, /y="1\d{3}"/);
 });
 
 test('area and stacked styles add two more chart shapes', () => {
@@ -127,6 +130,14 @@ test('a 202 response is retried before giving up', async () => {
   });
   assert.deepEqual(data.values, [4]);
   assert.equal(call, 3);
+});
+
+test('tiny donut slices show <1% instead of a misleading 0%', () => {
+  const svg = renderChart('languages', {
+    title: 'Languages', subtitle: '', labels: ['Main', 'Tiny'], values: [9999, 1]
+  }, 'dark', { style: 'donut' });
+  assert.match(svg, /&lt;1%/);
+  assert.doesNotMatch(svg, /Tiny · 0%/);
 });
 
 test('chart data falls back to the public API when the token is refused', async () => {

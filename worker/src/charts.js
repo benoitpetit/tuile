@@ -179,22 +179,29 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   let body;
   if (donut) {
     const total = values.reduce((a, b) => a + b, 0) || 1;
-    const circumference = 2 * Math.PI * 44;
+    const r = 36;
+    const cx = 82;
+    const cy = 124;
+    const circumference = 2 * Math.PI * r;
     let offset = 0;
     const segments = values.map((value, i) => {
       const length = circumference * value / total;
       const dash = `${num(length)} ${num(circumference - length)}`;
-      const arc = `<circle cx="170" cy="116" r="44" fill="none" stroke="${colors[i % colors.length]}" stroke-width="17" stroke-dasharray="${dash}" stroke-dashoffset="${num(-offset)}" transform="rotate(-90 170 116)"/>`;
+      const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="15" stroke-dasharray="${dash}" stroke-dashoffset="${num(-offset)}" transform="rotate(-90 ${cx} ${cy})"/>`;
       offset += length;
       return arc;
     }).join('');
-    const legend = values.slice(0, 6).map((value, i) => {
-      const y = 76 + i * 20;
-      const pct = Math.round(value / total * 100);
-      return `<circle cx="270" cy="${y}" r="4.5" fill="${colors[i % colors.length]}"/>`
-        + `<text x="284" y="${y + 4}" font-family="${mono}" font-size="12" fill="${p.text}">${esc(String(labels[i] || '').slice(0, 16))} · ${pct}%</text>`;
+    const shown = values.slice(0, 6);
+    const legend = shown.map((value, i) => {
+      const y = cy + (i - (shown.length - 1) / 2) * 18;
+      const raw = value / total * 100;
+      const pct = raw > 0 && raw < 1 ? '&lt;1' : String(Math.round(raw));
+      return `<circle cx="160" cy="${num(y)}" r="4.5" fill="${colors[i % colors.length]}"/>`
+        + `<text x="174" y="${num(y + 4)}" font-family="${mono}" font-size="12" fill="${p.text}">${esc(String(labels[i] || '').slice(0, 18))} · ${pct}%</text>`;
     }).join('\n  ');
-    body = `${segments}\n  ${legend}`;
+    const summary = `<text x="916" y="120" text-anchor="end" font-family="${mono}" font-size="34" font-weight="700" fill="${p.accent}">${compact(total)}</text>`
+      + `<text x="916" y="146" text-anchor="end" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">TOTAL</text>`;
+    body = `<rect x="24" y="72" width="912" height="104" rx="12" fill="${p.surface}" stroke="${p.line}"/>\n  ${segments}\n  ${legend}\n  ${summary}`;
   } else if (stacked) {
     const total = values.reduce((a, b) => a + b, 0) || 1;
     let x = 34;
