@@ -61,7 +61,7 @@ function update() {
 
   for (const option of $('style').options) {
     const seriesOnly = ['line', 'area'].includes(option.value);
-    const breakdownOnly = ['donut', 'stacked'].includes(option.value);
+    const breakdownOnly = ['donut', 'stacked', 'waterfall'].includes(option.value);
     option.disabled = (seriesOnly && !SERIES_TYPES.includes(type))
       || (breakdownOnly && SERIES_TYPES.includes(type));
   }

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="34" viewBox="0 0 81 34" role="img" aria-labelledby="b1dj5rgt-t">
+<title id="b1dj5rgt-t">YAML</title>
+<defs><clipPath id="b1dj5rgt-clip"><rect width="81" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1dj5rgt-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-226}}.b1dj5rgt-trace{stroke-dasharray:40.68 185.32;animation:b1dj5rgt-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1dj5rgt-anim{animation:none!important}}</style>
+<g clip-path="url(#b1dj5rgt-clip)">
+  <rect width="81" height="34" fill="#151b25"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#2b1b24"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#d01c23"><path d="m0 .97 4.111 6.453v4.09h2.638v-4.09L11.053.969H8.214L5.58 5.125 2.965.969Zm12.093.024-4.47 10.544h2.114l.97-2.345h4.775l.804 2.345h2.26L14.255.994Zm1.133 2.225 1.463 3.87h-3.096zm3.06 9.475v10.29H24v-2.199h-5.454v-8.091zm-12.175.002v10.335h2.217v-7.129l2.32 4.792h1.746l2.4-4.96v7.295h2.127V12.696h-2.904L9.44 17.37l-2.455-4.674Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f33f46">YAML</text>
+</g>
+<rect x=".5" y=".5" width="80" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="40.68 185.32" class="b1dj5rgt-trace b1dj5rgt-anim"/>
+</svg>

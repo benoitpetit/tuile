@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tb3wc37-title tb3wc37-desc">
+<title id="tb3wc37-title">actions.yml</title>
+<desc id="tb3wc37-desc">actions.yml — Automation on every push</desc>
+<defs></defs>
+<style>@keyframes tb3wc37-scan{0%{transform:translateY(0)}100%{transform:translateY(400px)}}.tb3wc37-scan{animation:tb3wc37-scan 5s linear infinite}@media(prefers-reduced-motion:reduce){.tb3wc37-anim{animation:none!important}}</style>
+<clipPath id="tb3wc37-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tb3wc37-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <rect width="960" height="38" fill="#f6ede4"/>
+    <circle cx="24" cy="19" r="4.5" fill="#475569" fill-opacity=".9"/>
+    <circle cx="42" cy="19" r="4.5" fill="#94a3b8" fill-opacity=".7"/>
+    <circle cx="60" cy="19" r="4.5" fill="#6d645c" fill-opacity=".6"/>
+    <g transform="translate(67 12) scale(0.58)" fill="#6d645c"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g>
+    <text x="90" y="23" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#6d645c">~/projects / tuile</text>
+    <rect x="0" y="-200" width="960" height="60" fill="#475569" fill-opacity=".05" class="tb3wc37-scan tb3wc37-anim"/>
+    <g class="">
+      <text x="30" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" fill="#475569">&gt;</text>
+      <text x="56" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="28" font-weight="600" fill="#1d1b19">actions.yml</text>
+      <rect x="252.96" y="100.04" width="9" height="29.4" rx="1" fill="#475569"/>
+    </g>
+    <text x="30" y="153" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" fill="#6d645c">Automation on every push</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

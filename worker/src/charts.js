@@ -159,6 +159,7 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
   const style = meta.style || 'bars';
   const donut = style === 'donut' && horizontal && values.length > 0;
   const stacked = style === 'stacked' && horizontal && values.length > 0;
+  const waterfall = style === 'waterfall' && horizontal && values.length > 0;
   const line = style === 'line' && !horizontal && values.length > 1;
   const area = style === 'area' && !horizontal && values.length > 1;
   const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";
@@ -202,6 +203,25 @@ export function renderChart(type, data, theme = 'dark', meta = {}) {
     const summary = `<text x="916" y="120" text-anchor="end" font-family="${mono}" font-size="34" font-weight="700" fill="${p.accent}">${compact(total)}</text>`
       + `<text x="916" y="146" text-anchor="end" font-family="${mono}" font-size="11" letter-spacing="2" fill="${p.muted}">TOTAL</text>`;
     body = `<rect x="24" y="72" width="912" height="104" rx="12" fill="${p.surface}" stroke="${p.line}"/>\n  ${segments}\n  ${legend}\n  ${summary}`;
+  } else if (waterfall) {
+    const items = values.map((value, i) => ({ value, label: labels[i] || '' }))
+      .sort((a, b) => b.value - a.value).slice(0, 5);
+    const maxValue = Math.max(1, ...items.map((item) => item.value));
+    const slot = 880 / Math.max(1, items.length);
+    const width = Math.min(84, slot - 20);
+    let previousY = null;
+    const bars = items.map((item, i) => {
+      const height = Math.max(3, Math.round(80 * item.value / maxValue));
+      const x = 40 + i * slot + (slot - width) / 2;
+      const y = 160 - height;
+      const link = previousY === null ? '' : `<line x1="${num(x - slot + (slot - width) / 2 + width)}" y1="${num(previousY)}" x2="${num(x)}" y2="${y}" stroke="${p.line}" stroke-dasharray="3 4"/>`;
+      previousY = y;
+      return link
+        + `<rect x="${num(x)}" y="${y}" width="${num(width)}" height="${height}" rx="4" fill="${colors[i % colors.length]}"/>`
+        + `<text x="${num(x + width / 2)}" y="182" text-anchor="middle" font-family="${mono}" font-size="11" fill="${p.muted}">${esc(String(item.label).slice(0, 14))}</text>`
+        + `<text x="${num(x + width / 2)}" y="${y - 8}" text-anchor="middle" font-family="${mono}" font-size="12" font-weight="700" fill="${p.text}">${compact(item.value)}</text>`;
+    }).join('\n  ');
+    body = `<line x1="40" y1="161" x2="920" y2="161" stroke="${p.line}"/>\n  ${bars}`;
   } else if (stacked) {
     const total = values.reduce((a, b) => a + b, 0) || 1;
     let x = 34;

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tm0jk8z-title tm0jk8z-desc">
+<title id="tm0jk8z-title">API service</title>
+<desc id="tm0jk8z-desc">API service — Fast, typed and documented</desc>
+<defs>
+    <linearGradient id="tm0jk8z-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#007abd"/>
+      <stop offset=".55" stop-color="#007abd"/>
+      <stop offset="1" stop-color="#287ea7"/>
+    </linearGradient>
+    <radialGradient id="tm0jk8z-orb"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="tm0jk8z-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<style>@keyframes tm0jk8z-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.tm0jk8z-float{animation:tm0jk8z-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.tm0jk8z-anim{animation:none!important}}</style>
+<clipPath id="tm0jk8z-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tm0jk8z-clip)">
+    <rect width="960" height="200" fill="url(#tm0jk8z-bg)"/>
+    <circle cx="810" cy="24" r="190" fill="url(#tm0jk8z-orb)" class="tm0jk8z-float tm0jk8z-anim"/>
+    <circle cx="640" cy="190" r="140" fill="url(#tm0jk8z-orb)" class="tm0jk8z-float tm0jk8z-anim" style="animation-delay:-2.5s"/>
+    
+    <g opacity=".92" class="tm0jk8z-float tm0jk8z-anim">
+      <rect x="752" y="52" width="172" height="96" rx="18" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".22"/>
+      <rect x="776" y="64" width="172" height="96" rx="18" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-opacity=".28"/>
+      <rect x="800" y="76" width="172" height="96" rx="18" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".38"/>
+      <g transform="translate(821 85) scale(1.42)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4.5 4.5 0 0 0 .3-9A6 6 0 0 0 6 10.2 4 4 0 0 0 7 18Z"/></g>
+    </g>
+    <g class="">
+      <text x="38" y="95" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#fff" letter-spacing="-.6">API service</text>
+      <text x="38" y="122" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15.5" fill="#fff" fill-opacity=".82">Fast, typed and documented</text>
+      <rect x="38" y="134" width="54" height="3" rx="1.5" fill="#fff" fill-opacity=".85"/>
+    </g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -1,7 +1,7 @@
 import { renderFromSearchParams } from './handler.js';
 import {
   fetchGitHubStats, renderStatsTile, renderStatsBadge,
-  renderStatsCard, renderStatsCompact, renderUnavailable
+  renderStatsCard, renderStatsCompact, renderStatsSpark, renderUnavailable
 } from './stats.js';
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 import { liveConfig } from './live-config.js';
@@ -64,7 +64,7 @@ async function statsResponse(request, url, env) {
   const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
   const requested = url.searchParams.get('view')
     || (url.searchParams.get('kind') === 'badge' ? 'badge' : 'tile');
-  const view = ['tile', 'card', 'compact', 'badge'].includes(requested) ? requested : 'tile';
+  const view = ['tile', 'card', 'compact', 'spark', 'badge'].includes(requested) ? requested : 'tile';
 
   const unavailable = (message) => imageResponse(
     renderUnavailable(view, theme, message), request.method, 300
@@ -83,7 +83,7 @@ async function statsResponse(request, url, env) {
 
   const renderers = {
     tile: renderStatsTile, card: renderStatsCard,
-    compact: renderStatsCompact, badge: renderStatsBadge
+    compact: renderStatsCompact, spark: renderStatsSpark, badge: renderStatsBadge
   };
   const svg = renderers[view](stats, theme, liveConfig(url.searchParams));
   const response = imageResponse(svg, request.method, CACHE_TTL);

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1p9pazw-title t1p9pazw-desc">
+<title id="t1p9pazw-title">Starter kit</title>
+<desc id="t1p9pazw-desc">Starter kit — From zero to shipping</desc>
+<defs></defs>
+<style>@keyframes t1p9pazw-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.t1p9pazw-float{animation:t1p9pazw-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t1p9pazw-anim{animation:none!important}}</style>
+<clipPath id="t1p9pazw-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1p9pazw-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="900" cy="0" r="160" fill="#b45309" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4l8-4.6Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">Starter kit</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">From zero to shipping</text>
+    <g class="t1p9pazw-float t1p9pazw-anim" style="animation-delay:0s,0s"><rect x="721.5" y="82" width="58.5" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="734.5" cy="100" r="3.5" fill="#b45309"/><text x="745.5" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">cli</text></g><g class="t1p9pazw-float t1p9pazw-anim" style="animation-delay:0.12s,-0.4s"><rect x="790" y="82" width="58" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="803" cy="100" r="3.5" fill="#fbbf24"/><text x="814" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">ci</text></g><g class="t1p9pazw-float t1p9pazw-anim" style="animation-delay:0.24s,-0.8s"><rect x="858" y="82" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="871" cy="100" r="3.5" fill="#b45309"/><text x="882" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">docs</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

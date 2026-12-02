@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tmhzkq-title tmhzkq-desc">
+<title id="tmhzkq-title">Security</title>
+<desc id="tmhzkq-desc">Security — Report a vulnerability</desc>
+<defs></defs>
+<style>@keyframes tmhzkq-trace{from{stroke-dashoffset:2316}to{stroke-dashoffset:0}}.tmhzkq-trace{stroke-dasharray:2316;animation:tmhzkq-trace 4s linear infinite}@media(prefers-reduced-motion:reduce){.tmhzkq-anim{animation:none!important}}</style>
+<clipPath id="tmhzkq-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tmhzkq-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <g transform="translate(42 81) scale(1.08)" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#f3f6fa">Security</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Report a vulnerability</text>
+    <rect x="1" y="1" width="958" height="198" rx="6" fill="none" stroke="#e11d48" stroke-width="1.5" class="tmhzkq-trace tmhzkq-anim"/></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

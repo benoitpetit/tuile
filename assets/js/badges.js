@@ -207,6 +207,50 @@ const RAW = [
   ['Community', 'Changelog', 'code', '#64748b', 'chip', 'spin'],
   ['Community', 'Roadmap', 'chart', '#f59e0b', 'outline', 'float'],
 
+  // ---------------- Nouvelles langues, frameworks et outils ----------------
+  ['Languages', 'Bash', 'shell', '#4eaa25', 'chip', 'float'],
+  ['Languages', 'Markdown', 'markdown', '#083fa1', 'soft', 'none'],
+  ['Languages', 'OCaml', 'ocaml', '#f29111', 'chip', 'float'],
+  ['Languages', 'Gleam', 'gleam', '#f7a3b9', 'soft', 'breath'],
+  ['Languages', 'V', 'code', '#5d87bf', 'outline', 'trace'],
+  ['Frameworks', 'Solid', 'solid', '#2c4f7c', 'soft', 'float'],
+  ['Frameworks', 'Qwik', 'qwik', '#ac7ef4', 'outline', 'pulse'],
+  ['Frameworks', 'Remix', 'remix', '#e94d42', 'flat', 'wobble'],
+  ['Tools', 'GitHub Actions', 'githubactions', '#2088ff', 'chip', 'pulse'],
+  ['Tools', 'Cloudflare Pages', 'cloudflarepages', '#f6821f', 'soft', 'float'],
+  ['Tools', 'SQLite', 'sqlite', '#003b57', 'flat', 'breath'],
+  ['Tools', 'YAML', 'yaml', '#cb171e', 'outline', 'trace'],
+  ['Tools', 'JSON', 'json', '#292929', 'chip', 'none'],
+
+  // ---------------- Licences et communauté ----------------
+  ['Licenses', 'BSD 2-Clause', 'book', '#7d5ba6', 'soft', 'trace'],
+  ['Licenses', 'CC BY 4.0', 'book', '#3b82f6', 'chip', 'none'],
+  ['Licenses', 'AGPL v3', 'book', '#a32c2c', 'outline', 'trace'],
+  ['Licenses', 'LGPL v3', 'book', '#b45309', 'soft', 'none'],
+  ['Licenses', 'EUPL', 'book', '#1d4ed8', 'flat', 'trace'],
+  ['Community', 'Wiki', 'book', '#0ea5e9', 'chip', 'none'],
+  ['Community', 'Security', 'shield', '#dc2626', 'outline', 'pulse'],
+  ['Community', 'Help wanted', 'flag', '#f59e0b', 'soft', 'float'],
+  ['Community', 'Good first issue', 'heart', '#22c55e', 'chip', 'breath'],
+  ['Community', 'Code of conduct', 'book', '#8b5cf6', 'soft', 'trace'],
+
+  // ---------------- Nouveaux états ----------------
+  ['Status', 'Completed', 'check', '#22c55e', 'chip', 'breath'],
+  ['Status', 'Rolling back', 'branch', '#f97316', 'outline', 'pulse'],
+  ['Status', 'Paused', 'clock', '#64748b', 'soft', 'none'],
+  ['Status', 'Degraded', 'eye', '#f59e0b', 'outline', 'pulse'],
+  ['Status', 'Recovered', 'check', '#16a34a', 'flat', 'breath'],
+  ['Status', 'Verified', 'shield', '#3b82f6', 'chip', 'trace'],
+  ['Status', 'Booting', 'bolt', '#8b5cf6', 'soft', 'pulse'],
+  ['Status', 'Synced', 'check', '#0ea5e9', 'chip', 'float'],
+
+  // ---------------- Nouveaux badges IA ----------------
+  ['AI & Agents', 'Tool call', 'bolt', '#f59e0b', 'chip', 'pulse'],
+  ['AI & Agents', 'Vector store', 'database', '#8b5cf6', 'soft', 'float'],
+  ['AI & Agents', 'Reasoning', 'spark', '#0ea5e9', 'outline', 'trace'],
+  ['AI & Agents', 'Fine-tuned', 'layers', '#22c55e', 'flat', 'breath'],
+  ['AI & Agents', 'Prompt chain', 'link', '#a855f7', 'chip', 'wobble'],
+
   // ---------------- Statiques (liens README) ----------------
   ['Static', 'TypeScript', 'typescript', '#3178c6', 'chip', 'none', 'static'],
   ['Static', 'Go', 'go', '#00add8', 'chip', 'none', 'static'],
@@ -215,7 +259,15 @@ const RAW = [
   ['Static', 'Git', 'git', '#f05033', 'chip', 'none', 'static'],
   ['Static', 'Build passing', 'shield', '#22c55e', 'chip', 'none', 'static'],
   ['Static', 'Open Source', 'heart', '#ec4899', 'chip', 'none', 'static'],
-  ['Static', 'MIT', 'book', '#c2663f', 'chip', 'none', 'static']
+  ['Static', 'MIT', 'book', '#c2663f', 'chip', 'none', 'static'],
+  ['Static', 'Claude Code', 'claudecode', '#d97757', 'chip', 'none', 'static'],
+  ['Static', 'MCP', 'cube', '#4f46e5', 'chip', 'none', 'static'],
+  ['Static', 'RAG', 'database', '#0ea5e9', 'chip', 'none', 'static'],
+  ['Static', 'GitHub stars', 'star', '#eab308', 'chip', 'none', 'static'],
+  ['Static', 'Deploying', 'cloud', '#8b5cf6', 'chip', 'none', 'static'],
+  ['Static', 'Uptime', 'shield', '#22c55e', 'chip', 'none', 'static'],
+  ['Static', 'Agent ready', 'spark', '#8b5cf6', 'chip', 'none', 'static'],
+  ['Static', 'Apache 2.0', 'book', '#d22128', 'chip', 'none', 'static']
 ];
 
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

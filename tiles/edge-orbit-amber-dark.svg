@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1as8thu-title t1as8thu-desc">
+<title id="t1as8thu-title">Edge</title>
+<desc id="t1as8thu-desc">Edge — Close to everyone</desc>
+<defs><linearGradient id="t1as8thu-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+<style>@keyframes t1as8thu-spin{to{transform:rotate(360deg)}}.t1as8thu-spin{animation:t1as8thu-spin 9s linear infinite;transform-origin:86px 100px}@media(prefers-reduced-motion:reduce){.t1as8thu-anim{animation:none!important}}</style>
+<clipPath id="t1as8thu-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1as8thu-clip)">
+    <rect width="960" height="200" fill="#161c26"/>
+    <circle cx="86" cy="100" r="72" fill="none" stroke="#2c3748" stroke-dasharray="3 6"/>
+    <g class="t1as8thu-spin t1as8thu-anim"><circle cx="160" cy="100" r="6" fill="#fbbf24"/><circle cx="49" cy="164.09" r="4" fill="#b45309"/><circle cx="49" cy="35.91" r="4" fill="#b45309"/></g>
+    <circle cx="86" cy="100" r="43" fill="url(#t1as8thu-bg)" class=""/>
+    <g transform="translate(73 87) scale(1.08)" fill="none" stroke="#17100c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4.5 4.5 0 0 0 .3-9A6 6 0 0 0 6 10.2 4 4 0 0 0 7 18Z"/></g>
+    <text x="182" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Edge</text>
+    <text x="182" y="127" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Close to everyone</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

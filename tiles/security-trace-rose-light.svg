@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1gn2df6-title t1gn2df6-desc">
+<title id="t1gn2df6-title">Security</title>
+<desc id="t1gn2df6-desc">Security — Report a vulnerability</desc>
+<defs></defs>
+<style>@keyframes t1gn2df6-trace{from{stroke-dashoffset:2316}to{stroke-dashoffset:0}}.t1gn2df6-trace{stroke-dasharray:2316;animation:t1gn2df6-trace 4s linear infinite}@media(prefers-reduced-motion:reduce){.t1gn2df6-anim{animation:none!important}}</style>
+<clipPath id="t1gn2df6-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1gn2df6-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <g transform="translate(42 81) scale(1.08)" fill="none" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#1d1b19">Security</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Report a vulnerability</text>
+    <rect x="1" y="1" width="958" height="198" rx="6" fill="none" stroke="#e11d48" stroke-width="1.5" class="t1gn2df6-trace t1gn2df6-anim"/></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

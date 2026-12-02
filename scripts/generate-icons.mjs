@@ -33,7 +33,11 @@ const slugs = [
   // Outils de développement
   'deno', 'vitest', 'jest', 'biome', 'eslint', 'prettier', 'storybook',
   'webassembly', 'elasticsearch', 'opentelemetry', 'grafana', 'prometheus',
-  'rabbitmq', 'apachekafka', 'sentry', 'postman', 'swagger', 'pypi', 'homebrew'
+  'rabbitmq', 'apachekafka', 'sentry', 'postman', 'swagger', 'pypi', 'homebrew',
+
+  // Nouvelles langues, frameworks et outils
+  'gleam', 'ocaml', 'markdown', 'yaml', 'json', 'solid', 'qwik', 'remix',
+  'githubactions', 'cloudflarepages', 'sqlite'
 ];
 
 const out = {};

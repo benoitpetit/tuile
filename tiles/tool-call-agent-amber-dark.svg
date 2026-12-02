@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tw1w7wk-title tw1w7wk-desc">
+<title id="tw1w7wk-title">Tool call</title>
+<desc id="tw1w7wk-desc">Tool call — The agent reaches for a tool</desc>
+<defs><linearGradient id="tw1w7wk-hub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs>
+<style>@keyframes tw1w7wk-pulse{0%,100%{opacity:.45}50%{opacity:1}}.tw1w7wk-pulse{animation:tw1w7wk-pulse 2.4s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.tw1w7wk-anim{animation:none!important}}</style>
+<clipPath id="tw1w7wk-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tw1w7wk-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="96" cy="100" r="120" fill="#b45309" fill-opacity=".07"/>
+    <path d="M144 100 C 296 100, 524 58, 674 58" fill="none" stroke="#b45309" stroke-opacity=".45" stroke-width="1.5"/><circle cx="666" cy="58" r="3.5" fill="#fbbf24" class="tw1w7wk-pulse tw1w7wk-anim" style="animation-delay:0s"/><path d="M144 100 C 296 100, 524 110, 674 110" fill="none" stroke="#b45309" stroke-opacity=".45" stroke-width="1.5"/><circle cx="666" cy="110" r="3.5" fill="#fbbf24" class="tw1w7wk-pulse tw1w7wk-anim" style="animation-delay:-0.3s"/><path d="M144 100 C 296 100, 524 162, 674 162" fill="none" stroke="#b45309" stroke-opacity=".45" stroke-width="1.5"/><circle cx="666" cy="162" r="3.5" fill="#fbbf24" class="tw1w7wk-pulse tw1w7wk-anim" style="animation-delay:-0.6s"/>
+    <circle cx="96" cy="100" r="48" fill="url(#tw1w7wk-hub)" class="tw1w7wk-pulse tw1w7wk-anim"/>
+    
+    <g transform="translate(79 83) scale(1.42)" fill="none" stroke="#17100c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
+    <text x="186" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Tool call</text>
+    <text x="186" y="126" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">The agent reaches for a tool</text>
+    
+      <rect x="674" y="40" width="246" height="36" rx="10" fill="#151b25" stroke="#2c3748"/>
+      <circle cx="690" cy="58" r="4.5" fill="#b45309"/>
+      <text x="704" y="63" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">read</text>
+      <rect x="674" y="92" width="246" height="36" rx="10" fill="#151b25" stroke="#2c3748"/>
+      <circle cx="690" cy="110" r="4.5" fill="#fbbf24"/>
+      <text x="704" y="115" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">run</text>
+      <rect x="674" y="144" width="246" height="36" rx="10" fill="#151b25" stroke="#2c3748"/>
+      <circle cx="690" cy="162" r="4.5" fill="#b45309"/>
+      <text x="704" y="167" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#f3f6fa">write</text>
+    <text x="926" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">AGENT / TOOLS</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

@@ -216,10 +216,36 @@ ${iconMarkup(conf, 22, 60, 22, p.accent)}
 </svg>`;
 }
 
+/** Bandeau minimal 960 × 100 : identité et compteurs sur une seule ligne. */
+export function renderStatsSpark(stats, theme = 'dark', cfg) {
+  const { conf, p, sans, mono, css, anim } = resolve(theme, cfg);
+  const login = stats.login || 'github';
+  const labels = metricLabels(conf);
+  const values = [formatCount(stats.followers), formatCount(stats.repos), formatCount(stats.stars)];
+  const metrics = values.map((value, i) => {
+    const x = 470 + i * 165;
+    return `<text x="${x}" y="52" font-family="${mono}" font-size="30" font-weight="700" fill="${p.text}" class="${anim}">${esc(value)}</text>`
+      + `<text x="${x}" y="74" font-family="${mono}" font-size="10" letter-spacing="1.5" fill="${p.muted}">${esc(labels[i])}</text>`;
+  }).join('\n  ');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="100" viewBox="0 0 960 100" role="img" aria-labelledby="gs-title gs-desc">
+<title id="gs-title">${esc(conf.title || `@${login} — GitHub stats`)}</title>
+<desc id="gs-desc">${esc(conf.subtitle || 'Followers, repositories and stars')}</desc>
+${css}
+<rect width="960" height="100" fill="${p.bg}"/>
+<circle cx="930" cy="0" r="130" fill="${p.accent}" fill-opacity=".08"/>
+${iconMarkup(conf, 22, 46, 20, p.accent)}
+<text x="${conf.icon ? 40 : 34}" y="46" font-family="${sans}" font-size="24" font-weight="700" fill="${p.text}">${esc(conf.title || `@${login}`)}</text>
+<text x="${conf.icon ? 40 : 34}" y="70" font-family="${sans}" font-size="12" fill="${p.muted}">${esc(truncate(conf.subtitle || stats.bio || stats.name || '', 38))}</text>
+  ${metrics}
+<rect x=".5" y=".5" width="959" height="99" rx="6" fill="none" stroke="${p.line}" stroke-width="1"/>
+</svg>`;
+}
+
 /** Image de repli lisible quand le profil ou l'API n'est pas disponible. */
 export function renderUnavailable(kind, theme = 'dark', message = 'Unavailable') {
   const p = PALETTES[theme] || PALETTES.dark;
-  const sizes = { tile: [960, 200], card: [480, 200], compact: [960, 120], badge: [240, 34] };
+  const sizes = { tile: [960, 200], card: [480, 200], compact: [960, 120], spark: [960, 100], badge: [240, 34] };
   const [w, h] = sizes[kind] || sizes.tile;
   const cy = h / 2;
   const mono = "ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace";

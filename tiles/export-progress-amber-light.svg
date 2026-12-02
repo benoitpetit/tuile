@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t30cge0-title t30cge0-desc">
+<title id="t30cge0-title">Export</title>
+<desc id="t30cge0-desc">Export — Ready to share</desc>
+<defs><linearGradient id="t30cge0-fill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="t30cge0-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="t30cge0-bar"><rect x="34" y="146" width="781.44" height="13" rx="6.5"/></clipPath></defs>
+<style>@keyframes t30cge0-shimmer{0%{transform:translateX(-781.44px)}100%{transform:translateX(781.44px)}}.t30cge0-shimmer{animation:t30cge0-shimmer 2.6s linear infinite}@media(prefers-reduced-motion:reduce){.t30cge0-anim{animation:none!important}}</style>
+<clipPath id="t30cge0-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t30cge0-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="920" cy="0" r="150" fill="#b45309" fill-opacity=".08"/>
+    <g transform="translate(39 97) scale(0.92)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></g>
+    <text x="70" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#1d1b19">Export</text>
+    <text x="70" y="138" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" fill="#6d645c">Ready to share</text>
+    <text x="926" y="122" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="22" font-weight="700" fill="#b45309" class="">88%</text>
+    <rect x="34" y="146" width="888" height="13" rx="6.5" fill="#f6ede4"/>
+    <g class=""><rect x="34" y="146" width="781.44" height="13" rx="6.5" fill="url(#t30cge0-fill)"/>
+    <rect x="34" y="146" width="60" height="13" rx="6.5" fill="url(#t30cge0-shine)" class="t30cge0-shimmer t30cge0-anim" clip-path="url(#t30cge0-bar)"/></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

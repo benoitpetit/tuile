@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tnlan32-title tnlan32-desc">
+<title id="tnlan32-title">Vector store</title>
+<desc id="tnlan32-desc">Vector store — Find the right context</desc>
+<defs><linearGradient id="tnlan32-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient></defs>
+<style>@keyframes tnlan32-spin{to{transform:rotate(360deg)}}.tnlan32-spin{animation:tnlan32-spin 9s linear infinite;transform-origin:86px 100px}@media(prefers-reduced-motion:reduce){.tnlan32-anim{animation:none!important}}</style>
+<clipPath id="tnlan32-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tnlan32-clip)">
+    <rect width="960" height="200" fill="#161c26"/>
+    <circle cx="86" cy="100" r="72" fill="none" stroke="#2c3748" stroke-dasharray="3 6"/>
+    <g class="tnlan32-spin tnlan32-anim"><circle cx="160" cy="100" r="6" fill="#7dd3fc"/><circle cx="49" cy="164.09" r="4" fill="#0284c7"/><circle cx="49" cy="35.91" r="4" fill="#0284c7"/></g>
+    <circle cx="86" cy="100" r="43" fill="url(#tnlan32-bg)" class=""/>
+    <g transform="translate(73 87) scale(1.08)" fill="none" stroke="#17100c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></g>
+    <text x="182" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Vector store</text>
+    <text x="182" y="127" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Find the right context</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

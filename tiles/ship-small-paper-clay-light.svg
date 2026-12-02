@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t12ranjk-title t12ranjk-desc">
+<title id="t12ranjk-title">Ship small</title>
+<desc id="t12ranjk-desc">Ship small — Then ship again</desc>
+<defs></defs>
+<style>@keyframes t12ranjk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.t12ranjk-float{animation:t12ranjk-float 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.t12ranjk-anim{animation:none!important}}</style>
+<clipPath id="t12ranjk-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t12ranjk-clip)">
+    <rect width="960" height="200" fill="#f0e7de"/>
+    <rect x="1" y="1" width="958" height="198" rx="6" fill="#ffffff" stroke="#e2d5c8"/>
+    <rect x="30" y="69" width="4" height="62" rx="2" fill="#c2663f" class="t12ranjk-float t12ranjk-anim"/>
+    <g transform="translate(46 78) scale(1)" fill="none" stroke="#c2663f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3.7 2 6 5.7 6 10.2L12 17l-6-4.3C6 8.2 8.3 4.5 12 2.5Z"/><circle cx="12" cy="10" r="2"/><path d="m8 16-2 4 4-1.5M16 16l2 4-4-1.5"/></g>
+    <text x="78" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="650" fill="#1d1b19">Ship small</text>
+    <text x="78" y="125" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Then ship again</text>
+    <path d="M78 138H238" stroke="#c2663f" stroke-width="2" stroke-linecap="round" class="t12ranjk-float t12ranjk-anim"/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c">TUILE / 01</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

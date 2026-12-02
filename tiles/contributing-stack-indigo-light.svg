@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tgd5gg5-title tgd5gg5-desc">
+<title id="tgd5gg5-title">Contributing</title>
+<desc id="tgd5gg5-desc">Contributing — Start with a small change</desc>
+<defs></defs>
+<style>@keyframes tgd5gg5-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.tgd5gg5-float{animation:tgd5gg5-float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.tgd5gg5-anim{animation:none!important}}</style>
+<clipPath id="tgd5gg5-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tgd5gg5-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="900" cy="0" r="160" fill="#4f46e5" fill-opacity=".07"/>
+    <g transform="translate(38 76) scale(1)" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
+    <text x="70" y="96" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#1d1b19">Contributing</text>
+    <text x="70" y="124" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#6d645c">Start with a small change</text>
+    <g class="tgd5gg5-float tgd5gg5-anim" style="animation-delay:0s,0s"><rect x="693" y="82" width="68" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="706" cy="100" r="3.5" fill="#4f46e5"/><text x="717" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">fork</text></g><g class="tgd5gg5-float tgd5gg5-anim" style="animation-delay:0.12s,-0.4s"><rect x="771" y="82" width="87" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="784" cy="100" r="3.5" fill="#818cf8"/><text x="795" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">branch</text></g><g class="tgd5gg5-float tgd5gg5-anim" style="animation-delay:0.24s,-0.8s"><rect x="868" y="82" width="58" height="36" rx="11" fill="#ffffff" stroke="#e2d5c8"/><circle cx="881" cy="100" r="3.5" fill="#4f46e5"/><text x="892" y="105" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" fill="#1d1b19">pr</text></g></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

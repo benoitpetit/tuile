@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="t1d6e52f-title t1d6e52f-desc">
+<title id="t1d6e52f-title">Report</title>
+<desc id="t1d6e52f-desc">Report — Numbers worth reading</desc>
+<defs></defs>
+<style>@keyframes t1d6e52f-pulse{0%,100%{opacity:.78}50%{opacity:1}}.t1d6e52f-pulse{animation:t1d6e52f-pulse 2.6s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.t1d6e52f-anim{animation:none!important}}</style>
+<clipPath id="t1d6e52f-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#t1d6e52f-clip)">
+    <rect width="960" height="200" fill="#0d1117"/>
+    <circle cx="840" cy="0" r="180" fill="#0284c7" fill-opacity=".08"/>
+    <g transform="translate(51 81) scale(1.08)" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+    <text x="92" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">Report</text>
+    <text x="92" y="128" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#93a1b3">Numbers worth reading</text>
+    <text x="926" y="118" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="72" font-weight="700" fill="#0284c7" class="t1d6e52f-pulse t1d6e52f-anim">76%</text>
+    <text x="926" y="146" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" letter-spacing="2" fill="#93a1b3">PAGES</text>
+    
+      <rect x="530" y="133.3" width="12" height="20.7" rx="3" fill="#0284c7" class="" style="animation-delay:0s"/>
+      <rect x="552" y="122.72" width="12" height="31.28" rx="3" fill="#7dd3fc" class="" style="animation-delay:-0.18s"/>
+      <rect x="574" y="128.7" width="12" height="25.3" rx="3" fill="#0284c7" class="" style="animation-delay:-0.36s"/>
+      <rect x="596" y="114.44" width="12" height="39.56" rx="3" fill="#7dd3fc" class="" style="animation-delay:-0.54s"/>
+      <rect x="618" y="120.88" width="12" height="33.12" rx="3" fill="#0284c7" class="" style="animation-delay:-0.72s"/>
+      <rect x="640" y="108" width="12" height="46" rx="3" fill="#7dd3fc" class="" style="animation-delay:-0.9s"/></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

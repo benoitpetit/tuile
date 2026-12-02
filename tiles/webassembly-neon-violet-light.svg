@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="trs18u7-title trs18u7-desc">
+<title id="trs18u7-title">WebAssembly</title>
+<desc id="trs18u7-desc">WebAssembly — Fast in every browser</desc>
+<defs></defs>
+<style>@keyframes trs18u7-pulse{0%,100%{transform:scaleY(.86);opacity:.7}50%{transform:scaleY(1);opacity:1}}.trs18u7-pulse{animation:trs18u7-pulse 2.4s ease-in-out infinite;transform-origin:center}@media(prefers-reduced-motion:reduce){.trs18u7-anim{animation:none!important}}</style>
+<clipPath id="trs18u7-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#trs18u7-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <rect x="0" y="0" width="4" height="200" fill="#7c3aed" class="trs18u7-pulse trs18u7-anim"/>
+    <g transform="translate(42 81) scale(1.08)" fill="#7c3aed"><path d="M14.745,0c0,0.042,0,0.085,0,0.129c0,1.52-1.232,2.752-2.752,2.752c-1.52,0-2.752-1.232-2.752-2.752 c0-0.045,0-0.087,0-0.129H0v24h24V0H14.745z M11.454,21.431l-1.169-5.783h-0.02l-1.264,5.783H7.39l-1.824-8.497h1.59l1.088,5.783 h0.02l1.311-5.783h1.487l1.177,5.854h0.02l1.242-5.854h1.561l-2.027,8.497H11.454z M20.209,21.431l-0.542-1.891h-2.861l-0.417,1.891 h-1.59l2.056-8.497h2.509l2.5,8.497H20.209z M17.812,15.028l-0.694,3.118h2.159l-0.796-3.118H17.812z"/></g>
+    <text x="80" y="102" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="650" fill="#1d1b19">WebAssembly</text>
+    <text x="80" y="131" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Fast in every browser</text>
+    <path d="M80 145H230" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"/>
+    <text x="930" y="30" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c">TUILE / NEON</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

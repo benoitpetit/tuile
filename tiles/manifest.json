@@ -2952,6 +2952,1022 @@
     }
   },
   {
+    "id": "sparkline-bars-emerald",
+    "name": "Sparkline",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Activity bars. Palette: emerald. Icon: chart.",
+    "tags": [
+      "data",
+      "data",
+      "charts"
+    ],
+    "dark": "sparkline-bars-emerald-dark.svg",
+    "light": "sparkline-bars-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "bars",
+      "title": "Sparkline",
+      "subtitle": "Activity at a glance",
+      "icon": "chart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "report-metrics-sky",
+    "name": "Report",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Score and activity. Palette: sky. Icon: book.",
+    "tags": [
+      "data",
+      "data"
+    ],
+    "dark": "report-metrics-sky-dark.svg",
+    "light": "report-metrics-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "metrics",
+      "title": "Report",
+      "subtitle": "Numbers worth reading",
+      "icon": "book",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "pulse",
+      "chips": [
+        "pages"
+      ],
+      "progress": 76
+    }
+  },
+  {
+    "id": "uptime-status-emerald",
+    "name": "Uptime",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: emerald. Icon: shield.",
+    "tags": [
+      "data",
+      "data",
+      "status"
+    ],
+    "dark": "uptime-status-emerald-dark.svg",
+    "light": "uptime-status-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Uptime",
+      "subtitle": "Available when it matters",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "blink",
+      "chips": [
+        "live",
+        "check"
+      ],
+      "progress": 100
+    }
+  },
+  {
+    "id": "query-terminal-violet",
+    "name": "Query",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Terminal window. Palette: violet. Icon: database.",
+    "tags": [
+      "data",
+      "data",
+      "sql"
+    ],
+    "dark": "query-terminal-violet-dark.svg",
+    "light": "query-terminal-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "SELECT * FROM data",
+      "subtitle": "Ask, then answer",
+      "icon": "database",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "export-progress-amber",
+    "name": "Export",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Progress bar. Palette: amber. Icon: download.",
+    "tags": [
+      "data",
+      "data"
+    ],
+    "dark": "export-progress-amber-dark.svg",
+    "light": "export-progress-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "progress",
+      "title": "Export",
+      "subtitle": "Ready to share",
+      "icon": "download",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 88
+    }
+  },
+  {
+    "id": "dashboard-light-solstice-clay",
+    "name": "Dashboard light",
+    "category": "Data",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: clay. Icon: layers.",
+    "tags": [
+      "data",
+      "data"
+    ],
+    "dark": "dashboard-light-solstice-clay-dark.svg",
+    "light": "dashboard-light-solstice-clay-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Dashboard",
+      "subtitle": "A softer view of the numbers",
+      "icon": "layers",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "cli-tool-terminal-emerald",
+    "name": "CLI tool",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Terminal window. Palette: emerald. Icon: terminal.",
+    "tags": [
+      "projects",
+      "cli"
+    ],
+    "dark": "cli-tool-terminal-emerald-dark.svg",
+    "light": "cli-tool-terminal-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "my-cli --help",
+      "subtitle": "A small tool, well made",
+      "icon": "terminal",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "library-paper-slate",
+    "name": "Library",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Minimal paper. Palette: slate. Icon: book.",
+    "tags": [
+      "projects",
+      "library"
+    ],
+    "dark": "library-paper-slate-dark.svg",
+    "light": "library-paper-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "paper",
+      "title": "Library",
+      "subtitle": "Code you can build on",
+      "icon": "book",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "api-service-solstice-sky",
+    "name": "API service",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: sky. Icon: cloud.",
+    "tags": [
+      "projects",
+      "api"
+    ],
+    "dark": "api-service-solstice-sky-dark.svg",
+    "light": "api-service-solstice-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "API service",
+      "subtitle": "Fast, typed and documented",
+      "icon": "cloud",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "docs-site-neon-violet",
+    "name": "Docs site",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Neon halo. Palette: violet. Icon: book.",
+    "tags": [
+      "projects",
+      "docs"
+    ],
+    "dark": "docs-site-neon-violet-dark.svg",
+    "light": "docs-site-neon-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Docs site",
+      "subtitle": "Answers before questions",
+      "icon": "book",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "starter-kit-stack-amber",
+    "name": "Starter kit",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: amber. Icon: cube.",
+    "tags": [
+      "projects",
+      "starter"
+    ],
+    "dark": "starter-kit-stack-amber-dark.svg",
+    "light": "starter-kit-stack-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Starter kit",
+      "subtitle": "From zero to shipping",
+      "icon": "cube",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "float",
+      "chips": [
+        "cli",
+        "ci",
+        "docs"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "monorepo-orbit-indigo",
+    "name": "Monorepo",
+    "category": "Projects",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: indigo. Icon: layers.",
+    "tags": [
+      "projects",
+      "monorepo"
+    ],
+    "dark": "monorepo-orbit-indigo-dark.svg",
+    "light": "monorepo-orbit-indigo-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "Monorepo",
+      "subtitle": "Many packages, one home",
+      "icon": "layers",
+      "accent": "#4f46e5",
+      "accent2": "#818cf8",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "sqlite-stack-sky",
+    "name": "SQLite",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: sky. Icon: sqlite.",
+    "tags": [
+      "technologies",
+      "data"
+    ],
+    "dark": "sqlite-stack-sky-dark.svg",
+    "light": "sqlite-stack-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "SQLite",
+      "subtitle": "A database in a file",
+      "icon": "sqlite",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "float",
+      "chips": [
+        "sql",
+        "lite"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "webassembly-neon-violet",
+    "name": "WebAssembly",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Neon halo. Palette: violet. Icon: webassembly.",
+    "tags": [
+      "technologies",
+      "web",
+      "wasm"
+    ],
+    "dark": "webassembly-neon-violet-dark.svg",
+    "light": "webassembly-neon-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "WebAssembly",
+      "subtitle": "Fast in every browser",
+      "icon": "webassembly",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "github-actions-terminal-slate",
+    "name": "GitHub Actions",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Terminal window. Palette: slate. Icon: githubactions.",
+    "tags": [
+      "technologies",
+      "ci"
+    ],
+    "dark": "github-actions-terminal-slate-dark.svg",
+    "light": "github-actions-terminal-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "actions.yml",
+      "subtitle": "Automation on every push",
+      "icon": "githubactions",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "edge-orbit-amber",
+    "name": "Edge",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: amber. Icon: cloud.",
+    "tags": [
+      "technologies",
+      "web",
+      "edge"
+    ],
+    "dark": "edge-orbit-amber-dark.svg",
+    "light": "edge-orbit-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "Edge",
+      "subtitle": "Close to everyone",
+      "icon": "cloud",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "json-api-terminal-clay",
+    "name": "JSON API",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Terminal window. Palette: clay. Icon: json.",
+    "tags": [
+      "technologies",
+      "api",
+      "data"
+    ],
+    "dark": "json-api-terminal-clay-dark.svg",
+    "light": "json-api-terminal-clay-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "GET /api",
+      "subtitle": "Data in, data out",
+      "icon": "json",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "yaml-config-paper-emerald",
+    "name": "YAML config",
+    "category": "Technologies",
+    "kind": "tile",
+    "description": "Minimal paper. Palette: emerald. Icon: yaml.",
+    "tags": [
+      "technologies",
+      "config"
+    ],
+    "dark": "yaml-config-paper-emerald-dark.svg",
+    "light": "yaml-config-paper-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "paper",
+      "title": "config.yml",
+      "subtitle": "Configuration made clear",
+      "icon": "yaml",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "prompt-chain-stack-violet",
+    "name": "Prompt chain",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: violet. Icon: link.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "prompt"
+    ],
+    "dark": "prompt-chain-stack-violet-dark.svg",
+    "light": "prompt-chain-stack-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Prompt chain",
+      "subtitle": "Steps that build on each other",
+      "icon": "link",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "float",
+      "chips": [
+        "plan",
+        "call",
+        "answer"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "vector-store-orbit-sky",
+    "name": "Vector store",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: sky. Icon: database.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "rag"
+    ],
+    "dark": "vector-store-orbit-sky-dark.svg",
+    "light": "vector-store-orbit-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "Vector store",
+      "subtitle": "Find the right context",
+      "icon": "database",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "tool-call-agent-amber",
+    "name": "Tool call",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "AI agent and tools. Palette: amber. Icon: bolt.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "tools"
+    ],
+    "dark": "tool-call-agent-amber-dark.svg",
+    "light": "tool-call-agent-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "agent",
+      "title": "Tool call",
+      "subtitle": "The agent reaches for a tool",
+      "icon": "bolt",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "pulse",
+      "chips": [
+        "read",
+        "run",
+        "write"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "reasoning-neon-rose",
+    "name": "Reasoning",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Neon halo. Palette: rose. Icon: spark.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "model"
+    ],
+    "dark": "reasoning-neon-rose-dark.svg",
+    "light": "reasoning-neon-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Reasoning",
+      "subtitle": "Thinking before answering",
+      "icon": "spark",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "eval-suite-metrics-emerald",
+    "name": "Eval suite",
+    "category": "AI & Agents",
+    "kind": "tile",
+    "description": "Score and activity. Palette: emerald. Icon: chart.",
+    "tags": [
+      "ai-agents",
+      "ai",
+      "tests"
+    ],
+    "dark": "eval-suite-metrics-emerald-dark.svg",
+    "light": "eval-suite-metrics-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "metrics",
+      "title": "Eval suite",
+      "subtitle": "Score every change",
+      "icon": "chart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "pulse",
+      "chips": [
+        "accuracy"
+      ],
+      "progress": 93
+    }
+  },
+  {
+    "id": "recovered-status-emerald",
+    "name": "Recovered",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: emerald. Icon: check.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "recovered-status-emerald-dark.svg",
+    "light": "recovered-status-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Recovered",
+      "subtitle": "Back to normal",
+      "icon": "check",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "pulse",
+      "chips": [
+        "incident",
+        "fix",
+        "live"
+      ],
+      "progress": 100
+    }
+  },
+  {
+    "id": "degraded-status-amber",
+    "name": "Degraded",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: amber. Icon: eye.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "degraded-status-amber-dark.svg",
+    "light": "degraded-status-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Degraded",
+      "subtitle": "Slower than usual",
+      "icon": "eye",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "blink",
+      "chips": [
+        "watch",
+        "fix",
+        "live"
+      ],
+      "progress": 55
+    }
+  },
+  {
+    "id": "synced-status-sky",
+    "name": "Synced",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: sky. Icon: check.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "synced-status-sky-dark.svg",
+    "light": "synced-status-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Synced",
+      "subtitle": "Everything is up to date",
+      "icon": "check",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "pulse",
+      "chips": [
+        "pull",
+        "merge",
+        "live"
+      ],
+      "progress": 100
+    }
+  },
+  {
+    "id": "booting-status-violet",
+    "name": "Booting",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Build or deploy state. Palette: violet. Icon: bolt.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "booting-status-violet-dark.svg",
+    "light": "booting-status-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "status",
+      "title": "Booting",
+      "subtitle": "Warming up",
+      "icon": "bolt",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "blink",
+      "chips": [
+        "init",
+        "ready",
+        "live"
+      ],
+      "progress": 20
+    }
+  },
+  {
+    "id": "verified-trace-emerald",
+    "name": "Verified",
+    "category": "Status",
+    "kind": "tile",
+    "description": "Traced outline. Palette: emerald. Icon: shield.",
+    "tags": [
+      "status",
+      "status"
+    ],
+    "dark": "verified-trace-emerald-dark.svg",
+    "light": "verified-trace-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "trace",
+      "title": "Verified",
+      "subtitle": "Checked and trusted",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "wiki-paper-slate",
+    "name": "Wiki",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Minimal paper. Palette: slate. Icon: book.",
+    "tags": [
+      "community",
+      "docs"
+    ],
+    "dark": "wiki-paper-slate-dark.svg",
+    "light": "wiki-paper-slate-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "paper",
+      "title": "Wiki",
+      "subtitle": "Knowledge, shared",
+      "icon": "book",
+      "accent": "#475569",
+      "accent2": "#94a3b8",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "security-trace-rose",
+    "name": "Security",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Traced outline. Palette: rose. Icon: shield.",
+    "tags": [
+      "community",
+      "github",
+      "safety"
+    ],
+    "dark": "security-trace-rose-dark.svg",
+    "light": "security-trace-rose-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "trace",
+      "title": "Security",
+      "subtitle": "Report a vulnerability",
+      "icon": "shield",
+      "accent": "#e11d48",
+      "accent2": "#fda4af",
+      "animation": "trace",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "help-wanted-solstice-amber",
+    "name": "Help wanted",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: amber. Icon: flag.",
+    "tags": [
+      "community",
+      "github"
+    ],
+    "dark": "help-wanted-solstice-amber-dark.svg",
+    "light": "help-wanted-solstice-amber-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Help wanted",
+      "subtitle": "Your PR is welcome",
+      "icon": "flag",
+      "accent": "#b45309",
+      "accent2": "#fbbf24",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "contributing-stack-indigo",
+    "name": "Contributing",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Stacked chips. Palette: indigo. Icon: layers.",
+    "tags": [
+      "community",
+      "github"
+    ],
+    "dark": "contributing-stack-indigo-dark.svg",
+    "light": "contributing-stack-indigo-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "stack",
+      "title": "Contributing",
+      "subtitle": "Start with a small change",
+      "icon": "layers",
+      "accent": "#4f46e5",
+      "accent2": "#818cf8",
+      "animation": "float",
+      "chips": [
+        "fork",
+        "branch",
+        "pr"
+      ],
+      "progress": 72
+    }
+  },
+  {
+    "id": "good-first-issue-orbit-emerald",
+    "name": "Good first issue",
+    "category": "Community",
+    "kind": "tile",
+    "description": "Animated orbit. Palette: emerald. Icon: heart.",
+    "tags": [
+      "community",
+      "github"
+    ],
+    "dark": "good-first-issue-orbit-emerald-dark.svg",
+    "light": "good-first-issue-orbit-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "orbit",
+      "title": "Good first issue",
+      "subtitle": "An easy way to start",
+      "icon": "heart",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "orbit",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "ship-small-paper-clay",
+    "name": "Ship small",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Minimal paper. Palette: clay. Icon: rocket.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "ship-small-paper-clay-dark.svg",
+    "light": "ship-small-paper-clay-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "paper",
+      "title": "Ship small",
+      "subtitle": "Then ship again",
+      "icon": "rocket",
+      "accent": "#c2663f",
+      "accent2": "#e2a15e",
+      "animation": "float",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "keep-it-simple-solstice-sky",
+    "name": "Keep it simple",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Gradient and highlights. Palette: sky. Icon: spark.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "keep-it-simple-solstice-sky-dark.svg",
+    "light": "keep-it-simple-solstice-sky-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "solstice",
+      "title": "Keep it simple",
+      "subtitle": "Complexity can wait",
+      "icon": "spark",
+      "accent": "#0284c7",
+      "accent2": "#7dd3fc",
+      "animation": "shimmer",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "tested-terminal-emerald",
+    "name": "Tested",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Terminal window. Palette: emerald. Icon: shield.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "tested-terminal-emerald-dark.svg",
+    "light": "tested-terminal-emerald-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "terminal",
+      "title": "It is tested",
+      "subtitle": "Sleep better at night",
+      "icon": "shield",
+      "accent": "#059669",
+      "accent2": "#6ee7b7",
+      "animation": "scan",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
+    "id": "open-first-neon-violet",
+    "name": "Open first",
+    "category": "Quotes",
+    "kind": "tile",
+    "description": "Neon halo. Palette: violet. Icon: eye.",
+    "tags": [
+      "quotes",
+      "fun"
+    ],
+    "dark": "open-first-neon-violet-dark.svg",
+    "light": "open-first-neon-violet-light.svg",
+    "width": 880,
+    "height": 180,
+    "config": {
+      "style": "neon",
+      "title": "Open by default",
+      "subtitle": "Ideas travel further",
+      "icon": "eye",
+      "accent": "#7c3aed",
+      "accent2": "#c4b5fd",
+      "animation": "pulse",
+      "chips": [],
+      "progress": 72
+    }
+  },
+  {
     "id": "signal-bars-sky",
     "name": "Signal",
     "category": "Projects",

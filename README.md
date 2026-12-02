@@ -20,8 +20,8 @@
 
 An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations are rendered on demand by a small Cloudflare Worker.
 
-- 187 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 98 real brand logos from simple-icons in a dark and a light version.
-- 113 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools), score/metrics layouts, build/deploy status panels and data dashboards. All are 960 × 200 px with the same thin border, in a dark and a light version.
+- 231 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 108 real brand logos from simple-icons in a dark and a light version.
+- 150 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools), score/metrics layouts, build/deploy status panels and data dashboards. All are 960 × 200 px with the same thin border, in a dark and a light version.
 - Dedicated **AI & Agents** and **Stats** badge categories: Claude Code, Gemini, LangChain, MCP, RAG, eval scores, stars, forks, followers, contributors, plus modern tooling (Deno, Vitest, Biome, OpenTelemetry, Kafka…).
 - A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.
 - A standalone SVG file you host in your own repository, with no third-party URL to break.
@@ -75,7 +75,7 @@ The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any publi
 </p>
 ```
 
-Four views are available through `view`: `tile` (960 × 200), `card` (480 × 200), `compact` (960 × 120) and `badge` (34 px). `kind=badge` still works as an alias. When a profile does not exist or GitHub is down, the Worker returns a readable SVG placeholder instead of a broken image.
+Five views are available through `view`: `tile` (960 × 200), `card` (480 × 200), `compact` (960 × 120), `spark` (960 × 100) and `badge` (34 px). `kind=badge` still works as an alias. When a profile does not exist or GitHub is down, the Worker returns a readable SVG placeholder instead of a broken image.
 
 The Worker uses the `GITHUB_TOKEN` secret (5000 requests/hour) and falls back to the public API (60 requests/hour) if the token is refused. To deploy your own, run `npm run deploy:worker` and set the secret with `wrangler secret put GITHUB_TOKEN`.
 
@@ -93,7 +93,7 @@ The [charts page](https://benoitpetit.github.io/tuile/charts.html) renders repos
 ![Languages](https://tuile-svg.devbyben.workers.dev/chart?type=languages&user=benoitpetit&repo=tuile&theme=dark)
 ```
 
-Five visual styles are available with `style=bars` (default), `style=line` and `style=area` (time series: activity and events), `style=donut` and `style=stacked` (breakdowns: languages, top repositories and contributors). Incompatible styles fall back to bars. A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts). Results are cached for one hour; GitHub endpoints that return `202` while computing are retried once.
+Six visual styles are available with `style=bars` (default), `style=line` and `style=area` (time series: activity and events), `style=donut`, `style=stacked` and `style=waterfall` (breakdowns: languages, top repositories and contributors). Incompatible styles fall back to bars. A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts). Results are cached for one hour; GitHub endpoints that return `202` while computing are retried with backoff and fall back to `/stats/participation` when needed.
 
 ## Run locally
 

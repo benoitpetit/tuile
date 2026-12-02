@@ -163,6 +163,51 @@ const RAW = [
   ['Data', 'Stars', 'solstice', 'star', 'gold', 'Stars', 'The community is watching', 'shimmer', ['data', 'github']],
   ['Data', 'Latency', 'metrics', 'clock', 'rose', 'Latency', 'Fast where it counts', 'pulse', ['data', 'perf'], ['p95'], 42],
 
+  // ---------------- Nouveaux modèles par catégorie ----------------
+  ['Data', 'Sparkline', 'bars', 'chart', 'emerald', 'Sparkline', 'Activity at a glance', 'float', ['data', 'charts']],
+  ['Data', 'Report', 'metrics', 'book', 'sky', 'Report', 'Numbers worth reading', 'pulse', ['data'], ['pages'], 76],
+  ['Data', 'Uptime', 'status', 'shield', 'emerald', 'Uptime', 'Available when it matters', 'blink', ['data', 'status'], ['live', 'check'], 100],
+  ['Data', 'Query', 'terminal', 'database', 'violet', 'SELECT * FROM data', 'Ask, then answer', 'scan', ['data', 'sql']],
+  ['Data', 'Export', 'progress', 'download', 'amber', 'Export', 'Ready to share', 'shimmer', ['data'], [], 88],
+  ['Data', 'Dashboard light', 'solstice', 'layers', 'clay', 'Dashboard', 'A softer view of the numbers', 'shimmer', ['data']],
+
+  ['Projects', 'CLI tool', 'terminal', 'terminal', 'emerald', 'my-cli --help', 'A small tool, well made', 'scan', ['cli']],
+  ['Projects', 'Library', 'paper', 'book', 'slate', 'Library', 'Code you can build on', 'float', ['library']],
+  ['Projects', 'API service', 'solstice', 'cloud', 'sky', 'API service', 'Fast, typed and documented', 'float', ['api']],
+  ['Projects', 'Docs site', 'neon', 'book', 'violet', 'Docs site', 'Answers before questions', 'pulse', ['docs']],
+  ['Projects', 'Starter kit', 'stack', 'cube', 'amber', 'Starter kit', 'From zero to shipping', 'float', ['starter'], ['cli', 'ci', 'docs']],
+  ['Projects', 'Monorepo', 'orbit', 'layers', 'indigo', 'Monorepo', 'Many packages, one home', 'orbit', ['monorepo']],
+
+  ['Technologies', 'SQLite', 'stack', 'sqlite', 'sky', 'SQLite', 'A database in a file', 'float', ['data'], ['sql', 'lite']],
+  ['Technologies', 'WebAssembly', 'neon', 'webassembly', 'violet', 'WebAssembly', 'Fast in every browser', 'pulse', ['web', 'wasm']],
+  ['Technologies', 'GitHub Actions', 'terminal', 'githubactions', 'slate', 'actions.yml', 'Automation on every push', 'scan', ['ci']],
+  ['Technologies', 'Edge', 'orbit', 'cloud', 'amber', 'Edge', 'Close to everyone', 'orbit', ['web', 'edge']],
+  ['Technologies', 'JSON API', 'terminal', 'json', 'clay', 'GET /api', 'Data in, data out', 'scan', ['api', 'data']],
+  ['Technologies', 'YAML config', 'paper', 'yaml', 'emerald', 'config.yml', 'Configuration made clear', 'float', ['config']],
+
+  ['AI & Agents', 'Prompt chain', 'stack', 'link', 'violet', 'Prompt chain', 'Steps that build on each other', 'float', ['ai', 'prompt'], ['plan', 'call', 'answer']],
+  ['AI & Agents', 'Vector store', 'orbit', 'database', 'sky', 'Vector store', 'Find the right context', 'orbit', ['ai', 'rag']],
+  ['AI & Agents', 'Tool call', 'agent', 'bolt', 'amber', 'Tool call', 'The agent reaches for a tool', 'pulse', ['ai', 'tools'], ['read', 'run', 'write']],
+  ['AI & Agents', 'Reasoning', 'neon', 'spark', 'rose', 'Reasoning', 'Thinking before answering', 'pulse', ['ai', 'model']],
+  ['AI & Agents', 'Eval suite', 'metrics', 'chart', 'emerald', 'Eval suite', 'Score every change', 'pulse', ['ai', 'tests'], ['accuracy'], 93],
+
+  ['Status', 'Recovered', 'status', 'check', 'emerald', 'Recovered', 'Back to normal', 'pulse', ['status'], ['incident', 'fix', 'live'], 100],
+  ['Status', 'Degraded', 'status', 'eye', 'amber', 'Degraded', 'Slower than usual', 'blink', ['status'], ['watch', 'fix', 'live'], 55],
+  ['Status', 'Synced', 'status', 'check', 'sky', 'Synced', 'Everything is up to date', 'pulse', ['status'], ['pull', 'merge', 'live'], 100],
+  ['Status', 'Booting', 'status', 'bolt', 'violet', 'Booting', 'Warming up', 'blink', ['status'], ['init', 'ready', 'live'], 20],
+  ['Status', 'Verified', 'trace', 'shield', 'emerald', 'Verified', 'Checked and trusted', 'trace', ['status']],
+
+  ['Community', 'Wiki', 'paper', 'book', 'slate', 'Wiki', 'Knowledge, shared', 'float', ['docs']],
+  ['Community', 'Security', 'trace', 'shield', 'rose', 'Security', 'Report a vulnerability', 'trace', ['github', 'safety']],
+  ['Community', 'Help wanted', 'solstice', 'flag', 'amber', 'Help wanted', 'Your PR is welcome', 'shimmer', ['github']],
+  ['Community', 'Contributing', 'stack', 'layers', 'indigo', 'Contributing', 'Start with a small change', 'float', ['github'], ['fork', 'branch', 'pr']],
+  ['Community', 'Good first issue', 'orbit', 'heart', 'emerald', 'Good first issue', 'An easy way to start', 'orbit', ['github']],
+
+  ['Quotes', 'Ship small', 'paper', 'rocket', 'clay', 'Ship small', 'Then ship again', 'float', ['fun']],
+  ['Quotes', 'Keep it simple', 'solstice', 'spark', 'sky', 'Keep it simple', 'Complexity can wait', 'shimmer', ['fun']],
+  ['Quotes', 'Tested', 'terminal', 'shield', 'emerald', 'It is tested', 'Sleep better at night', 'scan', ['fun']],
+  ['Quotes', 'Open first', 'neon', 'eye', 'violet', 'Open by default', 'Ideas travel further', 'pulse', ['fun']],
+
   // ---------------- Nouveaux styles ----------------
   ['Projects', 'Signal', 'bars', 'chart', 'sky', 'Signal', 'Small bars, steady rhythm', 'float', ['activity']],
   ['Status', 'Live', 'bars', 'bolt', 'emerald', 'Live', 'Activity in real time', 'pulse', ['status'], [], 88],

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="tfgrtd5-title tfgrtd5-desc">
+<title id="tfgrtd5-title">Degraded</title>
+<desc id="tfgrtd5-desc">Degraded — Slower than usual</desc>
+<defs></defs>
+<style>@keyframes tfgrtd5-blink{0%,49%{opacity:1}50%,100%{opacity:.2}}.tfgrtd5-blink{animation:tfgrtd5-blink 1.2s steps(1) infinite}@media(prefers-reduced-motion:reduce){.tfgrtd5-anim{animation:none!important}}</style>
+<clipPath id="tfgrtd5-clip"><rect width="960" height="200" rx="6"/></clipPath>
+<g clip-path="url(#tfgrtd5-clip)">
+    <rect width="960" height="200" fill="#fbf7f3"/>
+    <circle cx="860" cy="0" r="170" fill="#b45309" fill-opacity=".08"/>
+    <g transform="translate(51 81) scale(1.08)" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>
+    <text x="92" y="98" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#1d1b19">Degraded</text>
+    <text x="92" y="128" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#6d645c">Slower than usual</text>
+    <rect x="630" y="36" width="296" height="50" rx="14" fill="#ffffff" stroke="#e2d5c8"/>
+    <circle cx="654" cy="61" r="6" fill="#b45309" class="tfgrtd5-blink tfgrtd5-anim"/>
+    <text x="672" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="16" fill="#1d1b19">WATCH</text>
+    <text x="914" y="66" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="18" font-weight="700" fill="#b45309">55%</text>
+    <rect x="630" y="112" width="284" height="10" rx="5" fill="#f6ede4"/>
+    <rect x="630" y="112" width="156.2" height="10" rx="5" fill="#b45309" class=""/>
+    <circle cx="677.33" cy="122" r="4" fill="#b45309"/><text x="677.33" y="154" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#6d645c">watch</text><circle cx="772" cy="122" r="4" fill="#e2d5c8"/><text x="772" y="154" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#6d645c">fix</text><circle cx="866.67" cy="122" r="4" fill="#e2d5c8"/><text x="866.67" y="154" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#6d645c">live</text>
+    <text x="926" y="24" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c">BUILD / STATUS</text></g>
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>
