@@ -20,14 +20,24 @@
 
 An open library of **technical badges** and **header tiles** in SVG for READMEs (GitHub, Gitea, GitLab…). Animated, configurable, and served through **public links** you can paste straight into a Markdown file. The catalog is static; custom configurations are rendered on demand by a small Cloudflare Worker.
 
-- 289 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses and community projects. They share one geometry and four finishes (surface, tinted, outline, solid), with 159 real brand logos from simple-icons in a dark and a light version.
-- 167 header tiles with gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools), score/metrics layouts, build/deploy status panels and data dashboards. All are 960 × 200 px with the same thin border, in a dark and a light version.
+- 289 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses, community projects and social networks. They share one geometry and four finishes (surface, tinted, outline, solid), with 159 real brand logos from simple-icons in a dark and a light version. LinkedIn is not included: simple-icons removed it for trademark reasons.
+- 167 header tiles in 14 styles: gradients, a terminal, neon, paper, chips, orbit, progress, activity bars, traced outlines, AI agent topologies (hub linked to its tools), score/metrics layouts, build/deploy status panels, sparklines, contribution heatmaps and data dashboards. They come in 14 colour palettes. All are 960 × 200 px with the same thin border, in a dark and a light version.
 - Dedicated **AI & Agents** and **Stats** badge categories: Claude Code, Gemini, LangChain, MCP, RAG, eval scores, stars, forks, followers, contributors, plus modern tooling (Deno, Vitest, Biome, OpenTelemetry, Kafka…).
 - A configurator for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview.
 - A standalone SVG file you host in your own repository, with no third-party URL to break.
 - Each tile has a `<title>`, stays readable without animation and respects `prefers-reduced-motion`.
 
-All animations are **continuous loops inside the SVG** (breathing, pulse, rotation, floating, border trace, shimmer, orbit, scan). There are no entrance animations.
+All animations are **continuous loops inside the SVG** (breathing, pulse, rotation, floating, border trace, shimmer, orbit, scan). There are no entrance animations. Every tile style supports all seven tile animations: `shimmer`, `pulse`, `float`, `orbit`, `scan`, `blink` and `trace`.
+
+## Animation names
+
+Tiles, badges and live endpoints use one shared vocabulary. Canonical names are what the configurator writes; the aliases below are still accepted so existing links keep working.
+
+| Vocabulary | Canonical names | Accepted aliases |
+|---|---|---|
+| Tiles | `none`, `shimmer`, `pulse`, `float`, `orbit`, `scan`, `blink`, `trace` | `wobble`→`float`, `spin`→`orbit`, `breath`→`pulse`, `typing`→`scan`, `reveal`→`shimmer`, `grow`→`shimmer`, `draw`→`pulse`, `pop`→`float` |
+| Badges | `none`, `breath`, `pulse`, `trace`, `wobble`, `float`, `spin` | `shimmer`→`breath`, `reveal`→`breath`, `typing`→`breath`, `blink`→`pulse`, `orbit`→`spin`, `scan`→`trace`, `draw`→`trace` |
+| Live (`/stats`, `/chart`, `/status`, `/badge`) | `none`, `pulse`, `blink`, `shimmer`, `float`, `trace`, `breath`, `orbit`, `wobble`, `spin` | `scan`→`shimmer` |
 
 ## Agent ready
 
@@ -75,7 +85,7 @@ The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any publi
 </p>
 ```
 
-Five views are available through `view`: `tile` (960 × 200), `card` (480 × 200), `compact` (960 × 120), `spark` (minimal counters, 960 × 100) and `badge` (34 px). For badge view, choose `metric=stars|followers|repos|forks|gists` to keep the live number beside an optional custom `title`. `kind=badge` still works as an alias. When a profile does not exist or GitHub is down, the Worker returns a readable SVG placeholder instead of a broken image.
+Five views are available through `view`: `tile` (960 × 200), `card` (480 × 200), `compact` (960 × 120), `spark` (minimal counters, 960 × 100) and `badge` (34 px). For badge view, choose `metric=stars|followers|repos|forks|gists|issues|prs` to keep the live number beside an optional custom `title`. `issues` and `prs` show the open issue and open pull request counts. `kind=badge` still works as an alias. When a profile does not exist or GitHub is down, the Worker returns a readable SVG placeholder instead of a broken image.
 
 The Worker uses the `GITHUB_TOKEN` secret (5000 requests/hour) and falls back to the public API (60 requests/hour) if the token is refused. To deploy your own, run `npm run deploy:worker` and set the secret with `wrangler secret put GITHUB_TOKEN`.
 
@@ -125,7 +135,7 @@ Use the **Preview possible states** section to compare appearances. The exported
 ![Build](https://tuile-svg.devbyben.workers.dev/badge/build-passing-green)
 ```
 
-`/badge/<label>-<message>-<color>` is a custom static badge. It accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. Live aliases include `/github/actions/workflow/status/<owner>/<repo>/<workflow>` (workflow optional), `/github/checks/<owner>/<repo>`, `/github/v/release/<owner>/<repo>`, `/github/issues/<owner>/<repo>`, `/github/issues-pr/<owner>/<repo>`, `/github/deployments/<owner>/<repo>` and `/github/license/<owner>/<repo>`.
+`/badge/<label>-<message>-<color>` is a custom static badge. It accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. Live aliases include `/github/actions/workflow/status/<owner>/<repo>/<workflow>` (workflow optional), `/github/checks/<owner>/<repo>`, `/github/v/release/<owner>/<repo>`, `/github/issues/<owner>/<repo>`, `/github/issues-pr/<owner>/<repo>`, `/github/deployments/<owner>/<repo>`, `/github/license/<owner>/<repo>`, `/github/stars/<owner>/<repo>`, `/github/forks/<owner>/<repo>`, `/github/contributors/<owner>/<repo>` and `/github/last-commit/<owner>/<repo>`. Package versions use `/npm/v/<package>`, `/crates/v/<package>` and `/pypi/v/<package>`.
 
 Readers of public badges need no token. The Worker caches active and waiting states for 30 seconds, other states for up to five minutes. Unfiltered build badges can pick up a recent signed `workflow_run` event from the `BUILD_STATE` KV namespace; the GitHub API supplies the state when a fresh event is unavailable. GitHub's README image cache can delay what readers see. To onboard a webhook, the maintainer calls `POST /webhook/setup` with the `BUILD_TOKEN` bearer token and `{"owner":"…","repo":"…"}`; use the returned repository secret for the `workflow_run` event at `/webhook/github` with content type `application/json`.
 
@@ -156,7 +166,7 @@ Links copied from the catalog are built from `PUBLIC_BASE` in `assets/js/site.js
 
 3. The SVGs and `badges/manifest.json` are updated; SVGs removed from the catalog are deleted automatically.
 
-Brand logos are extracted from `simple-icons` with `npm run icons` and committed to `assets/js/brand-icons.js`. The site has no runtime dependency.
+Brand logos are extracted from `simple-icons` with `npm run icons` and committed to `assets/js/brand-icons.js`. LinkedIn is absent because simple-icons removed it for trademark reasons. The site has no runtime dependency.
 
 ## Layout
 
