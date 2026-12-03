@@ -1,0 +1,49 @@
+# Dynamic badges from any source
+
+`SKILL.md` is the source of truth for URL families and rules. This reference expands on rule 9 with copyable snippets. Replace `<https-source>` with an HTTPS URL you actually control or know — never guess a remote URL, path or selector.
+
+## Endpoints
+
+| Endpoint | Source | Selector |
+|---|---|---|
+| `/badge/dynamic/json?url=…&query=…` | JSON | `$.a.b`, `$.items[0].name`, `$.items[*].name` |
+| `/badge/dynamic/xml?url=…&query=…` | XML | `//tag`, `//tag/@attr`, `local-name()` predicates |
+| `/badge/dynamic/yaml?url=…&query=…` | YAML | `a.b` over indentation |
+| `/badge/dynamic/toml?url=…&query=…` | TOML | `section.key` |
+| `/badge/dynamic/regex?url=…&search=…` | any text | regex with `$1` in `replace`, `flags=ims` |
+| `/endpoint?url=…` | shields endpoint JSON | `{"schemaVersion":1,"label":"…","message":"…","color":"…","isError":false}` |
+
+Add `format=json` to any of them to get `{label,message,color,isError}` as `application/json` instead of an SVG.
+
+## Parameters
+
+| Parameter | Meaning |
+|---|---|
+| `url` | Required HTTPS source (never `http://`) |
+| `query` | Extraction path for JSON/XML/YAML/TOML; not valid on `regex` |
+| `search` / `replace` / `flags` | Regex pattern, replacement (`$1`) and `ims` modifiers; regex only |
+| `prefix` / `suffix` | Text wrapped around the extracted value |
+| `label` / `message` / `color` / `messageColor` | Override badge text and color |
+| `labelColor` (`colorA`) / `logoColor` / `logo` | Shields-compatible presentation, names or hex |
+| `style` | `flat`, `flat-square`, `plastic`, `for-the-badge`, `social` |
+| `theme` | `dark` / `light` |
+| `format` | `json` for metadata; default is an SVG |
+| `cacheSeconds` | 60–3600, default 300 |
+| `link` | Accepted for compatibility but never drawn in the SVG (GitHub strips it) |
+
+## Snippets
+
+```markdown
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&amp;query=$.version&amp;style=flat-square&amp;theme=light">
+  <img src="https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&amp;query=$.version&amp;style=flat-square&amp;theme=dark" alt="Version">
+</picture>
+
+![Version](https://tuile-svg.devbyben.workers.dev/badge/dynamic/regex?url=<https-source>&search=version%3D%28%5B0-9.%5D%2B%29&replace=$1&flags=m)
+
+![Status](https://tuile-svg.devbyben.workers.dev/endpoint?url=<https-source>&label=status)
+```
+
+For an endpoint payload with `isError:true`, the Worker locks message and color to the source values — an override in the URL is ignored. A failed fetch (private host, redirect, timeout, body over 1 MB, bad selector) returns a readable "invalid" SVG rather than a broken image. The dynamic family is limited to 30 requests per client per minute; `.png` is not supported and badge SVG paths accept a single token only.
+
+On a fork, replace the Worker origin above with `SVG_BASE` from `assets/js/site.js`.

@@ -926,8 +926,32 @@ ${styleTag}
 export const BADGE_STYLES = ['chip', 'soft', 'outline', 'flat'];
 export const BADGE_ANIMATIONS = ['none', 'breath', 'pulse', 'trace', 'wobble', 'float', 'spin'];
 
-// Anciennes valeurs conservées pour que les liens partagés restent lisibles.
-const BADGE_ALIASES = { glass: 'chip', terminal: 'chip', neon: 'outline', gradient: 'flat' };
+// Noms shields.io, alignés sur ceux du endpoint dynamique (worker/src/live-badge.js).
+const BADGE_NAMED_COLORS = {
+  green: '#22c55e', brightgreen: '#4ade80', red: '#ef4444', orange: '#f97316',
+  yellow: '#eab308', blue: '#3b82f6', cyan: '#06b6d4', purple: '#8b5cf6',
+  pink: '#ec4899', grey: '#6b7280', gray: '#6b7280', white: '#e5e7eb'
+};
+
+/** Hex à six chiffres ou nom shields ; toute autre valeur est ignorée. */
+function badgeColor(value) {
+  if (/^#[0-9a-f]{6}$/i.test(value || '')) return value.toLowerCase();
+  const key = String(value || '').toLowerCase();
+  return Object.hasOwn(BADGE_NAMED_COLORS, key) ? BADGE_NAMED_COLORS[key] : '';
+}
+
+/** Texte noir ou blanc lisible sur un fond, avec repli par contraste. */
+const onBadgeColor = (bg, min = 4.5) => contrast('#ffffff', bg) >= min
+  ? '#ffffff' : readable('#101010', bg, min);
+
+// Anciennes valeurs et finitions shields conservées pour les liens partagés.
+// `flat` reste une finition tuile canonique : l'alias shields ne la détourne pas.
+const BADGE_ALIASES = {
+  glass: 'chip', terminal: 'chip', neon: 'outline', gradient: 'flat',
+  flat: 'flat', 'flat-square': 'flat', plastic: 'soft',
+  'for-the-badge': 'chip', social: 'outline'
+};
+const BADGE_UPPERCASE_ALIASES = ['for-the-badge'];
 const BADGE_ANIM_ALIASES = {
   shimmer: 'breath', reveal: 'breath', blink: 'pulse', orbit: 'spin',
   typing: 'breath', scan: 'trace', draw: 'trace'
@@ -949,8 +973,13 @@ export const BADGE_DEFAULTS = {
 
 export function normalizeBadge(input = {}) {
   const c = { ...BADGE_DEFAULTS, ...input };
+  const rawStyle = c.style;
   c.style = Object.hasOwn(BADGE_ALIASES, c.style) ? BADGE_ALIASES[c.style]
     : (BADGE_STYLES.includes(c.style) ? c.style : 'chip');
+  // L'alias peut venir d'un lien partagé déjà normalisé : conserver le drapeau
+  // explicite pour que l'aller-retour via hash garde les majuscules.
+  if (BADGE_UPPERCASE_ALIASES.includes(rawStyle) || c.uppercase === true) c.uppercase = true;
+  else delete c.uppercase;
   c.theme = c.theme === 'light' ? 'light' : 'dark';
   c.font = FONTS[c.font] ? c.font : 'sans';
   c.icon = isIcon(c.icon) ? c.icon : 'none';
@@ -958,7 +987,15 @@ export function normalizeBadge(input = {}) {
     : (BADGE_ANIMATIONS.includes(c.animation) ? c.animation : 'none');
   c.label = String(c.label || '').slice(0, 28) || BADGE_DEFAULTS.label;
   c.message = String(c.message || '').slice(0, 28);
-  c.messageColor = /^#[0-9a-f]{6}$/i.test(c.messageColor || '') ? c.messageColor.toLowerCase() : '';
+  c.messageColor = badgeColor(c.messageColor);
+  c.segmentColor = badgeColor(c.segmentColor);
+  c.labelColor = badgeColor(c.labelColor);
+  c.logoColor = badgeColor(c.logoColor);
+  const color = badgeColor(c.color);
+  if (color) c.color = color;
+  else delete c.color;
+  // Le TTL est une prérogative HTTP, jamais une option du moteur de rendu.
+  delete c.cacheSeconds;
   c.accent = /^#[0-9a-f]{6}$/i.test(c.accent || '') ? c.accent.toLowerCase() : PALETTES[c.theme].accent;
   c.customIcon = String(c.customIcon || '').replace(/[^MmLlHhVvCcSsQqTtAaZz0-9.,\s\-+]/g, '').slice(0, 400);
   c.speed = clamp(c.speed, .25, 4);
@@ -983,11 +1020,13 @@ export function renderBadge(input = {}, override = {}) {
   const brandIcon = !cfg.customIcon && Object.prototype.hasOwnProperty.call(BRAND_ICONS, cfg.icon);
   const gap = logo ? num(H * .2) : 0;
   const fontSize = num(H * .35);
-  const label = cfg.label;
+  // `for-the-badge` est une finition shields : tout le texte visible est en majuscules.
+  const label = cfg.uppercase ? String(cfg.label).toUpperCase() : cfg.label;
+  const message = cfg.uppercase ? String(cfg.message).toUpperCase() : cfg.message;
   const monoText = cfg.font === 'mono';
   const labelW = measureText(label, fontSize, monoText);
-  const messageW = cfg.message ? measureText(cfg.message, fontSize, monoText) : 0;
-  const textW = num(labelW + (cfg.message ? 10 + messageW : 0) + 1);
+  const messageW = message ? measureText(message, fontSize, monoText) : 0;
+  const textW = num(labelW + (message ? 10 + messageW : 0) + 1);
   const W = Math.ceil(pad * 2 + iconBox + gap + textW);
   const iconX = pad;
   const tx = num(pad + iconBox + gap);
@@ -1005,13 +1044,23 @@ export function renderBadge(input = {}, override = {}) {
     outline: { bg: p.surface, fg: readable(cfg.accent, p.surface, 4.5), tile: outlineTile, icon: readable(cfg.accent, outlineTile, 3) },
     flat: { bg: cfg.accent, fg: contrast('#ffffff', cfg.accent) >= 4.5 ? '#ffffff' : '#101010', tile: flatTile, icon: onTile(flatTile) }
   }[cfg.style];
-  const segment = cfg.message && /^#[0-9a-f]{6}$/i.test(cfg.segmentColor || '') ? cfg.segmentColor : '';
+  // `color` (shields) colore le segment droit en l'absence de segmentColor.
+  const segment = message ? (cfg.segmentColor || cfg.color || '') : '';
   const tint = /^#[0-9a-f]{6}$/i.test(cfg.surfaceTint || '') ? cfg.surfaceTint : '';
   const background = tint && cfg.style !== 'flat' ? composite(tint, finish.bg, .12) : finish.bg;
   const messageX = num(tx + labelW + 10);
   const segmentX = num(messageX - 5);
   const messageFill = segment ? readable('#101010', segment, 4.5)
     : cfg.messageColor ? readable(cfg.messageColor, background, 4.5) : finish.fg;
+  // labelColor ne touche que le segment gauche : le message garde son fond.
+  const labelFill = cfg.labelColor ? onBadgeColor(cfg.labelColor, 4.5)
+    : (tint ? readable(finish.fg, background, 4.5) : finish.fg);
+  // La couleur d'icône est appliquée telle quelle ; c'est la pastille qui
+  // s'ajuste pour garder le contraste, y compris sur un fond de label coloré.
+  const iconSurface = cfg.labelColor || cfg.logoColor
+    ? readable(finish.tile, cfg.logoColor || cfg.labelColor, 3) : finish.tile;
+  const iconColor = cfg.logoColor ? cfg.logoColor
+    : cfg.labelColor ? readable(finish.icon, iconSurface, 3) : finish.icon;
 
   const css = [];
   const on = cfg.animation !== 'none';
@@ -1051,10 +1100,10 @@ export function renderBadge(input = {}, override = {}) {
     ? ` class="${u}-${cfg.animation} ${u}-anim"` : '';
   const iconNode = logo ? `
     <g${iconAnimClass}>
-      <rect x="${iconX}" y="${num((H - iconBox) / 2)}" width="${iconBox}" height="${iconBox}" rx="${iconRadius}" fill="${finish.tile}"/>
+      <rect x="${iconX}" y="${num((H - iconBox) / 2)}" width="${iconBox}" height="${iconBox}" rx="${iconRadius}" fill="${iconSurface}"/>
       <g transform="translate(${num(iconX + iconBox * .19)} ${num((H - iconBox) / 2 + iconBox * .19)}) scale(${num(iconBox * .62 / 24)})"${brandIcon
-        ? ` fill="${finish.icon}"`
-        : ` fill="none" stroke="${finish.icon}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`}>${logo}</g>
+        ? ` fill="${iconColor}"`
+        : ` fill="none" stroke="${iconColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`}>${logo}</g>
     </g>` : '';
 
   // Le tracé anime le contour entier de la vignette.
@@ -1064,14 +1113,14 @@ export function renderBadge(input = {}, override = {}) {
     ? ` stroke-dasharray="${outlineDashLen} ${num(outlineLen - outlineDashLen)}" class="${u}-trace ${u}-anim"` : '';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${u}-t">
-<title id="${u}-t">${esc(cfg.message ? `${cfg.label}: ${cfg.message}` : cfg.label)}</title>
+<title id="${u}-t">${esc(message ? `${label}: ${message}` : label)}</title>
 <defs>${clip}</defs>
 <style>${css.join('')}</style>
 <g clip-path="url(#${u}-clip)">
-  <rect width="${W}" height="${H}" fill="${background}"/>${segment ? `\n  <rect x="${segmentX}" width="${num(W - segmentX)}" height="${H}" fill="${segment}"/>` : ''}
+  <rect width="${W}" height="${H}" fill="${background}"/>${cfg.labelColor ? `\n  <rect x="0" width="${num(message ? (segment ? segmentX : messageX) : W)}" height="${H}" fill="${cfg.labelColor}"/>` : ''}${segment ? `\n  <rect x="${segmentX}" width="${num(W - segmentX)}" height="${H}" fill="${segment}"/>` : ''}
   ${iconNode}
-  <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="600" letter-spacing="-.2" fill="${tint ? readable(finish.fg, background, 4.5) : finish.fg}">${esc(label)}</text>
-  ${cfg.message ? `<text x="${messageX}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="700" letter-spacing="-.2" fill="${messageFill}">${esc(cfg.message)}</text>` : ''}
+  <text x="${tx}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="600" letter-spacing="-.2" fill="${labelFill}">${esc(label)}</text>
+  ${message ? `<text x="${messageX}" y="${ty}" font-family="${FONTS[cfg.font]}" font-size="${fontSize}" font-weight="700" letter-spacing="-.2" fill="${messageFill}">${esc(message)}</text>` : ''}
 </g>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${radius}" fill="none" stroke="${p.line}" stroke-width="1"${outlineDash}/>
 </svg>`;

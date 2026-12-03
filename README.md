@@ -137,13 +137,66 @@ Use the **Preview possible states** section to compare appearances. The exported
 
 Readers of public badges need no token. The Worker caches active and waiting states for 30 seconds, other states for up to five minutes. Unfiltered build badges can pick up a recent signed `workflow_run` event from the `BUILD_STATE` KV namespace; the GitHub API supplies the state when a fresh event is unavailable. GitHub's README image cache can delay what readers see. To onboard a webhook, the maintainer calls `POST /webhook/setup` with the `BUILD_TOKEN` bearer token and `{"owner":"…","repo":"…"}`; use the returned repository secret for the `workflow_run` event at `/webhook/github` with content type `application/json`.
 
+Arbitrary shields.io-compatible endpoint JSON is also supported: `/endpoint?url=<https-source>` reads `{"schemaVersion":1,"label":"…","message":"…","color":"…","isError":false}` and an optional `message` overrides the source message only when `isError` is false. Setting `isError:true` locks the message and color to the source values. The `/badge` endpoint and the live aliases accept the same shields styles and `labelColor`/`logoColor` options as the dynamic endpoints below.
+
+## Dynamic badges from any source
+
+Need a version, a count or a status from a document outside GitHub? The Worker fetches the source server-side, extracts one value and renders it as a normal SVG badge — the same flow as shields.io dynamic badges. Use `query` for structured formats and `search` for regex, never both. Adding `format=json` returns `{label,message,color,isError}` as `application/json` instead of an SVG.
+
+| Endpoint | Source format | Selector |
+|---|---|---|
+| `/badge/dynamic/json?url=…&query=…` | JSON | `$.a.b`, `$.items[0].name`, `$.items[*].name` |
+| `/badge/dynamic/xml?url=…&query=…` | XML | `//tag`, `//tag/@attr`, `local-name()` predicates |
+| `/badge/dynamic/yaml?url=…&query=…` | YAML | `a.b` over indentation |
+| `/badge/dynamic/toml?url=…&query=…` | TOML | `section.key` |
+| `/badge/dynamic/regex?url=…&search=…` | any text | regex with `$1` in `replace`, `flags=ims` |
+| `/endpoint?url=…` | shields endpoint JSON | `schemaVersion` 1 payload |
+
+```markdown
+![Version](https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=https%3A%2F%2Fexample.com%2Fpackage.json&query=$.version&label=version&style=flat-square)
+
+![Version](https://tuile-svg.devbyben.workers.dev/badge/dynamic/regex?url=https%3A%2F%2Fexample.com%2Fapp.txt&search=version%3D%28%5B0-9.%5D%2B%29&replace=$1&flags=m)
+
+![Status](https://tuile-svg.devbyben.workers.dev/endpoint?url=https%3A%2F%2Fexample.com%2Fstatus.json&label=status)
+```
+
+Replace the `example.com` source with a URL you actually know; never guess a remote URL, path or selector. Dark/light snippets use the usual `<picture>` pattern with `theme=light` and `theme=dark` on the same dynamic URL.
+
+| Parameter | Meaning |
+|---|---|
+| `url` | Required HTTPS source |
+| `query` / `search` | Extraction path (`query` for JSON/XML/YAML/TOML, `search` for regex only) |
+| `replace` / `flags` | Regex replacement (`$1`) and `ims` modifiers |
+| `prefix` / `suffix` | Text wrapped around the extracted value |
+| `label` / `message` / `color` / `messageColor` | Override badge text and color |
+| `labelColor` (`colorA`) / `logoColor` / `logo` | Shields-compatible presentation, named colors or hex |
+| `style` | `flat`, `flat-square`, `plastic`, `for-the-badge`, `social` |
+| `theme` | `dark` / `light` |
+| `cacheSeconds` | 60–3600 seconds, default 300 |
+| `format` | `json` for metadata; SVG by default |
+| `link` | Accepted for compatibility but never drawn in the SVG (GitHub strips it) |
+
+| Guard | Rule |
+|---|---|
+| Scheme | HTTPS only — no userinfo, literal IP address, `localhost`, `.local` or `.internal` |
+| Redirects | Refused |
+| Timeout | 5 seconds |
+| Body | At most 1 MB |
+| `cacheSeconds` | 60–3600 seconds, default 300 |
+| Quota | 30 requests per client per minute (`dynamic` family) |
+| Failure | A readable "invalid" SVG instead of a broken image |
+
+These guards apply to every dynamic and endpoint URL; the Worker fetches the source server-side because an SVG loaded as an image cannot do it itself.
+
+Styling follows shields.io: the five styles above, `labelColor`, `logoColor` and `color`/`messageColor` as names or hex. `link` is accepted but GitHub strips it from SVG images, so it never appears; there is no `.png` service and no multi-token path syntax.
+
 ## Rate limits
 
-The Worker quotas only the endpoints that call third-party APIs: `/stats` and `/chart` allow 30 requests per client per 60-second window, `/status` (including its `/github/…` and package aliases) allows 120. Clients are identified by a SHA-256 fingerprint of `CF-Connecting-IP` (falling back to `X-Forwarded-For`); counters live in a dedicated `TUILE_RATE_LIMIT` KV namespace with a 90-second expiry. Static catalog badges, `/badge` and `/svg` are never counted. An excess request returns `429` with a readable SVG saying "rate limited", a `Retry-After` header and `Cache-Control: no-store`, so an image in a README stays intelligible. If the KV namespace is unavailable, requests are served normally (fail-open). To deploy your own instance, create the namespace with `npx wrangler kv namespace create TUILE_RATE_LIMIT` and keep the binding in `worker/wrangler.toml`.
+The Worker quotas only the endpoints that call third-party APIs: `/stats` and `/chart` allow 30 requests per client per 60-second window, `/status` (including its `/github/…` and package aliases) allows 120, and the `dynamic` family (`/badge/dynamic/*` and `/endpoint`) allows 30. Clients are identified by a SHA-256 fingerprint of `CF-Connecting-IP` (falling back to `X-Forwarded-For`); counters live in a dedicated `TUILE_RATE_LIMIT` KV namespace with a 90-second expiry. Static catalog badges, `/badge` and `/svg` are never counted. An excess request returns `429` with a readable SVG saying "rate limited", a `Retry-After` header and `Cache-Control: no-store`, so an image in a README stays intelligible. If the KV namespace is unavailable, requests are served normally (fail-open). To deploy your own instance, create the namespace with `npx wrangler kv namespace create TUILE_RATE_LIMIT` and keep the binding in `worker/wrangler.toml`.
 
 ## Agent ready
 
-An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
+An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the `/badge/dynamic/*` and `/endpoint` source families, shields.io-compatible styling (`style`, `labelColor`, `logoColor`, `color`/`messageColor`), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
 
 ## Run locally
 

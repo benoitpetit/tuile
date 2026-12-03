@@ -7,6 +7,7 @@ import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 import { liveConfig, truncatedLiveFields } from './live-config.js';
 import { renderDynamicBadge, truncatedBadgeFields } from './live-badge.js';
 import { checkRateLimit } from './rate-limit.js';
+import { resolveDynamic, renderDynamicSvg, clampCacheSeconds } from './dynamic.js';
 import { fetchStatus, statusTarget } from './status.js';
 import { renderStatusBadge, statusState } from '../../assets/js/status-design.js';
 import {
@@ -261,6 +262,46 @@ async function badgeResponse(request, url) {
   );
 }
 
+const DYNAMIC_PARAMS = [
+  'url', 'query', 'search', 'replace', 'flags', 'prefix', 'suffix', 'format',
+  'label', 'message', 'color', 'theme', 'labelColor', 'colorA', 'logoColor',
+  'logo', 'style', 'font', 'animation', 'speed', 'accent', 'accent2', 'finish',
+  'icon', 'title', 'subtitle', 'chips'
+];
+
+async function dynamicResponse(request, url, kind) {
+  const params = new URLSearchParams(url.searchParams);
+  const theme = params.get('theme') === 'light' ? 'light' : 'dark';
+  const wantJson = params.get('format') === 'json';
+  const cacheKey = new URL(`/dynamic-cache/${kind}`, url.origin);
+  for (const field of DYNAMIC_PARAMS) {
+    const value = params.get(field);
+    if (value !== null) cacheKey.searchParams.set(field, value);
+  }
+  const cached = await caches.default.match(cacheKey);
+  if (cached) return cached;
+
+  let ttl = clampCacheSeconds(params.get('cacheSeconds'));
+  let meta;
+  try {
+    meta = await resolveDynamic(params, kind);
+  } catch {
+    meta = { label: String(params.get('label') || 'badge'), message: 'invalid', color: '#ef4444', isError: true };
+    ttl = 60;
+  }
+  const body = wantJson ? JSON.stringify(meta) : renderDynamicSvg(meta, params, theme);
+  const response = new Response(request.method === 'HEAD' ? null : body, {
+    status: 200,
+    headers: {
+      'Content-Type': wantJson ? 'application/json; charset=utf-8' : 'image/svg+xml; charset=utf-8',
+      'Cache-Control': `public, max-age=${ttl}`,
+      'Access-Control-Allow-Origin': '*'
+    }
+  });
+  await caches.default.put(cacheKey, response.clone());
+  return response;
+}
+
 async function statusResponse(request, url, env) {
   const type = url.searchParams.get('type') || 'build';
   const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
@@ -388,9 +429,13 @@ export default {
       return textResponse('Method not allowed', 405);
     }
     const shields = shieldsStatusPath(url.pathname);
-    const family = url.pathname === '/stats' ? 'stats'
-      : url.pathname === '/chart' ? 'chart'
-        : (url.pathname === '/status' || shields) ? 'status' : '';
+    const dynamicKind = url.pathname.startsWith('/badge/dynamic/')
+      ? url.pathname.split('/')[3]
+      : (url.pathname === '/endpoint' ? 'endpoint' : '');
+    const family = dynamicKind ? 'dynamic'
+      : url.pathname === '/stats' ? 'stats'
+        : url.pathname === '/chart' ? 'chart'
+          : (url.pathname === '/status' || shields) ? 'status' : '';
     if (family) {
       const decision = await checkRateLimit(request, env, family);
       if (!decision.allowed) {
@@ -402,6 +447,7 @@ export default {
       for (const [key, value] of Object.entries(shields)) url.searchParams.set(key, value);
       return statusResponse(request, url, env);
     }
+    if (dynamicKind) return dynamicResponse(request, url, dynamicKind);
 
     if (url.pathname === '/stats') {
       return statsResponse(request, url, env);

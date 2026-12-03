@@ -122,3 +122,76 @@ test('the skill validator rejects unknown endpoints, params and values', async (
   assert.ok(report.errors.some((error) => /wat/.test(error)), 'unknown parameter');
   assert.ok(report.errors.some((error) => /evil\.example/.test(error)), 'unknown URL family');
 });
+
+test('skill documents dynamic sources, /endpoint and shields compatibility', () => {
+  for (const token of [
+    '/badge/dynamic/json', '/badge/dynamic/xml', '/badge/dynamic/yaml',
+    '/badge/dynamic/toml', '/badge/dynamic/regex', '/endpoint?url=',
+    '`url=`', '`query`', '`search`', '`replace`', '`flags`', '`prefix`',
+    '`suffix`', '`format=json`', '`isError`', '`cacheSeconds`',
+    '`labelColor`', '`colorA`', '`logoColor`', '`messageColor`', '`link`',
+    'HTTPS only', '30 requests per client per minute'
+  ]) {
+    assert.ok(skill.includes(token), `skill must document ${token}`);
+  }
+  for (const style of ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social']) {
+    assert.ok(skill.includes(`\`${style}\``), `skill must document shields style ${style}`);
+  }
+});
+
+test('README documents dynamic badges from any source', async () => {
+  const readme = await read('README.md');
+  for (const token of [
+    '## Dynamic badges from any source', '/badge/dynamic/json', '/badge/dynamic/xml',
+    '/badge/dynamic/yaml', '/badge/dynamic/toml', '/badge/dynamic/regex',
+    '/endpoint?url=', 'format=json', 'isError', 'schemaVersion', 'cacheSeconds',
+    'shields.io', '5 seconds', '1 MB', '30 requests'
+  ]) {
+    assert.ok(readme.includes(token), `README must document ${token}`);
+  }
+});
+
+test('the skill validator accepts dynamic badge and endpoint examples', async () => {
+  const validateSkill = await loadValidator();
+  const examples = [
+    '![v](https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&query=$.items[0].name&prefix=v&style=flat-square)',
+    '![v](https://tuile-svg.devbyben.workers.dev/badge/dynamic/xml?url=<https-source>&query=//project/version/@value&labelColor=%23111213)',
+    '![v](https://tuile-svg.devbyben.workers.dev/badge/dynamic/yaml?url=<https-source>&query=a.b&theme=light)',
+    '![v](https://tuile-svg.devbyben.workers.dev/badge/dynamic/toml?url=<https-source>&query=package.version)',
+    '![v](https://tuile-svg.devbyben.workers.dev/badge/dynamic/regex?url=<https-source>&search=version\\s+(\\S+)&replace=$1&flags=m&style=for-the-badge)',
+    '![v](https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&query=$.version&format=json&cacheSeconds=600)',
+    '![v](https://tuile-svg.devbyben.workers.dev/endpoint?url=<https-source>&message=ok&logoColor=%23ffffff&messageColor=green&link=<repo-url>)',
+    '![v](https://tuile-svg.devbyben.workers.dev/badge?label=build&message=passing&color=green&style=plastic)'
+  ];
+  const report = await validateSkill(`${skill}\n${examples.join('\n')}`);
+  assert.deepEqual(report.errors, [], 'legitimate dynamic and shields examples must validate');
+});
+
+test('the skill validator requires the dynamic URL families and rules', async () => {
+  const validateSkill = await loadValidator();
+  const report = await validateSkill('# tuile');
+  for (const pattern of [
+    /badge\/dynamic\/json/, /badge\/dynamic\/regex/, /\/endpoint\?url=/,
+    /format=json/, /isError/, /HTTPS only/, /30 requests per client per minute/
+  ]) {
+    assert.ok(report.errors.some((error) => pattern.test(error)), `validator must require ${pattern}`);
+  }
+});
+
+test('the skill validator rejects invalid dynamic examples', async () => {
+  const validateSkill = await loadValidator();
+  const bad = [
+    '![bad](https://tuile-svg.devbyben.workers.dev/badge/dynamic/bogus?url=<https-source>&query=$.x)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&search=x)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/badge/dynamic/regex?url=<https-source>&query=$.x&search=x)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/endpoint?url=http%3A%2F%2Fexample.com%2Fdata.json)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&query=$.x&style=bogus&cacheSeconds=99999)'
+  ].join('\n');
+  const report = await validateSkill(`${skill}\n${bad}`);
+  assert.ok(report.errors.some((error) => /dynamic\/bogus/.test(error)), 'unknown dynamic format');
+  assert.ok(report.errors.some((error) => /search/.test(error)), 'search on structured format');
+  assert.ok(report.errors.some((error) => /query/.test(error)), 'query on regex format');
+  assert.ok(report.errors.some((error) => /HTTPS/.test(error)), 'plain HTTP source');
+  assert.ok(report.errors.some((error) => /style/.test(error)), 'unknown shields style');
+  assert.ok(report.errors.some((error) => /cacheSeconds/.test(error)), 'cacheSeconds out of range');
+});

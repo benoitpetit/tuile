@@ -13,6 +13,8 @@ const read = (path) => readFile(new URL(path, root), 'utf8');
 
 const STATS_METRICS = ['stars', 'followers', 'repos', 'forks', 'gists', 'issues', 'prs'];
 const CHART_STYLES = ['bars', 'line', 'area', 'donut', 'stacked', 'waterfall'];
+const DYNAMIC_FORMATS = ['json', 'xml', 'yaml', 'toml', 'regex'];
+const SHIELDS_STYLES = ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social'];
 const ANIMATIONS = [
   'none', 'shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace',
   'breath', 'wobble', 'spin', 'typing', 'reveal', 'grow', 'draw', 'pop'
@@ -30,7 +32,20 @@ const PARAMS = {
     'type', 'user', 'repo', 'workflow', 'branch', 'environment', 'channel',
     'pr', 'package', 'registry', 'site', 'layout', ...COMMON
   ],
-  badge: ['label', 'message', 'color', 'logo', 'style', ...COMMON]
+  badge: [
+    'label', 'message', 'color', 'messageColor', 'labelColor', 'colorA',
+    'logo', 'logoColor', 'style', 'link', 'theme', ...COMMON
+  ],
+  dynamic: [
+    'url', 'query', 'search', 'replace', 'flags', 'prefix', 'suffix', 'format',
+    'cacheSeconds', 'label', 'message', 'color', 'messageColor', 'labelColor',
+    'colorA', 'logo', 'logoColor', 'style', 'link', ...COMMON
+  ],
+  endpoint: [
+    'url', 'message', 'prefix', 'suffix', 'format', 'cacheSeconds', 'label',
+    'color', 'messageColor', 'labelColor', 'colorA', 'logo', 'logoColor',
+    'style', 'link', ...COMMON
+  ]
 };
 
 const VALUES = {
@@ -45,6 +60,12 @@ const VALUES = {
   finish: ['chip', 'soft', 'outline', 'flat'],
   font: ['sans', 'mono', 'serif'],
   animation: ANIMATIONS
+};
+
+const DYNAMIC_VALUES = {
+  theme: ['dark', 'light'],
+  format: ['json', 'svg'],
+  style: SHIELDS_STYLES
 };
 
 const objectEntries = (source, name) => {
@@ -88,9 +109,20 @@ export async function validateSkill(input) {
         continue;
       }
       const values = endpoint === 'chart' && key === 'type' ? CHART_TYPES
-        : endpoint === 'status' && key === 'type' ? STATUS_TYPES : VALUES[key];
+        : endpoint === 'status' && key === 'type' ? STATUS_TYPES
+          : ['dynamic', 'endpoint'].includes(endpoint) ? DYNAMIC_VALUES[key]
+            : endpoint === 'badge' && key === 'style' ? SHIELDS_STYLES : VALUES[key];
       if (values && !isTemplate(value) && !values.includes(value.toLowerCase())) {
         errors.push(`Invalid \`${key}=${value}\` on /${endpoint}`);
+      }
+      if (key === 'url' && !isTemplate(value) && value && !/^https:\/\//i.test(value)) {
+        errors.push(`Source \`url\` must be HTTPS: ${value}`);
+      }
+      if (key === 'cacheSeconds' && !isTemplate(value)) {
+        const seconds = Number(value);
+        if (!Number.isInteger(seconds) || seconds < 60 || seconds > 3600) {
+          errors.push(`Invalid \`cacheSeconds=${value}\` — allowed range is 60–3600`);
+        }
       }
     }
   };
@@ -111,6 +143,23 @@ export async function validateSkill(input) {
   const checkWorker = (url, segments) => {
     const endpoint = segments[0] || '';
     if (endpoint === 'svg') return checkParams(url, 'svg');
+    if (endpoint === 'badge' && segments[1] === 'dynamic') {
+      const kind = segments[2] || '';
+      if (!DYNAMIC_FORMATS.includes(kind)) {
+        errors.push(`Unknown dynamic badge format: /badge/dynamic/${kind}`);
+      } else if (kind === 'regex') {
+        if (url.searchParams.has('query')) {
+          errors.push('`query` is not valid on /badge/dynamic/regex; use `search`');
+        }
+        if (!url.searchParams.has('search')) {
+          errors.push('`search` is required on /badge/dynamic/regex');
+        }
+      } else if (url.searchParams.has('search')) {
+        errors.push('`search` is only valid on /badge/dynamic/regex; use `query`');
+      }
+      return checkParams(url, 'dynamic');
+    }
+    if (endpoint === 'endpoint') return checkParams(url, 'endpoint');
     if (['stats', 'chart', 'status', 'badge'].includes(endpoint)) {
       if (endpoint === 'badge' && segments[1] && !parseBadgePath(url.pathname)) {
         errors.push(`Invalid shields badge path: ${url.pathname}`);
@@ -136,8 +185,9 @@ export async function validateSkill(input) {
 
   for (const raw of clean.match(/https?:\/\/[^\s`"'"'<>]+/g) || []) {
     checked.urls++;
+    const href = raw.replace(/[).,;]+$/, ''); // Markdown image/link closing punctuation
     let url;
-    try { url = new URL(raw); } catch { errors.push(`Malformed URL: ${raw}`); continue; }
+    try { url = new URL(href); } catch { errors.push(`Malformed URL: ${href}`); continue; }
     const host = url.hostname.toLowerCase();
     const segments = url.pathname.split('/').filter(Boolean);
     if (host === 'benoitpetit.github.io') {
@@ -185,6 +235,23 @@ export async function validateSkill(input) {
     if (!skill.includes(token)) errors.push(`Shields escaping rule ${token} missing from SKILL.md`);
   }
   if (!skill.includes('decoded up to twice')) errors.push('Double URL decoding is not documented');
+
+  for (const format of DYNAMIC_FORMATS) {
+    checked.urls++;
+    if (!skill.includes(`/badge/dynamic/${format}`)) {
+      errors.push(`Dynamic format /badge/dynamic/${format} missing from SKILL.md`);
+    }
+  }
+  if (!skill.includes('/endpoint?url=')) errors.push('/endpoint?url= family missing from SKILL.md');
+  for (const token of [
+    '`format=json`', '`isError`', '`query`', '`search`',
+    '`HTTPS only`', '30 requests per client per minute'
+  ]) {
+    if (!skill.includes(token)) errors.push(`Dynamic rule ${token} missing from SKILL.md`);
+  }
+  for (const style of SHIELDS_STYLES) {
+    if (!skill.includes(`\`${style}\``)) errors.push(`Shields style \`${style}\` missing from SKILL.md`);
+  }
 
   const documented = new Set([liveBadgeJs, liveConfigJs, indexJs, handlerJs, tileEngineJs]
     .flatMap((source) => [...source.matchAll(/(?:searchParams|params)\.get\('([\w-]+)'\)/g)]
