@@ -397,3 +397,11 @@ test('provider source fields are part of the status cache key', async () => {
     globalThis.fetch = previousFetch;
   }
 });
+test('provider requests use the User-Agent accepted by public APIs', async () => {
+  let headers;
+  await fetchStatus({
+    type: 'docker-pulls', image: 'library/alpine',
+    fetchImpl: async (_url, init) => { headers = init.headers; return Response.json({ pull_count: 1 }); }
+  });
+  assert.equal(headers['User-Agent'], 'tuile-dynamic');
+});

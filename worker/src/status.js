@@ -290,7 +290,7 @@ async function uptimeState(fetchImpl, site) {
 
 async function providerResponse(fetchImpl, url) {
   const response = await fetchImpl(url, {
-    headers: { Accept: 'application/json', 'User-Agent': 'tuile-status' },
+    headers: { Accept: 'application/json, application/xml, text/plain', 'User-Agent': 'tuile-dynamic' },
     redirect: 'manual',
     signal: AbortSignal.timeout(5000)
   });
