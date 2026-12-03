@@ -8,6 +8,7 @@ import { liveConfig, truncatedLiveFields } from './live-config.js';
 import { renderDynamicBadge, truncatedBadgeFields } from './live-badge.js';
 import { checkRateLimit } from './rate-limit.js';
 import { resolveDynamic, renderDynamicSvg, clampCacheSeconds } from './dynamic.js';
+import { svgToPng } from './raster.js';
 import { fetchStatus, statusTarget } from './status.js';
 import { renderStatusBadge, statusState } from '../../assets/js/status-design.js';
 import {
@@ -144,6 +145,21 @@ const truncationHeader = (fields) => fields.length
   ? { 'X-Tuile-Truncated': fields.join(',') }
   : {};
 
+/** Même badge, SVG par défaut, PNG rasterisé sur `format=png`. */
+async function renderedResponse(request, svg, params, maxAge, extra = {}) {
+  if (params.get('format') !== 'png') return imageResponse(svg, request.method, maxAge, extra);
+  const png = await svgToPng(svg);
+  return new Response(request.method === 'HEAD' ? null : png, {
+    status: 200,
+    headers: {
+      'Content-Type': 'image/png',
+      'Cache-Control': `public, max-age=${maxAge}`,
+      'Access-Control-Allow-Origin': '*',
+      ...extra
+    }
+  });
+}
+
 /** 429 avec un SVG lisible : l'image reste compréhensible dans un README. */
 function rateLimitResponse(method, retryAfter, theme) {
   return new Response(method === 'HEAD' ? null : renderUnavailable('badge', theme, 'rate limited'), {
@@ -255,10 +271,11 @@ export function shieldsStatusPath(pathname) {
 async function badgeResponse(request, url) {
   const params = new URLSearchParams(url.searchParams);
   params.set('path', url.pathname);
+  if (url.pathname.endsWith('.png')) params.set('format', 'png');
   const theme = params.get('theme') === 'light' ? 'light' : 'dark';
   const svg = renderDynamicBadge(params, theme);
-  return imageResponse(
-    svg, request.method, 300, truncationHeader(truncatedBadgeFields(params))
+  return renderedResponse(
+    request, svg, params, 300, truncationHeader(truncatedBadgeFields(params))
   );
 }
 
@@ -272,7 +289,9 @@ const DYNAMIC_PARAMS = [
 async function dynamicResponse(request, url, kind) {
   const params = new URLSearchParams(url.searchParams);
   const theme = params.get('theme') === 'light' ? 'light' : 'dark';
-  const wantJson = params.get('format') === 'json';
+  const format = params.get('format');
+  const wantJson = format === 'json';
+  const wantPng = format === 'png';
   const cacheKey = new URL(`/dynamic-cache/${kind}`, url.origin);
   for (const field of DYNAMIC_PARAMS) {
     const value = params.get(field);
@@ -289,11 +308,20 @@ async function dynamicResponse(request, url, kind) {
     meta = { label: String(params.get('label') || 'badge'), message: 'invalid', color: '#ef4444', isError: true };
     ttl = 60;
   }
-  const body = wantJson ? JSON.stringify(meta) : renderDynamicSvg(meta, params, theme);
+  let body;
+  let contentType;
+  if (wantJson) {
+    body = JSON.stringify(meta);
+    contentType = 'application/json; charset=utf-8';
+  } else {
+    const svg = renderDynamicSvg(meta, params, theme);
+    body = wantPng ? await svgToPng(svg) : svg;
+    contentType = wantPng ? 'image/png' : 'image/svg+xml; charset=utf-8';
+  }
   const response = new Response(request.method === 'HEAD' ? null : body, {
     status: 200,
     headers: {
-      'Content-Type': wantJson ? 'application/json; charset=utf-8' : 'image/svg+xml; charset=utf-8',
+      'Content-Type': contentType,
       'Cache-Control': `public, max-age=${ttl}`,
       'Access-Control-Allow-Origin': '*'
     }
@@ -432,10 +460,12 @@ export default {
     const dynamicKind = url.pathname.startsWith('/badge/dynamic/')
       ? url.pathname.split('/')[3]
       : (url.pathname === '/endpoint' ? 'endpoint' : '');
+    const wantsPng = url.pathname.endsWith('.png') || url.searchParams.get('format') === 'png';
     const family = dynamicKind ? 'dynamic'
       : url.pathname === '/stats' ? 'stats'
         : url.pathname === '/chart' ? 'chart'
-          : (url.pathname === '/status' || shields) ? 'status' : '';
+          : (url.pathname === '/status' || shields) ? 'status'
+            : (wantsPng && url.pathname.startsWith('/badge')) ? 'raster' : '';
     if (family) {
       const decision = await checkRateLimit(request, env, family);
       if (!decision.allowed) {

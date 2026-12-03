@@ -33,7 +33,32 @@ export const STATUS_CATALOG = [
     examples: { '1.3.0': 'info', '2.32.3': 'info', 'not found': 'neutral', 'unavailable': 'neutral' } },
   { type: 'uptime', group: 'Packages & sites', name: 'Uptime', source: 'HTTPS site · reachability', fields: ['site'],
     defaults: { site: 'https://github.com' },
-    examples: { up: 'good', down: 'bad', unavailable: 'neutral' } }
+    examples: { up: 'good', down: 'bad', unavailable: 'neutral' } },
+  { type: 'gitlab-release', group: 'Delivery & health', name: 'GitLab release', source: 'GitLab · latest release',
+    examples: { 'v2.4.0': 'info', 'no release': 'neutral', unavailable: 'neutral' } },
+  { type: 'gitlab-issues', group: 'Repository', name: 'GitLab issues', source: 'GitLab · open issues',
+    examples: { none: 'good', '12 open': 'warning', 'many open': 'warning', unavailable: 'neutral' } },
+  { type: 'gitea-release', group: 'Delivery & health', name: 'Gitea release', source: 'Gitea or Codeberg · latest release', fields: ['host'],
+    examples: { 'v1.2.3': 'info', 'no release': 'neutral', unavailable: 'neutral' } },
+  { type: 'jenkins-build', group: 'CI & quality', name: 'Jenkins build', source: 'Jenkins · last build', fields: ['job'],
+    defaults: { job: 'https://ci.example.com/job/tuile/api/json' },
+    examples: { queued: 'waiting', building: 'active', passing: 'good', failing: 'bad', unstable: 'warning', cancelled: 'neutral', 'no builds': 'neutral', unavailable: 'neutral' } },
+  { type: 'circleci-build', group: 'CI & quality', name: 'CircleCI pipeline', source: 'CircleCI · latest pipeline',
+    examples: { queued: 'waiting', running: 'active', passing: 'good', failing: 'bad', cancelled: 'neutral', 'no pipelines': 'neutral', unavailable: 'neutral' } },
+  { type: 'docker-pulls', group: 'Packages & sites', name: 'Docker pulls', source: 'Docker Hub · pull count', fields: ['image'],
+    defaults: { image: 'library/busybox' },
+    examples: { '1234': 'info', '0': 'info', unknown: 'neutral', unavailable: 'neutral' } },
+  { type: 'maven-version', group: 'Packages & sites', name: 'Maven version', source: 'Maven Central · latest version', fields: ['group', 'artifact'],
+    defaults: { group: 'org.example', artifact: 'tuile' },
+    examples: { '1.0.219': 'info', unavailable: 'neutral' } },
+  { type: 'nuget-version', group: 'Packages & sites', name: 'NuGet version', source: 'NuGet · latest version', fields: ['package'],
+    defaults: { package: 'Newtonsoft.Json' },
+    examples: { '2.1.0': 'info', unavailable: 'neutral' } },
+  { type: 'discord-online', group: 'Packages & sites', name: 'Discord online', source: 'Discord widget · online members', fields: ['server'],
+    defaults: { server: '123456789012345678' },
+    examples: { '3 online': 'info', offline: 'neutral', unavailable: 'neutral' } },
+  { type: 'coverage-coveralls', group: 'CI & quality', name: 'Coveralls coverage', source: 'Coveralls · latest report',
+    examples: { '95.5%': 'good', '82.4%': 'warning', '52%': 'bad', 'no report': 'neutral', unavailable: 'neutral' } }
 ];
 
 export const STATUS_TYPES = STATUS_CATALOG.map(({ type }) => type);

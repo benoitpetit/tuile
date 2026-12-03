@@ -144,24 +144,55 @@ function pullState(pull) {
   return noData('pull request', 'unknown');
 }
 
+// Hostnames only: IP literals (including IPv6 and normalized IPv4 forms),
+// localhost and internal-only suffixes stay unreachable.
+function publicHost(hostname) {
+  const host = hostname.replace(/\.+$/, '').toLowerCase();
+  return !host.startsWith('[') && !/^[\d.]+$/.test(host)
+    && host !== 'localhost' && !host.endsWith('.localhost')
+    && !host.endsWith('.local') && !host.endsWith('.internal');
+}
+
 function publicSite(value) {
   if (!/^https:\/\/[^\s/]+$/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    // No credentials: `https://trusted.com@internal` is NOT trusted.com.
+    // Ports are allowed only on public hostnames (the SSRF boundary is the host).
+    return !url.username && !url.password && publicHost(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function publicURL(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password && publicHost(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function jenkinsJob(value) {
+  if (!publicURL(value)) return false;
   let url;
   try {
     url = new URL(value);
   } catch {
     return false;
   }
-  const host = url.hostname.replace(/\.+$/, '').toLowerCase();
-  // No credentials: `https://trusted.com@internal` is NOT trusted.com.
-  // Ports are allowed only on public hostnames (the SSRF boundary is the host).
-  if (url.username || url.password) return false;
-  // Hostnames only: IP literals (including IPv6 and normalized IPv4 forms),
-  // localhost and internal-only suffixes stay unreachable.
-  return !host.startsWith('[') && !/^[\d.]+$/.test(host)
-    && host !== 'localhost' && !host.endsWith('.localhost')
-    && !host.endsWith('.local') && !host.endsWith('.internal');
+  if (url.search || url.hash) return false;
+  const segments = url.pathname.split('/').filter(Boolean);
+  return segments.length >= 4 && segments[0] === 'job'
+    && segments.at(-2) === 'api' && segments.at(-1) === 'json';
 }
+
+const GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
+const REPOLESS_TYPES = new Set([
+  'service', 'package', 'uptime', 'jenkins-build', 'docker-pulls',
+  'maven-version', 'nuget-version', 'discord-online'
+]);
 
 const FIELD_PATTERNS = {
   workflow: /^[\w.-]+$/,
@@ -173,10 +204,17 @@ const FIELD_PATTERNS = {
   registry: /^(?:npm|pypi|crates)$/
 };
 
+const PROVIDER_FIELD_PATTERNS = {
+  'docker-pulls': { image: /^[A-Za-z0-9][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9][A-Za-z0-9_.-]*)?$/ },
+  'maven-version': { group: /^[A-Za-z0-9_.-]{1,200}$/, artifact: /^[A-Za-z0-9_.-]{1,200}$/ },
+  'nuget-version': { package: /^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/ },
+  'discord-online': { server: /^\d{1,20}$/ }
+};
+
 export function statusTarget(type, input) {
   if (!STATUS_TYPES.includes(type)) throw new StatusError('Invalid status type', 400);
   if (type === 'service') return {};
-  const repoless = type === 'package' || type === 'uptime';
+  const repoless = REPOLESS_TYPES.has(type);
   let target = {};
   if (!repoless) {
     const user = String(input.user || '').trim().replace(/^@/, '');
@@ -189,13 +227,30 @@ export function statusTarget(type, input) {
   for (const field of STATUS_CATALOG.find((entry) => entry.type === type).fields || []) {
     const value = String(input[field] || '').trim();
     if (!value) continue;
-    const pattern = FIELD_PATTERNS[field];
+    const pattern = PROVIDER_FIELD_PATTERNS[type]?.[field] || FIELD_PATTERNS[field];
     const invalid = value.length > 255
       || (pattern && !pattern.test(value))
       || ['.', '..'].includes(value)
-      || (field === 'site' && !publicSite(value));
+      || (field === 'site' && !publicSite(value))
+      || (field === 'job' && !jenkinsJob(value))
+      || (field === 'host' && !GITEA_HOSTS.includes(value.toLowerCase()));
     if (invalid) throw new StatusError(`Invalid ${field}`, 400);
-    target[field] = value;
+    target[field] = field === 'host' ? value.toLowerCase() : value;
+  }
+  if (type === 'gitea-release') target.host ||= 'gitea.com';
+  // The shared gallery describes entries with a `group` field of its own; a
+  // preview can therefore arrive without Maven's group. Keep that preview
+  // valid with the catalog default instead of failing the live endpoint.
+  if (type === 'maven-version') target.group ||= 'org.example';
+  const required = {
+    'jenkins-build': ['job'],
+    'docker-pulls': ['image'],
+    'maven-version': ['group', 'artifact'],
+    'nuget-version': ['package'],
+    'discord-online': ['server']
+  };
+  for (const field of required[type] || []) {
+    if (!target[field]) throw new StatusError(`Invalid ${field}`, 400);
   }
   if (type === 'package') {
     if (!target.package) throw new StatusError('Invalid package', 400);
@@ -233,8 +288,197 @@ async function uptimeState(fetchImpl, site) {
   }
 }
 
+async function providerResponse(fetchImpl, url) {
+  const response = await fetchImpl(url, {
+    headers: { Accept: 'application/json', 'User-Agent': 'tuile-status' },
+    redirect: 'manual',
+    signal: AbortSignal.timeout(5000)
+  });
+  if (!response.ok) throw new StatusError(`Provider responded ${response.status}`, response.status);
+  return response;
+}
+
+async function providerJSON(fetchImpl, url) {
+  return (await providerResponse(fetchImpl, url)).json();
+}
+
+function projectPath({ user, repo }) {
+  return encodeURIComponent(`${user}/${repo}`);
+}
+
+async function gitlabReleaseState(fetchImpl, target) {
+  const url = `https://gitlab.com/api/v4/projects/${projectPath(target)}/releases`;
+  try {
+    const [release] = await providerJSON(fetchImpl, url);
+    return release?.tag_name
+      ? statusState('release', String(release.tag_name), 'info', { url: release._links?.self })
+      : noData('release', 'no release');
+  } catch (error) {
+    return noData('release', error.status === 404 ? 'no release' : 'unavailable');
+  }
+}
+
+async function gitlabIssuesState(fetchImpl, target) {
+  const url = `https://gitlab.com/api/v4/projects/${projectPath(target)}/issues?state=opened&per_page=1`;
+  try {
+    const response = await providerResponse(fetchImpl, url);
+    const total = response.headers.get('X-Total');
+    if (total !== null && /^\d+$/.test(total)) return countState('issues', Number(total));
+    if (response.headers.get('X-Next-Page')) return statusState('issues', 'many open', 'warning');
+    const issues = await response.json();
+    return Array.isArray(issues) && issues.length ? countState('issues', issues.length) : noData('issues', 'none');
+  } catch {
+    return noData('issues', 'unavailable');
+  }
+}
+
+async function giteaReleaseState(fetchImpl, { user, repo, host }) {
+  const url = `https://${host}/api/v1/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/releases?limit=1`;
+  try {
+    const [release] = await providerJSON(fetchImpl, url);
+    return release?.tag_name
+      ? statusState('release', String(release.tag_name), 'info', { url: release.html_url })
+      : noData('release', 'no release');
+  } catch (error) {
+    return noData('release', error.status === 404 ? 'no release' : 'unavailable');
+  }
+}
+
+const jenkinsResults = {
+  success: ['passing', 'good'],
+  failure: ['failing', 'bad'],
+  unstable: ['unstable', 'warning'],
+  aborted: ['cancelled', 'neutral'],
+  not_built: ['not built', 'neutral']
+};
+
+async function jenkinsBuildState(fetchImpl, { job }) {
+  // The job URL is validated by statusTarget; derive the build URL from it so
+  // provider responses can never steer the request to another host.
+  const url = job.replace(/api\/json$/, 'lastBuild/api/json');
+  try {
+    const build = await providerJSON(fetchImpl, url);
+    if (build?.building) return statusState('build', 'building', 'active', { url });
+    const result = String(build?.result || '').toLowerCase().replace(/[\s-]+/g, '_');
+    return mappedState('build', jenkinsResults, result, { url });
+  } catch (error) {
+    return noData('build', error.status === 404 ? 'no builds' : 'unavailable');
+  }
+}
+
+const circleciStates = {
+  success: ['passing', 'good'],
+  failed: ['failing', 'bad'],
+  error: ['error', 'bad'],
+  canceled: ['cancelled', 'neutral'],
+  running: ['running', 'active'],
+  queued: ['queued', 'waiting'],
+  pending: ['pending', 'waiting'],
+  created: ['created', 'waiting'],
+  unauthorized: ['unauthorized', 'warning']
+};
+
+async function circleciBuildState(fetchImpl, { user, repo }) {
+  const url = `https://circleci.com/api/v2/project/gh/${encodeURIComponent(user)}/${encodeURIComponent(repo)}/pipeline?limit=1`;
+  try {
+    const data = await providerJSON(fetchImpl, url);
+    const pipeline = data?.items?.[0];
+    return pipeline ? mappedState('build', circleciStates, pipeline.status) : noData('build', 'no pipelines');
+  } catch (error) {
+    return noData('build', error.status === 404 ? 'not found' : 'unavailable');
+  }
+}
+
+async function dockerPullsState(fetchImpl, { image }) {
+  const path = image.split('/').map(encodeURIComponent).join('/');
+  const url = `https://hub.docker.com/v2/repositories/${path}/`;
+  try {
+    const data = await providerJSON(fetchImpl, url);
+    return Number.isSafeInteger(data?.pull_count) && data.pull_count >= 0
+      ? statusState('docker', String(data.pull_count), 'info') : noData('docker', 'unknown');
+  } catch (error) {
+    return noData('docker', error.status === 404 ? 'not found' : 'unavailable');
+  }
+}
+
+async function mavenVersionState(fetchImpl, { group, artifact }) {
+  const query = `g%3A%22${encodeURIComponent(group)}%22+AND+a%3A%22${encodeURIComponent(artifact)}%22`;
+  const url = `https://search.maven.org/solrsearch/select?q=${query}&core=gav&rows=1&wt=json`;
+  try {
+    const data = await providerJSON(fetchImpl, url);
+    const version = data?.response?.docs?.[0]?.v;
+    if (typeof version === 'string' && version) return statusState('package', version, 'info');
+  } catch {
+    // search.maven.org can be slow or unavailable: try the metadata endpoint below.
+  }
+  const metadataUrl = `https://repo1.maven.org/maven2/${group.split('.').map(encodeURIComponent).join('/')}/${encodeURIComponent(artifact)}/maven-metadata.xml`;
+  try {
+    const xml = await (await providerResponse(fetchImpl, metadataUrl)).text();
+    const version = /<(?:release|latest)>([^<]+)<\/(?:release|latest)>/.exec(xml)?.[1];
+    return version ? statusState('package', version, 'info') : noData('package', 'unavailable');
+  } catch {
+    return noData('package', 'unavailable');
+  }
+}
+
+async function nugetVersionState(fetchImpl, { package: name }) {
+  const url = `https://api.nuget.org/v3-flatcontainer/${encodeURIComponent(name.toLowerCase())}/index.json`;
+  try {
+    const payload = await providerJSON(fetchImpl, url);
+    const versions = Array.isArray(payload) ? payload : payload?.versions;
+    const version = Array.isArray(versions) ? versions.filter((item) => typeof item === 'string' && item).at(-1) : null;
+    return version ? statusState('package', version, 'info') : noData('package', 'unavailable');
+  } catch {
+    return noData('package', 'unavailable');
+  }
+}
+
+async function discordOnlineState(fetchImpl, { server }) {
+  const url = `https://discord.com/api/guilds/${server}/widget.json`;
+  try {
+    const data = await providerJSON(fetchImpl, url);
+    const members = data?.members;
+    if (!Array.isArray(members)) return noData('discord', 'unavailable');
+    return members.length ? statusState('discord', `${members.length} online`, 'info') : noData('discord', 'offline');
+  } catch {
+    return noData('discord', 'unavailable');
+  }
+}
+
+async function coverallsState(fetchImpl, { user, repo }) {
+  const url = `https://coveralls.io/api/v1/repos/github/${encodeURIComponent(user)}/${encodeURIComponent(repo)}.json`;
+  try {
+    const data = await providerJSON(fetchImpl, url);
+    const coverage = data?.coverage ?? data?.covered_percent ?? data?.repo?.coverage;
+    return Number.isFinite(coverage) && coverage >= 0 && coverage <= 100
+      ? statusState('coverage', `${Math.round(coverage * 100) / 100}%`,
+        coverage >= 90 ? 'good' : coverage >= 70 ? 'warning' : 'bad')
+      : noData('coverage', 'no report');
+  } catch {
+    return noData('coverage', 'unavailable');
+  }
+}
+
+const THIRD_PARTY_PROVIDERS = {
+  'gitlab-release': [gitlabReleaseState, 'gitlab'],
+  'gitlab-issues': [gitlabIssuesState, 'gitlab'],
+  'gitea-release': [giteaReleaseState, 'gitea'],
+  'jenkins-build': [jenkinsBuildState, 'jenkins'],
+  'circleci-build': [circleciBuildState, 'circleci'],
+  'docker-pulls': [dockerPullsState, 'docker'],
+  'maven-version': [mavenVersionState, 'maven'],
+  'nuget-version': [nugetVersionState, 'nuget'],
+  'discord-online': [discordOnlineState, 'discord'],
+  'coverage-coveralls': [coverallsState, 'coveralls']
+};
+
 export async function fetchStatus({ type, env = {}, fetchImpl = fetch, webhook, ...input }) {
   const target = statusTarget(type, input);
+  const provider = THIRD_PARTY_PROVIDERS[type];
+  if (provider) {
+    const [readState, source] = provider;
+    return { ...await readState(fetchImpl, target), source };
+  }
   const { user, repo, workflow, branch, environment, pr, channel } = target;
   if (type === 'service') {
     const data = await publicJSON(fetchImpl, 'https://www.githubstatus.com/api/v2/status.json');

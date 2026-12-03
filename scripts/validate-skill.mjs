@@ -15,6 +15,9 @@ const STATS_METRICS = ['stars', 'followers', 'repos', 'forks', 'gists', 'issues'
 const CHART_STYLES = ['bars', 'line', 'area', 'donut', 'stacked', 'waterfall'];
 const DYNAMIC_FORMATS = ['json', 'xml', 'yaml', 'toml', 'regex'];
 const SHIELDS_STYLES = ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social'];
+const BADGE_FORMATS = ['svg', 'png'];
+const GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
+const STATUS_PROVIDER_PARAMS = ['host', 'job', 'image', 'group', 'artifact', 'server'];
 const ANIMATIONS = [
   'none', 'shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace',
   'breath', 'wobble', 'spin', 'typing', 'reveal', 'grow', 'draw', 'pop'
@@ -30,11 +33,11 @@ const PARAMS = {
   chart: ['type', 'user', 'repo', 'style', ...COMMON],
   status: [
     'type', 'user', 'repo', 'workflow', 'branch', 'environment', 'channel',
-    'pr', 'package', 'registry', 'site', 'layout', ...COMMON
+    'pr', 'package', 'registry', 'site', 'layout', ...STATUS_PROVIDER_PARAMS, ...COMMON
   ],
   badge: [
     'label', 'message', 'color', 'messageColor', 'labelColor', 'colorA',
-    'logo', 'logoColor', 'style', 'link', 'theme', ...COMMON
+    'logo', 'logoColor', 'style', 'link', 'theme', 'format', ...COMMON
   ],
   dynamic: [
     'url', 'query', 'search', 'replace', 'flags', 'prefix', 'suffix', 'format',
@@ -64,7 +67,7 @@ const VALUES = {
 
 const DYNAMIC_VALUES = {
   theme: ['dark', 'light'],
-  format: ['json', 'svg'],
+  format: ['json', 'svg', 'png'],
   style: SHIELDS_STYLES
 };
 
@@ -110,13 +113,27 @@ export async function validateSkill(input) {
       }
       const values = endpoint === 'chart' && key === 'type' ? CHART_TYPES
         : endpoint === 'status' && key === 'type' ? STATUS_TYPES
-          : ['dynamic', 'endpoint'].includes(endpoint) ? DYNAMIC_VALUES[key]
-            : endpoint === 'badge' && key === 'style' ? SHIELDS_STYLES : VALUES[key];
+          : endpoint === 'badge' && key === 'format' ? BADGE_FORMATS
+            : ['dynamic', 'endpoint'].includes(endpoint) ? DYNAMIC_VALUES[key]
+              : endpoint === 'badge' && key === 'style' ? SHIELDS_STYLES : VALUES[key];
       if (values && !isTemplate(value) && !values.includes(value.toLowerCase())) {
         errors.push(`Invalid \`${key}=${value}\` on /${endpoint}`);
       }
       if (key === 'url' && !isTemplate(value) && value && !/^https:\/\//i.test(value)) {
         errors.push(`Source \`url\` must be HTTPS: ${value}`);
+      }
+      if (endpoint === 'status' && key === 'host' && !isTemplate(value)
+        && !GITEA_HOSTS.includes(value.toLowerCase())) {
+        errors.push(`Invalid \`host=${value}\` on /status — allowed: ${GITEA_HOSTS.join(', ')}`);
+      }
+      if (endpoint === 'status' && key === 'job' && !isTemplate(value)) {
+        let job;
+        try { job = new URL(value); } catch { /* reported below */ }
+        if (!job || job.protocol !== 'https:' || job.username || job.password
+          || /^[\d.]+$/.test(job.hostname) || job.hostname === 'localhost'
+          || job.hostname.endsWith('.local') || job.hostname.endsWith('.internal')) {
+          errors.push(`Invalid \`job=${value}\` on /status — HTTPS public URL required`);
+        }
       }
       if (key === 'cacheSeconds' && !isTemplate(value)) {
         const seconds = Number(value);
@@ -243,6 +260,21 @@ export async function validateSkill(input) {
     }
   }
   if (!skill.includes('/endpoint?url=')) errors.push('/endpoint?url= family missing from SKILL.md');
+  for (const token of [
+    '`format=png`', '`.png`', '`image/png`', '`raster`', '`@cf-wasm/resvg`',
+    'embedded font', '/badge/<label>-<message>-<color>.png'
+  ]) {
+    if (!skill.includes(token)) errors.push(`PNG rule ${token} missing from SKILL.md`);
+  }
+  for (const type of STATUS_TYPES) {
+    if (!skill.includes(`\`${type}\``)) errors.push(`Status type \`${type}\` missing from SKILL.md`);
+  }
+  for (const name of STATUS_PROVIDER_PARAMS) {
+    if (!skill.includes(`\`${name}\``)) errors.push(`Status parameter \`${name}\` missing from SKILL.md`);
+  }
+  for (const host of GITEA_HOSTS) {
+    if (!skill.includes(host)) errors.push(`Gitea host ${host} missing from SKILL.md`);
+  }
   for (const token of [
     '`format=json`', '`isError`', '`query`', '`search`',
     '`HTTPS only`', '30 requests per client per minute'

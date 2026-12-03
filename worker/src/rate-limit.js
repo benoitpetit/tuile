@@ -7,7 +7,7 @@ const WINDOW_SECONDS = 60;
 const EXTRA_TTL = 30;
 const encoder = new TextEncoder();
 
-export const RATE_LIMITS = { stats: 30, chart: 30, status: 120, dynamic: 30 };
+export const RATE_LIMITS = { stats: 30, chart: 30, status: 120, dynamic: 30, raster: 30 };
 
 export function clientAddress(request) {
   return String(

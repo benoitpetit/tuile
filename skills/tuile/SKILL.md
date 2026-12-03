@@ -1,63 +1,61 @@
 ---
 name: tuile
-description: Use when creating or editing a project README that needs SVG badges, header tiles, live GitHub stats, data charts or live status badges from tuile, or when an AI agent must generate working tuile image URLs and Markdown snippets without 404s.
+description: Use when creating or editing a README that needs badges, header tiles, live GitHub stats, charts, status badges or PNG output from tuile, or when an agent must generate working tuile image URLs without 404s.
 ---
 
 # tuile
 
 ## Overview
 
-tuile serves SVG images for READMEs. Catalog files are static on GitHub Pages; custom configurations and GitHub data are rendered on demand by a Cloudflare Worker. Never invent an image filename, id or URL parameter: resolve ids in the manifests and use only the URL families below. Install this skill with `npx skills add benoitpetit/tuile`, or point your agent at `skills/tuile/SKILL.md`.
+tuile serves images for READMEs: static catalogs on GitHub Pages, custom configurations and live data from a Cloudflare Worker (`tuile-svg.devbyben.workers.dev` = `W` below; add `https://`). Never invent an image filename, id or parameter: resolve ids in the manifests, use only the URL families below. Install with `npx skills add benoitpetit/tuile` or point your agent at `skills/tuile/SKILL.md`.
 
 ## When to use
-
-- Adding a badge, header tile, GitHub stats, chart or live status badge to a README.
-- Generating dark/light `<picture>` snippets.
-- Fixing 404s from guessed tuile URLs.
+- Adding a badge, tile, stat, chart, status badge or PNG to a README.
+- Generating dark/light `<picture>` snippets; fixing 404s from guessed URLs.
 
 ## Quick reference
 
 | Need | URL family |
 |---|---|
-| Catalog badge | `https://benoitpetit.github.io/tuile/badges/<id>-{dark,light}.svg` — get `<id>` from `badges/manifest.json` (310 badges, 11 categories incl. Social and Donations) |
-| Catalog header tile | `https://benoitpetit.github.io/tuile/tiles/<id>-{dark,light}.svg` — get `<id>` from `tiles/manifest.json` (175 tiles, 14 styles, 14 palettes) |
-| Custom tile/badge | `https://tuile-svg.devbyben.workers.dev/svg?c=<hash>&theme={dark,light}` |
-| GitHub profile stats | `https://tuile-svg.devbyben.workers.dev/stats?user=<login>&view=tile\|card\|compact\|spark\|badge&theme=…` |
-| GitHub data chart | `https://tuile-svg.devbyben.workers.dev/chart?type=activity\|languages\|top-repos\|events\|contributors&user=…&theme=…` |
-| Shields-style badge | `https://tuile-svg.devbyben.workers.dev/badge/<label>-<message>-<color>` or `/badge?label=…&message=…&color=…` |
-| Shields-style live aliases | `/github/stars/<owner>/<repo>`, `/github/forks/<owner>/<repo>`, `/github/contributors/<owner>/<repo>`, `/github/last-commit/<owner>/<repo>`, `/github/issues/<owner>/<repo>`, `/github/checks/<owner>/<repo>`, `/github/issues-pr/<owner>/<repo>`, `/github/deployments/<owner>/<repo>`, `/github/license/<owner>/<repo>`, `/github/v/release/<owner>/<repo>`; also `/github/actions/workflow/status/<owner>/<repo>/<workflow>` (workflow optional), `/npm/v/<pkg>`, `/crates/v/<pkg>`, `/pypi/v/<pkg>` |
-| Dynamic source badge | `https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&query=<path>` — also `/badge/dynamic/xml`, `/badge/dynamic/yaml`, `/badge/dynamic/toml` |
-| Dynamic regex badge | `https://tuile-svg.devbyben.workers.dev/badge/dynamic/regex?url=<https-source>&search=<regex>&replace=<string>&flags=<ims>` — no `query` |
-| Shields endpoint | `https://tuile-svg.devbyben.workers.dev/endpoint?url=<https-source>&message=<override>` — `format=json` for metadata |
-| Live status | `https://tuile-svg.devbyben.workers.dev/status?type=<build,checks,coverage,deployment,release,service,issues,pulls,repository,license,stars,forks,contributors,last-commit,package,uptime>&user=…&repo=…&theme=…` |
+| Catalog badge | `https://benoitpetit.github.io/tuile/badges/<id>-{dark,light}.svg` — `<id>` from `badges/manifest.json` (310 badges) |
+| Catalog tile | `https://benoitpetit.github.io/tuile/tiles/<id>-{dark,light}.svg` — `<id>` from `tiles/manifest.json` (175 tiles) |
+| Custom config | `W/svg?c=<hash>&theme={dark,light}` |
+| GitHub stats | `https://tuile-svg.devbyben.workers.dev/stats?user=<login>&view=tile\|card\|compact\|spark\|badge&theme=…` |
+| GitHub chart | `https://tuile-svg.devbyben.workers.dev/chart?type=activity\|languages\|top-repos\|events\|contributors&user=…&theme=…` |
+| Static badge | `W/badge/<label>-<message>-<color>` or `W/badge?label=…&message=…&color=…`; append `.png` or use `format=png` for raster |
+| Dynamic badge | `W/badge/dynamic/json?url=<https-source>&query=<path>`; also `/badge/dynamic/xml`, `/badge/dynamic/yaml`, `/badge/dynamic/toml`; `/badge/dynamic/regex?url=…&search=<regex>&replace=<string>&flags=<ims>` (no `query`) |
+| Endpoint | `W/endpoint?url=<https-source>&message=<override>` — `format=json` for metadata |
+| Live aliases | `/github/stars/<owner>/<repo>`, `/github/forks/<owner>/<repo>`, `/github/contributors/<owner>/<repo>`, `/github/last-commit/<owner>/<repo>`, `/github/issues/<owner>/<repo>`, `/github/checks/<owner>/<repo>`, `/github/issues-pr/<owner>/<repo>`, `/github/deployments/<owner>/<repo>`, `/github/license/<owner>/<repo>`, `/github/v/release/<owner>/<repo>`; also `/github/actions/workflow/status/<owner>/<repo>/<workflow>` (workflow optional), `/npm/v/<pkg>`, `/crates/v/<pkg>`, `/pypi/v/<pkg>` |
+| Status | `W/status?type=<type>&user=…&repo=…&theme=…` with `type=` = `build`, `checks`, `coverage`, `deployment`, `release`, `service`, `issues`, `pulls`, `repository`, `license`, `stars`, `forks`, `contributors`, `last-commit`, `package`, `uptime`, `gitlab-release`, `gitlab-issues`, `gitea-release`, `jenkins-build`, `circleci-build`, `docker-pulls`, `maven-version`, `nuget-version`, `discord-online`, `coverage-coveralls` |
 
 ## Rules
 
-1. **Catalog first.** Prefer an existing badge/tile id; it needs no Worker and no configuration. Never guess an id — resolve it in the manifest (fields: `id`, `name`, `category`, `dark`, `light`).
-2. **Custom config = hash.** Build it with `configToHash(config)` from `assets/js/tile-engine.js` (or `badgeConfigToHash` for badges). Both normalize the config internally: older snippets used `configToHash(normalizeConfig(config))`, which normalizes twice and is unnecessary. The hash is the same one used by configurator share links. Tile `style` is one of `solstice, terminal, neon, paper, stack, orbit, progress, bars, trace, agent, metrics, status, spark, heatmap`.
-3. **Two URLs per image.** Always emit `<picture>` with a `prefers-color-scheme: light` source and a dark default `<img>`. Escape `&` as `&amp;` inside HTML attributes.
-4. **Stats/charts are live.** They read the GitHub API server-side and are cached for an hour. Use `view` for stats shape, `metric=stars|followers|repos|forks|gists|issues|prs` for a stats badge, `type` for chart data, and `style` for chart appearance (`bars`, `line`, `area`, `donut`, `stacked`, `waterfall`; incompatible styles fall back to bars).
-5. **Same options everywhere.** Stats, charts, status and `/badge` accept `font` (sans/mono/serif), `animation`, `speed`, `accent`, `accent2`, `icon`, `finish` (chip/soft/outline/flat), `title`, `subtitle`, `chips` and `logo` (a brand mark), like the configurator.
-6. **Status is state-driven.** Use `/status` for real values. `build` accepts `workflow` and `branch`, `checks` accepts `branch`, `deployment` accepts `environment`, `release` accepts `channel=stable|prerelease|tag`, and `pulls` accepts `pr`. `coverage` comes from public Codecov; `service` shows GitHub health and doesn't need a repository. `package` takes `package` and `registry=npm|pypi|crates`, `uptime` takes an `https://` `site`, and both need no repository. `stars`, `forks`, `contributors` and `last-commit` use only `user` and `repo`. Use `layout=split|inline`; custom styling doesn't replace the message or its semantic color. A signed `workflow_run` webhook can provide a recent unfiltered build state; the API supplies all other states.
-7. **Never use a `data:` URI as an image URL.** GitHub strips SVG data URIs; link a real URL instead.
-8. **Live endpoints are quota'd.** `/stats` and `/chart` allow 30 requests per client per minute, `/status` allows 120. An excess request returns `429` with a readable "rate limited" SVG and `Retry-After`: treat it as temporary throttling, not a wrong URL, and do not change the snippet. Static catalog badges, `/badge` and `/svg` have no quota.
-9. **Dynamic sources: never invent a remote URL.** `/badge/dynamic/*` and `/endpoint` need `url=` with an `HTTPS only` source you know: no userinfo, IP, localhost, `.local`, `.internal` or redirects; 5 s timeout, 1 MB body. `query` reads JSON (`$.a.b`, `$.items[0].name`, `$.items[*].name`), XML (`//tag`, `//tag/@attr`, `local-name()`), YAML (`a.b` over indentation) and TOML (`section.key`); regex uses `search` + `replace` (`$1`) + `flags` (`ims`) and never `query`. Wrap values with `prefix`/`suffix`. `format=json` returns `{label,message,color,isError}` as JSON instead of SVG. Endpoint JSON needs `{"schemaVersion":1,"label":"…","message":"…","color":"…"}`; `isError:true` locks message and color — don't override. `cacheSeconds` is bounded to 60–3600 (default 300); 30 requests per client per minute for the dynamic family; a failed source renders a readable "invalid" SVG. Shields options: `style` = `flat`, `flat-square`, `plastic`, `for-the-badge`, `social`; `labelColor` (alias `colorA`), `logoColor` and `color`/`messageColor` as names or hex. `link` is accepted but never drawn in the SVG (GitHub strips it); `.png` and multi-tokens are not supported.
+1. **Catalog first.** Resolve ids in `badges/manifest.json` / `tiles/manifest.json` (fields `id`, `name`, `category`, `dark`, `light`); never guess one. Tile `style` values come from the configurator.
+2. **Custom config = hash.** Use `configToHash(config)` from `assets/js/tile-engine.js` (`badgeConfigToHash` for badges); it normalizes internally; older `configToHash(normalizeConfig(config))` normalizes twice. Hash = configurator share link.
+3. **Two URLs per image.** `<picture>`: light `(prefers-color-scheme: light)` `<source>`, dark `<img>`; escape `&` as `&amp;` (also for PNG).
+4. **Stats/charts are live.** Server-side GitHub API, cached one hour. `view` sets stats shape, `metric=stars|followers|repos|forks|gists|issues|prs` a stats badge, `type` chart data, `style` chart appearance (`bars`, `line`, `area`, `donut`, `stacked`, `waterfall`; incompatible styles fall back to bars).
+5. **Shared options.** Stats, charts, status, `/badge` and dynamic/endpoint accept `font` (sans/mono/serif), `animation`, `speed`, `accent`, `accent2`, `icon`, `finish` (chip/soft/outline/flat), `title`, `subtitle`, `chips` and `logo`.
+6. **Status is state-driven.** `build` takes `workflow`/`branch`, `checks` `branch`, `deployment` `environment`, `release` `channel=stable|prerelease|tag`, `pulls` `pr`; `package` takes `package` and `registry=npm|pypi|crates`, `uptime` an `https://` `site`, and neither needs a repository; `coverage` = public Codecov, `service` = GitHub health; `stars`, `forks`, `contributors`, `last-commit` use only `user` and `repo`. Third-party types use `user`/`repo` when applicable: `gitlab-release`, `gitlab-issues`, `circleci-build`, `coverage-coveralls`; `gitea-release` adds `host` ∈ `gitea.com`/`codeberg.org` (default `gitea.com`); `jenkins-build` needs a public HTTPS `job` URL ending `/job/…/api/json`; `docker-pulls` `image`; `maven-version` `group`+`artifact`; `nuget-version` `package`; `discord-online` numeric `server`. All third-party fetches are HTTPS only: no userinfo, local IP, `.local`/`.internal` or redirects; 5 s timeout and a readable fallback (`no release`, `unavailable`) instead of a broken image. Use `layout=split|inline`; custom styling never replaces the message or its semantic color. A signed `workflow_run` webhook can supply a fresh unfiltered build state.
+7. **Never use a `data:` URI as an image URL.** GitHub strips SVG data URIs; link a real URL.
+8. **Quotas.** `/stats`, `/chart` and the dynamic family allow 30 requests per client per minute, `/status` 120; PNG requests on `/badge` use the `raster` family (30/min), while `/badge/dynamic/*` and `/endpoint` PNG keep `dynamic`. A `429` returns a readable "rate limited" SVG plus `Retry-After`: throttle, don't change the snippet. Static catalog badges, SVG `/badge` and `/svg` are unmetered.
+9. **Dynamic sources: never invent a remote URL.** `/badge/dynamic/*` and `/endpoint` need `url=` with an `HTTPS only` source you know: no userinfo, IP, localhost, `.local`, `.internal` or redirects; 5 s timeout, 1 MB body. `query` reads JSON (`$.a.b`, `$.items[*].name`), XML (`//tag`, `//tag/@attr`, `local-name()`), YAML (`a.b`), TOML (`section.key`); regex uses `search` + `replace` (`$1`) + `flags` (`ims`), never `query`. Wrap values with `prefix`/`suffix`. `format=json` returns `{label,message,color,isError}` as JSON; endpoint JSON needs `{"schemaVersion":1,"label":"…","message":"…","color":"…"}`, and `isError:true` locks message and color. `cacheSeconds` is 60–3600 (default 300); 30 requests per client per minute for the dynamic family; a failed source renders a readable "invalid" SVG. Shields: `style` = `flat`, `flat-square`, `plastic`, `for-the-badge`, `social`; `labelColor` (`colorA`), `logoColor`, `color`/`messageColor` (names/hex); `link` accepted but never drawn.
+10. **PNG output.** `format=png` works on `/badge`, `/badge/dynamic/*` and `/endpoint`; the path suffix `/badge/<label>-<message>-<color>.png` is equivalent. Default is `format=svg`; `format=json` still returns metadata. The Worker rasterizes the SVG with `@cf-wasm/resvg` using an embedded font — no third-party service and no system font — and serves `image/png` with a `public` cache. Limits: no remote fonts/images in the SVG (external references are rejected) and input ≤ 1 MB. Multi-token badge paths are not supported.
 
 ### Live parameter details
 
-- `/stats` takes `user` and `view=tile|card|compact|spark|badge`; `kind=badge` is an alias of `view=badge`. `title` overrides the badge label, `subtitle` the accessible description.
-- `/chart` takes `type` and `user`, plus `repo` for `activity`, `languages`, `top-repos` and `contributors`.
-- `chips=a,b,c` (comma-separated, up to 4) renames the three stats metrics followers/repos/stars when 3 chips are supplied; without them the labels are the defaults.
-- `/badge/dynamic/<format>` takes `url=` plus `query` for structured formats or `search` for `regex`; `replace`, `flags`, `prefix`, `suffix`, `label`, `color`/`messageColor`, `format` and `cacheSeconds` are optional.
-- `/endpoint?url=…` reads shields endpoint JSON; an optional `message` overrides the source message only when `isError` is false. `format=json` serves `{label,message,color,isError}` as `application/json`.
+- `/stats`: `user`, `view=tile|card|compact|spark|badge`; `kind=badge` aliases `view=badge`; `title`/`subtitle` override label/description.
+- `/chart`: `type`, `user`, plus `repo` for `activity`, `languages`, `top-repos`, `contributors`.
+- `chips=a,b,c` (≤4) renames followers/repos/stars when three are supplied.
+- `/badge/dynamic/<format>` takes `url` plus `query` for structured formats or `search` for `regex`; `replace`, `flags`, `prefix`, `suffix`, `label`, `color`/`messageColor`, `format` and `cacheSeconds` are optional.
+- `/endpoint?url=…` reads endpoint JSON; `message` overrides the source message only when `isError` is false; `format=json` serves metadata as `application/json`.
 
 ### Shields path escaping
 
-In `/badge/<label>-<message>-<color>`, percent-encoded parts are decoded up to twice (so `%23` → `#` and `%2523` → `#`; encode a literal `%` as `%25`). Then `_` → space, `__` → `_`, and `--` → `-`. Example: `/badge/code__style-prettier--ready-%2322c55e` gives label `code_style`, message `prettier-ready`, color `#22c55e`. The same escaping applies to `/github/...` alias segments.
+In `/badge/<label>-<message>-<color>`, percent-encoded parts are decoded up to twice (`%23` → `#`, `%2523` → `#`; encode a literal `%` as `%25`). Then `_` → space, `__` → `_`, `--` → `-`. Example: `/badge/code__style-prettier--ready-%2322c55e` gives label `code_style`, message `prettier-ready`, color `#22c55e`. The same applies to `/github/...` segments.
 
 ### Animation vocabulary
 
-Canonical names are what the configurator writes; aliases still work so old links keep rendering. Copy this table verbatim when asked about motion:
+Canonical names are what the configurator writes; aliases still work:
 
 | Vocabulary | Canonical names | Accepted aliases |
 |---|---|---|
@@ -67,7 +65,7 @@ Canonical names are what the configurator writes; aliases still work so old link
 
 ### Forks and self-hosting
 
-The URLs above use the upstream bases. On a fork, substitute the constants in `assets/js/site.js`: `PUBLIC_BASE` (Pages origin + repo path, e.g. `https://YOUR-USER.github.io/YOUR-REPO/`), `SVG_BASE`, `STATS_BASE` and `CHART_BASE` (e.g. `https://YOUR-WORKER.workers.dev/svg`, `/stats`, `/chart`). `/status`, `/badge`, `/badge/dynamic/*`, `/endpoint`, `/github/...` and `/npm|crates|pypi/v/...` share the Worker origin of `SVG_BASE`. When the user passes `base`, use it as the origin for that family; never mix upstream and fork bases in one snippet. Catalog ids stay identical — only the base changes.
+On a fork, substitute `PUBLIC_BASE`, `SVG_BASE`, `STATS_BASE`, `CHART_BASE` from `assets/js/site.js`; `W` = `SVG_BASE` origin, shared by `/status`, `/badge`, `/badge/dynamic/*`, `/endpoint`, `/github/...` and `/npm|crates|pypi/v/...`. With `base`, use it as that family's origin; never mix bases. Catalog ids stay identical.
 
 ## Example
 
@@ -81,17 +79,18 @@ const hash = configToHash({
 ```
 
 ```markdown
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="https://tuile-svg.devbyben.workers.dev/svg?c=<hash>&amp;theme=light">
-    <img src="https://tuile-svg.devbyben.workers.dev/svg?c=<hash>&amp;theme=dark" alt="acme-cli">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="W/svg?c=<hash>&amp;theme=light">
+  <img src="W/svg?c=<hash>&amp;theme=dark" alt="acme-cli">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://tuile-svg.devbyben.workers.dev/badge/build-passing-green.png?theme=light">
+  <img src="https://tuile-svg.devbyben.workers.dev/badge/build-passing-green.png?theme=dark" alt="Build passing">
+</picture>
 ```
 
-Dynamic examples and the full parameter/security table live in `skills/tuile/references/dynamic.md`; use the same dark/light `<picture>` pattern.
-
-Static catalog images need no hash: `https://benoitpetit.github.io/tuile/badges/paypal-chip-dark.svg` / `...-light.svg`, or `https://benoitpetit.github.io/tuile/tiles/tuile-terminal-indigo-dark.svg` / `...-light.svg`.
+See `skills/tuile/references/dynamic.md` for copyable snippets; use the same `<picture>` pattern. Static catalog images need no hash: `https://benoitpetit.github.io/tuile/badges/paypal-chip-dark.svg` / `...-light.svg`.
 
 ```markdown
 <picture>
@@ -105,12 +104,12 @@ Static catalog images need no hash: `https://benoitpetit.github.io/tuile/badges/
 | Mistake | Fix |
 |---|---|
 | `badges/<label>-dark.svg` invented from a label | Look up the real id in `badges/manifest.json` |
-| Guessed status type or missing `user`/`repo` | Use a `type=` from the table above; `service`, `package` and `uptime` need no repository |
+| Guessed status type, provider field or missing `user`/`repo` | Use a `type=` from the table above; `service`, `package`, `uptime`, `jenkins-build`, `docker-pulls`, `maven-version`, `nuget-version`, `discord-online` need no repository |
 | Guessed chart params | Use `type=`, then `style=`, plus `repo=` when the chart needs a repository |
 | Inline SVG in `src` | Use a Worker URL; GitHub strips `data:image/svg+xml` |
 | Only a dark URL | Add the light `<source>` |
 | `?c=<hash>` without `theme` | Add `&theme=dark` / `&theme=light` |
 | Raw `&` in an HTML attribute | Escape it as `&amp;` |
-| Guessed `url=` in a dynamic badge | Use a real HTTPS source: no userinfo, IP, localhost, `.local`, `.internal`, redirects |
+| Guessed `url=`, `host=` or `job=` | Real HTTPS source only: no userinfo, IP, localhost, `.local`, `.internal`, redirects; `host` is `gitea.com`/`codeberg.org` |
 | `search` on JSON/XML/YAML/TOML or `query` on regex | Use `query` for structured sources, `search` for regex |
-| Expecting `link` or `.png` in the SVG | GitHub strips `link`; there is no raster service |
+| Expecting `link` in the SVG or a multi-token path | GitHub strips `link`; use one token and add `format=png` or `.png` for raster |

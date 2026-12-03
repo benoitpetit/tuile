@@ -9,9 +9,9 @@ test('the tuile skill is valid and discoverable', async () => {
   const skill = await read('skills/tuile/SKILL.md');
   assert.match(skill, /^---\nname: tuile\ndescription: Use when /);
   assert.match(skill, /badges\/manifest\.json/);
-  assert.match(skill, /configToHash\(normalizeConfig/);
-  assert.match(skill, /workers\.dev\/stats/);
-  assert.match(skill, /workers\.dev\/chart/);
+  assert.match(skill, /configToHash\(config\)/);
+  assert.match(skill, /\/stats\?user=/);
+  assert.match(skill, /\/chart\?type=/);
   assert.match(skill, /prefers-color-scheme: light/);
   assert.match(skill, /data:/);
   for (const dir of ['.claude', '.agents', '.opencode']) {

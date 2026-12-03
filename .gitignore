@@ -19,6 +19,10 @@ tuile-video/
 Pasted image.png
 *.png
 !assets/og-image.png
+!assets/logo.png
+!assets/logo-mark.png
+!favicon.png
+!apple-touch-icon.png
 
 # Environnement
 .env

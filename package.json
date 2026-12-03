@@ -12,6 +12,7 @@
     "dev": "python3 -m http.server 4173"
   },
   "devDependencies": {
+    "@cf-wasm/resvg": "^0.4.0",
     "simple-icons": "^16.39.0"
   }
 }

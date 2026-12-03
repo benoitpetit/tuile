@@ -22,7 +22,7 @@ for (const page of pages) {
   test(`${page}: every image has a non-empty alt`, async () => {
     const html = await read(page);
     const missing = tags(html, 'img')
-      .filter((img) => !(attr(img, 'alt') || '').trim());
+      .filter((img) => !(attr(img, 'alt') || '').trim() && attr(img, 'aria-hidden') !== 'true');
     assert.equal(missing.length, 0, `${page}: images without alt: ${missing.join(' | ')}`);
   });
 

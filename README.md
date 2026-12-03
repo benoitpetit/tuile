@@ -105,16 +105,21 @@ Six visual styles are available with `style=bars` (default), `style=line` and `s
 
 ## Live status badges
 
-The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and its [configurator](https://benoitpetit.github.io/tuile/status.html) generate badges from public data. Sixteen types in four families:
+The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and its [configurator](https://benoitpetit.github.io/tuile/status.html) generate badges from public data. Twenty-six types in four families:
 
 | Family | `type=` | Source and options |
 |---|---|---|
 | CI & quality | `build` | Latest GitHub Actions run; optional `workflow` filename or ID and `branch` |
 | | `checks` | Check runs for the latest commit; optional `branch` |
 | | `coverage` | Public Codecov report for the default branch; green ≥90%, amber ≥70%, red below 70% |
+| | `jenkins-build` | Last build of a public Jenkins job; required HTTPS `job` URL ending in `/job/…/api/json` |
+| | `circleci-build` | Latest CircleCI pipeline of a public GitHub repository |
+| | `coverage-coveralls` | Latest public Coveralls report; same colour thresholds as `coverage` |
 | Delivery & health | `deployment` | Latest GitHub deployment and its status; optional `environment` |
 | | `release` | Latest published GitHub release, falling back to a tag; optional `channel=stable`, `prerelease` or `tag` |
 | | `service` | Current GitHub service health, including maintenance and outages; no `user` or `repo` |
+| | `gitlab-release` | Latest release of a public GitLab project |
+| | `gitea-release` | Latest release on Gitea or Codeberg; optional `host=gitea.com\|codeberg.org` (default `gitea.com`) |
 | Repository | `issues` | Open issues excluding pull requests |
 | | `pulls` | Open pull request count; optional `pr` number to show its state |
 | | `repository` | Active, archived or disabled status |
@@ -123,9 +128,15 @@ The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and it
 | | `forks` | Fork count of the public repository |
 | | `contributors` | Contributor count (first-page pagination of the GitHub API) |
 | | `last-commit` | Latest commit on the default branch as `sha7 · <n>d ago` |
+| | `gitlab-issues` | Open issues of a public GitLab project |
 | Packages & sites | `package` | Latest version from npm, PyPI or crates.io; `package` name and `registry=npm\|pypi\|crates` (default `npm`) |
 | | `uptime` | Reachability of an `https://` site through a HEAD request, up or down; `site` address |
+| | `docker-pulls` | Docker Hub pull count; required `image` name |
+| | `maven-version` | Latest Maven Central version; required `group` and `artifact` |
+| | `nuget-version` | Latest NuGet version; required `package` name |
+| | `discord-online` | Online members from a public Discord widget; required numeric `server` ID |
 
+The ten third-party providers need `user` and `repo` when applicable: `gitlab-release`, `gitlab-issues`, `circleci-build` and `coverage-coveralls`; `gitea-release` accepts `host` limited to `gitea.com` or `codeberg.org` (default `gitea.com`); `jenkins-build` needs a public HTTPS `job` URL ending in `/job/…/api/json`; `docker-pulls` needs `image`, `maven-version` needs `group` and `artifact`, `nuget-version` needs `package`, and `discord-online` needs a numeric `server`. They call providers over HTTPS only — no userinfo, local IP, `.local`/`.internal` host or redirects — with a 5 s timeout and a readable fallback (`no release`, `unavailable`) instead of a broken image.
 Use the **Preview possible states** section to compare appearances. The exported badge always uses the live source. `layout=split` colors the status segment; `layout=inline` colors its text. Both keep the status color when you set your own label (`title`), accent, icon, finish, font or motion. The configurator copies dark/light README snippets and a link that retains your settings; the package and uptime inputs come prefilled with example values, and an incomplete target previews a readable placeholder badge. Technical badge and header presets remain static and keep their original URLs.
 
 ```markdown
@@ -141,7 +152,7 @@ Arbitrary shields.io-compatible endpoint JSON is also supported: `/endpoint?url=
 
 ## Dynamic badges from any source
 
-Need a version, a count or a status from a document outside GitHub? The Worker fetches the source server-side, extracts one value and renders it as a normal SVG badge — the same flow as shields.io dynamic badges. Use `query` for structured formats and `search` for regex, never both. Adding `format=json` returns `{label,message,color,isError}` as `application/json` instead of an SVG.
+Need a version, a count or a status from a document outside GitHub? The Worker fetches the source server-side, extracts one value and renders it as a normal SVG badge — the same flow as shields.io dynamic badges. Use `query` for structured formats and `search` for regex, never both. Adding `format=json` returns `{label,message,color,isError}` as `application/json` instead of an SVG; `format=png` returns a raster image.
 
 | Endpoint | Source format | Selector |
 |---|---|---|
@@ -188,15 +199,27 @@ Replace the `example.com` source with a URL you actually know; never guess a rem
 
 These guards apply to every dynamic and endpoint URL; the Worker fetches the source server-side because an SVG loaded as an image cannot do it itself.
 
-Styling follows shields.io: the five styles above, `labelColor`, `logoColor` and `color`/`messageColor` as names or hex. `link` is accepted but GitHub strips it from SVG images, so it never appears; there is no `.png` service and no multi-token path syntax.
+Styling follows shields.io: the five styles above, `labelColor`, `logoColor` and `color`/`messageColor` as names or hex. `link` is accepted but GitHub strips it from SVG images, so it never appears; multi-token paths are not supported. PNG output is described below.
 
+## PNG output
+
+Add `format=png` to `/badge`, `/badge/dynamic/*` or `/endpoint` to get a raster badge instead of an SVG. The static path form `/badge/<label>-<message>-<color>.png` is equivalent to `format=png` on `/badge`. The Worker rasterizes the generated SVG with `@cf-wasm/resvg` and an embedded font: no third-party rendering service and no system font is needed. Responses carry `Content-Type: image/png` and a `public` cache.
+
+```markdown
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://tuile-svg.devbyben.workers.dev/badge/build-passing-green.png?theme=light">
+  <img src="https://tuile-svg.devbyben.workers.dev/badge/build-passing-green.png?theme=dark" alt="Build passing">
+</picture>
+```
+
+`format=svg` remains the default and `format=json` still returns badge metadata (`{label,message,color,isError}`). The SVG must not reference remote fonts or images — external references are rejected — and its input is limited to 1 MB. PNG requests on `/badge` use the `raster` quota (30 per client per minute); `/badge/dynamic/*` and `/endpoint` PNG keep the `dynamic` quota.
 ## Rate limits
 
-The Worker quotas only the endpoints that call third-party APIs: `/stats` and `/chart` allow 30 requests per client per 60-second window, `/status` (including its `/github/…` and package aliases) allows 120, and the `dynamic` family (`/badge/dynamic/*` and `/endpoint`) allows 30. Clients are identified by a SHA-256 fingerprint of `CF-Connecting-IP` (falling back to `X-Forwarded-For`); counters live in a dedicated `TUILE_RATE_LIMIT` KV namespace with a 90-second expiry. Static catalog badges, `/badge` and `/svg` are never counted. An excess request returns `429` with a readable SVG saying "rate limited", a `Retry-After` header and `Cache-Control: no-store`, so an image in a README stays intelligible. If the KV namespace is unavailable, requests are served normally (fail-open). To deploy your own instance, create the namespace with `npx wrangler kv namespace create TUILE_RATE_LIMIT` and keep the binding in `worker/wrangler.toml`.
+The Worker quotas only the endpoints that call third-party APIs or rasterize SVGs: `/stats` and `/chart` allow 30 requests per client per 60-second window, `/status` (including its `/github/…` and package aliases) allows 120, the `dynamic` family (`/badge/dynamic/*` and `/endpoint`, including their PNG output) allows 30, and the `raster` family (PNG on `/badge`, via `format=png` or the `.png` path suffix) allows 30. Clients are identified by a SHA-256 fingerprint of `CF-Connecting-IP` (falling back to `X-Forwarded-For`); counters live in a dedicated `TUILE_RATE_LIMIT` KV namespace with a 90-second expiry. Static catalog badges, SVG `/badge` and `/svg` are never counted. An excess request returns `429` with a readable SVG saying "rate limited", a `Retry-After` header and `Cache-Control: no-store`, so an image in a README stays intelligible. If the KV namespace is unavailable, requests are served normally (fail-open). To deploy your own instance, create the namespace with `npx wrangler kv namespace create TUILE_RATE_LIMIT` and keep the binding in `worker/wrangler.toml`.
 
 ## Agent ready
 
-An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the `/badge/dynamic/*` and `/endpoint` source families, shields.io-compatible styling (`style`, `labelColor`, `logoColor`, `color`/`messageColor`), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
+An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the `/badge/dynamic/*` and `/endpoint` source families, all 26 live status types including ten third-party providers, SVG and PNG output (`format=png`), shields.io-compatible styling (`style`, `labelColor`, `logoColor`, `color`/`messageColor`), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
 
 ## Run locally
 
@@ -236,7 +259,11 @@ stats.html                 Live GitHub stats configurator
 charts.html                GitHub data charts configurator
 status.html                Live status configurator
 assets/css/style.css       Site styles
-assets/js/tile-engine.js   SVG engine: renderBadge() + renderTile()
+assets/logo.png            Source logo artwork
+assets/logo-mark.png       Transparent mark in the header of all five pages
+favicon.ico                Multi-size favicon used by all five pages
+favicon.png                PNG favicon
+apple-touch-icon.png       iOS home-screen iconassets/js/tile-engine.js   SVG engine: renderBadge() + renderTile()
 assets/js/badges.js        Badge catalog (11 categories)
 assets/js/presets.js       Header catalog (14 styles, 14 palettes)
 assets/js/status-catalog.js   Live status types shared by UI and Worker
@@ -258,6 +285,8 @@ tests/                     Unit tests (npm test)
 skills/tuile/SKILL.md      Portable skill for AI agents
 .github/workflows/         Pages deployment
 ```
+
+The five pages share the transparent `assets/logo-mark.png` in their header; CSS inverts it automatically in the light theme. `favicon.ico`, `favicon.png` and `apple-touch-icon.png` are generated from `assets/logo.png`.
 
 ## License
 

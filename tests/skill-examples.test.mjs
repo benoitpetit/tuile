@@ -195,3 +195,86 @@ test('the skill validator rejects invalid dynamic examples', async () => {
   assert.ok(report.errors.some((error) => /style/.test(error)), 'unknown shields style');
   assert.ok(report.errors.some((error) => /cacheSeconds/.test(error)), 'cacheSeconds out of range');
 });
+
+
+test('skill and README document PNG output and the raster quota', async () => {
+  const readme = await read('README.md');
+  for (const token of [
+    '`format=png`', '`.png`', '`image/png`', '`raster`',
+    '`@cf-wasm/resvg`', 'embedded font', '1 MB', '30 requests per client per minute'
+  ]) {
+    assert.ok(skill.includes(token), `skill must document ${token}`);
+  }
+  assert.match(skill, /<picture>[\s\S]{0,700}\.png/, 'skill must include a PNG <picture> snippet');
+  for (const token of ['format=png', '.png', 'image/png', 'raster', '@cf-wasm/resvg']) {
+    assert.ok(readme.includes(token), `README must document ${token}`);
+  }
+});
+
+test('skill and README list every status provider with its exact parameters', async () => {
+  const { STATUS_TYPES } = await import('../assets/js/status-catalog.js');
+  const readme = await read('README.md');
+  const thirdParty = [
+    'gitlab-release', 'gitlab-issues', 'gitea-release', 'jenkins-build',
+    'circleci-build', 'docker-pulls', 'maven-version', 'nuget-version',
+    'discord-online', 'coverage-coveralls'
+  ];
+  assert.deepEqual(thirdParty, STATUS_TYPES.slice(-10), 'catalog still ends with the ten providers');
+  for (const type of STATUS_TYPES) {
+    assert.ok(skill.includes(`\`${type}\``), 'skill must list ' + type);
+    assert.ok(readme.includes(`\`${type}\``), 'README must list ' + type);
+  }
+  for (const token of [
+    '`user`', '`repo`', '`host`', '`job`', '`image`', '`group`',
+    '`artifact`', '`package`', '`server`', 'gitea.com', 'codeberg.org',
+    'HTTPS only', '5 s', 'redirect'
+  ]) {
+    assert.ok(skill.includes(token), `skill must document ${token}`);
+  }
+});
+
+test('the skill validator accepts PNG and third-party status examples', async () => {
+  const validateSkill = await loadValidator();
+  const examples = [
+    '![png](https://tuile-svg.devbyben.workers.dev/badge/build-passing-green.png)',
+    '![png](https://tuile-svg.devbyben.workers.dev/badge?label=build&message=passing&color=green&format=png)',
+    '![png](https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&query=$.version&format=png)',
+    '![png](https://tuile-svg.devbyben.workers.dev/endpoint?url=<https-source>&format=png)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitlab-release&user=octocat&repo=hello)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitlab-issues&user=octocat&repo=hello)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=octocat&repo=hello&host=codeberg.org)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=jenkins-build&job=https%3A%2F%2Fci.example.com%2Fjob%2Ftuile%2Fapi%2Fjson)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=circleci-build&user=octocat&repo=hello)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=docker-pulls&image=library%2Fbusybox)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=maven-version&group=org.example&artifact=tuile)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=nuget-version&package=Newtonsoft.Json)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=discord-online&server=123456789012345678)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=coverage-coveralls&user=octocat&repo=hello)'
+  ];
+  const report = await validateSkill(`${skill}\n${examples.join('\n')}`);
+  assert.deepEqual(report.errors, [], 'legitimate PNG and provider examples must validate');
+});
+
+test('the skill validator rejects invalid PNG, host and job examples', async () => {
+  const validateSkill = await loadValidator();
+  const bad = [
+    '![bad](https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&query=$.x&format=bogus)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=octocat&repo=hello&host=evil.example)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=jenkins-build&job=http%3A%2F%2Fci.example.com%2Fjob%2Ftuile%2Fapi%2Fjson)'
+  ].join('\n');
+  const report = await validateSkill(`${skill}\n${bad}`);
+  assert.ok(report.errors.some((error) => /format/.test(error)), 'bad PNG format value');
+  assert.ok(report.errors.some((error) => /host/.test(error)), 'unbounded Gitea host');
+  assert.ok(report.errors.some((error) => /job/.test(error)), 'plain HTTP Jenkins job');
+});
+
+test('the skill validator requires PNG and third-party provider documentation', async () => {
+  const validateSkill = await loadValidator();
+  const report = await validateSkill('# tuile');
+  for (const pattern of [
+    /format=png/, /\.png/, /raster/, /image\/png/, /gitlab-release/, /gitea-release/,
+    /jenkins-build/, /discord-online/, /coverage-coveralls/, /`host`/, /`server`/
+  ]) {
+    assert.ok(report.errors.some((error) => pattern.test(error)), 'validator must require ' + pattern);
+  }
+});

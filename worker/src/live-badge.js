@@ -41,7 +41,7 @@ const colorValue = (value) => {
 
 /** /badge/label-message-color → { label, message, color } */
 export function parseBadgePath(pathname) {
-  const raw = String(pathname || '').replace(/^\/badge\/?/, '').split('/')[0];
+  const raw = String(pathname || '').replace(/^\/badge\/?/, '').split('/')[0].replace(/\.png$/i, '');
   if (!raw) return null;
   const masked = maskHyphens(raw);
   const last = masked.lastIndexOf('-');

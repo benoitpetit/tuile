@@ -76,7 +76,8 @@ button { cursor: pointer; }
   border-radius: 2px;
   color: var(--ink);
 }
-.brand-mark svg { width: 13px; height: 13px; stroke-width: 1.6; }
+.brand-logo { display: block; width: 13px; height: 13px; object-fit: contain; }
+html[data-theme="light"] .brand-logo { filter: invert(1); }
 
 .nav { display: flex; gap: 2px; margin-left: auto; }
 .nav a {
