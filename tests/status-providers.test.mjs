@@ -420,7 +420,7 @@ test('Docker Hub requests use DOCKER_TOKEN when configured', async () => {
     fetchImpl: async (_url, init) => { headers = init.headers; return Response.json({ pull_count: 42 }); }
   });
   assert.equal(state.message, '42');
-  assert.equal(headers.Authorization, 'Bearer dckr_pat_test');
+  assert.equal(headers.Authorization, 'JWT dckr_pat_test');
 });
 
 test('Docker Hub still works anonymously without a token', async () => {

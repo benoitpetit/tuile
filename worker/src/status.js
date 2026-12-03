@@ -392,7 +392,7 @@ async function circleciBuildState(fetchImpl, { user, repo }) {
 async function dockerPullsState(fetchImpl, { image }, env = {}) {
   const path = image.split('/').map(encodeURIComponent).join('/');
   const url = `https://hub.docker.com/v2/repositories/${path}/`;
-  const headers = env.DOCKER_TOKEN ? { Authorization: `Bearer ${env.DOCKER_TOKEN}` } : {};
+  const headers = env.DOCKER_TOKEN ? { Authorization: `JWT ${env.DOCKER_TOKEN}` } : {};
   try {
     const data = await providerJSON(fetchImpl, url, headers);
     return Number.isSafeInteger(data?.pull_count) && data.pull_count >= 0
