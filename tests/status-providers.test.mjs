@@ -413,3 +413,21 @@ test('a Docker Hub rate limit backs off for an hour instead of retrying every 30
   assert.equal(state.message, 'unavailable');
   assert.equal(state.cacheTTL, 3600);
 });
+test('Docker Hub requests use DOCKER_TOKEN when configured', async () => {
+  let headers;
+  const state = await fetchStatus({
+    type: 'docker-pulls', image: 'library/alpine', env: { DOCKER_TOKEN: 'dckr_pat_test' },
+    fetchImpl: async (_url, init) => { headers = init.headers; return Response.json({ pull_count: 42 }); }
+  });
+  assert.equal(state.message, '42');
+  assert.equal(headers.Authorization, 'Bearer dckr_pat_test');
+});
+
+test('Docker Hub still works anonymously without a token', async () => {
+  let headers;
+  await fetchStatus({
+    type: 'docker-pulls', image: 'library/alpine',
+    fetchImpl: async (_url, init) => { headers = init.headers; return Response.json({ pull_count: 7 }); }
+  });
+  assert.equal(headers.Authorization, undefined);
+});

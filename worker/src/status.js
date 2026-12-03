@@ -288,9 +288,9 @@ async function uptimeState(fetchImpl, site) {
   }
 }
 
-async function providerResponse(fetchImpl, url) {
+async function providerResponse(fetchImpl, url, extraHeaders = {}) {
   const response = await fetchImpl(url, {
-    headers: { Accept: 'application/json, application/xml, text/plain', 'User-Agent': 'tuile-dynamic' },
+    headers: { Accept: 'application/json, application/xml, text/plain', 'User-Agent': 'tuile-dynamic', ...extraHeaders },
     redirect: 'manual',
     signal: AbortSignal.timeout(5000)
   });
@@ -298,8 +298,8 @@ async function providerResponse(fetchImpl, url) {
   return response;
 }
 
-async function providerJSON(fetchImpl, url) {
-  return (await providerResponse(fetchImpl, url)).json();
+async function providerJSON(fetchImpl, url, extraHeaders = {}) {
+  return (await providerResponse(fetchImpl, url, extraHeaders)).json();
 }
 
 function projectPath({ user, repo }) {
@@ -389,11 +389,12 @@ async function circleciBuildState(fetchImpl, { user, repo }) {
   }
 }
 
-async function dockerPullsState(fetchImpl, { image }) {
+async function dockerPullsState(fetchImpl, { image }, env = {}) {
   const path = image.split('/').map(encodeURIComponent).join('/');
   const url = `https://hub.docker.com/v2/repositories/${path}/`;
+  const headers = env.DOCKER_TOKEN ? { Authorization: `Bearer ${env.DOCKER_TOKEN}` } : {};
   try {
-    const data = await providerJSON(fetchImpl, url);
+    const data = await providerJSON(fetchImpl, url, headers);
     return Number.isSafeInteger(data?.pull_count) && data.pull_count >= 0
       ? statusState('docker', String(data.pull_count), 'info') : noData('docker', 'unknown');
   } catch (error) {
@@ -483,7 +484,7 @@ export async function fetchStatus({ type, env = {}, fetchImpl = fetch, webhook, 
   const provider = THIRD_PARTY_PROVIDERS[type];
   if (provider) {
     const [readState, source] = provider;
-    return { ...await readState(fetchImpl, target), source };
+    return { ...await readState(fetchImpl, target, env), source };
   }
   const { user, repo, workflow, branch, environment, pr, channel } = target;
   if (type === 'service') {
