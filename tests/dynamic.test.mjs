@@ -5,6 +5,7 @@ import {
   resolveDynamic, renderDynamicSvg, isPublicUrl, clampCacheSeconds, DYNAMIC_KINDS
 } from '../worker/src/dynamic.js';
 import { RATE_LIMITS } from '../worker/src/rate-limit.js';
+import { renderDynamicBadge } from '../worker/src/live-badge.js';
 
 const paramsOf = (query = '') => new URLSearchParams(`url=https%3A%2F%2Fexample.com%2Fdata&${query}`);
 
@@ -211,6 +212,19 @@ test('cacheSeconds customises the response cache duration', async () => {
   } finally {
     restore();
   }
+});
+
+test('the static /badge endpoint also accepts shields presentation options', () => {
+  const styled = renderDynamicBadge(new URLSearchParams(
+    'label=build&message=passing&color=green&style=flat-square'
+    + '&labelColor=%23111213&logoColor=%23ffffff&logo=check'
+  ), 'dark');
+  assert.match(styled, /#111213/);
+  assert.match(styled, /#ffffff/);
+  const caps = renderDynamicBadge(new URLSearchParams(
+    'label=build&message=passing&color=green&style=for-the-badge'
+  ), 'dark');
+  assert.match(caps, />BUILD<\/text>/);
 });
 
 test('shields style aliases and label/logo colours reach the SVG', () => {

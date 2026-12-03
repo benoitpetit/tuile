@@ -34,6 +34,11 @@ function decodePart(value) {
 
 const maskHyphens = (raw) => raw.split('--').join(HYPHEN).replace(/%2d/ig, HYPHEN);
 
+const colorValue = (value) => {
+  const raw = String(value || '').trim().toLowerCase();
+  return /^#[0-9a-f]{6}$/.test(raw) ? raw : (NAMED_COLORS[raw] || '');
+};
+
 /** /badge/label-message-color → { label, message, color } */
 export function parseBadgePath(pathname) {
   const raw = String(pathname || '').replace(/^\/badge\/?/, '').split('/')[0];
@@ -79,7 +84,10 @@ export function renderDynamicBadge(params, theme = 'dark') {
     message,
     icon: params.get('logo') || cfg.icon,
     accent: accent || cfg.accent,
-    style: cfg.finish,
+    labelColor: colorValue(params.get('labelColor') || params.get('colorA')),
+    logoColor: colorValue(params.get('logoColor')),
+    messageColor: colorValue(params.get('messageColor')),
+    style: String(params.get('style') || cfg.finish),
     theme
   });
 }
