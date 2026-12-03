@@ -37,6 +37,7 @@ tuile serves SVG images for READMEs. Catalog files are static on GitHub Pages; c
 5. **Same options everywhere.** Stats, charts, status and `/badge` accept `font` (sans/mono/serif), `animation`, `speed`, `accent`, `accent2`, `icon`, `finish` (chip/soft/outline/flat), `title`, `subtitle`, `chips` and `logo` (a brand mark), like the configurator.
 6. **Status is state-driven.** Use `/status` for real values. `build` accepts `workflow` and `branch`, `checks` accepts `branch`, `deployment` accepts `environment`, `release` accepts `channel=stable|prerelease|tag`, and `pulls` accepts `pr`. `coverage` comes from public Codecov; `service` shows GitHub health and doesn't need a repository. `package` takes `package` and `registry=npm|pypi|crates`, `uptime` takes an `https://` `site`, and both need no repository. `stars`, `forks`, `contributors` and `last-commit` use only `user` and `repo`. Use `layout=split|inline`; custom styling doesn't replace the message or its semantic color. A signed `workflow_run` webhook can provide a recent unfiltered build state; the API supplies all other states.
 7. **Never use a `data:` URI as an image URL.** GitHub strips SVG data URIs; link a real URL instead.
+8. **Live endpoints are quota'd.** `/stats` and `/chart` allow 30 requests per client per minute, `/status` allows 120. An excess request returns `429` with a readable "rate limited" SVG and `Retry-After`: treat it as temporary throttling, not a wrong URL, and do not change the snippet. Static catalog badges, `/badge` and `/svg` have no quota.
 
 ### Live parameter details
 

@@ -137,6 +137,10 @@ Use the **Preview possible states** section to compare appearances. The exported
 
 Readers of public badges need no token. The Worker caches active and waiting states for 30 seconds, other states for up to five minutes. Unfiltered build badges can pick up a recent signed `workflow_run` event from the `BUILD_STATE` KV namespace; the GitHub API supplies the state when a fresh event is unavailable. GitHub's README image cache can delay what readers see. To onboard a webhook, the maintainer calls `POST /webhook/setup` with the `BUILD_TOKEN` bearer token and `{"owner":"…","repo":"…"}`; use the returned repository secret for the `workflow_run` event at `/webhook/github` with content type `application/json`.
 
+## Rate limits
+
+The Worker quotas only the endpoints that call third-party APIs: `/stats` and `/chart` allow 30 requests per client per 60-second window, `/status` (including its `/github/…` and package aliases) allows 120. Clients are identified by a SHA-256 fingerprint of `CF-Connecting-IP` (falling back to `X-Forwarded-For`); counters live in a dedicated `TUILE_RATE_LIMIT` KV namespace with a 90-second expiry. Static catalog badges, `/badge` and `/svg` are never counted. An excess request returns `429` with a readable SVG saying "rate limited", a `Retry-After` header and `Cache-Control: no-store`, so an image in a README stays intelligible. If the KV namespace is unavailable, requests are served normally (fail-open). To deploy your own instance, create the namespace with `npx wrangler kv namespace create TUILE_RATE_LIMIT` and keep the binding in `worker/wrangler.toml`.
+
 ## Agent ready
 
 An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.

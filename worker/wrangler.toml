@@ -8,3 +8,7 @@ enabled = true
 [[kv_namespaces]]
 binding = "BUILD_STATE"
 id = "9d07cd1d380b42c4abe74359b5bc8e03"
+
+[[kv_namespaces]]
+binding = "TUILE_RATE_LIMIT"
+id = "10b8fbfea0d044b2acb8f4e81da72c07"

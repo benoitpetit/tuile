@@ -6,6 +6,7 @@ import {
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 import { liveConfig, truncatedLiveFields } from './live-config.js';
 import { renderDynamicBadge, truncatedBadgeFields } from './live-badge.js';
+import { checkRateLimit } from './rate-limit.js';
 import { fetchStatus, statusTarget } from './status.js';
 import { renderStatusBadge, statusState } from '../../assets/js/status-design.js';
 import {
@@ -141,6 +142,19 @@ function textResponse(message, status) {
 const truncationHeader = (fields) => fields.length
   ? { 'X-Tuile-Truncated': fields.join(',') }
   : {};
+
+/** 429 avec un SVG lisible : l'image reste compréhensible dans un README. */
+function rateLimitResponse(method, retryAfter, theme) {
+  return new Response(method === 'HEAD' ? null : renderUnavailable('badge', theme, 'rate limited'), {
+    status: 429,
+    headers: {
+      'Content-Type': 'image/svg+xml; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': '*',
+      'Retry-After': String(retryAfter)
+    }
+  });
+}
 
 async function chartResponse(request, url, env) {
   const type = url.searchParams.get('type') || '';
@@ -374,6 +388,16 @@ export default {
       return textResponse('Method not allowed', 405);
     }
     const shields = shieldsStatusPath(url.pathname);
+    const family = url.pathname === '/stats' ? 'stats'
+      : url.pathname === '/chart' ? 'chart'
+        : (url.pathname === '/status' || shields) ? 'status' : '';
+    if (family) {
+      const decision = await checkRateLimit(request, env, family);
+      if (!decision.allowed) {
+        const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
+        return rateLimitResponse(request.method, decision.retryAfter, theme);
+      }
+    }
     if (shields) {
       for (const [key, value] of Object.entries(shields)) url.searchParams.set(key, value);
       return statusResponse(request, url, env);
