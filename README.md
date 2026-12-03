@@ -213,6 +213,7 @@ Add `format=png` to `/badge`, `/badge/dynamic/*` or `/endpoint` to get a raster 
 ```
 
 `format=svg` remains the default and `format=json` still returns badge metadata (`{label,message,color,isError}`). The SVG must not reference remote fonts or images — external references are rejected — and its input is limited to 1 MB. PNG requests on `/badge` use the `raster` quota (30 per client per minute); `/badge/dynamic/*` and `/endpoint` PNG keep the `dynamic` quota.
+
 ## Rate limits
 
 The Worker quotas only the endpoints that call third-party APIs or rasterize SVGs: `/stats` and `/chart` allow 30 requests per client per 60-second window, `/status` (including its `/github/…` and package aliases) allows 120, the `dynamic` family (`/badge/dynamic/*` and `/endpoint`, including their PNG output) allows 30, and the `raster` family (PNG on `/badge`, via `format=png` or the `.png` path suffix) allows 30. Clients are identified by a SHA-256 fingerprint of `CF-Connecting-IP` (falling back to `X-Forwarded-For`); counters live in a dedicated `TUILE_RATE_LIMIT` KV namespace with a 90-second expiry. Static catalog badges, SVG `/badge` and `/svg` are never counted. An excess request returns `429` with a readable SVG saying "rate limited", a `Retry-After` header and `Cache-Control: no-store`, so an image in a README stays intelligible. If the KV namespace is unavailable, requests are served normally (fail-open). To deploy your own instance, create the namespace with `npx wrangler kv namespace create TUILE_RATE_LIMIT` and keep the binding in `worker/wrangler.toml`.

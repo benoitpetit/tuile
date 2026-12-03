@@ -56,7 +56,10 @@ async function readBoundedText(request, limit = MAX_WEBHOOK_BYTES) {
   return text + decoder.decode();
 }
 
-const STATUS_SOURCE_FIELDS = ['user', 'repo', 'workflow', 'branch', 'environment', 'pr', 'channel', 'package', 'registry', 'site'];
+const STATUS_SOURCE_FIELDS = [
+  'user', 'repo', 'workflow', 'branch', 'environment', 'pr', 'channel',
+  'package', 'registry', 'site', 'image', 'job', 'host', 'group', 'artifact', 'server'
+];
 const STATUS_PRESENTATION_FIELDS = [
   'theme', 'title', 'label', 'accent', 'accent2', 'layout', 'finish', 'style',
   'font', 'icon', 'logo', 'animation', 'speed'

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STATUS_CATALOG, STATUS_TYPES } from '../assets/js/status-catalog.js';
 import { fetchStatus, statusTarget } from '../worker/src/status.js';
+import worker from '../worker/src/index.js';
 
 const LEGACY_TYPES = [
   'build', 'checks', 'coverage', 'deployment', 'release', 'service', 'issues', 'pulls',
@@ -363,4 +364,36 @@ test('the existing GitHub public-repository guard is left intact', async () => {
     fetchImpl: async () => json({ private: false, stargazers_count: 9 })
   });
   assert.equal(state.message, '9');
+});
+
+test('provider source fields are part of the status cache key', async () => {
+  const previousCaches = globalThis.caches;
+  const previousFetch = globalThis.fetch;
+  const entries = new Map();
+  const keyOf = (key) => key instanceof Request ? key.url : new URL(key).href;
+  globalThis.caches = { default: {
+    async match(key) { return entries.get(keyOf(key))?.clone() || null; },
+    async put(key, response) { entries.set(keyOf(key), response.clone()); }
+  } };
+  globalThis.fetch = async (input) => {
+    const url = new URL(input);
+    const count = url.pathname.includes('/alpine/') ? 10 : 20;
+    return Response.json({ pull_count: count });
+  };
+  try {
+    const alpine = await worker.fetch(new Request(
+      'https://worker.test/status?type=docker-pulls&image=library%2Falpine'
+    ), {});
+    const busybox = await worker.fetch(new Request(
+      'https://worker.test/status?type=docker-pulls&image=library%2Fbusybox'
+    ), {});
+    const alpineSvg = await alpine.text();
+    const busyboxSvg = await busybox.text();
+    assert.match(alpineSvg, /<title[^>]*>docker: 10<\/title>/);
+    assert.match(busyboxSvg, /<title[^>]*>docker: 20<\/title>/);
+  } finally {
+    if (previousCaches === undefined) delete globalThis.caches;
+    else globalThis.caches = previousCaches;
+    globalThis.fetch = previousFetch;
+  }
 });
