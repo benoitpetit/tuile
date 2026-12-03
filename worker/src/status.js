@@ -397,7 +397,13 @@ async function dockerPullsState(fetchImpl, { image }) {
     return Number.isSafeInteger(data?.pull_count) && data.pull_count >= 0
       ? statusState('docker', String(data.pull_count), 'info') : noData('docker', 'unknown');
   } catch (error) {
-    return noData('docker', error.status === 404 ? 'not found' : 'unavailable');
+    console.error(JSON.stringify({
+      event: 'docker_provider_failed',
+      status: Number.isInteger(error?.status) ? error.status : null,
+      errorName: error instanceof Error ? error.name : 'UnknownError'
+    }));
+    const state = noData('docker', error.status === 404 ? 'not found' : 'unavailable');
+    return error.status === 429 ? { ...state, cacheTTL: 3600 } : state;
   }
 }
 

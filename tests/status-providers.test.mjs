@@ -405,3 +405,11 @@ test('provider requests use the User-Agent accepted by public APIs', async () =>
   });
   assert.equal(headers['User-Agent'], 'tuile-dynamic');
 });
+test('a Docker Hub rate limit backs off for an hour instead of retrying every 30 seconds', async () => {
+  const state = await fetchStatus({
+    type: 'docker-pulls', image: 'library/alpine',
+    fetchImpl: async () => new Response('', { status: 429 })
+  });
+  assert.equal(state.message, 'unavailable');
+  assert.equal(state.cacheTTL, 3600);
+});
