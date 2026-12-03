@@ -174,6 +174,8 @@ function memoryKV() {
 
 test('an excess of dynamic requests is throttled with a readable 429', async () => {
   const restore = installWorkerMocks(mockFetch('{"version":"1"}'));
+  const realNow = Date.now;
+  Date.now = () => Date.parse('2026-12-04T12:00:10Z');
   try {
     const kv = memoryKV();
     const path = 'https://worker.test/badge/dynamic/json?url=https%3A%2F%2Fexample.com%2Fdata&query=%24.version';
@@ -184,6 +186,7 @@ test('an excess of dynamic requests is throttled with a readable 429', async () 
     assert.equal(limited.status, 429);
     assert.match(await limited.text(), /rate limited/);
   } finally {
+    Date.now = realNow;
     restore();
   }
 });
