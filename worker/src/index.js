@@ -4,16 +4,55 @@ import {
   renderStatsCard, renderStatsCompact, renderStatsSpark, renderUnavailable
 } from './stats.js';
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
-import { liveConfig } from './live-config.js';
-import { renderDynamicBadge } from './live-badge.js';
+import { liveConfig, truncatedLiveFields } from './live-config.js';
+import { renderDynamicBadge, truncatedBadgeFields } from './live-badge.js';
 import { fetchStatus, statusTarget } from './status.js';
 import { renderStatusBadge, statusState } from '../../assets/js/status-design.js';
 import {
   verifySignature, readStatus, storeStatus, stateFromWebhook,
-  readSecret, writeSecret
+  readSecret, writeSecret, equal
 } from './webhook.js';
 
 const CACHE_TTL = 3600;
+const LIVE_OPTION_FIELDS = [
+  'theme', 'title', 'subtitle', 'metric', 'chips', 'accent', 'accent2',
+  'font', 'animation', 'speed', 'icon', 'finish', 'style'
+];
+const STATS_CACHE_FIELDS = ['user', 'view', 'kind', ...LIVE_OPTION_FIELDS];
+const CHART_CACHE_FIELDS = ['type', 'user', 'repo', ...LIVE_OPTION_FIELDS];
+const MAX_WEBHOOK_BYTES = 64 * 1024;
+
+/** Cache key limited to fields that actually change the rendered SVG. */
+function renderCacheKey(url, path, fields) {
+  const key = new URL(path, url.origin);
+  for (const field of fields) {
+    const value = url.searchParams.get(field);
+    if (value !== null) key.searchParams.set(field, value);
+  }
+  return key;
+}
+
+async function readBoundedText(request, limit = MAX_WEBHOOK_BYTES) {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let text = '';
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      const error = new Error('Payload too large');
+      error.status = 413;
+      throw error;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 const STATUS_SOURCE_FIELDS = ['user', 'repo', 'workflow', 'branch', 'environment', 'pr', 'channel', 'package', 'registry', 'site'];
 const STATUS_PRESENTATION_FIELDS = [
   'theme', 'title', 'label', 'accent', 'accent2', 'layout', 'finish', 'style',
@@ -76,13 +115,14 @@ async function cachedStatusState(key, fetchState) {
   return state;
 }
 
-function imageResponse(svg, method, maxAge) {
+function imageResponse(svg, method, maxAge, extra = {}) {
   return new Response(method === 'HEAD' ? null : svg, {
     status: 200,
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
       'Cache-Control': `public, max-age=${maxAge}`,
-      'Access-Control-Allow-Origin': '*'
+      'Access-Control-Allow-Origin': '*',
+      ...extra
     }
   });
 }
@@ -90,9 +130,17 @@ function imageResponse(svg, method, maxAge) {
 function textResponse(message, status) {
   return new Response(message, {
     status,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': '*'
+    }
   });
 }
+
+const truncationHeader = (fields) => fields.length
+  ? { 'X-Tuile-Truncated': fields.join(',') }
+  : {};
 
 async function chartResponse(request, url, env) {
   const type = url.searchParams.get('type') || '';
@@ -100,8 +148,12 @@ async function chartResponse(request, url, env) {
   const repo = url.searchParams.get('repo') || '';
   const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
   if (!CHART_TYPES.includes(type)) return textResponse('Invalid chart type', 400);
+  if (!/^[A-Za-z0-9-]{1,39}$/.test(user.replace(/^@/, ''))) {
+    return textResponse('Invalid GitHub username', 400);
+  }
 
-  const cached = await caches.default.match(url);
+  const cacheKey = renderCacheKey(url, '/chart', CHART_CACHE_FIELDS);
+  const cached = await caches.default.match(cacheKey);
   if (cached) return cached;
 
   const unavailable = (message) => imageResponse(
@@ -119,8 +171,10 @@ async function chartResponse(request, url, env) {
   const svg = renderChart(type, data, theme, {
     user, repo, style, config: liveConfig(url.searchParams)
   });
-  const response = imageResponse(svg, request.method, CACHE_TTL);
-  await caches.default.put(url, response.clone());
+  const response = imageResponse(
+    svg, request.method, CACHE_TTL, truncationHeader(truncatedLiveFields(url.searchParams))
+  );
+  await caches.default.put(cacheKey, response.clone());
   return response;
 }
 
@@ -138,7 +192,8 @@ async function statsResponse(request, url, env) {
     renderUnavailable(view, theme, message), request.method, 300
   );
 
-  const cached = await caches.default.match(url);
+  const cacheKey = renderCacheKey(url, '/stats', STATS_CACHE_FIELDS);
+  const cached = await caches.default.match(cacheKey);
   if (cached) return cached;
 
   let stats;
@@ -159,8 +214,10 @@ async function statsResponse(request, url, env) {
     compact: renderStatsCompact, spark: renderStatsSpark, badge: renderStatsBadge
   };
   const svg = renderers[view](stats, theme, liveConfig(url.searchParams));
-  const response = imageResponse(svg, request.method, CACHE_TTL);
-  await caches.default.put(url, response.clone());
+  const response = imageResponse(
+    svg, request.method, CACHE_TTL, truncationHeader(truncatedLiveFields(url.searchParams))
+  );
+  await caches.default.put(cacheKey, response.clone());
   return response;
 }
 
@@ -185,7 +242,9 @@ async function badgeResponse(request, url) {
   params.set('path', url.pathname);
   const theme = params.get('theme') === 'light' ? 'light' : 'dark';
   const svg = renderDynamicBadge(params, theme);
-  return imageResponse(svg, request.method, 300);
+  return imageResponse(
+    svg, request.method, 300, truncationHeader(truncatedBadgeFields(params))
+  );
 }
 
 async function statusResponse(request, url, env) {
@@ -247,7 +306,12 @@ async function statusResponse(request, url, env) {
 }
 
 async function webhookResponse(request, env) {
-  const body = await request.text();
+  let body;
+  try {
+    body = await readBoundedText(request);
+  } catch (error) {
+    return textResponse(error.message, error.status || 400);
+  }
   let payload;
   try {
     payload = JSON.parse(body);
@@ -274,7 +338,9 @@ async function webhookResponse(request, env) {
 /** Réservé au mainteneur : crée le secret d'un dépôt à partir du secret global. */
 async function setupResponse(request, env) {
   const token = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!env.BUILD_TOKEN || token !== env.BUILD_TOKEN) return textResponse('Unauthorized', 401);
+  if (!env.BUILD_TOKEN || !equal(token, env.BUILD_TOKEN)) {
+    return textResponse('Unauthorized', 401);
+  }
   let input;
   try {
     input = await request.json();

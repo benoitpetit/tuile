@@ -1,0 +1,124 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+const root = new URL('../', import.meta.url);
+const read = (path) => readFile(new URL(path, root), 'utf8');
+const skill = await read('skills/tuile/SKILL.md');
+
+test('skill lists every shields-style live alias handled by the worker', async () => {
+  const index = await read('worker/src/index.js');
+  const line = index.split('\n').find((l) => l.includes('const match = /^\\/github'));
+  assert.ok(line, 'worker shields alias regex found');
+  const aliases = line.match(/\(([^)]+)\)/)[1].split('|').map((a) => a.replace(/\\\//g, '/'));
+  assert.ok(aliases.includes('checks') && aliases.includes('issues-pr')
+    && aliases.includes('deployments') && aliases.includes('license'));
+  for (const alias of aliases) {
+    assert.ok(skill.includes(`/github/${alias}/`), `skill must list /github/${alias}/`);
+  }
+  assert.match(skill, /\/github\/actions\/workflow\/status\//);
+  for (const registry of ['npm', 'crates', 'pypi']) {
+    assert.ok(skill.includes(`/${registry}/v/`), `skill must list /${registry}/v/`);
+  }
+});
+
+test('skill documents shields badge escaping and percent decoding', () => {
+  assert.match(skill, /`_` → space/);
+  assert.match(skill, /`__` → `_`/);
+  assert.match(skill, /`--` → `-`/);
+  assert.match(skill, /decoded up to twice/);
+  assert.match(skill, /%23/);
+  assert.match(skill, /%25/);
+  assert.match(skill, /code__style-prettier/);
+});
+
+test('skill reproduces the complete animation alias table from the README', async () => {
+  const readme = await read('README.md');
+  const rows = readme.split('\n').filter((line) => /^\| (Tiles|Badges|Live)(\s|\()/.test(line));
+  assert.equal(rows.length, 3, 'README has three animation vocabulary rows');
+  const pairs = rows.flatMap((row) => [...row.matchAll(/`([a-z-]+)`→`([a-z-]+)`/g)]
+    .map(([, alias, canonical]) => `\`${alias}\`→\`${canonical}\``));
+  assert.ok(pairs.includes('`typing`→`scan`'));
+  assert.ok(pairs.includes('`reveal`→`breath`'));
+  for (const pair of pairs) {
+    assert.ok(skill.includes(pair), `skill must carry ${pair}`);
+  }
+});
+
+test('skill documents live options, fork bases and the install command', () => {
+  for (const token of [
+    '`logo`', '`kind=badge`', '`repo`', '`title`', '`subtitle`', '`chips`',
+    'npx skills add benoitpetit/tuile', 'PUBLIC_BASE', 'SVG_BASE',
+    'STATS_BASE', 'CHART_BASE', '`base`'
+  ]) {
+    assert.ok(skill.includes(token), `skill must document ${token}`);
+  }
+  assert.match(skill, /chips[^\n]{0,160}(followers|stars|repos)/i);
+});
+
+test('the custom config example does not normalize twice', () => {
+  const block = skill.match(/```js\n([\s\S]*?)```/)[1];
+  assert.match(block, /configToHash\(\{/);
+  assert.doesNotMatch(block, /normalizeConfig/);
+});
+
+test('root AGENTS.md points at the skill and repeats the critical rules', async () => {
+  const agents = await read('AGENTS.md');
+  assert.match(agents, /skills\/tuile\/SKILL\.md/);
+  assert.match(agents, /manifest\.json/);
+  assert.match(agents, /<picture>/);
+  assert.match(agents, /&amp;/);
+  assert.match(agents, /data:/);
+  assert.match(agents, /[Nn]ever invent/);
+});
+
+test('the skill stays compact', () => {
+  assert.ok(Buffer.byteLength(skill) < 12000, 'SKILL.md stays under 12 KB');
+});
+
+const loadValidator = async () => (await import('../scripts/validate-skill.mjs')).validateSkill;
+
+test('README describes the real number of URL families', async () => {
+  const readme = await read('README.md');
+  assert.doesNotMatch(readme, /three URL families/);
+  assert.match(readme, /five URL families/);
+});
+
+test('the skill validator accepts the published skill', async () => {
+  const validateSkill = await loadValidator();
+  const report = await validateSkill();
+  assert.deepEqual(report.errors, []);
+});
+
+test('the skill validator rejects a guessed catalog id in an example', async () => {
+  const validateSkill = await loadValidator();
+  const report = await validateSkill(skill.replaceAll('paypal-chip', 'not-a-real-badge'));
+  assert.ok(report.errors.some((error) => /not-a-real-badge/.test(error)),
+    'the invented id must be reported');
+});
+
+test('the skill validator rejects drift from the source alias tables', async () => {
+  const validateSkill = await loadValidator();
+  const drifted = skill
+    .replace('`typing`→`scan`', '')
+    .replace('/github/checks/<owner>/<repo>', '');
+  const report = await validateSkill(drifted);
+  assert.ok(report.errors.some((error) => /typing/.test(error)), 'tile alias drift');
+  assert.ok(report.errors.some((error) => /checks/.test(error)), 'shields alias drift');
+});
+
+test('the skill validator rejects unknown endpoints, params and values', async () => {
+  const validateSkill = await loadValidator();
+  const drifted = skill.replace('## Common mistakes', [
+    '```markdown',
+    '![bad](https://tuile-svg.devbyben.workers.dev/stats?user=octocat&view=bogus&wat=1)',
+    '![bad](https://evil.example.com/badges/foo-dark.svg)',
+    '```',
+    '',
+    '## Common mistakes'
+  ].join('\n'));
+  const report = await validateSkill(drifted);
+  assert.ok(report.errors.some((error) => /view/.test(error)), 'bad view value');
+  assert.ok(report.errors.some((error) => /wat/.test(error)), 'unknown parameter');
+  assert.ok(report.errors.some((error) => /evil\.example/.test(error)), 'unknown URL family');
+});

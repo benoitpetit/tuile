@@ -144,19 +144,34 @@ function pullState(pull) {
   return noData('pull request', 'unknown');
 }
 
-const packageRegistries = ['npm', 'pypi', 'crates'];
-
 function publicSite(value) {
   if (!/^https:\/\/[^\s/]+$/.test(value)) return false;
-  let host;
+  let url;
   try {
-    host = new URL(value).hostname.replace(/\.+$/, '');
+    url = new URL(value);
   } catch {
     return false;
   }
-  // Hostnames only: IP literals (including IPv6 and normalized IPv4 forms) and localhost stay unreachable.
-  return !host.startsWith('[') && !/^[\d.]+$/.test(host) && host !== 'localhost' && !host.endsWith('.localhost');
+  const host = url.hostname.replace(/\.+$/, '').toLowerCase();
+  // No credentials: `https://trusted.com@internal` is NOT trusted.com.
+  // Ports are allowed only on public hostnames (the SSRF boundary is the host).
+  if (url.username || url.password) return false;
+  // Hostnames only: IP literals (including IPv6 and normalized IPv4 forms),
+  // localhost and internal-only suffixes stay unreachable.
+  return !host.startsWith('[') && !/^[\d.]+$/.test(host)
+    && host !== 'localhost' && !host.endsWith('.localhost')
+    && !host.endsWith('.local') && !host.endsWith('.internal');
 }
+
+const FIELD_PATTERNS = {
+  workflow: /^[\w.-]+$/,
+  branch: /^[\w./-]{1,255}$/,
+  environment: /^[\w ./_-]{1,255}$/,
+  pr: /^[1-9]\d{0,14}$/,
+  channel: /^(?:stable|prerelease|tag)$/,
+  package: /^(?:@[\w.~-]+\/)?[\w.~-]+$/,
+  registry: /^(?:npm|pypi|crates)$/
+};
 
 export function statusTarget(type, input) {
   if (!STATUS_TYPES.includes(type)) throw new StatusError('Invalid status type', 400);
@@ -174,15 +189,12 @@ export function statusTarget(type, input) {
   for (const field of STATUS_CATALOG.find((entry) => entry.type === type).fields || []) {
     const value = String(input[field] || '').trim();
     if (!value) continue;
-    if (value.length > 255 || (field === 'workflow' && !/^[\w.-]+$/.test(value)) ||
-        (field === 'workflow' && ['.', '..'].includes(value)) ||
-        (field === 'pr' && !/^[1-9]\d{0,14}$/.test(value)) ||
-        (field === 'channel' && !['stable', 'prerelease', 'tag'].includes(value)) ||
-        (field === 'package' && (['.', '..'].includes(value) || !/^(?:@[\w.~-]+\/)?[\w.~-]+$/.test(value))) ||
-        (field === 'registry' && !packageRegistries.includes(value)) ||
-        (field === 'site' && !publicSite(value))) {
-      throw new StatusError(`Invalid ${field}`, 400);
-    }
+    const pattern = FIELD_PATTERNS[field];
+    const invalid = value.length > 255
+      || (pattern && !pattern.test(value))
+      || ['.', '..'].includes(value)
+      || (field === 'site' && !publicSite(value));
+    if (invalid) throw new StatusError(`Invalid ${field}`, 400);
     target[field] = value;
   }
   if (type === 'package') {

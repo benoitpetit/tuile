@@ -6,7 +6,7 @@ const encoder = new TextEncoder();
 const toHex = (buffer) => [...new Uint8Array(buffer)]
   .map((byte) => byte.toString(16).padStart(2, '0')).join('');
 
-function equal(a, b) {
+export function equal(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
@@ -43,7 +43,7 @@ export async function readSecret(kv, user, repo) {
 
 export async function storeStatus(kv, user, repo, state) {
   if (!kv) return false;
-  await kv.put(statusKey(user, repo), JSON.stringify({ ...state, at: Date.now() }), {
+  await kv.put(statusKey(user, repo), JSON.stringify({ ...state, at: state?.at ?? Date.now() }), {
     expirationTtl: 60 * 60 * 24 * 7
   });
   return true;
@@ -64,10 +64,11 @@ export async function readStatus(kv, user, repo) {
 export function stateFromWebhook(payload) {
   const run = payload?.workflow_run;
   if (!run) return null;
+  const eventTime = Date.parse(run.updated_at || run.created_at || '');
   return {
     ...mapBuildState(run),
     source: 'webhook',
-    at: Date.now(),
+    at: Number.isFinite(eventTime) ? eventTime : Date.now(),
     detail: {
       sha: run.head_sha,
       branch: run.head_branch,

@@ -406,6 +406,11 @@ section[id] { scroll-margin-top: 78px; }
   font-family: var(--mono); font-size: .75rem;
 }
 .search input:focus { border-color: var(--signal); }
+/* Label visible aux lecteurs d'écran pour le champ injecté par mountLiveGallery. */
+.live-search-label {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 
 .filters { display: flex; flex-wrap: wrap; gap: 5px; }
 .filter {
@@ -416,6 +421,29 @@ section[id] { scroll-margin-top: 78px; }
 }
 .filter:hover { color: var(--ink); border-color: var(--ink); }
 .filter[aria-pressed="true"] { border-color: var(--signal); color: var(--signal); }
+
+/* Contraste forcé : couleurs système pour garder traits, focus et états actifs
+   lisibles dans les deux thèmes sans imposer de palette. */
+@media (forced-colors: active) {
+  .card, .badge-card, .filter, .preview-toggle, .search input,
+  .field input, .field select, .field textarea, .btn {
+    border: 1px solid CanvasText;
+  }
+  .card:focus-visible, .badge-card:focus-visible, .filter:focus-visible,
+  .search input:focus-visible, .preview-toggle button:focus-visible,
+  .field input:focus-visible, .field select:focus-visible,
+  .collection-card:focus-visible, .mode-switch button:focus-visible,
+  .tabs button:focus-visible, .switch:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .filter[aria-pressed="true"], .preview-toggle button[aria-pressed="true"],
+  .switch[aria-pressed="true"], .tabs button[aria-selected="true"] {
+    border-color: Highlight;
+    color: Highlight;
+  }
+  .tag, .cat, .hint, .card-body p { color: CanvasText; }
+}
 
 .preview-toggle { margin-left: auto; display: flex; border: 1px solid var(--line); border-radius: var(--radius); }
 .preview-toggle button {

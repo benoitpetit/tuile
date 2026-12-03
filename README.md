@@ -139,7 +139,7 @@ Readers of public badges need no token. The Worker caches active and waiting sta
 
 ## Agent ready
 
-An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the three URL families (static catalog, custom `/svg` hash, live `/stats`, `/chart`, `/status` and `/badge`), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
+An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
 
 ## Run locally
 

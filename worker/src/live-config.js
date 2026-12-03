@@ -11,6 +11,15 @@ const ANIM_ALIASES = { scan: 'shimmer' };
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const hex = (value) => /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : '';
 
+export const LIVE_FIELD_LIMITS = { title: 42, subtitle: 80 };
+
+/** Champs tronqués par les bornes de rendu, pour un en-tête explicite. */
+export function truncatedLiveFields(params) {
+  return Object.entries(LIVE_FIELD_LIMITS)
+    .filter(([field, max]) => String(params.get(field) || '').length > max)
+    .map(([field]) => field);
+}
+
 export function liveConfig(params) {
   const font = String(params.get('font') || '');
   const animation = String(params.get('animation') || '');
@@ -26,9 +35,9 @@ export function liveConfig(params) {
     animation: Object.hasOwn(ANIM_ALIASES, animation) ? ANIM_ALIASES[animation]
       : (ANIMATIONS.includes(animation) ? animation : 'none'),
     speed: Number.isFinite(speed) && speed > 0 ? clamp(speed, .25, 4) : 1,
-    title: String(params.get('title') || '').slice(0, 42),
+    title: String(params.get('title') || '').slice(0, LIVE_FIELD_LIMITS.title),
     metric: params.get('metric') || '',
-    subtitle: String(params.get('subtitle') || '').slice(0, 80),
+    subtitle: String(params.get('subtitle') || '').slice(0, LIVE_FIELD_LIMITS.subtitle),
     chips,
     icon: (ICONS[icon] || BRAND_ICONS[icon]) ? icon : '',
     finish: ['chip', 'soft', 'outline', 'flat'].includes(String(params.get('finish') || ''))

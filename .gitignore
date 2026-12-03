@@ -4,6 +4,7 @@ docs/
 # Dépendances et artefacts locaux
 node_modules/
 .skillgraph/
+worker/.wrangler/
 __pycache__/
 *.pyc
 

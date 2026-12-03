@@ -69,6 +69,10 @@ function sweep(conf, attr, width, height) {
 /** Enveloppe un pictogramme dans un groupe animé ; sans classe, le SVG reste intact. */
 const wrap = (svg, attr) => svg && attr ? `<g${attr}>${svg}</g>` : svg;
 
+/**
+ * `chips` renomme les trois métriques fixes (followers, repos, stars) ;
+ * il ne change jamais les valeurs affichées. Moins de trois libellés sont ignorés.
+ */
 const metricLabels = (conf) => conf.chips.length >= 3
   ? conf.chips.map((c) => c.toUpperCase().slice(0, 14))
   : ['FOLLOWERS', 'REPOS', 'STARS'];
@@ -112,13 +116,19 @@ export async function fetchGitHubStats(username, env = {}, fetchImpl = fetch) {
       const profileRes = await fetchImpl(`https://api.github.com/users/${login}`, { headers });
       if (profileRes.status === 404) return null;
       if (!profileRes.ok) throw new Error(`profile ${profileRes.status}`);
-      const reposRes = await fetchImpl(
-        `https://api.github.com/users/${login}/repos?per_page=100&type=owner`,
-        { headers }
-      );
-      if (!reposRes.ok) throw new Error(`repos ${reposRes.status}`);
       profile = await profileRes.json();
-      repos = await reposRes.json();
+      repos = [];
+      let next = `https://api.github.com/users/${login}/repos?per_page=100&type=owner`;
+      // GitHub paginates at 100 repositories: following Link keeps star totals correct.
+      for (let page = 0; next && page < 10; page++) {
+        const reposRes = await fetchImpl(next, { headers });
+        if (!reposRes.ok) throw new Error(`repos ${reposRes.status}`);
+        const batch = await reposRes.json();
+        if (!Array.isArray(batch)) break;
+        repos.push(...batch);
+        const link = reposRes.headers?.get?.('link') || '';
+        next = /<([^>]+)>;\s*rel="next"/.exec(link)?.[1] || '';
+      }
       break;
     } catch (error) {
       lastError = error;
