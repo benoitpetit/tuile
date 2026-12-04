@@ -10,10 +10,10 @@ const LEGACY_TYPES = [
 ];
 const PROVIDER_TYPES = [
   'gitlab-release', 'gitlab-issues', 'gitea-release', 'jenkins-build', 'circleci-build',
-  'docker-pulls', 'maven-version', 'nuget-version', 'discord-online', 'coverage-coveralls'
+  'maven-version', 'nuget-version', 'discord-online'
 ];
-const JENKINS_JOB = 'https://ci.example.com/job/tuile/api/json';
-const JENKINS_BUILD = 'https://ci.example.com/job/tuile/lastBuild/api/json';
+const JENKINS_JOB = 'https://jenkins.debian.net/job/chroot-installation_bookworm_bootstrap/api/json';
+const JENKINS_BUILD = 'https://jenkins.debian.net/job/chroot-installation_bookworm_bootstrap/lastBuild/api/json';
 
 const json = (body, init = {}) => new Response(JSON.stringify(body), { status: 200, ...init });
 const failure = (status) => new Response('', { status });
@@ -42,11 +42,9 @@ test('each provider validates its own fields through statusTarget', () => {
   assert.deepEqual(statusTarget('gitea-release', { user: 'u', repo: 'r', host: 'Codeberg.org' }), { user: 'u', repo: 'r', host: 'codeberg.org' });
   assert.deepEqual(statusTarget('jenkins-build', { job: JENKINS_JOB }), { job: JENKINS_JOB });
   assert.deepEqual(statusTarget('circleci-build', { user: 'u', repo: 'r' }), { user: 'u', repo: 'r' });
-  assert.deepEqual(statusTarget('docker-pulls', { image: 'library/busybox' }), { image: 'library/busybox' });
   assert.deepEqual(statusTarget('maven-version', { group: 'org.example', artifact: 'tuile' }), { group: 'org.example', artifact: 'tuile' });
   assert.deepEqual(statusTarget('nuget-version', { package: 'Newtonsoft.Json' }), { package: 'Newtonsoft.Json' });
   assert.deepEqual(statusTarget('discord-online', { server: '123456789012345678' }), { server: '123456789012345678' });
-  assert.deepEqual(statusTarget('coverage-coveralls', { user: 'u', repo: 'r' }), { user: 'u', repo: 'r' });
 });
 
 test('host, job and package targets reject off-whitelist and non-public addresses before a fetch', async () => {
@@ -69,10 +67,6 @@ test('host, job and package targets reject off-whitelist and non-public addresse
     ['jenkins-build', { job: 'https://ci.example.com/api/json' }],
     ['jenkins-build', { job: 'https://ci.example.com/job/tuile' }],
     ['jenkins-build', { job: 'https://ci.example.com/job/tuile/api/json?next=1' }],
-    ['docker-pulls', {}],
-    ['docker-pulls', { image: 'library/busybox/extra' }],
-    ['docker-pulls', { image: '../etc' }],
-    ['docker-pulls', { image: 'https://hub.docker.com/library/busybox' }],
     ['maven-version', { group: 'org.example' }],
     ['maven-version', { group: 'org/example', artifact: 'tuile' }],
     ['nuget-version', { package: 'a/b' }],
@@ -205,22 +199,6 @@ test('CircleCI pipelines map their statuses and turn 401/404 into readable state
   assert.equal((await fetchStatus({ type: 'circleci-build', user: 'u', repo: 'r', fetchImpl: async () => failure(404) })).message, 'not found');
 });
 
-test('Docker Hub pull counts come from the validated image path', async () => {
-  let url;
-  const state = await fetchStatus({
-    type: 'docker-pulls', image: 'library/busybox',
-    fetchImpl: async (value) => { url = value; return json({ pull_count: 1234 }); }
-  });
-  assert.equal(url, 'https://hub.docker.com/v2/repositories/library/busybox/');
-  assert.equal(state.message, '1234');
-  assert.equal(state.color, 'blue');
-  assert.equal(state.source, 'docker');
-  assert.equal((await fetchStatus({ type: 'docker-pulls', image: 'busybox', fetchImpl: async () => json({ pull_count: 0 }) })).message, '0');
-  assert.equal((await fetchStatus({ type: 'docker-pulls', image: 'busybox', fetchImpl: async () => json({}) })).message, 'unknown');
-  assert.equal((await fetchStatus({ type: 'docker-pulls', image: 'busybox', fetchImpl: async () => failure(404) })).message, 'not found');
-  assert.equal((await fetchStatus({ type: 'docker-pulls', image: 'busybox', fetchImpl: async () => failure(429) })).message, 'unavailable');
-});
-
 test('Maven versions use a bounded Solr query and the gav document', async () => {
   let url;
   const state = await fetchStatus({
@@ -289,30 +267,6 @@ test('Discord widget counts the members currently online', async () => {
   assert.equal((await fetchStatus({ type: 'discord-online', server: '1', fetchImpl: async () => json({}) })).message, 'unavailable');
 });
 
-test('Coveralls failures degrade to a readable unavailable badge instead of a 500', async () => {
-  let url;
-  const coveralls = (body) => fetchStatus({
-    type: 'coverage-coveralls', user: 'u', repo: 'r',
-    fetchImpl: async (value) => { url = value; return json(body); }
-  });
-  assert.equal((await coveralls({ coverage: 95.5 })).message, '95.5%');
-  assert.equal((await coveralls({ coverage: 95.5 })).color, 'green');
-  assert.equal((await coveralls({ coverage: 82.4 })).color, 'yellow');
-  assert.equal((await coveralls({ covered_percent: 52 })).color, 'red');
-  assert.equal(url, 'https://coveralls.io/api/v1/repos/github/u/r.json');
-  assert.equal((await coveralls({})).message, 'no report');
-  assert.equal((await fetchStatus({ type: 'coverage-coveralls', user: 'u', repo: 'r', fetchImpl: async () => failure(503) })).message, 'unavailable');
-  const offline = await fetchStatus({
-    type: 'coverage-coveralls', user: 'u', repo: 'r',
-    fetchImpl: async () => { throw new TypeError('dns'); }
-  });
-  assert.equal(offline.message, 'unavailable');
-  assert.equal(offline.color, 'grey');
-  await assert.doesNotReject(() => fetchStatus({
-    type: 'coverage-coveralls', user: 'u', repo: 'r', fetchImpl: async () => { throw new Error('boom'); }
-  }));
-});
-
 test('every provider request refuses redirects and uses a five second timeout', async () => {
   const cases = [
     [{ type: 'gitlab-release', user: 'u', repo: 'r' }, json([])],
@@ -320,11 +274,9 @@ test('every provider request refuses redirects and uses a five second timeout', 
     [{ type: 'gitea-release', user: 'u', repo: 'r' }, json([])],
     [{ type: 'jenkins-build', job: JENKINS_JOB }, json({ result: 'SUCCESS' })],
     [{ type: 'circleci-build', user: 'u', repo: 'r' }, json({ items: [] })],
-    [{ type: 'docker-pulls', image: 'library/busybox' }, json({ pull_count: 1 })],
     [{ type: 'maven-version', group: 'org.example', artifact: 'a' }, json({ response: { docs: [{ v: '1' }] } })],
     [{ type: 'nuget-version', package: 'a' }, json(['1'])],
     [{ type: 'discord-online', server: '1' }, json({ members: [] })],
-    [{ type: 'coverage-coveralls', user: 'u', repo: 'r' }, json({ coverage: 50 })]
   ];
   for (const [input, response] of cases) {
     const seen = [];
@@ -347,7 +299,7 @@ test('every provider request refuses redirects and uses a five second timeout', 
   let timeout;
   AbortSignal.timeout = (ms) => { timeout = ms; return original(ms); };
   try {
-    await fetchStatus({ type: 'docker-pulls', image: 'busybox', fetchImpl: async () => json({ pull_count: 1 }) });
+    await fetchStatus({ type: 'gitlab-release', user: 'u', repo: 'r', fetchImpl: async () => json([]) });
   } finally {
     AbortSignal.timeout = original;
   }
@@ -366,68 +318,28 @@ test('the existing GitHub public-repository guard is left intact', async () => {
   assert.equal(state.message, '9');
 });
 
-test('provider source fields are part of the status cache key', async () => {
-  const previousCaches = globalThis.caches;
-  const previousFetch = globalThis.fetch;
-  const entries = new Map();
-  const keyOf = (key) => key instanceof Request ? key.url : new URL(key).href;
-  globalThis.caches = { default: {
-    async match(key) { return entries.get(keyOf(key))?.clone() || null; },
-    async put(key, response) { entries.set(keyOf(key), response.clone()); }
-  } };
-  globalThis.fetch = async (input) => {
-    const url = new URL(input);
-    const count = url.pathname.includes('/alpine/') ? 10 : 20;
-    return Response.json({ pull_count: count });
-  };
-  try {
-    const alpine = await worker.fetch(new Request(
-      'https://worker.test/status?type=docker-pulls&image=library%2Falpine'
-    ), {});
-    const busybox = await worker.fetch(new Request(
-      'https://worker.test/status?type=docker-pulls&image=library%2Fbusybox'
-    ), {});
-    const alpineSvg = await alpine.text();
-    const busyboxSvg = await busybox.text();
-    assert.match(alpineSvg, /<title[^>]*>docker: 10<\/title>/);
-    assert.match(busyboxSvg, /<title[^>]*>docker: 20<\/title>/);
-  } finally {
-    if (previousCaches === undefined) delete globalThis.caches;
-    else globalThis.caches = previousCaches;
-    globalThis.fetch = previousFetch;
-  }
-});
-test('provider requests use the User-Agent accepted by public APIs', async () => {
-  let headers;
-  await fetchStatus({
-    type: 'docker-pulls', image: 'library/alpine',
-    fetchImpl: async (_url, init) => { headers = init.headers; return Response.json({ pull_count: 1 }); }
-  });
-  assert.equal(headers['User-Agent'], 'tuile-dynamic');
-});
-test('a Docker Hub rate limit backs off for an hour instead of retrying every 30 seconds', async () => {
-  const state = await fetchStatus({
-    type: 'docker-pulls', image: 'library/alpine',
-    fetchImpl: async () => new Response('', { status: 429 })
-  });
-  assert.equal(state.message, 'unavailable');
-  assert.equal(state.cacheTTL, 3600);
-});
-test('Docker Hub requests use DOCKER_TOKEN when configured', async () => {
-  let headers;
-  const state = await fetchStatus({
-    type: 'docker-pulls', image: 'library/alpine', env: { DOCKER_TOKEN: 'dckr_pat_test' },
-    fetchImpl: async (_url, init) => { headers = init.headers; return Response.json({ pull_count: 42 }); }
-  });
-  assert.equal(state.message, '42');
-  assert.equal(headers.Authorization, 'JWT dckr_pat_test');
-});
 
-test('Docker Hub still works anonymously without a token', async () => {
-  let headers;
-  await fetchStatus({
-    type: 'docker-pulls', image: 'library/alpine',
-    fetchImpl: async (_url, init) => { headers = init.headers; return Response.json({ pull_count: 7 }); }
+test('unreliable providers are gone and the live gallery targets real projects', () => {
+  for (const type of ['docker-pulls', 'coverage-coveralls']) {
+    assert.equal(STATUS_TYPES.includes(type), false, `${type} removed from the catalog`);
+    assert.throws(() => statusTarget(type, { user: 'u', repo: 'r' }), /Invalid status type/);
+  }
+  const catalog = Object.fromEntries(STATUS_CATALOG.map((entry) => [entry.type, entry]));
+  assert.equal(catalog.coverage.owner, 'codecov');
+  assert.equal(catalog.coverage.repo, 'example-python');
+  assert.equal(catalog['gitlab-release'].owner, 'gitlab-org');
+  assert.equal(catalog['gitlab-issues'].repo, 'gitlab-runner');
+  assert.equal(catalog['gitea-release'].defaults.host, 'gitea.com');
+  assert.equal(catalog['circleci-build'].repo, 'circleci-docs');
+  assert.equal(catalog['maven-version'].defaults.group, 'com.google.guava');
+  assert.equal(catalog['discord-online'].defaults.server, '81384788765712384');
+  assert.match(catalog['jenkins-build'].defaults.job, /^https:\/\/jenkins\.debian\.net\/job\//);
+});
+test('CircleCI pipelines use the state field when status is absent', async () => {
+  const state = await fetchStatus({
+    type: 'circleci-build', user: 'circleci', repo: 'circleci-docs',
+    fetchImpl: async () => json({ items: [{ state: 'created' }] })
   });
-  assert.equal(headers.Authorization, undefined);
+  assert.equal(state.message, 'created');
+  assert.equal(state.color, 'yellow');
 });

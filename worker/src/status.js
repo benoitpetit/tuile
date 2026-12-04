@@ -190,7 +190,7 @@ function jenkinsJob(value) {
 
 const GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
 const REPOLESS_TYPES = new Set([
-  'service', 'package', 'uptime', 'jenkins-build', 'docker-pulls',
+  'service', 'package', 'uptime', 'jenkins-build',
   'maven-version', 'nuget-version', 'discord-online'
 ]);
 
@@ -205,7 +205,6 @@ const FIELD_PATTERNS = {
 };
 
 const PROVIDER_FIELD_PATTERNS = {
-  'docker-pulls': { image: /^[A-Za-z0-9][A-Za-z0-9_.-]*(?:\/[A-Za-z0-9][A-Za-z0-9_.-]*)?$/ },
   'maven-version': { group: /^[A-Za-z0-9_.-]{1,200}$/, artifact: /^[A-Za-z0-9_.-]{1,200}$/ },
   'nuget-version': { package: /^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/ },
   'discord-online': { server: /^\d{1,20}$/ }
@@ -244,7 +243,6 @@ export function statusTarget(type, input) {
   if (type === 'maven-version') target.group ||= 'org.example';
   const required = {
     'jenkins-build': ['job'],
-    'docker-pulls': ['image'],
     'maven-version': ['group', 'artifact'],
     'nuget-version': ['package'],
     'discord-online': ['server']
@@ -383,30 +381,12 @@ async function circleciBuildState(fetchImpl, { user, repo }) {
   try {
     const data = await providerJSON(fetchImpl, url);
     const pipeline = data?.items?.[0];
-    return pipeline ? mappedState('build', circleciStates, pipeline.status) : noData('build', 'no pipelines');
+    return pipeline ? mappedState('build', circleciStates, pipeline.state || pipeline.status) : noData('build', 'no pipelines');
   } catch (error) {
     return noData('build', error.status === 404 ? 'not found' : 'unavailable');
   }
 }
 
-async function dockerPullsState(fetchImpl, { image }, env = {}) {
-  const path = image.split('/').map(encodeURIComponent).join('/');
-  const url = `https://hub.docker.com/v2/repositories/${path}/`;
-  const headers = env.DOCKER_TOKEN ? { Authorization: `JWT ${env.DOCKER_TOKEN}` } : {};
-  try {
-    const data = await providerJSON(fetchImpl, url, headers);
-    return Number.isSafeInteger(data?.pull_count) && data.pull_count >= 0
-      ? statusState('docker', String(data.pull_count), 'info') : noData('docker', 'unknown');
-  } catch (error) {
-    console.error(JSON.stringify({
-      event: 'docker_provider_failed',
-      status: Number.isInteger(error?.status) ? error.status : null,
-      errorName: error instanceof Error ? error.name : 'UnknownError'
-    }));
-    const state = noData('docker', error.status === 404 ? 'not found' : 'unavailable');
-    return error.status === 429 ? { ...state, cacheTTL: 3600 } : state;
-  }
-}
 
 async function mavenVersionState(fetchImpl, { group, artifact }) {
   const query = `g%3A%22${encodeURIComponent(group)}%22+AND+a%3A%22${encodeURIComponent(artifact)}%22`;
@@ -452,19 +432,6 @@ async function discordOnlineState(fetchImpl, { server }) {
   }
 }
 
-async function coverallsState(fetchImpl, { user, repo }) {
-  const url = `https://coveralls.io/api/v1/repos/github/${encodeURIComponent(user)}/${encodeURIComponent(repo)}.json`;
-  try {
-    const data = await providerJSON(fetchImpl, url);
-    const coverage = data?.coverage ?? data?.covered_percent ?? data?.repo?.coverage;
-    return Number.isFinite(coverage) && coverage >= 0 && coverage <= 100
-      ? statusState('coverage', `${Math.round(coverage * 100) / 100}%`,
-        coverage >= 90 ? 'good' : coverage >= 70 ? 'warning' : 'bad')
-      : noData('coverage', 'no report');
-  } catch {
-    return noData('coverage', 'unavailable');
-  }
-}
 
 const THIRD_PARTY_PROVIDERS = {
   'gitlab-release': [gitlabReleaseState, 'gitlab'],
@@ -472,11 +439,9 @@ const THIRD_PARTY_PROVIDERS = {
   'gitea-release': [giteaReleaseState, 'gitea'],
   'jenkins-build': [jenkinsBuildState, 'jenkins'],
   'circleci-build': [circleciBuildState, 'circleci'],
-  'docker-pulls': [dockerPullsState, 'docker'],
   'maven-version': [mavenVersionState, 'maven'],
   'nuget-version': [nugetVersionState, 'nuget'],
-  'discord-online': [discordOnlineState, 'discord'],
-  'coverage-coveralls': [coverallsState, 'coveralls']
+  'discord-online': [discordOnlineState, 'discord']
 };
 
 export async function fetchStatus({ type, env = {}, fetchImpl = fetch, webhook, ...input }) {

@@ -17,7 +17,13 @@ const DYNAMIC_FORMATS = ['json', 'xml', 'yaml', 'toml', 'regex'];
 const SHIELDS_STYLES = ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social'];
 const BADGE_FORMATS = ['svg', 'png'];
 const GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
-const STATUS_PROVIDER_PARAMS = ['host', 'job', 'image', 'group', 'artifact', 'server'];
+const RETIRED_STATUS_TYPES = ['docker-pulls', 'coverage-coveralls'];
+const STATUS_PROVIDER_PARAMS = ['host', 'job', 'group', 'artifact', 'server'];
+const VERIFIED_TARGETS = [
+  'codecov/example-python', 'gitlab-org/gitlab-runner', 'gitea/gitea',
+  'circleci/circleci-docs', 'jenkins.debian.net', 'com.google.guava',
+  '81384788765712384'
+];
 const ANIMATIONS = [
   'none', 'shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace',
   'breath', 'wobble', 'spin', 'typing', 'reveal', 'grow', 'draw', 'pop'
@@ -88,8 +94,8 @@ const isTemplate = (value) => !value || value === '…' || value === 'PLACEHOLDE
 
 export async function validateSkill(input) {
   const skill = input ?? await read('skills/tuile/SKILL.md');
-  const [badges, tiles, indexJs, tileEngineJs, liveConfigJs, liveBadgeJs, handlerJs] = await Promise.all([
-    read('badges/manifest.json'), read('tiles/manifest.json'),
+  const [readme, badges, tiles, indexJs, tileEngineJs, liveConfigJs, liveBadgeJs, handlerJs] = await Promise.all([
+    read('README.md'), read('badges/manifest.json'), read('tiles/manifest.json'),
     read('worker/src/index.js'), read('assets/js/tile-engine.js'),
     read('worker/src/live-config.js'), read('worker/src/live-badge.js'),
     read('worker/src/handler.js')
@@ -109,6 +115,11 @@ export async function validateSkill(input) {
       checked.params++;
       if (!PARAMS[endpoint].includes(key)) {
         errors.push(`Unknown parameter \`${key}\` on /${endpoint}`);
+        continue;
+      }
+      if (endpoint === 'status' && key === 'type'
+        && RETIRED_STATUS_TYPES.includes(value.toLowerCase())) {
+        errors.push(`Retired status type \`${value}\` on /status — no longer available`);
         continue;
       }
       const values = endpoint === 'chart' && key === 'type' ? CHART_TYPES
@@ -268,6 +279,24 @@ export async function validateSkill(input) {
   }
   for (const type of STATUS_TYPES) {
     if (!skill.includes(`\`${type}\``)) errors.push(`Status type \`${type}\` missing from SKILL.md`);
+  }
+  for (const type of RETIRED_STATUS_TYPES) {
+    if (skill.includes(type) || readme.includes(type)) {
+      errors.push(`Retired status type \`${type}\` must no longer be documented`);
+    }
+  }
+  for (const [name, doc] of [['SKILL.md', skill], ['README.md', readme]]) {
+    if (/\bDOCKER_TOKEN\b/.test(doc)) {
+      errors.push(`DOCKER_TOKEN must no longer be documented in ${name}`);
+    }
+  }
+  if (skill.includes('\`image\`') || skill.includes('image=')) {
+    errors.push('\`image\` is no longer a /status parameter');
+  }
+  for (const target of VERIFIED_TARGETS) {
+    if (!skill.includes(target)) {
+      errors.push(`Verified example target \`${target}\` missing from SKILL.md`);
+    }
   }
   for (const name of STATUS_PROVIDER_PARAMS) {
     if (!skill.includes(`\`${name}\``)) errors.push(`Status parameter \`${name}\` missing from SKILL.md`);

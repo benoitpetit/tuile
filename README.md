@@ -105,21 +105,23 @@ Six visual styles are available with `style=bars` (default), `style=line` and `s
 
 ## Live status badges
 
-The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and its [configurator](https://benoitpetit.github.io/tuile/status.html) generate badges from public data. Twenty-six types in four families:
+The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and its [configurator](https://benoitpetit.github.io/tuile/status.html) generate badges from public data. Twenty-four types in four families:
+
 
 | Family | `type=` | Source and options |
 |---|---|---|
 | CI & quality | `build` | Latest GitHub Actions run; optional `workflow` filename or ID and `branch` |
 | | `checks` | Check runs for the latest commit; optional `branch` |
-| | `coverage` | Public Codecov report for the default branch; green ≥90%, amber ≥70%, red below 70% |
-| | `jenkins-build` | Last build of a public Jenkins job; required HTTPS `job` URL ending in `/job/…/api/json` |
-| | `circleci-build` | Latest CircleCI pipeline of a public GitHub repository |
-| | `coverage-coveralls` | Latest public Coveralls report; same colour thresholds as `coverage` |
+| | `coverage` | Public Codecov report for the default branch (e.g. `codecov/example-python`, 97.61%); green ≥90%, amber ≥70%, red below 70% |
+| | `jenkins-build` | Last build of a public Jenkins job; required HTTPS `job` URL ending in `/job/…/api/json` (e.g. the `jenkins.debian.net` bookworm bootstrap job, SUCCESS) |
+| | `circleci-build` | Latest CircleCI pipeline of a public GitHub repository (e.g. `circleci/circleci-docs`) |
+
 | Delivery & health | `deployment` | Latest GitHub deployment and its status; optional `environment` |
 | | `release` | Latest published GitHub release, falling back to a tag; optional `channel=stable`, `prerelease` or `tag` |
 | | `service` | Current GitHub service health, including maintenance and outages; no `user` or `repo` |
-| | `gitlab-release` | Latest release of a public GitLab project |
-| | `gitea-release` | Latest release on Gitea or Codeberg; optional `host=gitea.com\|codeberg.org` (default `gitea.com`) |
+| | `gitlab-release` | Latest release of a public GitLab project (e.g. `gitlab-org/gitlab-runner`) |
+| | `gitea-release` | Latest release on Gitea or Codeberg (e.g. `gitea/gitea`, v0.16.0); optional `host=gitea.com\|codeberg.org` (default `gitea.com`) |
+
 | Repository | `issues` | Open issues excluding pull requests |
 | | `pulls` | Open pull request count; optional `pr` number to show its state |
 | | `repository` | Active, archived or disabled status |
@@ -128,15 +130,19 @@ The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and it
 | | `forks` | Fork count of the public repository |
 | | `contributors` | Contributor count (first-page pagination of the GitHub API) |
 | | `last-commit` | Latest commit on the default branch as `sha7 · <n>d ago` |
-| | `gitlab-issues` | Open issues of a public GitLab project |
+| | `gitlab-issues` | Open issues of a public GitLab project (e.g. `gitlab-org/gitlab-runner`) |
+
 | Packages & sites | `package` | Latest version from npm, PyPI or crates.io; `package` name and `registry=npm\|pypi\|crates` (default `npm`) |
 | | `uptime` | Reachability of an `https://` site through a HEAD request, up or down; `site` address |
-| | `docker-pulls` | Docker Hub pull count; required `image` name |
-| | `maven-version` | Latest Maven Central version; required `group` and `artifact` |
+| | `maven-version` | Latest Maven Central version (e.g. `com.google.guava`/`guava`, 33.4.8-jre); required `group` and `artifact` |
 | | `nuget-version` | Latest NuGet version; required `package` name |
-| | `discord-online` | Online members from a public Discord widget; required numeric `server` ID |
+| | `discord-online` | Online members from a public Discord widget (e.g. `server=81384788765712384`, online); required numeric `server` ID |
 
-The ten third-party providers need `user` and `repo` when applicable: `gitlab-release`, `gitlab-issues`, `circleci-build` and `coverage-coveralls`; `gitea-release` accepts `host` limited to `gitea.com` or `codeberg.org` (default `gitea.com`); `jenkins-build` needs a public HTTPS `job` URL ending in `/job/…/api/json`; `docker-pulls` needs `image`, `maven-version` needs `group` and `artifact`, `nuget-version` needs `package`, and `discord-online` needs a numeric `server`. They call providers over HTTPS only — no userinfo, local IP, `.local`/`.internal` host or redirects — with a 5 s timeout and a readable fallback (`no release`, `unavailable`) instead of a broken image.
+
+The eight third-party providers need `user` and `repo` when applicable: `gitlab-release`, `gitlab-issues` and `circleci-build`; `gitea-release` accepts `host` limited to `gitea.com` or `codeberg.org` (default `gitea.com`); `jenkins-build` needs a public HTTPS `job` URL ending in `/job/…/api/json`; `maven-version` needs `group` and `artifact`, `nuget-version` needs `package`, and `discord-online` needs a numeric `server`. They call providers over HTTPS only — no userinfo, local IP, `.local`/`.internal` host or redirects — with a 5 s timeout and a readable fallback (`no release`, `unavailable`) instead of a broken image.
+
+The Docker pull and Coveralls coverage badge types are no longer offered: Docker Hub rate-limits Cloudflare egress IPs and still answers 429 even when authenticated, while Coveralls does not expose a public coverage API according to its official documentation. Neither badge could be reliable, so both types were removed.
+
 Use the **Preview possible states** section to compare appearances. The exported badge always uses the live source. `layout=split` colors the status segment; `layout=inline` colors its text. Both keep the status color when you set your own label (`title`), accent, icon, finish, font or motion. The configurator copies dark/light README snippets and a link that retains your settings; the package and uptime inputs come prefilled with example values, and an incomplete target previews a readable placeholder badge. Technical badge and header presets remain static and keep their original URLs.
 
 ```markdown
@@ -146,7 +152,8 @@ Use the **Preview possible states** section to compare appearances. The exported
 
 `/badge/<label>-<message>-<color>` is a custom static badge. It accepts `logo`, `style`, `font`, `animation`, `accent` and `theme`; named colors include green, red, blue, yellow, orange, purple and grey. Live aliases include `/github/actions/workflow/status/<owner>/<repo>/<workflow>` (workflow optional), `/github/checks/<owner>/<repo>`, `/github/v/release/<owner>/<repo>`, `/github/issues/<owner>/<repo>`, `/github/issues-pr/<owner>/<repo>`, `/github/deployments/<owner>/<repo>`, `/github/license/<owner>/<repo>`, `/github/stars/<owner>/<repo>`, `/github/forks/<owner>/<repo>`, `/github/contributors/<owner>/<repo>` and `/github/last-commit/<owner>/<repo>`. Package versions use `/npm/v/<package>`, `/crates/v/<package>` and `/pypi/v/<package>`.
 
-Readers of public badges need no token. The Worker caches active and waiting states for 30 seconds, other states for up to five minutes. Unfiltered build badges can pick up a recent signed `workflow_run` event from the `BUILD_STATE` KV namespace; the GitHub API supplies the state when a fresh event is unavailable. GitHub's README image cache can delay what readers see. To onboard a webhook, the maintainer calls `POST /webhook/setup` with the `BUILD_TOKEN` bearer token and `{"owner":"…","repo":"…"}`; use the returned repository secret for the `workflow_run` event at `/webhook/github` with content type `application/json`. Docker Hub rate-limits anonymous requests from Cloudflare egress: set a personal access token with `wrangler secret put DOCKER_TOKEN` to authenticate `docker-pulls` (public read-only is enough); without it the badge degrades to `unavailable` with a one-hour back-off after a 429.
+Readers of public badges need no token. The Worker caches active and waiting states for 30 seconds, other states for up to five minutes. Unfiltered build badges can pick up a recent signed `workflow_run` event from the `BUILD_STATE` KV namespace; the GitHub API supplies the state when a fresh event is unavailable. GitHub's README image cache can delay what readers see. To onboard a webhook, the maintainer calls `POST /webhook/setup` with the `BUILD_TOKEN` bearer token and `{"owner":"…","repo":"…"}`; use the returned repository secret for the `workflow_run` event at `/webhook/github` with content type `application/json`.
+
 
 Arbitrary shields.io-compatible endpoint JSON is also supported: `/endpoint?url=<https-source>` reads `{"schemaVersion":1,"label":"…","message":"…","color":"…","isError":false}` and an optional `message` overrides the source message only when `isError` is false. Setting `isError:true` locks the message and color to the source values. The `/badge` endpoint and the live aliases accept the same shields styles and `labelColor`/`logoColor` options as the dynamic endpoints below.
 
@@ -220,7 +227,7 @@ The Worker quotas only the endpoints that call third-party APIs or rasterize SVG
 
 ## Agent ready
 
-An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the `/badge/dynamic/*` and `/endpoint` source families, all 26 live status types including ten third-party providers, SVG and PNG output (`format=png`), shields.io-compatible styling (`style`, `labelColor`, `logoColor`, `color`/`messageColor`), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
+An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the `/badge/dynamic/*` and `/endpoint` source families, all 24 live status types including eight third-party providers, SVG and PNG output (`format=png`), shields.io-compatible styling (`style`, `labelColor`, `logoColor`, `color`/`messageColor`), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
 
 ## Run locally
 

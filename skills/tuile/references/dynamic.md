@@ -62,3 +62,20 @@ For an endpoint payload with `isError:true`, the Worker locks message and color 
 The Worker rasterizes the SVG with `@cf-wasm/resvg` and an embedded font — no third-party rendering service and no system font — so the SVG must not reference remote fonts or images and must stay at or under 1 MB (external references are rejected). PNG requests on `/badge` count against the `raster` quota (30 per client per minute); `/badge/dynamic/*` and `/endpoint` PNG requests count against `dynamic` (also 30). Badge SVG paths still accept a single token only.
 
 On a fork, replace the Worker origin above with `SVG_BASE` from `assets/js/site.js`.
+
+## Verified live status targets
+
+Use these public targets in status examples instead of invented ones (values checked live):
+
+| `type=` | Target | Result |
+|---|---|---|
+| `coverage` | `user=codecov&repo=example-python` | 97.61% |
+| `gitlab-release` | `user=gitlab-org&repo=gitlab-runner` | public project |
+| `gitlab-issues` | `user=gitlab-org&repo=gitlab-runner` | public project |
+| `gitea-release` | `user=gitea&repo=gitea&host=gitea.com` | v0.16.0 |
+| `circleci-build` | `user=circleci&repo=circleci-docs` | public repository |
+| `jenkins-build` | `job=https://jenkins.debian.net/job/chroot-installation_bookworm_bootstrap/api/json` | SUCCESS |
+| `maven-version` | `group=com.google.guava&artifact=guava` | 33.4.8-jre |
+| `discord-online` | `server=81384788765712384` | online |
+
+Docker pull and Coveralls coverage badges are no longer offered: Docker Hub rate-limits Cloudflare egress IPs with 429 even when authenticated, and Coveralls has no public coverage API (official documentation). `jenkins-build` still requires its `job` URL; `image` is no longer a status parameter.
