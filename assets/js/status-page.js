@@ -38,6 +38,7 @@ for (const key of fields) {
     field.value = value;
   }
 }
+if (!$('type').value && $('type').options.length) $('type').value = $('type').options[0].value;
 
 for (const id of ['accent', 'accent2']) wireColor(id);
 const picker = createIconPicker({

@@ -78,3 +78,9 @@ test('the native select holds every option so deep links select the right type',
   assert.match(js, /new Option\(label, type\)/);
   assert.match(js, /\$\('type'\)\.append\(group\)/);
 });
+test('the status page script is versioned so browsers fetch the fixed controller', async () => {
+  const html = await read('status.html');
+  const js = await read('assets/js/status-page.js');
+  assert.match(html, /status-page\.js\?v=\d{8}/);
+  assert.match(js, /options\[0\]\.value/);
+});
