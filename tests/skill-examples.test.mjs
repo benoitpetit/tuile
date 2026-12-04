@@ -130,7 +130,7 @@ test('skill documents dynamic sources, /endpoint and shields compatibility', () 
     '`url=`', '`query`', '`search`', '`replace`', '`flags`', '`prefix`',
     '`suffix`', '`format=json`', '`isError`', '`cacheSeconds`',
     '`labelColor`', '`colorA`', '`logoColor`', '`messageColor`', '`link`',
-    'HTTPS only', '30 requests per client per minute'
+    'HTTPS only'
   ]) {
     assert.ok(skill.includes(token), `skill must document ${token}`);
   }
@@ -145,7 +145,7 @@ test('README documents dynamic badges from any source', async () => {
     '## Dynamic badges from any source', '/badge/dynamic/json', '/badge/dynamic/xml',
     '/badge/dynamic/yaml', '/badge/dynamic/toml', '/badge/dynamic/regex',
     '/endpoint?url=', 'format=json', 'isError', 'schemaVersion', 'cacheSeconds',
-    'shields.io', '5 seconds', '1 MB', '30 requests'
+    'shields.io', '5 seconds', '1 MB'
   ]) {
     assert.ok(readme.includes(token), `README must document ${token}`);
   }
@@ -172,7 +172,7 @@ test('the skill validator requires the dynamic URL families and rules', async ()
   const report = await validateSkill('# tuile');
   for (const pattern of [
     /badge\/dynamic\/json/, /badge\/dynamic\/regex/, /\/endpoint\?url=/,
-    /format=json/, /isError/, /HTTPS only/, /30 requests per client per minute/
+    /format=json/, /isError/, /HTTPS only/
   ]) {
     assert.ok(report.errors.some((error) => pattern.test(error)), `validator must require ${pattern}`);
   }
@@ -197,11 +197,11 @@ test('the skill validator rejects invalid dynamic examples', async () => {
 });
 
 
-test('skill and README document PNG output and the raster quota', async () => {
+test('skill and README document PNG output', async () => {
   const readme = await read('README.md');
   for (const token of [
-    '`format=png`', '`.png`', '`image/png`', '`raster`',
-    '`@cf-wasm/resvg`', 'embedded font', '1 MB', '30 requests per client per minute'
+    '`format=png`', '`.png`', '`image/png`',
+    '`@cf-wasm/resvg`', 'embedded font', '1 MB'
   ]) {
     assert.ok(skill.includes(token), `skill must document ${token}`);
   }
@@ -326,7 +326,7 @@ test('the skill validator requires PNG and third-party provider documentation', 
   const validateSkill = await loadValidator();
   const report = await validateSkill('# tuile');
   for (const pattern of [
-    /format=png/, /\.png/, /raster/, /image\/png/, /gitlab-release/, /gitea-release/,
+    /format=png/, /\.png/, /image\/png/, /gitlab-release/, /gitea-release/,
     /jenkins-build/, /discord-online/, /codecov\/example-python/, /`host`/, /`server`/
   ]) {
     assert.ok(report.errors.some((error) => pattern.test(error)), 'validator must require ' + pattern);
@@ -343,7 +343,7 @@ test('skill and README retire docker-pulls, Coveralls and Maven with a documente
   assert.doesNotMatch(skill, /`image`/, 'image is no longer a status parameter');
   assert.ok(skill.includes('`job`'), 'jenkins-build still requires job');
   assert.match(readme, /429/);
-  assert.match(readme, /rate-limit/i);
+  assert.doesNotMatch(readme, /TUILE_RATE_LIMIT|rate limited/i);
   assert.match(readme, /Coveralls[\s\S]{0,200}(no public|does not expose|doesn't expose)/i);
 });
 

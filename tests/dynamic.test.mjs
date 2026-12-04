@@ -4,7 +4,6 @@ import worker from '../worker/src/index.js';
 import {
   resolveDynamic, renderDynamicSvg, isPublicUrl, clampCacheSeconds, DYNAMIC_KINDS
 } from '../worker/src/dynamic.js';
-import { RATE_LIMITS } from '../worker/src/rate-limit.js';
 import { renderDynamicBadge } from '../worker/src/live-badge.js';
 
 const paramsOf = (query = '') => new URLSearchParams(`url=https%3A%2F%2Fexample.com%2Fdata&${query}`);
@@ -142,8 +141,7 @@ test('dynamic and endpoint routes render SVGs and JSON metadata', async () => {
   }
 });
 
-test('dynamic sources share the per-client quota', () => {
-  assert.equal(RATE_LIMITS.dynamic, 30);
+test('dynamic sources expose the expected kinds', () => {
   assert.deepEqual(DYNAMIC_KINDS, ['json', 'xml', 'yaml', 'toml', 'regex']);
 });
 
@@ -163,33 +161,6 @@ function installWorkerMocks(fetchImpl) {
     globalThis.fetch = previousFetch;
   };
 }
-
-function memoryKV() {
-  const values = new Map();
-  return {
-    async get(key) { return values.get(key) ?? null; },
-    async put(key, value) { values.set(key, value); }
-  };
-}
-
-test('an excess of dynamic requests is throttled with a readable 429', async () => {
-  const restore = installWorkerMocks(mockFetch('{"version":"1"}'));
-  const realNow = Date.now;
-  Date.now = () => Date.parse('2026-12-04T12:00:10Z');
-  try {
-    const kv = memoryKV();
-    const path = 'https://worker.test/badge/dynamic/json?url=https%3A%2F%2Fexample.com%2Fdata&query=%24.version';
-    for (let i = 0; i < 30; i++) {
-      assert.equal((await worker.fetch(new Request(path), { TUILE_RATE_LIMIT: kv })).status, 200);
-    }
-    const limited = await worker.fetch(new Request(path), { TUILE_RATE_LIMIT: kv });
-    assert.equal(limited.status, 429);
-    assert.match(await limited.text(), /rate limited/);
-  } finally {
-    Date.now = realNow;
-    restore();
-  }
-});
 
 test('a private source URL yields a readable invalid badge', async () => {
   const restore = installWorkerMocks(async () => { throw new Error('No request expected'); });

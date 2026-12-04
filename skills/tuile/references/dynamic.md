@@ -44,7 +44,7 @@ Add `format=json` to any of them to get `{label,message,color,isError}` as `appl
 ![Status](https://tuile-svg.devbyben.workers.dev/endpoint?url=<https-source>&label=status)
 ```
 
-For an endpoint payload with `isError:true`, the Worker locks message and color to the source values — an override in the URL is ignored. A failed fetch (private host, redirect, timeout, body over 1 MB, bad selector) returns a readable "invalid" SVG rather than a broken image. The dynamic family is limited to 30 requests per client per minute; badge SVG paths accept a single token only.
+For an endpoint payload with `isError:true`, the Worker locks message and color to the source values — an override in the URL is ignored. A failed fetch (private host, redirect, timeout, body over 1 MB, bad selector) returns a readable "invalid" SVG rather than a broken image. Badge SVG paths accept a single token only.
 
 ## PNG output
 
@@ -59,7 +59,7 @@ For an endpoint payload with `isError:true`, the Worker locks message and color 
 ![Static PNG](https://tuile-svg.devbyben.workers.dev/badge/build-passing-green.png)
 ```
 
-The Worker rasterizes the SVG with `@cf-wasm/resvg` and an embedded font — no third-party rendering service and no system font — so the SVG must not reference remote fonts or images and must stay at or under 1 MB (external references are rejected). PNG requests on `/badge` count against the `raster` quota (30 per client per minute); `/badge/dynamic/*` and `/endpoint` PNG requests count against `dynamic` (also 30). Badge SVG paths still accept a single token only.
+The Worker rasterizes the SVG with `@cf-wasm/resvg` and an embedded font — no third-party rendering service and no system font — so the SVG must not reference remote fonts or images and must stay at or under 1 MB (external references are rejected). PNG output is cached at the edge and has no per-client quota. Badge SVG paths still accept a single token only.
 
 On a fork, replace the Worker origin above with `SVG_BASE` from `assets/js/site.js`.
 

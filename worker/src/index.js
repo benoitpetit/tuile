@@ -6,7 +6,6 @@ import {
 import { CHART_TYPES, fetchChartData, renderChart } from './charts.js';
 import { liveConfig, truncatedLiveFields } from './live-config.js';
 import { renderDynamicBadge, truncatedBadgeFields } from './live-badge.js';
-import { checkRateLimit } from './rate-limit.js';
 import { resolveDynamic, renderDynamicSvg, clampCacheSeconds } from './dynamic.js';
 import { svgToPng } from './raster.js';
 import { fetchStatus, statusTarget } from './status.js';
@@ -161,19 +160,6 @@ async function renderedResponse(request, svg, params, maxAge, extra = {}) {
       'Cache-Control': `public, max-age=${maxAge}`,
       'Access-Control-Allow-Origin': '*',
       ...extra
-    }
-  });
-}
-
-/** 429 avec un SVG lisible : l'image reste compréhensible dans un README. */
-function rateLimitResponse(method, retryAfter, theme) {
-  return new Response(method === 'HEAD' ? null : renderUnavailable('badge', theme, 'rate limited'), {
-    status: 429,
-    headers: {
-      'Content-Type': 'image/svg+xml; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'Access-Control-Allow-Origin': '*',
-      'Retry-After': String(retryAfter)
     }
   });
 }
@@ -465,19 +451,6 @@ export default {
     const dynamicKind = url.pathname.startsWith('/badge/dynamic/')
       ? url.pathname.split('/')[3]
       : (url.pathname === '/endpoint' ? 'endpoint' : '');
-    const wantsPng = url.pathname.endsWith('.png') || url.searchParams.get('format') === 'png';
-    const family = dynamicKind ? 'dynamic'
-      : url.pathname === '/stats' ? 'stats'
-        : url.pathname === '/chart' ? 'chart'
-          : (url.pathname === '/status' || shields) ? 'status'
-            : (wantsPng && url.pathname.startsWith('/badge')) ? 'raster' : '';
-    if (family) {
-      const decision = await checkRateLimit(request, env, family);
-      if (!decision.allowed) {
-        const theme = url.searchParams.get('theme') === 'light' ? 'light' : 'dark';
-        return rateLimitResponse(request.method, decision.retryAfter, theme);
-      }
-    }
     if (shields) {
       for (const [key, value] of Object.entries(shields)) url.searchParams.set(key, value);
       return statusResponse(request, url, env);

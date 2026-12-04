@@ -291,7 +291,7 @@ export async function validateSkill(input) {
   }
   if (!skill.includes('/endpoint?url=')) errors.push('/endpoint?url= family missing from SKILL.md');
   for (const token of [
-    '`format=png`', '`.png`', '`image/png`', '`raster`', '`@cf-wasm/resvg`',
+    '`format=png`', '`.png`', '`image/png`', '`@cf-wasm/resvg`',
     'embedded font', '/badge/<label>-<message>-<color>.png'
   ]) {
     if (!skill.includes(token)) errors.push(`PNG rule ${token} missing from SKILL.md`);
@@ -336,7 +336,7 @@ export async function validateSkill(input) {
   }
   for (const token of [
     '`format=json`', '`isError`', '`query`', '`search`',
-    '`HTTPS only`', '30 requests per client per minute'
+    '`HTTPS only`'
   ]) {
     if (!skill.includes(token)) errors.push(`Dynamic rule ${token} missing from SKILL.md`);
   }
