@@ -82,9 +82,11 @@ function statusRenderParams(url, type, target, theme) {
 function statusCacheKeys(url, type, target, renderParams, webhookVersion) {
   const responseKey = new URL('/status', url.origin);
   responseKey.search = renderParams.toString();
+  responseKey.searchParams.set('_v', '2');
   if (webhookVersion) responseKey.searchParams.set('_webhook', webhookVersion);
 
   const dataKey = new URL('/_internal/status-data', url.origin);
+  dataKey.searchParams.set('_v', '2');
   dataKey.searchParams.set('type', type);
   for (const field of STATUS_SOURCE_FIELDS) {
     if (target[field] !== undefined) dataKey.searchParams.set(field, String(target[field]));

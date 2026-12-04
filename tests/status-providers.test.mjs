@@ -307,3 +307,8 @@ test('CircleCI pipelines use the state field when status is absent', async () =>
   assert.equal(state.message, 'created');
   assert.equal(state.color, 'yellow');
 });
+test('the deployment gallery variant uses a real environment', async () => {
+  const { STATUS_VARIANTS } = await import('../assets/js/status-gallery-entries.js');
+  const variant = STATUS_VARIANTS.find((entry) => entry.type === 'deployment');
+  assert.equal(variant.environment, 'github-pages');
+});

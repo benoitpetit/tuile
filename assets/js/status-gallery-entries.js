@@ -17,9 +17,9 @@ export const STATUS_VARIANTS = [
     finish: 'soft', font: 'serif', icon: 'chart', accent: '#7c3aed'
   },
   {
-    type: 'deployment', group: 'Delivery & health', label: 'Production deployment',
-    description: 'Production environment', user: 'benoitpetit', repo: 'tuile',
-    environment: 'production', layout: 'inline', finish: 'outline', accent: '#0284c7'
+    type: 'deployment', group: 'Delivery & health', label: 'GitHub Pages deployment',
+    description: 'github-pages environment', user: 'benoitpetit', repo: 'tuile',
+    environment: 'github-pages', layout: 'inline', finish: 'outline', accent: '#0284c7'
   },
   {
     type: 'pulls', group: 'Repository', label: 'Pull request · octocat',
