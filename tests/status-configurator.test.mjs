@@ -60,20 +60,21 @@ test('every status type has a provider-appropriate target label', async () => {
   }
 });
 
-test('the status type picker is a visual grid, responsive on mobile', async () => {
+test('the status type list is the native grouped select again', async () => {
   const html = await read('status.html');
   const js = await read('assets/js/status-page.js');
   const css = await read('assets/css/style.css');
-  assert.match(html, /id="type-picker"/);
+  assert.match(html, /<label for="type">Status type<\/label>/);
+  assert.match(html, /<select id="type"><\/select>/);
   assert.match(html, /id="owner-label"/);
   assert.match(html, /id="repo-label"/);
   assert.match(js, /targetLabels/);
-  assert.match(js, /aria-pressed/);
-  assert.match(css, /\.type-picker\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit/);
-  assert.match(css, /@media \(max-width: 640px\)[\s\S]*\.type-picker/);
+  assert.match(js, /optgroup/);
+  assert.doesNotMatch(html, /type-picker/);
+  assert.doesNotMatch(css, /\.type-picker/);
 });
-test('the hidden select holds every option so deep links select the right type', async () => {
+test('the native select holds every option so deep links select the right type', async () => {
   const js = await read('assets/js/status-page.js');
   assert.match(js, /new Option\(label, type\)/);
-  assert.match(js, /\$\('type'\)\.append/);
+  assert.match(js, /\$\('type'\)\.append\(group\)/);
 });

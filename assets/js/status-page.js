@@ -5,7 +5,7 @@ import { liveParams, wireColor } from './live-options.js';
 import { createIconPicker } from './icon-picker.js';
 import { createZoom } from './zoom.js';
 import { STATUS_CATALOG, STATUS_GROUPS, STATUS_BASE as BASE } from './status-catalog.js';
-import { targetLabels, GROUP_COLORS } from './status-labels.js';
+import { targetLabels } from './status-labels.js';
 import { renderStatusBadge, statusState } from './status-design.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,40 +13,13 @@ const fields = ['type', 'user', 'repo', 'theme', 'finish', 'title', 'font', 'ani
   'accent', 'accent2', 'icon', 'speed', 'layout', 'workflow', 'branch', 'environment', 'pr', 'channel',
   'package', 'registry', 'site', 'host', 'job', 'server'];
 const sourceFields = [...document.querySelectorAll('[data-status-field]')];
-const typePicker = $('type-picker');
-
-function syncPicker() {
-  for (const button of typePicker.querySelectorAll('.type-option')) {
-    button.setAttribute('aria-pressed', String(button.dataset.type === $('type').value));
-  }
-}
-
 for (const groupName of STATUS_GROUPS) {
-  const heading = document.createElement('div');
-  heading.className = 'type-group';
-  heading.textContent = groupName;
-  heading.style.setProperty('--dot', GROUP_COLORS[groupName] || 'var(--signal)');
-  typePicker.append(heading);
+  const group = document.createElement('optgroup');
+  group.label = groupName;
   for (const { type, name: label } of STATUS_CATALOG.filter((entry) => entry.group === groupName)) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'type-option';
-    button.dataset.type = type;
-    button.setAttribute('aria-pressed', 'false');
-    const dot = document.createElement('span');
-    dot.className = 'type-dot';
-    const name = document.createElement('span');
-    name.className = 'type-name';
-    name.textContent = label;
-    button.append(dot, name);
-    $('type').append(new Option(label, type));
-    button.addEventListener('click', () => {
-      $('type').value = type;
-      syncPicker();
-      update();
-    });
-    typePicker.append(button);
+    group.append(new Option(label, type));
   }
+  $('type').append(group);
 }
 const query = new URLSearchParams(location.search);
 if (!STATUS_CATALOG.some(({ type }) => type === query.get('type'))) query.delete('type');
@@ -103,7 +76,6 @@ function setStatus(message) {
 
 function update() {
   const entry = STATUS_CATALOG.find(({ type }) => type === $('type').value);
-  syncPicker();
   const labels = targetLabels(entry.type, $('host')?.value);
   $('owner-label').textContent = labels.owner;
   $('repo-label').textContent = labels.repo;
@@ -202,5 +174,4 @@ document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => copy($(btn.dataset.copy).value, 'Copied!'));
 });
 
-syncPicker();
 update();

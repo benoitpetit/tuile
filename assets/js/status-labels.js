@@ -12,12 +12,6 @@ const LABELS = {
   'gitlab-issues': GITLAB
 };
 
-export const GROUP_COLORS = {
-  'CI & quality': '#e08a63',
-  'Delivery & health': '#22c55e',
-  'Repository': '#3b82f6',
-  'Packages & sites': '#8b5cf6'
-};
 
 export function targetLabels(type, host) {
   if (type === 'gitea-release') {
