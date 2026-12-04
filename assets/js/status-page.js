@@ -39,6 +39,7 @@ for (const groupName of STATUS_GROUPS) {
     name.className = 'type-name';
     name.textContent = label;
     button.append(dot, name);
+    $('type').append(new Option(label, type));
     button.addEventListener('click', () => {
       $('type').value = type;
       syncPicker();

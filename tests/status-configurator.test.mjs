@@ -72,3 +72,8 @@ test('the status type picker is a visual grid, responsive on mobile', async () =
   assert.match(css, /\.type-picker\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit/);
   assert.match(css, /@media \(max-width: 640px\)[\s\S]*\.type-picker/);
 });
+test('the hidden select holds every option so deep links select the right type', async () => {
+  const js = await read('assets/js/status-page.js');
+  assert.match(js, /new Option\(label, type\)/);
+  assert.match(js, /\$\('type'\)\.append/);
+});
