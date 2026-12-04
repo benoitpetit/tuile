@@ -78,17 +78,19 @@
     <div class="panel">
       <div class="panel-head">Data source</div>
       <div class="field">
-        <label for="type">Status type</label>
-        <select id="type"></select>
+        <span class="field-title" id="type-label">Status type</span>
+        <div class="type-picker" id="type-picker" role="group" aria-labelledby="type-label"></div>
+        <label class="sr-only" for="type">Status type</label>
+        <select id="type" class="sr-only" tabindex="-1"></select>
         <span class="hint" id="status-source"></span>
       </div>
       <div class="field field-row" id="repository-target">
         <div>
-          <label for="user">GitHub owner</label>
+          <label for="user" id="owner-label">GitHub owner</label>
           <input id="user" type="text" maxlength="39" value="benoitpetit" autocomplete="off">
         </div>
         <div>
-          <label for="repo">Repository</label>
+          <label for="repo" id="repo-label">Repository</label>
           <input id="repo" type="text" maxlength="100" value="tuile" autocomplete="off">
         </div>
       </div>

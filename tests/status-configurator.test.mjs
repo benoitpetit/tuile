@@ -43,3 +43,32 @@ test('the status configurator labels and validates repository-free providers', a
   assert.match(js, /public https Jenkins job URL/);
   assert.match(js, /numeric Discord server ID/);
 });
+test('every status type has a provider-appropriate target label', async () => {
+  const { targetLabels } = await import('../assets/js/status-labels.js');
+  assert.deepEqual(targetLabels('build'), { owner: 'GitHub owner', repo: 'Repository' });
+  assert.deepEqual(targetLabels('gitlab-release'), { owner: 'GitLab namespace', repo: 'Project' });
+  assert.deepEqual(targetLabels('gitlab-issues'), { owner: 'GitLab namespace', repo: 'Project' });
+  assert.deepEqual(targetLabels('gitea-release', 'gitea.com'), { owner: 'Gitea owner', repo: 'Repository' });
+  assert.deepEqual(targetLabels('gitea-release', 'codeberg.org'), { owner: 'Codeberg owner', repo: 'Repository' });
+  assert.deepEqual(targetLabels('circleci-build'), { owner: 'GitHub owner', repo: 'Repository' });
+  for (const entry of STATUS_CATALOG) {
+    const labels = targetLabels(entry.type, entry.defaults?.host);
+    assert.ok(labels.owner && labels.repo, `${entry.type} needs both labels`);
+  }
+  for (const type of ['gitlab-release', 'gitlab-issues', 'gitea-release']) {
+    assert.doesNotMatch(targetLabels(type, 'gitea.com').owner, /GitHub/, `${type} must not claim GitHub ownership`);
+  }
+});
+
+test('the status type picker is a visual grid, responsive on mobile', async () => {
+  const html = await read('status.html');
+  const js = await read('assets/js/status-page.js');
+  const css = await read('assets/css/style.css');
+  assert.match(html, /id="type-picker"/);
+  assert.match(html, /id="owner-label"/);
+  assert.match(html, /id="repo-label"/);
+  assert.match(js, /targetLabels/);
+  assert.match(js, /aria-pressed/);
+  assert.match(css, /\.type-picker\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit/);
+  assert.match(css, /@media \(max-width: 640px\)[\s\S]*\.type-picker/);
+});
