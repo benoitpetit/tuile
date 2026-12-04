@@ -321,6 +321,7 @@ test('the skill validator rejects drift that drops host normalization', async ()
   assert.ok(report.errors.some((error) => /normaliz/i.test(error)),
     'dropping the normalization rule must be reported');
 });
+
 test('the skill validator requires PNG and third-party provider documentation', async () => {
   const validateSkill = await loadValidator();
   const report = await validateSkill('# tuile');
