@@ -6,6 +6,7 @@ import { createIconPicker } from './icon-picker.js';
 import { createZoom } from './zoom.js';
 import { STATUS_CATALOG, STATUS_GROUPS, STATUS_BASE as BASE } from './status-catalog.js';
 import { targetLabels } from './status-labels.js';
+import { normalizeGiteaHost } from './gitea-host.js';
 import { renderStatusBadge, statusState } from './status-design.js';
 
 const $ = (id) => document.getElementById(id);
@@ -62,6 +63,7 @@ function paramsFor(theme) {
     if ($(key)?.closest('[hidden]')) return '';
     if (key === 'user') return $('user').value.trim().replace(/^@/, '');
     if (key === 'theme') return theme;
+    if (key === 'host') return normalizeGiteaHost($('host')?.value);
     return $(key)?.value;
   });
 }
@@ -77,7 +79,7 @@ function setStatus(message) {
 
 function update() {
   const entry = STATUS_CATALOG.find(({ type }) => type === $('type').value);
-  const labels = targetLabels(entry.type, $('host')?.value);
+  const labels = targetLabels(entry.type, normalizeGiteaHost($('host')?.value));
   $('owner-label').textContent = labels.owner;
   $('repo-label').textContent = labels.repo;
   $('status-source').textContent = entry.source;

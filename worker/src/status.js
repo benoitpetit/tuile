@@ -1,4 +1,5 @@
 import { STATUS_CATALOG, STATUS_TYPES } from '../../assets/js/status-catalog.js';
+import { normalizeGiteaHost } from '../../assets/js/gitea-host.js';
 import { statusState } from '../../assets/js/status-design.js';
 
 export { STATUS_TYPES };
@@ -188,7 +189,6 @@ function jenkinsJob(value) {
     && segments.at(-2) === 'api' && segments.at(-1) === 'json';
 }
 
-const GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
 const REPOLESS_TYPES = new Set([
   'service', 'package', 'uptime', 'jenkins-build',
   'nuget-version', 'discord-online'
@@ -226,14 +226,15 @@ export function statusTarget(type, input) {
     const value = String(input[field] || '').trim();
     if (!value) continue;
     const pattern = PROVIDER_FIELD_PATTERNS[type]?.[field] || FIELD_PATTERNS[field];
+    const host = field === 'host' ? normalizeGiteaHost(value) : '';
     const invalid = value.length > 255
       || (pattern && !pattern.test(value))
       || ['.', '..'].includes(value)
       || (field === 'site' && !publicSite(value))
       || (field === 'job' && !jenkinsJob(value))
-      || (field === 'host' && !GITEA_HOSTS.includes(value.toLowerCase()));
+      || (field === 'host' && !host);
     if (invalid) throw new StatusError(`Invalid ${field}`, 400);
-    target[field] = field === 'host' ? value.toLowerCase() : value;
+    target[field] = field === 'host' ? host : value;
   }
   if (type === 'gitea-release') target.host ||= 'gitea.com';
   const required = {

@@ -63,6 +63,16 @@ The Worker rasterizes the SVG with `@cf-wasm/resvg` and an embedded font — no 
 
 On a fork, replace the Worker origin above with `SVG_BASE` from `assets/js/site.js`.
 
+## Custom Gitea/Forgejo host
+
+`gitea-release` accepts any public Gitea or Forgejo instance through `host`: a hostname (`gitea.com` default, `codeberg.org`, or e.g. `forgejo.example.org`) or a full `https://` URL. The Worker normalizes the value to `host[:port]` and calls the instance's `/api/v1/repos/<user>/<repo>/releases?limit=1` over HTTPS.
+
+```markdown
+![Release](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=forgejo.example.org)
+```
+
+Only HTTPS is accepted: no userinfo, IP literal, `localhost`, `.local` or `.internal`; an optional port is kept, redirects are refused and the fetch times out after 5 s.
+
 ## Verified live status targets
 
 Use these public targets in status examples instead of invented ones (values checked live):
@@ -72,7 +82,7 @@ Use these public targets in status examples instead of invented ones (values che
 | `coverage` | `user=codecov&repo=example-python` | 97.61% |
 | `gitlab-release` | `user=gitlab-org&repo=gitlab-runner` | public project |
 | `gitlab-issues` | `user=gitlab-org&repo=gitlab-runner` | public project |
-| `gitea-release` | `user=gitea&repo=tea&host=gitea.com` | v0.16.0 |
+| `gitea-release` | `user=gitea&repo=tea` (add `host` for another public instance) | v0.16.0 |
 | `circleci-build` | `user=circleci&repo=circleci-docs` | public repository |
 | `jenkins-build` | `job=https://jenkins.debian.net/job/chroot-installation_bookworm_bootstrap/api/json` | SUCCESS |
 | `discord-online` | `server=81384788765712384` | online |

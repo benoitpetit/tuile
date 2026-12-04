@@ -84,3 +84,13 @@ test('the status page script is versioned so browsers fetch the fixed controller
   assert.match(html, /status-page\.js\?v=\d{8}/);
   assert.match(js, /options\[0\]\.value/);
 });
+test('the Gitea host field is free text with two suggested instances', async () => {
+  const html = await read('status.html');
+  const js = await read('assets/js/status-page.js');
+  assert.match(html, /<input id="host"[^>]*list="gitea-hosts"/);
+  const datalist = html.match(/<datalist id="gitea-hosts">([\s\S]*?)<\/datalist>/)?.[1] || '';
+  assert.match(datalist, /gitea\.com/);
+  assert.match(datalist, /codeberg\.org/);
+  assert.doesNotMatch(datalist, /git\.gay/);
+  assert.match(js, /normalizeGiteaHost/);
+});

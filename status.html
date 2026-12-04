@@ -130,11 +130,13 @@
         <input id="site" type="url" maxlength="255" placeholder="https://example.com" autocomplete="off">
       </div>
       <div class="field" data-status-field="host" hidden>
-        <label for="host">Gitea host</label>
-        <select id="host">
-          <option value="gitea.com">gitea.com</option>
-          <option value="codeberg.org">codeberg.org</option>
-        </select>
+        <label for="host">Gitea / Forgejo instance</label>
+        <input id="host" type="text" list="gitea-hosts" maxlength="255" placeholder="gitea.com or https://forgejo.example.org" autocomplete="off">
+        <datalist id="gitea-hosts">
+          <option value="gitea.com"></option>
+          <option value="codeberg.org"></option>
+        </datalist>
+        <span class="hint">Any public instance. Hostname or https URL; https is added automatically.</span>
       </div>
       <div class="field" data-status-field="job" hidden>
         <label for="job">Jenkins job URL (public https)</label>

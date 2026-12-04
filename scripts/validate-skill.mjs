@@ -16,7 +16,7 @@ const CHART_STYLES = ['bars', 'line', 'area', 'donut', 'stacked', 'waterfall'];
 const DYNAMIC_FORMATS = ['json', 'xml', 'yaml', 'toml', 'regex'];
 const SHIELDS_STYLES = ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social'];
 const BADGE_FORMATS = ['svg', 'png'];
-const GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
+const SUGGESTED_GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
 const RETIRED_STATUS_TYPES = ['docker-pulls', 'coverage-coveralls', 'maven-version'];
 const STATUS_PROVIDER_PARAMS = ['host', 'job', 'server'];
 const VERIFIED_TARGETS = [
@@ -28,6 +28,25 @@ const ANIMATIONS = [
   'none', 'shimmer', 'pulse', 'float', 'orbit', 'scan', 'blink', 'trace',
   'breath', 'wobble', 'spin', 'typing', 'reveal', 'grow', 'draw', 'pop'
 ];
+
+const normalizeGiteaHost = (value) => {
+  let raw = String(value ?? '').trim();
+  if (!raw) return '';
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) {
+    if (!/^https:\/\//i.test(raw)) return '';
+    let url;
+    try { url = new URL(raw); } catch { return ''; }
+    if (url.username || url.password || url.pathname !== '/' || url.search || url.hash) return '';
+    raw = url.host;
+  }
+  if (!/^[A-Za-z0-9][A-Za-z0-9.-]*(?::\d{1,5})?$/.test(raw)) return '';
+  const [name, port] = raw.split(':');
+  if (port && (Number(port) < 1 || Number(port) > 65535)) return '';
+  const host = name.replace(/\.+$/, '').toLowerCase();
+  if (!host || /^[\d.]+$/.test(host) || host.length > 253 || host === 'localhost'
+    || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) return '';
+  return port ? `${host}:${port}` : host;
+};
 
 const COMMON = [
   'font', 'animation', 'speed', 'accent', 'accent2', 'icon', 'finish',
@@ -134,8 +153,8 @@ export async function validateSkill(input) {
         errors.push(`Source \`url\` must be HTTPS: ${value}`);
       }
       if (endpoint === 'status' && key === 'host' && !isTemplate(value)
-        && !GITEA_HOSTS.includes(value.toLowerCase())) {
-        errors.push(`Invalid \`host=${value}\` on /status — allowed: ${GITEA_HOSTS.join(', ')}`);
+        && !normalizeGiteaHost(value)) {
+        errors.push(`Invalid \`host=${value}\` on /status — a public HTTPS Gitea/Forgejo host is required`);
       }
       if (endpoint === 'status' && key === 'job' && !isTemplate(value)) {
         let job;
@@ -301,8 +320,19 @@ export async function validateSkill(input) {
   for (const name of STATUS_PROVIDER_PARAMS) {
     if (!skill.includes(`\`${name}\``)) errors.push(`Status parameter \`${name}\` missing from SKILL.md`);
   }
-  for (const host of GITEA_HOSTS) {
-    if (!skill.includes(host)) errors.push(`Gitea host ${host} missing from SKILL.md`);
+  for (const host of SUGGESTED_GITEA_HOSTS) {
+    if (!skill.includes(host)) errors.push(`Suggested Gitea host ${host} missing from SKILL.md`);
+  }
+  if (!skill.includes('any public Gitea/Forgejo instance')) {
+    errors.push('SKILL.md must say any public Gitea/Forgejo instance is accepted');
+  }
+  if (!/normaliz/i.test(skill)) {
+    errors.push('SKILL.md must document that the Gitea host is normalized');
+  }
+  for (const [name, doc] of [['SKILL.md', skill], ['README.md', readme]]) {
+    if (/host[^\n]{0,80}(?:limited to|restricted to|∈)/i.test(doc)) {
+      errors.push(`Bounded Gitea host wording must be removed from ${name}`);
+    }
   }
   for (const token of [
     '`format=json`', '`isError`', '`query`', '`search`',

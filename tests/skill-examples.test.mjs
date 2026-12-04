@@ -255,7 +255,7 @@ test('the skill validator rejects invalid PNG, host and job examples', async () 
   const validateSkill = await loadValidator();
   const bad = [
     '![bad](https://tuile-svg.devbyben.workers.dev/badge/dynamic/json?url=<https-source>&query=$.x&format=bogus)',
-    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=octocat&repo=hello&host=evil.example)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=octocat&repo=hello&host=127.0.0.1)',
     '![bad](https://tuile-svg.devbyben.workers.dev/status?type=jenkins-build&job=http%3A%2F%2Fci.example.com%2Fjob%2Ftuile%2Fapi%2Fjson)'
   ].join('\n');
   const report = await validateSkill(`${skill}\n${bad}`);
@@ -264,6 +264,63 @@ test('the skill validator rejects invalid PNG, host and job examples', async () 
   assert.ok(report.errors.some((error) => /job/.test(error)), 'plain HTTP Jenkins job');
 });
 
+test('skill, README and dynamic reference present Gitea host as any public instance', async () => {
+  const readme = await read('README.md');
+  const dynamic = await read('skills/tuile/references/dynamic.md');
+  for (const [name, doc] of [['skill', skill], ['README', readme], ['dynamic.md', dynamic]]) {
+    assert.match(doc, /normaliz/i, `${name} must document host normalization`);
+    assert.match(doc, /any public/i, `${name} must allow any public instance`);
+    assert.doesNotMatch(doc, /limited to\s*`?gitea\.com/i, `${name} must not bound host to gitea.com`);
+    assert.doesNotMatch(doc, /host\s*∈/i, `${name} must not keep the old bounded host rule`);
+  }
+  assert.match(skill, /status\?type=gitea-release&user=gitea&repo=tea&host=forgejo\.example\.org/,
+    'skill must include a generic public-host example');
+  assert.match(dynamic, /## Custom Gitea\/Forgejo host/);
+  assert.match(dynamic, /forgejo\.example\.org/);
+});
+
+test('the skill validator accepts arbitrary public Gitea hosts in examples', async () => {
+  const validateSkill = await loadValidator();
+  const examples = [
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=codeberg.org)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=forgejo.example.org)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=https%3A%2F%2Fgit.example.org)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=gitea.example.org%3A8443)'
+  ].join('\n');
+  assert.deepEqual((await validateSkill(`${skill}\n${examples}`)).errors, [],
+    'any public hostname, https URL or optional port must validate');
+});
+
+test('the skill validator rejects private, credential and non-HTTPS Gitea hosts', async () => {
+  const validateSkill = await loadValidator();
+  const bad = [
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=127.0.0.1)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=localhost)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=api.internal)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=git.local)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=http%3A%2F%2Fforgejo.example.org)',
+    '![bad](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=https%3A%2F%2Fuser%3Apass%40forgejo.example.org)'
+  ].join('\n');
+  const hostErrors = (await validateSkill(`${skill}\n${bad}`)).errors.filter((e) => /host=/.test(e));
+  assert.equal(hostErrors.length, bad.split('\n').length, 'each unsafe host must be reported');
+});
+
+test('the skill validator rejects drift that re-bounds Gitea hosts', async () => {
+  const validateSkill = await loadValidator();
+  const drifted = skill.replace('any public Gitea/Forgejo instance',
+    'only `gitea.com` and `codeberg.org`');
+  const report = await validateSkill(drifted);
+  assert.ok(report.errors.some((error) => /public/i.test(error)),
+    'dropping the any-public-instance rule must be reported');
+});
+
+test('the skill validator rejects drift that drops host normalization', async () => {
+  const validateSkill = await loadValidator();
+  const drifted = skill.replace(/normaliz\w*/gi, '');
+  const report = await validateSkill(drifted);
+  assert.ok(report.errors.some((error) => /normaliz/i.test(error)),
+    'dropping the normalization rule must be reported');
+});
 test('the skill validator requires PNG and third-party provider documentation', async () => {
   const validateSkill = await loadValidator();
   const report = await validateSkill('# tuile');

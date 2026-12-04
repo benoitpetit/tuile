@@ -48,10 +48,12 @@ test('each provider validates its own fields through statusTarget', () => {
 
 test('host, job and package targets reject off-whitelist and non-public addresses before a fetch', async () => {
   const invalid = [
-    ['gitea-release', { user: 'u', repo: 'r', host: 'evil.com' }],
-    ['gitea-release', { user: 'u', repo: 'r', host: 'gitea.com.evil.com' }],
     ['gitea-release', { user: 'u', repo: 'r', host: 'http://gitea.com' }],
     ['gitea-release', { user: 'u', repo: 'r', host: 'gitea.com@evil.com' }],
+    ['gitea-release', { user: 'u', repo: 'r', host: 'https://user@forgejo.example.org' }],
+    ['gitea-release', { user: 'u', repo: 'r', host: '127.0.0.1' }],
+    ['gitea-release', { user: 'u', repo: 'r', host: 'git.local' }],
+    ['gitea-release', { user: 'u', repo: 'r', host: 'api.internal' }],
     ['jenkins-build', {}],
     ['jenkins-build', { job: 'http://ci.example.com/job/tuile/api/json' }],
     ['jenkins-build', { job: 'https://user:pass@ci.example.com/job/tuile/api/json' }],
@@ -311,4 +313,21 @@ test('the deployment gallery variant uses a real environment', async () => {
   const { STATUS_VARIANTS } = await import('../assets/js/status-gallery-entries.js');
   const variant = STATUS_VARIANTS.find((entry) => entry.type === 'deployment');
   assert.equal(variant.environment, 'github-pages');
+});
+test('Gitea hosts accept public instances and normalize full https URLs', async () => {
+  assert.deepEqual(
+    statusTarget('gitea-release', { user: 'u', repo: 'r', host: 'https://forgejo.example.org' }),
+    { user: 'u', repo: 'r', host: 'forgejo.example.org' }
+  );
+  assert.deepEqual(
+    statusTarget('gitea-release', { user: 'u', repo: 'r', host: 'forgejo.example.org:8443' }),
+    { user: 'u', repo: 'r', host: 'forgejo.example.org:8443' }
+  );
+  let url;
+  const state = await fetchStatus({
+    type: 'gitea-release', user: 'u', repo: 'r', host: 'forgejo.example.org',
+    fetchImpl: async (value) => { url = value; return Response.json([{ tag_name: 'v9' }]); }
+  });
+  assert.equal(url, 'https://forgejo.example.org/api/v1/repos/u/r/releases?limit=1');
+  assert.equal(state.message, 'v9');
 });

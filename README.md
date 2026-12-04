@@ -120,7 +120,7 @@ The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and it
 | | `release` | Latest published GitHub release, falling back to a tag; optional `channel=stable`, `prerelease` or `tag` |
 | | `service` | Current GitHub service health, including maintenance and outages; no `user` or `repo` |
 | | `gitlab-release` | Latest release of a public GitLab project (e.g. `gitlab-org/gitlab-runner`) |
-| | `gitea-release` | Latest release on Gitea or Codeberg (e.g. `gitea/tea`, v0.16.0); optional `host=gitea.com\|codeberg.org` (default `gitea.com`) |
+| | `gitea-release` | Latest release on any public Gitea/Forgejo instance (e.g. `gitea/tea`, v0.16.0); optional `host` takes a hostname (`gitea.com`, `codeberg.org`, or e.g. `forgejo.example.org`) or a full `https://` URL, normalized by the Worker (default `gitea.com`) |
 
 | Repository | `issues` | Open issues excluding pull requests |
 | | `pulls` | Open pull request count; optional `pr` number to show its state |
@@ -139,7 +139,7 @@ The [Live Status collection](https://benoitpetit.github.io/tuile/#status) and it
 | | `discord-online` | Online members from a public Discord widget (e.g. `server=81384788765712384`, online); required numeric `server` ID |
 
 
-The seven third-party providers need `user` and `repo` when applicable: `gitlab-release`, `gitlab-issues` and `circleci-build`; `gitea-release` accepts `host` limited to `gitea.com` or `codeberg.org` (default `gitea.com`); `jenkins-build` needs a public HTTPS `job` URL ending in `/job/…/api/json`; `nuget-version` needs `package`, and `discord-online` needs a numeric `server`. They call providers over HTTPS only — no userinfo, local IP, `.local`/`.internal` host or redirects — with a 5 s timeout and a readable fallback (`no release`, `unavailable`) instead of a broken image.
+The seven third-party providers need `user` and `repo` when applicable: `gitlab-release`, `gitlab-issues` and `circleci-build`; `gitea-release` accepts `host` for any public Gitea/Forgejo instance (suggested: `gitea.com` default, `codeberg.org`; e.g. `forgejo.example.org`), as a hostname or full `https://` URL normalized to `host[:port]`; `jenkins-build` needs a public HTTPS `job` URL ending in `/job/…/api/json`; `nuget-version` needs `package`, and `discord-online` needs a numeric `server`. They call providers over HTTPS only — no userinfo, local IP, `.local`/`.internal` host or redirects — with a 5 s timeout and a readable fallback (`no release`, `unavailable`) instead of a broken image.
 
 The Docker pull and Coveralls coverage badge types are no longer offered: Docker Hub rate-limits Cloudflare egress IPs and still answers 429 even when authenticated, while Coveralls does not expose a public coverage API according to its official documentation. Neither badge could be reliable, so both types were removed. A third registry provider was retired for the same reason; see `skills/tuile/references/dynamic.md`.
 
