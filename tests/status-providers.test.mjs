@@ -10,7 +10,7 @@ const LEGACY_TYPES = [
 ];
 const PROVIDER_TYPES = [
   'gitlab-release', 'gitlab-issues', 'gitea-release', 'jenkins-build', 'circleci-build',
-  'maven-version', 'nuget-version', 'discord-online'
+  'nuget-version', 'discord-online'
 ];
 const JENKINS_JOB = 'https://jenkins.debian.net/job/chroot-installation_bookworm_bootstrap/api/json';
 const JENKINS_BUILD = 'https://jenkins.debian.net/job/chroot-installation_bookworm_bootstrap/lastBuild/api/json';
@@ -42,7 +42,6 @@ test('each provider validates its own fields through statusTarget', () => {
   assert.deepEqual(statusTarget('gitea-release', { user: 'u', repo: 'r', host: 'Codeberg.org' }), { user: 'u', repo: 'r', host: 'codeberg.org' });
   assert.deepEqual(statusTarget('jenkins-build', { job: JENKINS_JOB }), { job: JENKINS_JOB });
   assert.deepEqual(statusTarget('circleci-build', { user: 'u', repo: 'r' }), { user: 'u', repo: 'r' });
-  assert.deepEqual(statusTarget('maven-version', { group: 'org.example', artifact: 'tuile' }), { group: 'org.example', artifact: 'tuile' });
   assert.deepEqual(statusTarget('nuget-version', { package: 'Newtonsoft.Json' }), { package: 'Newtonsoft.Json' });
   assert.deepEqual(statusTarget('discord-online', { server: '123456789012345678' }), { server: '123456789012345678' });
 });
@@ -67,8 +66,6 @@ test('host, job and package targets reject off-whitelist and non-public addresse
     ['jenkins-build', { job: 'https://ci.example.com/api/json' }],
     ['jenkins-build', { job: 'https://ci.example.com/job/tuile' }],
     ['jenkins-build', { job: 'https://ci.example.com/job/tuile/api/json?next=1' }],
-    ['maven-version', { group: 'org.example' }],
-    ['maven-version', { group: 'org/example', artifact: 'tuile' }],
     ['nuget-version', { package: 'a/b' }],
     ['nuget-version', { package: '..' }],
     ['discord-online', { server: 'abc' }],
@@ -199,37 +196,6 @@ test('CircleCI pipelines map their statuses and turn 401/404 into readable state
   assert.equal((await fetchStatus({ type: 'circleci-build', user: 'u', repo: 'r', fetchImpl: async () => failure(404) })).message, 'not found');
 });
 
-test('Maven versions use a bounded Solr query and the gav document', async () => {
-  let url;
-  const state = await fetchStatus({
-    type: 'maven-version', group: 'org.example', artifact: 'tuile',
-    fetchImpl: async (value) => { url = value; return json({ response: { docs: [{ v: '1.0.219' }] } }); }
-  });
-  const parsed = new URL(url);
-  assert.equal(`${parsed.origin}${parsed.pathname}`, 'https://search.maven.org/solrsearch/select');
-  assert.equal(parsed.searchParams.get('q'), 'g:"org.example" AND a:"tuile"');
-  assert.equal(parsed.searchParams.get('core'), 'gav');
-  assert.equal(parsed.searchParams.get('rows'), '1');
-  assert.equal(parsed.searchParams.get('wt'), 'json');
-  assert.equal(state.message, '1.0.219');
-  assert.equal(state.color, 'blue');
-  assert.equal(state.source, 'maven');
-  assert.equal((await fetchStatus({ type: 'maven-version', group: 'org.example', artifact: 'tuile', fetchImpl: async () => json({ response: { docs: [] } }) })).message, 'unavailable');
-  assert.equal((await fetchStatus({ type: 'maven-version', group: 'org.example', artifact: 'tuile', fetchImpl: async () => failure(500) })).message, 'unavailable');
-});
-
-test('Maven versions fall back to Maven Central metadata when search times out', async () => {
-  const state = await fetchStatus({
-    type: 'maven-version', group: 'com.google.guava', artifact: 'guava',
-    fetchImpl: async (url) => {
-      if (String(url).includes('search.maven.org')) throw new Error('timeout');
-      assert.match(String(url), /repo1\.maven\.org\/maven2\/com\/google\/guava\/guava\/maven-metadata\.xml$/);
-      return new Response('<metadata><versioning><release>33.8.0-jre</release></versioning></metadata>', { status: 200 });
-    }
-  });
-  assert.equal(state.message, '33.8.0-jre');
-});
-
 test('NuGet versions read the versions array of the real flat-container payload', async () => {
   const state = await fetchStatus({
     type: 'nuget-version', package: 'Newtonsoft.Json',
@@ -274,7 +240,6 @@ test('every provider request refuses redirects and uses a five second timeout', 
     [{ type: 'gitea-release', user: 'u', repo: 'r' }, json([])],
     [{ type: 'jenkins-build', job: JENKINS_JOB }, json({ result: 'SUCCESS' })],
     [{ type: 'circleci-build', user: 'u', repo: 'r' }, json({ items: [] })],
-    [{ type: 'maven-version', group: 'org.example', artifact: 'a' }, json({ response: { docs: [{ v: '1' }] } })],
     [{ type: 'nuget-version', package: 'a' }, json(['1'])],
     [{ type: 'discord-online', server: '1' }, json({ members: [] })],
   ];
@@ -320,7 +285,7 @@ test('the existing GitHub public-repository guard is left intact', async () => {
 
 
 test('unreliable providers are gone and the live gallery targets real projects', () => {
-  for (const type of ['docker-pulls', 'coverage-coveralls']) {
+  for (const type of ['docker-pulls', 'coverage-coveralls', 'maven-version']) {
     assert.equal(STATUS_TYPES.includes(type), false, `${type} removed from the catalog`);
     assert.throws(() => statusTarget(type, { user: 'u', repo: 'r' }), /Invalid status type/);
   }
@@ -331,7 +296,6 @@ test('unreliable providers are gone and the live gallery targets real projects',
   assert.equal(catalog['gitlab-issues'].repo, 'gitlab-runner');
   assert.equal(catalog['gitea-release'].defaults.host, 'gitea.com');
   assert.equal(catalog['circleci-build'].repo, 'circleci-docs');
-  assert.equal(catalog['maven-version'].defaults.group, 'com.google.guava');
   assert.equal(catalog['discord-online'].defaults.server, '81384788765712384');
   assert.match(catalog['jenkins-build'].defaults.job, /^https:\/\/jenkins\.debian\.net\/job\//);
 });

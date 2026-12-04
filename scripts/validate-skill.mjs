@@ -17,11 +17,11 @@ const DYNAMIC_FORMATS = ['json', 'xml', 'yaml', 'toml', 'regex'];
 const SHIELDS_STYLES = ['flat', 'flat-square', 'plastic', 'for-the-badge', 'social'];
 const BADGE_FORMATS = ['svg', 'png'];
 const GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
-const RETIRED_STATUS_TYPES = ['docker-pulls', 'coverage-coveralls'];
-const STATUS_PROVIDER_PARAMS = ['host', 'job', 'group', 'artifact', 'server'];
+const RETIRED_STATUS_TYPES = ['docker-pulls', 'coverage-coveralls', 'maven-version'];
+const STATUS_PROVIDER_PARAMS = ['host', 'job', 'server'];
 const VERIFIED_TARGETS = [
-  'codecov/example-python', 'gitlab-org/gitlab-runner', 'gitea/gitea',
-  'circleci/circleci-docs', 'jenkins.debian.net', 'com.google.guava',
+  'codecov/example-python', 'gitlab-org/gitlab-runner', 'gitea/tea',
+  'circleci/circleci-docs', 'jenkins.debian.net',
   '81384788765712384'
 ];
 const ANIMATIONS = [

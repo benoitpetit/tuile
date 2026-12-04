@@ -216,16 +216,15 @@ test('skill and README list every status provider with its exact parameters', as
   const readme = await read('README.md');
   const thirdParty = [
     'gitlab-release', 'gitlab-issues', 'gitea-release', 'jenkins-build',
-    'circleci-build', 'maven-version', 'nuget-version', 'discord-online'
+    'circleci-build', 'nuget-version', 'discord-online'
   ];
-  assert.deepEqual(thirdParty, STATUS_TYPES.slice(-8), 'catalog still ends with the eight providers');
+  assert.deepEqual(thirdParty, STATUS_TYPES.slice(-7), 'catalog still ends with the seven providers');
   for (const type of STATUS_TYPES) {
     assert.ok(skill.includes(`\`${type}\``), 'skill must list ' + type);
     assert.ok(readme.includes(`\`${type}\``), 'README must list ' + type);
   }
   for (const token of [
-    '`user`', '`repo`', '`host`', '`job`', '`group`',
-    '`artifact`', '`package`', '`server`', 'gitea.com', 'codeberg.org',
+    '`user`', '`repo`', '`host`', '`job`', '`package`', '`server`', 'gitea.com', 'codeberg.org',
     'HTTPS only', '5 s', 'redirect'
   ]) {
     assert.ok(skill.includes(token), `skill must document ${token}`);
@@ -242,10 +241,9 @@ test('the skill validator accepts PNG and third-party status examples', async ()
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=coverage&user=codecov&repo=example-python)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitlab-release&user=gitlab-org&repo=gitlab-runner)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitlab-issues&user=gitlab-org&repo=gitlab-runner)',
-    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=gitea&host=gitea.com)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=gitea.com)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=jenkins-build&job=https%3A%2F%2Fjenkins.debian.net%2Fjob%2Fchroot-installation_bookworm_bootstrap%2Fapi%2Fjson)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=circleci-build&user=circleci&repo=circleci-docs)',
-    '![s](https://tuile-svg.devbyben.workers.dev/status?type=maven-version&group=com.google.guava&artifact=guava)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=nuget-version&package=Newtonsoft.Json)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=discord-online&server=81384788765712384)'
   ];
@@ -277,7 +275,7 @@ test('the skill validator requires PNG and third-party provider documentation', 
   }
 });
 
-test('skill and README retire docker-pulls and coverage-coveralls with a documented reason', async () => {
+test('skill and README retire docker-pulls, Coveralls and Maven with a documented reason', async () => {
   const readme = await read('README.md');
   for (const [name, doc] of [['skill', skill], ['README', readme]]) {
     assert.doesNotMatch(doc, /docker-pulls/, `${name} must not advertise docker-pulls`);
@@ -293,7 +291,7 @@ test('skill and README retire docker-pulls and coverage-coveralls with a documen
 
 test('the validator rejects retired status types and the image parameter in documentation', async () => {
   const validateSkill = await loadValidator();
-  const drifted = `${skill}\nRetired: docker-pulls, coverage-coveralls, \`image\` on /status.`;
+  const drifted = `${skill}\nRetired: docker-pulls, coverage-coveralls, maven-version, \`image\` on /status.`;
   const report = await validateSkill(drifted);
   assert.ok(report.errors.some((error) => /docker-pulls/.test(error) && /retired|no longer/i.test(error)),
     'validator must require that docker-pulls be absent');
@@ -308,10 +306,9 @@ test('the validator requires the verified live example targets and accepts them'
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=coverage&user=codecov&repo=example-python)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitlab-release&user=gitlab-org&repo=gitlab-runner)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitlab-issues&user=gitlab-org&repo=gitlab-runner)',
-    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=gitea&host=gitea.com)',
+    '![s](https://tuile-svg.devbyben.workers.dev/status?type=gitea-release&user=gitea&repo=tea&host=gitea.com)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=circleci-build&user=circleci&repo=circleci-docs)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=jenkins-build&job=https%3A%2F%2Fjenkins.debian.net%2Fjob%2Fchroot-installation_bookworm_bootstrap%2Fapi%2Fjson)',
-    '![s](https://tuile-svg.devbyben.workers.dev/status?type=maven-version&group=com.google.guava&artifact=guava)',
     '![s](https://tuile-svg.devbyben.workers.dev/status?type=discord-online&server=81384788765712384)'
   ].join('\n');
   assert.deepEqual((await validateSkill(`${skill}\n${examples}`)).errors, [],

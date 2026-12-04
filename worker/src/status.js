@@ -191,7 +191,7 @@ function jenkinsJob(value) {
 const GITEA_HOSTS = ['gitea.com', 'codeberg.org'];
 const REPOLESS_TYPES = new Set([
   'service', 'package', 'uptime', 'jenkins-build',
-  'maven-version', 'nuget-version', 'discord-online'
+  'nuget-version', 'discord-online'
 ]);
 
 const FIELD_PATTERNS = {
@@ -205,7 +205,6 @@ const FIELD_PATTERNS = {
 };
 
 const PROVIDER_FIELD_PATTERNS = {
-  'maven-version': { group: /^[A-Za-z0-9_.-]{1,200}$/, artifact: /^[A-Za-z0-9_.-]{1,200}$/ },
   'nuget-version': { package: /^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/ },
   'discord-online': { server: /^\d{1,20}$/ }
 };
@@ -237,13 +236,8 @@ export function statusTarget(type, input) {
     target[field] = field === 'host' ? value.toLowerCase() : value;
   }
   if (type === 'gitea-release') target.host ||= 'gitea.com';
-  // The shared gallery describes entries with a `group` field of its own; a
-  // preview can therefore arrive without Maven's group. Keep that preview
-  // valid with the catalog default instead of failing the live endpoint.
-  if (type === 'maven-version') target.group ||= 'org.example';
   const required = {
     'jenkins-build': ['job'],
-    'maven-version': ['group', 'artifact'],
     'nuget-version': ['package'],
     'discord-online': ['server']
   };
@@ -388,25 +382,6 @@ async function circleciBuildState(fetchImpl, { user, repo }) {
 }
 
 
-async function mavenVersionState(fetchImpl, { group, artifact }) {
-  const query = `g%3A%22${encodeURIComponent(group)}%22+AND+a%3A%22${encodeURIComponent(artifact)}%22`;
-  const url = `https://search.maven.org/solrsearch/select?q=${query}&core=gav&rows=1&wt=json`;
-  try {
-    const data = await providerJSON(fetchImpl, url);
-    const version = data?.response?.docs?.[0]?.v;
-    if (typeof version === 'string' && version) return statusState('package', version, 'info');
-  } catch {
-    // search.maven.org can be slow or unavailable: try the metadata endpoint below.
-  }
-  const metadataUrl = `https://repo1.maven.org/maven2/${group.split('.').map(encodeURIComponent).join('/')}/${encodeURIComponent(artifact)}/maven-metadata.xml`;
-  try {
-    const xml = await (await providerResponse(fetchImpl, metadataUrl)).text();
-    const version = /<(?:release|latest)>([^<]+)<\/(?:release|latest)>/.exec(xml)?.[1];
-    return version ? statusState('package', version, 'info') : noData('package', 'unavailable');
-  } catch {
-    return noData('package', 'unavailable');
-  }
-}
 
 async function nugetVersionState(fetchImpl, { package: name }) {
   const url = `https://api.nuget.org/v3-flatcontainer/${encodeURIComponent(name.toLowerCase())}/index.json`;
@@ -439,7 +414,6 @@ const THIRD_PARTY_PROVIDERS = {
   'gitea-release': [giteaReleaseState, 'gitea'],
   'jenkins-build': [jenkinsBuildState, 'jenkins'],
   'circleci-build': [circleciBuildState, 'circleci'],
-  'maven-version': [mavenVersionState, 'maven'],
   'nuget-version': [nugetVersionState, 'nuget'],
   'discord-online': [discordOnlineState, 'discord']
 };

@@ -72,10 +72,9 @@ Use these public targets in status examples instead of invented ones (values che
 | `coverage` | `user=codecov&repo=example-python` | 97.61% |
 | `gitlab-release` | `user=gitlab-org&repo=gitlab-runner` | public project |
 | `gitlab-issues` | `user=gitlab-org&repo=gitlab-runner` | public project |
-| `gitea-release` | `user=gitea&repo=gitea&host=gitea.com` | v0.16.0 |
+| `gitea-release` | `user=gitea&repo=tea&host=gitea.com` | v0.16.0 |
 | `circleci-build` | `user=circleci&repo=circleci-docs` | public repository |
 | `jenkins-build` | `job=https://jenkins.debian.net/job/chroot-installation_bookworm_bootstrap/api/json` | SUCCESS |
-| `maven-version` | `group=com.google.guava&artifact=guava` | 33.4.8-jre |
 | `discord-online` | `server=81384788765712384` | online |
 
-Docker pull and Coveralls coverage badges are no longer offered: Docker Hub rate-limits Cloudflare egress IPs with 429 even when authenticated, and Coveralls has no public coverage API (official documentation). `jenkins-build` still requires its `job` URL; `image` is no longer a status parameter.
+Docker, Coveralls and Maven badges are no longer offered: Docker Hub rate-limits Cloudflare egress IPs with 429 even when authenticated, Coveralls has no public coverage API (official documentation), and Maven Central hosts are unreachable from the deployed Worker. `jenkins-build` still requires its `job` URL; `image` is no longer a status parameter.

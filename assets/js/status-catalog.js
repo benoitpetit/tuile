@@ -45,9 +45,7 @@ export const STATUS_CATALOG = [
     examples: { queued: 'waiting', building: 'active', passing: 'good', failing: 'bad', unstable: 'warning', cancelled: 'neutral', 'no builds': 'neutral', unavailable: 'neutral' } },
   { type: 'circleci-build', group: 'CI & quality', name: 'CircleCI pipeline', source: 'CircleCI · latest pipeline', owner: 'circleci', repo: 'circleci-docs',
     examples: { queued: 'waiting', running: 'active', passing: 'good', failing: 'bad', cancelled: 'neutral', 'no pipelines': 'neutral', unavailable: 'neutral' } },
-  { type: 'maven-version', group: 'Packages & sites', name: 'Maven version', source: 'Maven Central · latest version', fields: ['group', 'artifact'],
-    defaults: { group: 'com.google.guava', artifact: 'guava' },
-    examples: { '1.0.219': 'info', unavailable: 'neutral' } },
+
   { type: 'nuget-version', group: 'Packages & sites', name: 'NuGet version', source: 'NuGet · latest version', fields: ['package'],
     defaults: { package: 'Newtonsoft.Json' },
     examples: { '2.1.0': 'info', unavailable: 'neutral' } },
