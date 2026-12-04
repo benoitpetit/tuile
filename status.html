@@ -129,6 +129,21 @@
         <label for="site">Site address (https only)</label>
         <input id="site" type="url" maxlength="255" placeholder="https://example.com" autocomplete="off">
       </div>
+      <div class="field" data-status-field="host" hidden>
+        <label for="host">Gitea host</label>
+        <select id="host">
+          <option value="gitea.com">gitea.com</option>
+          <option value="codeberg.org">codeberg.org</option>
+        </select>
+      </div>
+      <div class="field" data-status-field="job" hidden>
+        <label for="job">Jenkins job URL (public https)</label>
+        <input id="job" type="url" maxlength="255" placeholder="https://jenkins.example.com/job/name/api/json" autocomplete="off">
+      </div>
+      <div class="field" data-status-field="server" hidden>
+        <label for="server">Discord server ID</label>
+        <input id="server" type="text" inputmode="numeric" maxlength="20" placeholder="81384788765712384" autocomplete="off">
+      </div>
       <div class="field field-row">
         <div>
           <label for="theme">Preview theme</label>

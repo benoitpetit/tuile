@@ -10,7 +10,7 @@ import { renderStatusBadge, statusState } from './status-design.js';
 const $ = (id) => document.getElementById(id);
 const fields = ['type', 'user', 'repo', 'theme', 'finish', 'title', 'font', 'animation',
   'accent', 'accent2', 'icon', 'speed', 'layout', 'workflow', 'branch', 'environment', 'pr', 'channel',
-  'package', 'registry', 'site'];
+  'package', 'registry', 'site', 'host', 'job', 'server'];
 const sourceFields = [...document.querySelectorAll('[data-status-field]')];
 for (const name of STATUS_GROUPS) {
   const group = document.createElement('optgroup');
@@ -76,7 +76,7 @@ function setStatus(message) {
 function update() {
   const entry = STATUS_CATALOG.find(({ type }) => type === $('type').value);
   $('status-source').textContent = entry.source;
-  const repoless = ['service', 'package', 'uptime'].includes(entry.type);
+  const repoless = ['service', 'package', 'uptime', 'jenkins-build', 'nuget-version', 'discord-online'].includes(entry.type);
   $('repository-target').hidden = repoless;
   for (const field of sourceFields) field.hidden = !entry.fields?.includes(field.dataset.statusField);
   const theme = $('theme').value;
@@ -113,6 +113,10 @@ function update() {
   const error = !repoless && !validRepo ? 'Enter a valid owner and repository.'
     : workflow && (!/^[\w.-]+$/.test(workflow) || ['.', '..'].includes(workflow)) ? 'Enter a workflow file name or ID.'
     : pr && !/^[1-9]\d{0,14}$/.test(pr) ? 'Enter a valid pull request number.'
+    : entry.type === 'jenkins-build' && !/^https:\/\/[^\s/]+\/job\//.test(params.get('job') || '')
+      ? 'Enter a public https Jenkins job URL.'
+    : entry.type === 'discord-online' && !/^\d{1,20}$/.test(params.get('server') || '')
+      ? 'Enter a numeric Discord server ID.'
     : missingTarget ? `Preview: ${missingTarget}.`
     : '';
   if (error) {
@@ -141,8 +145,10 @@ function update() {
     img.src = previewURL;
   });
 
-  const subject = entry.type === 'package' ? params.get('package')
-    : entry.type === 'uptime' ? site.replace(/^https:\/\//, '') : `${user}/${repo}`;
+  const subject = entry.type === 'package' || entry.type === 'nuget-version' ? params.get('package')
+    : entry.type === 'uptime' ? site.replace(/^https:\/\//, '')
+      : entry.type === 'jenkins-build' ? (params.get('job') || 'jenkins').split('/').filter(Boolean).slice(-2).join('/')
+        : entry.type === 'discord-online' ? params.get('server') : `${user}/${repo}`;
   const target = entry.type === 'service' ? 'GitHub' : subject;
   const snippets = buildSnippets({
     name: `${target.replace('/', '-')}-${entry.type}`,
