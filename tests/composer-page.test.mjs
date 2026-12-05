@@ -240,19 +240,18 @@ test('the live badge can be added from a valid repository URL without successful
   assert.doesNotMatch(js, /if\s*\(!repository\)\s*\{\s*repoStatus\.textContent\s*=\s*'Analyze a public GitHub repository/);
 });
 
-test('Composer puts the README block below Preview on desktop and after the workspace on mobile', async () => {
+test('Composer keeps the README block in a sticky rail directly below Preview', async () => {
   const html = await read('composer.html');
   const css = await read('assets/css/style.css');
 
-  assert.match(html, /<section class="panel composer-live">[\s\S]*?<\/section>\s*<\/div>\s*<section class="panel composer-preview-panel">\s*<div class="panel-head">Live preview<\/div>/);
-  assert.match(html, /<section class="panel composer-preview-panel">[\s\S]*?<\/section>\s*<section class="panel composer-selection">[\s\S]*<textarea id="composer-snippet"/);
+  assert.match(html, /<section class="panel composer-live">[\s\S]*?<\/section>\s*<\/div>\s*<div class="composer-output-rail">\s*<section class="panel composer-preview-panel">\s*<div class="panel-head">Live preview<\/div>/);
+  assert.match(html, /<div class="composer-output-rail">\s*<section class="panel composer-preview-panel">[\s\S]*?<\/section>\s*<section class="panel composer-selection">[\s\S]*<textarea id="composer-snippet"/);
   assert.equal((html.match(/id="composer-preview"/g) || []).length, 1);
-  assert.match(css, /\.composer-layout\s*\{[^}]*grid-template-areas:\s*"workspace preview"\s*"workspace selection"/s);
-  assert.match(css, /\.composer-selection\s*\{[^}]*grid-area:\s*selection/s);
+  assert.match(css, /\.composer-layout\s*\{[^}]*grid-template-areas:\s*"workspace rail"/s);
+  assert.match(css, /\.composer-output-rail\s*\{[^}]*position:\s*sticky;[^}]*top:\s*78px;[^}]*max-height:\s*calc\(100dvh\s*-\s*94px\)/s);
   assert.match(css, /\.composer-layout\s*\{[^}]*grid-template-columns:\s*minmax\(310px,\s*380px\)\s+minmax\(0,\s*1fr\)/s);
-  assert.match(css, /\.composer-preview-panel\s*\{[^}]*position:\s*sticky;[^}]*top:\s*78px/s);
-  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-layout\s*\{[^}]*grid-template-areas:\s*"preview"\s*"workspace"\s*"selection"/s);
-  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-preview-panel\s*\{[^}]*position:\s*sticky;[^}]*top:\s*62px/s);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-layout\s*\{[^}]*grid-template-areas:\s*"rail"\s*"workspace"/s);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-output-rail\s*\{[^}]*top:\s*62px;[^}]*max-height:\s*calc\(100dvh\s*-\s*74px\)/s);
 });
 
 test('Composer preview reuses the Configurator preview stage and follows the selected site theme', async () => {

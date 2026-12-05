@@ -100,6 +100,14 @@ test('catalog badge editor posts a normalized badge only in Composer mode and re
   assert.match(js, /pageParams\.set\('composer',\s*'1'\)/);
 });
 
+test('Use this badge stays in a fixed Composer-only action bar', async () => {
+  const css = await read('assets/css/style.css');
+
+  assert.match(css, /html\.composer-embed #composer-apply-row:not\(\[hidden\]\)\s*\{[^}]*position:\s*fixed;[^}]*bottom:\s*0;[^}]*z-index:\s*80/s);
+  assert.match(css, /html\.composer-embed #composer-apply\s*\{[^}]*min-height:\s*42px;[^}]*padding-inline:\s*20px/s);
+  assert.match(css, /html\.composer-embed body\s*\{\s*padding-bottom:\s*68px;\s*\}/);
+});
+
 test('unchanged badge animation stays disabled when its saved config uses none', async () => {
   const js = await read('assets/js/configurator.js');
   assert.match(js, /const\s+animOn\s*=\s*normalizedAnim\s*!==\s*'none'/);

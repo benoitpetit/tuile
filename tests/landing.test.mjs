@@ -42,8 +42,8 @@ test('mobile navigation and its resize behavior share the 1100px breakpoint', as
 
   assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-toggle\s*\{[^}]*display:\s*flex/s);
   assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav\s*\{[^}]*display:\s*none/s);
-  assert.match(css, /\.nav\.open\s*\{\s*display:\s*grid/);
-  assert.match(css, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /\.nav\.open\s*\{\s*display:\s*block/);
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav\s*\{[^}]*left:\s*14px;[^}]*right:\s*14px;[^}]*border:\s*1px solid var\(--line\)/s);
   assert.match(css, /\.nav a,\s*\.nav-group > summary\s*\{[^}]*white-space:\s*nowrap/s);
   assert.match(site, /window\.innerWidth\s*>\s*1100/);
   assert.match(css, /section\[id\]\s*\{[^}]*scroll-margin-top:/);
@@ -91,12 +91,11 @@ test('desktop navigation dropdowns are readable and the final one stays inside t
   assert.match(js, /querySelector\('summary'\)\?\.addEventListener\('click'/);
 });
 
-test('mobile navigation keeps two top-level columns and nests each submenu in one indented column', async () => {
+test('mobile navigation uses a single-column menu with indented nested destinations', async () => {
   const css = await read('assets/css/style.css');
 
-  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
-  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-group\[open\]\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s);
-  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-submenu\s*\{[^}]*position:\s*static;[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);[^}]*margin-left:\s*12px;[^}]*border-left:\s*1px solid var\(--line\)/s);
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav\.open\s*\{\s*display:\s*block/s);
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-submenu\s*\{[^}]*position:\s*static;[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);[^}]*margin:\s*0 0 6px 12px;[^}]*border-left:\s*1px solid var\(--line\)/s);
   assert.doesNotMatch(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-submenu\s*\{[^}]*grid-template-columns:\s*repeat\(2/s);
 });
 
