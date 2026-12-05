@@ -42,6 +42,15 @@ const editorDialog = $('editor-dialog');
 const editorDialogTitle = $('editor-dialog-title');
 const editorFrame = $('editor-frame');
 
+function preventMobileRepositoryAutofocus() {
+  if (window.matchMedia('(max-width: 900px)').matches && document.activeElement === repoUrl) {
+    repoUrl.blur();
+  }
+}
+
+preventMobileRepositoryAutofocus();
+window.addEventListener('pageshow', preventMobileRepositoryAutofocus);
+
 const GITHUB_REPOSITORY_STATUSES = STATUS_CATALOG.filter(({ type, source }) =>
   type !== 'service' && (source.includes('GitHub') || source.startsWith('Codecov'))
 );

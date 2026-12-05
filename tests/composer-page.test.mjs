@@ -55,6 +55,15 @@ test('manual Composer entry focuses catalog search without scrolling the page', 
   assert.match(js, /catalogSearch\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
 });
 
+test('mobile Composer does not restore focus to the GitHub URL input on page load', async () => {
+  const html = await read('composer.html');
+  const js = await read('assets/js/composer.js');
+
+  assert.doesNotMatch(html, /<input\b[^>]*\bautofocus\b/i);
+  assert.match(js, /function preventMobileRepositoryAutofocus\(\)\s*\{[^}]*matchMedia\('\(max-width:\s*900px\)'\)[^}]*document\.activeElement\s*===\s*repoUrl[^}]*repoUrl\.blur\(\)/s);
+  assert.match(js, /window\.addEventListener\('pageshow',\s*preventMobileRepositoryAutofocus\)/);
+});
+
 test('repository input rejects non-forge addresses and accepts configured Git forge URLs', async () => {
   const html = await read('composer.html');
   const js = await read('assets/js/composer.js');
@@ -233,7 +242,7 @@ test('Composer puts the README block below Preview on desktop and after the work
   const html = await read('composer.html');
   const css = await read('assets/css/style.css');
 
-  assert.match(html, /<section class="panel composer-live">[\s\S]*?<\/section>\s*<\/div>\s*<section class="panel composer-preview-panel">\s*<div class="panel-head">Preview<\/div>/);
+  assert.match(html, /<section class="panel composer-live">[\s\S]*?<\/section>\s*<\/div>\s*<section class="panel composer-preview-panel">\s*<div class="panel-head">Live preview<\/div>/);
   assert.match(html, /<section class="panel composer-preview-panel">[\s\S]*?<\/section>\s*<section class="panel composer-selection">[\s\S]*<textarea id="composer-snippet"/);
   assert.equal((html.match(/id="composer-preview"/g) || []).length, 1);
   assert.match(css, /\.composer-layout\s*\{[^}]*grid-template-areas:\s*"workspace preview"\s*"workspace selection"/s);
@@ -249,8 +258,10 @@ test('Composer preview reuses the Configurator preview stage and follows the sel
   const js = await read('assets/js/composer.js');
   const css = await read('assets/css/style.css');
 
+  assert.match(html, /<section class="panel composer-preview-panel">\s*<div class="panel-head">Live preview<\/div>/);
   assert.match(html, /class="composer-preview preview-stage mobile-preview-frame" id="composer-preview"/);
   assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-preview\.mobile-preview-frame:not\(\[data-layout="grid"\]\)\s*\{\s*display:\s*flex;\s*\}/);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-preview \.composer-preview-badge\s*\{[^}]*max-height:\s*84px;[^}]*object-fit:\s*contain/s);
   assert.match(js, /composerPreview\.dataset\.previewTheme\s*=\s*pageTheme\(\)/);
   assert.match(css, /\.preview-stage\s*\{[^}]*background-image:\s*radial-gradient\(var\(--line\)\s*\.6px,\s*transparent\s*\.6px\)/s);
   assert.match(css, /\.preview-stage\[data-preview-theme="dark"\]/);
@@ -280,8 +291,9 @@ test('embedded Configurator preview uses the dialog offset without changing stan
 
   assert.match(css, /\.preview-panel\s*\{[^}]*position:\s*sticky;[^}]*top:\s*78px/s);
   assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.mobile-preview\s*\{[^}]*position:\s*sticky;[^}]*top:\s*62px/s);
-  assert.match(css, /html\.composer-embed\s+\.preview-panel\s*\{[^}]*top:\s*8px/s);
-  assert.match(css, /html\.composer-embed\s+\.mobile-preview\s*\{[^}]*top:\s*8px/s);
+  assert.match(css, /html\.composer-embed\s+\.config-layout\s*\{[^}]*padding:\s*0\s+0\s+16px/s);
+  assert.match(css, /html\.composer-embed\s+\.preview-panel\s*\{[^}]*top:\s*0/s);
+  assert.match(css, /html\.composer-embed\s+\.mobile-preview\s*\{[^}]*top:\s*0;[^}]*padding-top:\s*0/s);
 });
 
 test('welcome repository input gets a luminous signal border in dark mode', async () => {

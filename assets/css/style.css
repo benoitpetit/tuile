@@ -956,8 +956,8 @@ html.composer-embed main.container {
   margin-inline: auto;
 }
 html.composer-embed main.container > div:first-child { display: none; }
-html.composer-embed .config-layout { padding: 8px 0 16px; }
-html.composer-embed .preview-panel { top: 8px; }
+html.composer-embed .config-layout { padding: 0 0 16px; }
+html.composer-embed .preview-panel { top: 0; }
 
 .status-samples { padding: 12px; border-bottom: 1px solid var(--line); }
 .status-samples summary { cursor: pointer; font-weight: 600; }
@@ -1090,7 +1090,7 @@ html.composer-embed .preview-panel { top: 8px; }
     background: var(--paper);
     border-bottom: 1px solid var(--line);
   }
-  html.composer-embed .mobile-preview { top: 8px; }
+  html.composer-embed .mobile-preview { top: 0; padding-top: 0; }
   .mobile-preview-head {
     display: flex; justify-content: space-between; gap: 10px;
     margin-bottom: 6px;
@@ -1116,6 +1116,7 @@ html.composer-embed .preview-panel { top: 8px; }
     display: block; max-width: 100%; max-height: 84px;
     object-fit: contain; transform-origin: center;
   }
+  .composer-preview .composer-preview-badge { max-height: 84px; object-fit: contain; }
   .mobile-preview-stats .mobile-preview-frame { height: 140px; }
   .mobile-preview-stats img { max-height: 120px; }
   .config-layout .preview-stage { display: none; }
