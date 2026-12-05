@@ -36,7 +36,7 @@ test('Composer starts with a repository welcome and offers a manual route into t
   const html = await read('composer.html');
   const js = await read('assets/js/composer.js');
 
-  assert.match(html, /<section class="composer-welcome" id="composer-welcome"[^>]*>[\s\S]*<h1[^>]*>Everything starts with a README\.<\/h1>/);
+  assert.match(html, /<section class="composer-welcome" id="composer-welcome"[^>]*>[\s\S]*<h1 id="composer-welcome-title">Compose a badge block for your README\.<\/h1>/);
   assert.match(html, /<section class="panel composer-import" id="composer-import-panel">[\s\S]*<input id="repo-url"/);
   assert.match(html, /id="composer-start-link"[^>]*>I'd rather do it myself<\/a>/);
   assert.match(html, /<div id="composer-layout" class="composer-layout" hidden>/);
@@ -273,6 +273,15 @@ test('Composer styling follows Tuile tokens and keeps its mobile preview compact
   assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-layout\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s);
   assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-preview\s*\{[^}]*height:\s*104px/s);
   assert.match(css, /\.composer-dialog\s*\{[^}]*max-height:/s);
+});
+
+test('embedded Configurator preview uses the dialog offset without changing standalone sticky positions', async () => {
+  const css = await read('assets/css/style.css');
+
+  assert.match(css, /\.preview-panel\s*\{[^}]*position:\s*sticky;[^}]*top:\s*78px/s);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.mobile-preview\s*\{[^}]*position:\s*sticky;[^}]*top:\s*62px/s);
+  assert.match(css, /html\.composer-embed\s+\.preview-panel\s*\{[^}]*top:\s*8px/s);
+  assert.match(css, /html\.composer-embed\s+\.mobile-preview\s*\{[^}]*top:\s*8px/s);
 });
 
 test('welcome repository input gets a luminous signal border in dark mode', async () => {

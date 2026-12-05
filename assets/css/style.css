@@ -957,6 +957,7 @@ html.composer-embed main.container {
 }
 html.composer-embed main.container > div:first-child { display: none; }
 html.composer-embed .config-layout { padding: 8px 0 16px; }
+html.composer-embed .preview-panel { top: 8px; }
 
 .status-samples { padding: 12px; border-bottom: 1px solid var(--line); }
 .status-samples summary { cursor: pointer; font-weight: 600; }
@@ -1089,6 +1090,7 @@ html.composer-embed .config-layout { padding: 8px 0 16px; }
     background: var(--paper);
     border-bottom: 1px solid var(--line);
   }
+  html.composer-embed .mobile-preview { top: 8px; }
   .mobile-preview-head {
     display: flex; justify-content: space-between; gap: 10px;
     margin-bottom: 6px;
