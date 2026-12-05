@@ -67,16 +67,32 @@
       tuile
     </a>
     <nav class="nav" id="site-nav" aria-label="Main navigation">
-      <a href="#collections">Explore</a>
-      <a href="#badges">Badges</a>
-      <a href="#headers">Headers</a>
-      <a href="#stats">GitHub stats</a>
-      <a href="#charts">Charts</a>
-      <a href="#status">Live status</a>
-      <a href="#usage">How to use</a>
-      <a href="#agents">AI agents</a>
-      <a href="#hosting">Hosting</a>
-      <a href="configurator.html">Build your own</a>
+      <details class="nav-group" name="site-nav-menu">
+        <summary>Browse</summary>
+        <div class="nav-submenu">
+          <a href="#collections">Explore</a>
+          <a href="#badges">Badges</a>
+          <a href="#headers">Headers</a>
+          <a href="#stats">GitHub stats</a>
+          <a href="#charts">Charts</a>
+          <a href="#status">Live status</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-nav-menu">
+        <summary>Learn</summary>
+        <div class="nav-submenu">
+          <a href="#usage">How to use</a>
+          <a href="#agents">AI agents</a>
+          <a href="#hosting">Hosting</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-nav-menu">
+        <summary>Build</summary>
+        <div class="nav-submenu">
+          <a href="configurator.html">Build your own</a>
+          <a href="composer.html">Composer</a>
+        </div>
+      </details>
       <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
     </nav>
     <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">

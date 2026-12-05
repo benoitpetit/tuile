@@ -8,6 +8,7 @@ import { STATUS_CATALOG, STATUS_GROUPS, STATUS_BASE as BASE } from './status-cat
 import { targetLabels } from './status-labels.js';
 import { normalizeGiteaHost } from './gitea-host.js';
 import { renderStatusBadge, statusState } from './status-design.js';
+import { validateStatusParams } from './status-validation.js';
 
 const $ = (id) => document.getElementById(id);
 const fields = ['type', 'user', 'repo', 'theme', 'finish', 'title', 'font', 'animation',
@@ -23,6 +24,10 @@ for (const groupName of STATUS_GROUPS) {
   $('type').append(group);
 }
 const query = new URLSearchParams(location.search);
+const composerRequestId = query.get('requestId') || '';
+const composerMode = query.get('composer') === '1'
+  && Boolean(composerRequestId)
+  && window.parent !== window;
 if (!STATUS_CATALOG.some(({ type }) => type === query.get('type'))) query.delete('type');
 const example = STATUS_CATALOG.find(({ type }) => type === query.get('type'));
 if (example?.owner && !query.has('user') && !query.has('repo')) {
@@ -107,25 +112,12 @@ function update() {
   const repo = $('repo').value.trim();
   const images = [$('status-img'), $('mobile-status-img')].filter(Boolean);
   $('speed-out').textContent = Number($('speed').value).toFixed(1) + '×';
-  const validRepo = /^[A-Za-z0-9-]{1,39}$/.test(user) && /^[A-Za-z0-9._-]{1,100}$/.test(repo) && !['.', '..'].includes(repo);
   const params = paramsFor(theme);
-  const workflow = params.get('workflow');
-  const pr = params.get('pr');
-  const site = params.get('site');
-  // A missing required value shows a readable placeholder badge instead of an
-  // empty preview: the live URL would return 400 until the field is filled.
-  const missingTarget = entry.type === 'package' && !params.get('package') ? 'set a name'
-    : entry.type === 'uptime' && !/^https:\/\/[^\s/]+$/.test(site || '') ? 'set an https:// URL'
+  const error = validateStatusParams(params);
+  const missingTarget = error?.startsWith('Preview: ')
+    ? error.slice('Preview: '.length).replace(/\.$/, '')
     : '';
-  const error = !repoless && !validRepo ? 'Enter a valid owner and repository.'
-    : workflow && (!/^[\w.-]+$/.test(workflow) || ['.', '..'].includes(workflow)) ? 'Enter a workflow file name or ID.'
-    : pr && !/^[1-9]\d{0,14}$/.test(pr) ? 'Enter a valid pull request number.'
-    : entry.type === 'jenkins-build' && !/^https:\/\/[^\s/]+\/job\//.test(params.get('job') || '')
-      ? 'Enter a public https Jenkins job URL.'
-    : entry.type === 'discord-online' && !/^\d{1,20}$/.test(params.get('server') || '')
-      ? 'Enter a numeric Discord server ID.'
-    : missingTarget ? `Preview: ${missingTarget}.`
-    : '';
+  if (composerApply) composerApply.disabled = !composerMode || Boolean(error);
   if (error) {
     setStatus(error);
     const label = entry.type === 'service' ? 'github' : entry.type === 'pulls' && params.has('pr')
@@ -176,5 +168,21 @@ $('status-examples').parentElement.addEventListener('toggle', update);
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => copy($(btn.dataset.copy).value, 'Copied!'));
 });
+
+const composerApply = $('composer-apply');
+const composerApplyRow = $('composer-apply-row');
+if (composerApply) {
+  composerApply.hidden = !composerMode;
+  if (composerApplyRow) composerApplyRow.hidden = !composerMode;
+  composerApply.addEventListener('click', () => {
+    if (!composerMode || !composerRequestId) return;
+    window.parent.postMessage({
+      type: 'tuile:composer:apply',
+      requestId: composerRequestId,
+      kind: 'live-status',
+      value: Object.fromEntries(paramsFor($('theme').value))
+    }, location.origin);
+  });
+}
 
 update();

@@ -44,15 +44,53 @@ test('mobile navigation and its resize behavior share the 1100px breakpoint', as
   assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav\s*\{[^}]*display:\s*none/s);
   assert.match(css, /\.nav\.open\s*\{\s*display:\s*grid/);
   assert.match(css, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(css, /\.nav a\s*\{[^}]*white-space:\s*nowrap/s);
+  assert.match(css, /\.nav a,\s*\.nav-group > summary\s*\{[^}]*white-space:\s*nowrap/s);
   assert.match(site, /window\.innerWidth\s*>\s*1100/);
   assert.match(css, /section\[id\]\s*\{[^}]*scroll-margin-top:/);
   assert.match(css, /\.nav\s*\{[^}]*max-height:\s*calc\(100(?:d)?vh\s*-\s*62px\)[^}]*overflow-y:\s*auto/s);
 });
 
+test('all pages group navigation destinations into the same native submenus', async () => {
+  const pages = ['index.html', 'configurator.html', 'stats.html', 'charts.html', 'status.html', 'composer.html'];
+  const expected = [
+    { title: 'Browse', links: ['#collections', '#badges', '#headers', '#stats', '#charts', '#status'] },
+    { title: 'Learn', links: ['#usage', '#agents', '#hosting'] },
+    { title: 'Build', links: ['configurator.html', 'composer.html'] }
+  ];
+
+  for (const page of pages) {
+    const html = await read(page);
+    const nav = html.match(/<nav\b(?=[^>]*\bid="site-nav")[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, `${page} has navigation`);
+
+    const groups = [...nav.matchAll(/<details\b[^>]*class="nav-group"[^>]*>([\s\S]*?)<\/details>/g)]
+      .map(([, group]) => ({
+        title: group.match(/<summary>([^<]+)<\/summary>/)?.[1],
+        links: [...group.matchAll(/<a\b[^>]*href="([^"]+)"/g)]
+          .map(([, href]) => href.replace(/^index\.html(?=#)/, ''))
+      }));
+
+    assert.deepEqual(groups, expected, `${page} uses the Browse, Learn and Build submenus`);
+    assert.equal((nav.match(/<details\b[^>]*name="site-nav-menu"/g) || []).length, 3,
+      `${page} uses one exclusive native disclosure group`);
+    assert.match(nav, /<a href="https:\/\/github\.com\/benoitpetit\/tuile"[^>]*>GitHub ↗<\/a>/);
+  }
+});
+
+test('desktop navigation submenus and mobile disclosure styling use the shared design tokens', async () => {
+  const css = await read('assets/css/style.css');
+  const js = await read('assets/js/site.js');
+  assert.match(css, /\.nav-group\s*\{[^}]*position:\s*relative/s);
+  assert.match(css, /\.nav-submenu\s*\{[^}]*position:\s*absolute/s);
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-group\[open\]\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s);
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-submenu\s*\{[^}]*position:\s*static/s);
+  assert.match(js, /querySelectorAll\('\.nav-group'\)/);
+  assert.match(js, /querySelector\('summary'\)\?\.addEventListener\('click'/);
+});
+
 test('all pages expose the same ordered navigation destinations', async () => {
-  const pages = ['index.html', 'configurator.html', 'stats.html', 'charts.html', 'status.html'];
-  const expected = ['#collections', '#badges', '#headers', '#stats', '#charts', '#status', '#usage', '#agents', '#hosting', 'configurator.html', 'https://github.com/benoitpetit/tuile'];
+  const pages = ['index.html', 'configurator.html', 'stats.html', 'charts.html', 'status.html', 'composer.html'];
+  const expected = ['#collections', '#badges', '#headers', '#stats', '#charts', '#status', '#usage', '#agents', '#hosting', 'configurator.html', 'composer.html', 'https://github.com/benoitpetit/tuile'];
   for (const page of pages) {
     const html = await read(page);
     const nav = html.match(/<nav\b(?=[^>]*\bid="site-nav")[^>]*>([\s\S]*?)<\/nav>/)?.[1];

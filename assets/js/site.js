@@ -53,18 +53,43 @@ if (navToggle && siteNav) {
   const backdrop = document.createElement('div');
   backdrop.className = 'nav-backdrop';
   document.body.appendChild(backdrop);
+  const navGroups = [...siteNav.querySelectorAll('.nav-group')];
+  const closeGroups = () => navGroups.forEach((group) => { group.open = false; });
 
   const setMenu = (open) => {
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     siteNav.classList.toggle('open', open);
     backdrop.classList.toggle('show', open);
+    if (!open) closeGroups();
   };
 
   backdrop.addEventListener('click', () => setMenu(false));
   navToggle.addEventListener('click', () => setMenu(navToggle.getAttribute('aria-expanded') !== 'true'));
+  navGroups.forEach((group) => {
+    group.querySelector('summary')?.addEventListener('click', () => {
+      navGroups.forEach((other) => { if (other !== group) other.open = false; });
+    });
+    group.addEventListener('toggle', () => {
+      if (group.open) navGroups.forEach((other) => { if (other !== group) other.open = false; });
+    });
+  });
   siteNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setMenu(false); });
+  document.addEventListener('click', (event) => {
+    if (!siteNav.contains(event.target)) closeGroups();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const openGroup = navGroups.find((group) => group.open);
+    if (openGroup) {
+      openGroup.open = false;
+      openGroup.querySelector('summary')?.focus();
+    }
+    if (navToggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      navToggle.focus();
+    }
+  });
   window.addEventListener('resize', () => { if (window.innerWidth > 1100) setMenu(false); });
 }
 

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>README badge composer — tuile</title>
+  <meta name="description" content="Compose a linked, configurable block of Tuile badges for your README.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://benoitpetit.github.io/tuile/composer.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <script>
+    (function () {
+      var saved = localStorage.getItem('tuile-theme');
+      var theme = (saved === 'light' || saved === 'dark')
+        ? saved
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><img class="brand-logo" src="assets/logo-mark.png" alt="" aria-hidden="true" width="13" height="13"></span>
+      tuile
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main navigation">
+      <details class="nav-group" name="site-nav-menu">
+        <summary>Browse</summary>
+        <div class="nav-submenu">
+          <a href="index.html#collections">Explore</a>
+          <a href="index.html#badges">Badges</a>
+          <a href="index.html#headers">Headers</a>
+          <a href="index.html#stats">GitHub stats</a>
+          <a href="index.html#charts">Charts</a>
+          <a href="index.html#status">Live status</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-nav-menu">
+        <summary>Learn</summary>
+        <div class="nav-submenu">
+          <a href="index.html#usage">How to use</a>
+          <a href="index.html#agents">AI agents</a>
+          <a href="index.html#hosting">Hosting</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-nav-menu">
+        <summary>Build</summary>
+        <div class="nav-submenu">
+          <a href="configurator.html">Build your own</a>
+          <a href="composer.html" aria-current="page">Composer</a>
+        </div>
+      </details>
+      <a href="https://github.com/benoitpetit/tuile" target="_blank" rel="noopener" title="GitHub repository">GitHub ↗</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch theme" title="Switch theme"></button>
+  </div>
+</header>
+
+<main class="container composer-page">
+  <div class="composer-intro">
+    <span class="eyebrow">README badge composer</span>
+    <h1>Put your badges together.</h1>
+    <p class="lead">Choose Tuile badges, link them where you like, and copy one README-ready block.</p>
+  </div>
+
+  <div class="composer-layout">
+    <div class="composer-workspace">
+      <section class="panel composer-import">
+        <div class="panel-head">Start with a GitHub repository</div>
+        <form class="field" id="repo-import-form">
+          <label for="repo-url">Public GitHub repository URL</label>
+          <div class="composer-import-row">
+            <input id="repo-url" type="url" placeholder="https://github.com/owner/repository" autocomplete="url">
+            <button class="btn btn-primary" type="submit">Suggest badges</button>
+          </div>
+          <p class="hint" id="repo-status" role="status" aria-live="polite">Import is optional; the catalog below is ready to browse.</p>
+        </form>
+        <div class="composer-suggestions" id="suggestions" aria-live="polite"></div>
+      </section>
+
+      <section class="panel composer-catalog">
+        <div class="panel-head">Badge catalog <span id="catalog-count" class="composer-count"></span></div>
+        <div class="field composer-filter-row">
+          <div>
+            <label for="catalog-search">Find a badge</label>
+            <input id="catalog-search" type="search" placeholder="Search languages, tools, frameworks…">
+          </div>
+          <div>
+            <label for="catalog-category">Category</label>
+            <select id="catalog-category"><option value="">All categories</option></select>
+          </div>
+        </div>
+        <div class="composer-catalog-grid" id="catalog-grid" role="group" aria-label="Available catalog badges"></div>
+      </section>
+
+      <section class="panel composer-live">
+        <div class="panel-head">Add a live GitHub badge</div>
+        <div class="field">
+          <label for="live-type">Live badge type</label>
+          <div class="composer-import-row">
+            <select id="live-type"></select>
+            <button class="btn" type="button" id="add-live-badge" disabled>Add live badge</button>
+          </div>
+          <span class="hint">Analyze a public repository first so the live badge points to the right owner and repository.</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel composer-selection">
+      <div class="panel-head">Your README block <span class="composer-count" id="selection-count">0 badges</span></div>
+      <div class="composer-selected-content">
+        <p class="composer-empty" id="selection-empty">Add badges from the catalog or analyze a public repository.</p>
+        <ol class="composer-selected-list" id="selected-list" aria-label="Selected badges"></ol>
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="alignment">Alignment</label>
+          <select id="alignment">
+            <option value="left">Left</option>
+            <option value="center" selected>Center</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+        <div>
+          <label for="layout">Layout</label>
+          <select id="layout">
+            <option value="inline" selected>In a row</option>
+            <option value="stacked">One per line</option>
+            <option value="grid">Grid · 3 columns</option>
+          </select>
+        </div>
+      </div>
+      <div class="composer-preview-wrap">
+        <div class="panel-head">Preview</div>
+        <div class="composer-preview" id="composer-preview" data-alignment="center" data-layout="inline">
+          <p class="composer-empty">Your preview will appear here.</p>
+        </div>
+      </div>
+      <div class="composer-output">
+        <label for="composer-snippet">README HTML</label>
+        <textarea id="composer-snippet" class="output-area" readonly spellcheck="false" aria-label="README badge snippet"></textarea>
+        <button class="btn btn-primary" type="button" id="copy-snippet">Copy README snippet</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>tuile</strong>: free badges for READMEs.</span>
+    <span>Catalog images and public live data · no account or project storage.</span>
+    <span>Made with love by <a href="https://devbyben.fr" target="_blank" rel="noopener">benoitpetit</a></span>
+  </div>
+</footer>
+
+<dialog class="composer-dialog" id="editor-dialog" aria-labelledby="editor-dialog-title">
+  <div class="composer-dialog-head">
+    <h2 id="editor-dialog-title">Configure badge</h2>
+    <button class="icon-btn" type="button" id="editor-dialog-close" aria-label="Close badge editor">×</button>
+  </div>
+  <iframe id="editor-frame" title="Tuile badge editor"></iframe>
+</dialog>
+
+<script type="module" src="assets/js/composer.js"></script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://stats.devbyben.fr/js/pa-5EcTcDF3u_Z7YLBMLisbP.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</body>
+</html>

@@ -15,6 +15,13 @@ const svgOutput = $('svg-output');
 const mdOutput = $('markdown-output');
 const htmlOutput = $('html-output');
 const shareUrl = $('share-url');
+const searchParams = new URLSearchParams(location.search);
+const composerRequestId = searchParams.get('requestId') || '';
+const composerMode = searchParams.get('composer') === '1'
+  && Boolean(composerRequestId)
+  && window.parent !== window;
+const composerApply = $('composer-apply');
+const composerApplyRow = $('composer-apply-row');
 
 let zoom = 1;
 const ZOOM_MIN = 1;
@@ -144,6 +151,8 @@ $('icon-search').addEventListener('input', () => {
 /* ---------- Mode ---------- */
 function setMode(next, rerender = true) {
   mode = next === 'badge' ? 'badge' : 'tile';
+  if (composerApply) composerApply.hidden = !composerMode || mode !== 'badge';
+  if (composerApplyRow) composerApplyRow.hidden = !composerMode || mode !== 'badge';
   document.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
   document.querySelectorAll('[data-mode-visible]').forEach((el) => { el.hidden = el.dataset.modeVisible !== mode; });
   $('title-label').textContent = mode === 'badge' ? 'Badge label' : 'Title';
@@ -219,9 +228,10 @@ function writeConfig(c) {
 
   const normalizedAnim = isBadge ? normalizeBadge(base).animation : normalizeConfig(base).animation;
   const allowed = refreshAnimationOptions(normalizedAnim).map(([v]) => v);
-  const anim = allowed.includes(normalizedAnim) ? normalizedAnim : allowed[0];
-  $('anim-toggle').setAttribute('aria-pressed', String(anim !== 'none'));
-  $('animation').disabled = anim === 'none';
+  const animOn = normalizedAnim !== 'none';
+  const anim = animOn && allowed.includes(normalizedAnim) ? normalizedAnim : allowed[0];
+  $('anim-toggle').setAttribute('aria-pressed', String(animOn));
+  $('animation').disabled = !animOn;
   $('animation').value = anim;
 
   selectedIcon = base.icon;
@@ -299,7 +309,15 @@ function update() {
   const url = PUBLIC_BASE + 'configurator.html' + (mode === 'badge' ? '?mode=badge' : '') + hash;
   shareUrl.value = url;
   shareUrl.scrollLeft = 0;
-  history.replaceState(null, '', (mode === 'badge' ? '?mode=badge' : location.pathname) + hash);
+  const pageParams = new URLSearchParams(location.search);
+  if (mode === 'badge') pageParams.set('mode', 'badge');
+  else pageParams.delete('mode');
+  if (composerMode) {
+    pageParams.set('composer', '1');
+    pageParams.set('requestId', composerRequestId);
+  }
+  const pageQuery = pageParams.toString();
+  history.replaceState(null, '', (pageQuery ? `?${pageQuery}` : location.pathname) + hash);
   applyZoom();
 }
 
@@ -353,6 +371,18 @@ document.querySelectorAll('[data-action]').forEach((btn) => btn.addEventListener
   }
 }));
 
+if (composerApply) {
+  composerApply.addEventListener('click', () => {
+    if (!composerMode || mode !== 'badge' || !composerRequestId) return;
+    window.parent.postMessage({
+      type: 'tuile:composer:apply',
+      requestId: composerRequestId,
+      kind: 'configured-badge',
+      value: normalizeBadge(current)
+    }, location.origin);
+  });
+}
+
 $('reset').addEventListener('click', () => {
   setMode(mode, false);
   writeConfig(mode === 'badge' ? BADGE_DEFAULTS : DEFAULTS);
@@ -369,7 +399,7 @@ const rawShared = hash.startsWith('c=') ? decodeHashConfig(hash.slice(2)) : null
 const shared = rawShared
   ? (typeof rawShared.label === 'string' ? normalizeBadge(rawShared) : normalizeConfig(rawShared))
   : null;
-const queryMode = new URLSearchParams(location.search).get('mode');
+const queryMode = searchParams.get('mode');
 const initialMode = (shared && typeof shared.label === 'string') || queryMode === 'badge' ? 'badge' : 'tile';
 setMode(initialMode, false);
 writeConfig(shared || (initialMode === 'badge' ? BADGE_DEFAULTS : DEFAULTS));

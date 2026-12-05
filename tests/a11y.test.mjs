@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
-const pages = ['index.html', 'configurator.html', 'stats.html', 'charts.html', 'status.html'];
+const pages = ['index.html', 'configurator.html', 'stats.html', 'charts.html', 'status.html', 'composer.html'];
 
 const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[\\s\\S]*?>`, 'g'))].map(([tag]) => tag);
