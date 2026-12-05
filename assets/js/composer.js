@@ -11,6 +11,7 @@ import {
 import { badgeImageUrls, buildComposerSnippet, normalizeComposerLink } from './composer-snippets.js';
 import { createComposerEditorUrl, readComposerMessage } from './composer-bridge.js';
 import { removeComposerBadge, updateComposerBadge } from './composer-state.js';
+import { getComposerBadgeWallLayout } from './composer-wall.js';
 
 const $ = (id) => document.getElementById(id);
 const repoImportForm = $('repo-import-form');
@@ -44,8 +45,6 @@ const editorFrame = $('editor-frame');
 const GITHUB_REPOSITORY_STATUSES = STATUS_CATALOG.filter(({ type, source }) =>
   type !== 'service' && (source.includes('GitHub') || source.startsWith('Codecov'))
 );
-const BADGE_WALL_ROW_HEIGHT = 42;
-const BADGE_WALL_BADGE_WIDTH = 110;
 
 let badgeManifest = [];
 let selectedBadges = [];
@@ -80,10 +79,10 @@ function renderWelcomeBadgeWall() {
     return;
   }
 
-  const trackCount = Math.max(1, Math.ceil(composerWelcome.clientHeight / BADGE_WALL_ROW_HEIGHT) + 1);
-  const badgesPerTrack = Math.min(
-    badgeManifest.length,
-    Math.max(12, Math.ceil(window.innerWidth / BADGE_WALL_BADGE_WIDTH))
+  const { rows: trackCount, badgesPerTrack } = getComposerBadgeWallLayout(
+    window.innerWidth,
+    composerWelcome.clientHeight,
+    badgeManifest.length
   );
   const theme = pageTheme();
   if (trackCount === renderedWallRows
@@ -328,6 +327,7 @@ function renderPreviewAndSnippet() {
   const safeLayout = ['inline', 'stacked', 'grid'].includes(layout.value) ? layout.value : 'inline';
   composerPreview.dataset.alignment = safeAlignment;
   composerPreview.dataset.layout = safeLayout;
+  composerPreview.dataset.previewTheme = pageTheme();
   composerPreview.replaceChildren();
 
   if (selectedBadges.length) {
@@ -362,6 +362,7 @@ function renderPreviewAndSnippet() {
 }
 
 function refreshThemeImages() {
+  composerPreview.dataset.previewTheme = pageTheme();
   for (const button of catalogGrid.querySelectorAll('[data-catalog-id]')) {
     const entry = badgeManifest.find(({ id }) => id === button.dataset.catalogId);
     const image = button.querySelector('img');
@@ -547,7 +548,7 @@ async function loadCatalog() {
 composerStartLink.addEventListener('click', (event) => {
   event.preventDefault();
   startComposer();
-  catalogSearch.focus();
+  catalogSearch.focus({ preventScroll: true });
 });
 repoImportForm.addEventListener('submit', analyzeRepository);
 repoUrl.addEventListener('input', () => {

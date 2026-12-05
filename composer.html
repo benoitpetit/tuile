@@ -116,42 +116,43 @@
           <span class="hint">Live GitHub badges need a public GitHub repository; use the catalog to add badges for other Git forges.</span>
         </div>
       </section>
-      <section class="panel composer-selection">
-        <div class="panel-head">Your README block <span class="composer-count" id="selection-count">0 badges</span></div>
-        <div class="composer-selected-content">
-          <p class="composer-empty" id="selection-empty">Add badges from the catalog or analyze a public repository.</p>
-          <ol class="composer-selected-list" id="selected-list" aria-label="Selected badges"></ol>
-        </div>
-        <div class="field field-row">
-          <div>
-            <label for="alignment">Alignment</label>
-            <select id="alignment">
-              <option value="left">Left</option>
-              <option value="center" selected>Center</option>
-              <option value="right">Right</option>
-            </select>
-          </div>
-          <div>
-            <label for="layout">Layout</label>
-            <select id="layout">
-              <option value="inline" selected>In a row</option>
-              <option value="stacked">One per line</option>
-              <option value="grid">Grid · 3 columns</option>
-            </select>
-          </div>
-        </div>
-        <div class="composer-output">
-          <label for="composer-snippet">README HTML</label>
-          <textarea id="composer-snippet" class="output-area" readonly spellcheck="false" aria-label="README badge snippet"></textarea>
-          <button class="btn btn-primary" type="button" id="copy-snippet">Copy README snippet</button>
-        </div>
-      </section>
     </div>
 
     <section class="panel composer-preview-panel">
       <div class="panel-head">Preview</div>
-      <div class="composer-preview" id="composer-preview" data-alignment="center" data-layout="inline">
+      <div class="composer-preview preview-stage mobile-preview-frame" id="composer-preview" data-alignment="center" data-layout="inline">
         <p class="composer-empty">Your preview will appear here.</p>
+      </div>
+    </section>
+
+    <section class="panel composer-selection">
+      <div class="panel-head">Your README block <span class="composer-count" id="selection-count">0 badges</span></div>
+      <div class="composer-selected-content">
+        <p class="composer-empty" id="selection-empty">Add badges from the catalog or analyze a public repository.</p>
+        <ol class="composer-selected-list" id="selected-list" aria-label="Selected badges"></ol>
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="alignment">Alignment</label>
+          <select id="alignment">
+            <option value="left">Left</option>
+            <option value="center" selected>Center</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+        <div>
+          <label for="layout">Layout</label>
+          <select id="layout">
+            <option value="inline" selected>In a row</option>
+            <option value="stacked">One per line</option>
+            <option value="grid">Grid · 3 columns</option>
+          </select>
+        </div>
+      </div>
+      <div class="composer-output">
+        <label for="composer-snippet">README HTML</label>
+        <textarea id="composer-snippet" class="output-area" readonly spellcheck="false" aria-label="README badge snippet"></textarea>
+        <button class="btn btn-primary" type="button" id="copy-snippet">Copy README snippet</button>
       </div>
     </section>
   </div>

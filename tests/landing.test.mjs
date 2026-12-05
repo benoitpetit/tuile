@@ -77,15 +77,32 @@ test('all pages group navigation destinations into the same native submenus', as
   }
 });
 
-test('desktop navigation submenus and mobile disclosure styling use the shared design tokens', async () => {
+test('desktop navigation dropdowns are readable and the final one stays inside the viewport', async () => {
   const css = await read('assets/css/style.css');
   const js = await read('assets/js/site.js');
+
   assert.match(css, /\.nav-group\s*\{[^}]*position:\s*relative/s);
   assert.match(css, /\.nav-submenu\s*\{[^}]*position:\s*absolute/s);
-  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-group\[open\]\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s);
-  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-submenu\s*\{[^}]*position:\s*static/s);
+  assert.match(css, /\.nav-submenu\s*\{[^}]*min-width:\s*220px/s);
+  assert.match(css, /\.nav-submenu a\s*\{[^}]*padding:\s*11px 12px/s);
+  assert.match(css, /\.nav-submenu a\s*\{[^}]*font-size:\s*\.75rem/s);
+  assert.match(css, /\.nav-group:last-of-type\s+\.nav-submenu\s*\{[^}]*left:\s*auto;[^}]*right:\s*0/s);
   assert.match(js, /querySelectorAll\('\.nav-group'\)/);
   assert.match(js, /querySelector\('summary'\)\?\.addEventListener\('click'/);
+});
+
+test('mobile navigation keeps two top-level columns and nests each submenu in one indented column', async () => {
+  const css = await read('assets/css/style.css');
+
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/s);
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-group\[open\]\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s);
+  assert.match(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-submenu\s*\{[^}]*position:\s*static;[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\);[^}]*margin-left:\s*12px;[^}]*border-left:\s*1px solid var\(--line\)/s);
+  assert.doesNotMatch(css, /@media\s*\(max-width:\s*1100px\)[\s\S]*?\.nav-submenu\s*\{[^}]*grid-template-columns:\s*repeat\(2/s);
+});
+
+test('hosting paths wrap without widening the mobile layout', async () => {
+  const css = await read('assets/css/style.css');
+  assert.match(css, /\.deploy code\s*\{[^}]*overflow-wrap:\s*anywhere/s);
 });
 
 test('all pages expose the same ordered navigation destinations', async () => {

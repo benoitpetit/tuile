@@ -49,6 +49,12 @@ test('Composer starts with a repository welcome and offers a manual route into t
   assert.match(js, /repoImportForm\.addEventListener\('submit',\s*analyzeRepository\)/);
 });
 
+test('manual Composer entry focuses catalog search without scrolling the page', async () => {
+  const js = await read('assets/js/composer.js');
+
+  assert.match(js, /catalogSearch\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
+});
+
 test('repository input rejects non-forge addresses and accepts configured Git forge URLs', async () => {
   const html = await read('composer.html');
   const js = await read('assets/js/composer.js');
@@ -90,13 +96,29 @@ test('badge wall fills the full welcome height with responsive rows on mobile an
   const js = await read('assets/js/composer.js');
   const css = await read('assets/css/style.css');
 
-  assert.match(js, /Math\.ceil\(composerWelcome\.clientHeight \/ BADGE_WALL_ROW_HEIGHT\) \+ 1/);
+  assert.match(js, /getComposerBadgeWallLayout\(\s*window\.innerWidth,\s*composerWelcome\.clientHeight,\s*badgeManifest\.length\s*\)/);
   assert.match(js, /trackIndex < trackCount/);
-  assert.match(js, /Math\.ceil\(window\.innerWidth \/ BADGE_WALL_BADGE_WIDTH\)/);
   assert.match(js, /window\.addEventListener\('resize',\s*renderWelcomeBadgeWall\)/);
   assert.match(css, /grid-template-rows:\s*repeat\(var\(--composer-badge-wall-rows\),\s*minmax\(0,\s*1fr\)\)/);
   assert.match(css, /\.composer-badge-wall\s*\{[^}]*width:\s*100vw/s);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-badge-wall\s*\{[^}]*max-width:\s*100%/s);
   assert.doesNotMatch(css, /@media\s*\(max-width:\s*640px\)[\s\S]*?\.composer-badge-wall\s*\{[^}]*display:\s*none/s);
+});
+
+test('welcome badge wall is faint and moves slowly in both directions', async () => {
+  const css = await read('assets/css/style.css');
+  const lightRule = css.match(/\.composer-badge-wall\s*\{([^}]+)\}/)?.[1] || '';
+  const darkRule = css.match(/html\[data-theme="dark"\]\s+\.composer-badge-wall\s*\{([^}]+)\}/)?.[1] || '';
+  const forwardRule = css.match(/\.composer-badge-wall-track\s*\{([^}]+)\}/)?.[1] || '';
+  const reverseRule = css.match(/\.composer-badge-wall-track\[data-direction="reverse"\]\s*\{([^}]+)\}/)?.[1] || '';
+  const opacity = (rule) => Number(rule.match(/opacity:\s*([\d.]+)/)?.[1]);
+  const duration = (rule) => Number(rule.match(/animation(?:-duration)?:\s*(?:composer-badge-travel(?:-reverse)?\s+)?([\d.]+)s/)?.[1]);
+
+  assert.ok(opacity(lightRule) <= 0.04);
+  assert.ok(opacity(darkRule) <= 0.06);
+  assert.ok(duration(forwardRule) >= 480);
+  assert.ok(duration(reverseRule) >= 540);
+  assert.doesNotMatch(forwardRule, /will-change:\s*transform/);
 });
 
 test('GitHub suggestions reuse catalog card styling and responsive columns', async () => {
@@ -207,18 +229,38 @@ test('the live badge can be added from a valid repository URL without successful
   assert.doesNotMatch(js, /if\s*\(!repository\)\s*\{\s*repoStatus\.textContent\s*=\s*'Analyze a public GitHub repository/);
 });
 
-test('Composer puts configuration beside a preview-only sticky panel', async () => {
+test('Composer puts the README block below Preview on desktop and after the workspace on mobile', async () => {
   const html = await read('composer.html');
   const css = await read('assets/css/style.css');
 
-  assert.match(
-    html,
-    /<div class="composer-workspace">[\s\S]*<section class="panel composer-selection">[\s\S]*<textarea id="composer-snippet"[\s\S]*?<\/section>\s*<\/div>\s*<section class="panel composer-preview-panel">\s*<div class="panel-head">Preview<\/div>\s*<div class="composer-preview" id="composer-preview"/,
-  );
+  assert.match(html, /<section class="panel composer-live">[\s\S]*?<\/section>\s*<\/div>\s*<section class="panel composer-preview-panel">\s*<div class="panel-head">Preview<\/div>/);
+  assert.match(html, /<section class="panel composer-preview-panel">[\s\S]*?<\/section>\s*<section class="panel composer-selection">[\s\S]*<textarea id="composer-snippet"/);
   assert.equal((html.match(/id="composer-preview"/g) || []).length, 1);
+  assert.match(css, /\.composer-layout\s*\{[^}]*grid-template-areas:\s*"workspace preview"\s*"workspace selection"/s);
+  assert.match(css, /\.composer-selection\s*\{[^}]*grid-area:\s*selection/s);
   assert.match(css, /\.composer-layout\s*\{[^}]*grid-template-columns:\s*minmax\(310px,\s*380px\)\s+minmax\(0,\s*1fr\)/s);
   assert.match(css, /\.composer-preview-panel\s*\{[^}]*position:\s*sticky;[^}]*top:\s*78px/s);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-layout\s*\{[^}]*grid-template-areas:\s*"preview"\s*"workspace"\s*"selection"/s);
   assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-preview-panel\s*\{[^}]*position:\s*sticky;[^}]*top:\s*62px/s);
+});
+
+test('Composer preview reuses the Configurator preview stage and follows the selected site theme', async () => {
+  const html = await read('composer.html');
+  const js = await read('assets/js/composer.js');
+  const css = await read('assets/css/style.css');
+
+  assert.match(html, /class="composer-preview preview-stage mobile-preview-frame" id="composer-preview"/);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)[\s\S]*?\.composer-preview\.mobile-preview-frame:not\(\[data-layout="grid"\]\)\s*\{\s*display:\s*flex;\s*\}/);
+  assert.match(js, /composerPreview\.dataset\.previewTheme\s*=\s*pageTheme\(\)/);
+  assert.match(css, /\.preview-stage\s*\{[^}]*background-image:\s*radial-gradient\(var\(--line\)\s*\.6px,\s*transparent\s*\.6px\)/s);
+  assert.match(css, /\.preview-stage\[data-preview-theme="dark"\]/);
+  assert.match(css, /\.preview-stage\[data-preview-theme="light"\]/);
+});
+
+test('mobile Configurator preview hiding does not hide the Composer preview stage', async () => {
+  const css = await read('assets/css/style.css');
+
+  assert.match(css, /\.config-layout\s+\.preview-stage\s*\{\s*display:\s*none;\s*\}/);
 });
 
 test('Composer styling follows Tuile tokens and keeps its mobile preview compact', async () => {
