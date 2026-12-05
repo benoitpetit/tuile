@@ -16,6 +16,12 @@ const repoImportForm = $('repo-import-form');
 const repoUrl = $('repo-url');
 const repoStatus = $('repo-status');
 const suggestions = $('suggestions');
+const composerWelcome = $('composer-welcome');
+const badgeWall = $('composer-badge-wall');
+const composerLayout = $('composer-layout');
+const composerImportPanel = $('composer-import-panel');
+const composerImportSlot = $('composer-import-slot');
+const composerStartLink = $('composer-start-link');
 const catalogSearch = $('catalog-search');
 const catalogCategory = $('catalog-category');
 const catalogGrid = $('catalog-grid');
@@ -60,6 +66,43 @@ function badgeDescriptor(entry, href = '') {
     darkFile: entry.dark,
     lightFile: entry.light
   };
+}
+
+function renderWelcomeBadgeWall() {
+  badgeWall.replaceChildren();
+  if (!badgeManifest.length) return;
+
+  const sampleCount = Math.min(18, badgeManifest.length);
+  const sampledEntries = Array.from({ length: sampleCount }, (_, index) =>
+    badgeManifest[Math.floor(index * badgeManifest.length / sampleCount)]
+  );
+  const badgesPerTrack = Math.min(12, sampledEntries.length);
+
+  for (let trackIndex = 0; trackIndex < 3; trackIndex += 1) {
+    const track = document.createElement('div');
+    track.className = 'composer-badge-wall-track';
+    track.dataset.direction = trackIndex % 2 ? 'reverse' : 'forward';
+
+    const entries = Array.from({ length: badgesPerTrack }, (_, index) =>
+      sampledEntries[(index + trackIndex * 4) % sampledEntries.length]
+    );
+    for (let copyIndex = 0; copyIndex < 2; copyIndex += 1) {
+      const strip = document.createElement('div');
+      strip.className = 'composer-badge-wall-strip';
+      for (const entry of entries) {
+        const image = document.createElement('img');
+        image.src = badgeImageUrls(badgeDescriptor(entry))[pageTheme()];
+        image.alt = '';
+        image.setAttribute('aria-hidden', 'true');
+        image.decoding = 'async';
+        image.draggable = false;
+        strip.append(image);
+      }
+      track.append(strip);
+    }
+
+    badgeWall.append(track);
+  }
 }
 
 function sourceIdentity(item) {
@@ -172,7 +215,7 @@ function renderSuggestions() {
   for (const item of recommendations) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'composer-suggestion';
+    button.className = 'composer-catalog-card composer-suggestion';
     button.dataset.suggestionKey = item.key;
     const selected = isSelected(item);
     button.setAttribute('aria-pressed', String(selected));
@@ -182,9 +225,10 @@ function renderSuggestions() {
     image.alt = '';
     image.setAttribute('aria-hidden', 'true');
     const label = document.createElement('span');
+    label.className = 'composer-catalog-name';
     label.textContent = item.name;
     const action = document.createElement('span');
-    action.className = 'composer-suggestion-action';
+    action.className = 'composer-catalog-category composer-suggestion-action';
     action.textContent = selected ? 'Added · activate to remove' : 'Add';
     button.append(image, label, action);
     list.append(button);
@@ -321,6 +365,7 @@ function refreshThemeImages() {
     const item = selectedBadges[index];
     if (item && image) image.src = badgeImageUrls(item)[pageTheme()];
   });
+  renderWelcomeBadgeWall();
 }
 
 function importErrorMessage(error) {
@@ -340,8 +385,17 @@ function updateRepositoryRecommendations() {
   renderSuggestions();
 }
 
+function startComposer() {
+  if (!composerLayout.hidden) return;
+  composerImportSlot.append(composerImportPanel);
+  composerWelcome.hidden = true;
+  composerLayout.hidden = false;
+  repoImportForm.querySelector('button[type="submit"]').textContent = 'Suggest badges';
+}
+
 async function analyzeRepository(event) {
   event.preventDefault();
+  startComposer();
   const submittedUrl = repoUrl.value.trim();
   const request = importGuard.begin(submittedUrl);
   repository = null;
@@ -449,10 +503,16 @@ async function loadCatalog() {
   for (const category of categories) {
     catalogCategory.append(new Option(category, category));
   }
+  renderWelcomeBadgeWall();
   renderCatalog();
   updateRepositoryRecommendations();
 }
 
+composerStartLink.addEventListener('click', (event) => {
+  event.preventDefault();
+  startComposer();
+  catalogSearch.focus();
+});
 repoImportForm.addEventListener('submit', analyzeRepository);
 repoUrl.addEventListener('input', () => {
   const value = repoUrl.value.trim();
