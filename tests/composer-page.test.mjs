@@ -60,8 +60,10 @@ test('mobile Composer does not restore focus to the GitHub URL input on page loa
   const js = await read('assets/js/composer.js');
 
   assert.doesNotMatch(html, /<input\b[^>]*\bautofocus\b/i);
-  assert.match(js, /function preventMobileRepositoryAutofocus\(\)\s*\{[^}]*matchMedia\('\(max-width:\s*900px\)'\)[^}]*document\.activeElement\s*===\s*repoUrl[^}]*repoUrl\.blur\(\)/s);
-  assert.match(js, /window\.addEventListener\('pageshow',\s*preventMobileRepositoryAutofocus\)/);
+  assert.match(js, /repoUrl\.addEventListener\('focus',\s*preventMobileRepositoryAutofocus\)/);
+  assert.match(js, /function preventMobileRepositoryAutofocus\(\)\s*\{[^}]*matchMedia\('\(max-width:\s*900px\)'\)[^}]*!mobileRepositoryFocusAllowed[^}]*repoUrl\.blur\(\)/s);
+  assert.match(js, /event\.target\.closest\('label\[for="repo-url"\]'\)/);
+  assert.match(js, /if\s*\(event\.key\s*===\s*'Tab'\)\s*mobileRepositoryFocusAllowed\s*=\s*true/);
 });
 
 test('repository input rejects non-forge addresses and accepts configured Git forge URLs', async () => {

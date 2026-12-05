@@ -42,14 +42,23 @@ const editorDialog = $('editor-dialog');
 const editorDialogTitle = $('editor-dialog-title');
 const editorFrame = $('editor-frame');
 
+let mobileRepositoryFocusAllowed = false;
 function preventMobileRepositoryAutofocus() {
-  if (window.matchMedia('(max-width: 900px)').matches && document.activeElement === repoUrl) {
-    repoUrl.blur();
-  }
+  if (window.matchMedia('(max-width: 900px)').matches && !mobileRepositoryFocusAllowed) repoUrl.blur();
+  mobileRepositoryFocusAllowed = false;
 }
 
-preventMobileRepositoryAutofocus();
-window.addEventListener('pageshow', preventMobileRepositoryAutofocus);
+document.addEventListener('pointerdown', (event) => {
+  if (event.target instanceof Element
+    && (event.target === repoUrl || event.target.closest('label[for="repo-url"]'))) {
+    mobileRepositoryFocusAllowed = true;
+  }
+}, true);
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Tab') mobileRepositoryFocusAllowed = true;
+}, true);
+repoUrl.addEventListener('focus', preventMobileRepositoryAutofocus);
+if (window.matchMedia('(max-width: 900px)').matches && document.activeElement === repoUrl) repoUrl.blur();
 
 const GITHUB_REPOSITORY_STATUSES = STATUS_CATALOG.filter(({ type, source }) =>
   type !== 'service' && (source.includes('GitHub') || source.startsWith('Codecov'))
