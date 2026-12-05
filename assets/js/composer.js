@@ -4,6 +4,7 @@ import { STATUS_CATALOG } from './status-catalog.js';
 import {
   createRepositoryRequestGuard,
   fetchGitHubRepository,
+  parseGitRepositoryUrl,
   parseGitHubRepositoryUrl,
   recommendRepositoryBadges
 } from './composer-github.js';
@@ -43,6 +44,8 @@ const editorFrame = $('editor-frame');
 const GITHUB_REPOSITORY_STATUSES = STATUS_CATALOG.filter(({ type, source }) =>
   type !== 'service' && (source.includes('GitHub') || source.startsWith('Codecov'))
 );
+const BADGE_WALL_ROW_HEIGHT = 42;
+const BADGE_WALL_BADGE_WIDTH = 110;
 
 let badgeManifest = [];
 let selectedBadges = [];
@@ -52,6 +55,9 @@ let activeEdit = null;
 let focusEditKey = null;
 const importGuard = createRepositoryRequestGuard();
 let renderedTheme = null;
+let renderedWallRows = 0;
+let renderedWallBadges = 0;
+let renderedWallTheme = null;
 
 const pageTheme = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 
@@ -69,40 +75,50 @@ function badgeDescriptor(entry, href = '') {
 }
 
 function renderWelcomeBadgeWall() {
-  badgeWall.replaceChildren();
-  if (!badgeManifest.length) return;
+  if (!badgeManifest.length) {
+    badgeWall.replaceChildren();
+    return;
+  }
 
-  const sampleCount = Math.min(18, badgeManifest.length);
-  const sampledEntries = Array.from({ length: sampleCount }, (_, index) =>
-    badgeManifest[Math.floor(index * badgeManifest.length / sampleCount)]
+  const trackCount = Math.max(1, Math.ceil(composerWelcome.clientHeight / BADGE_WALL_ROW_HEIGHT) + 1);
+  const badgesPerTrack = Math.min(
+    badgeManifest.length,
+    Math.max(12, Math.ceil(window.innerWidth / BADGE_WALL_BADGE_WIDTH))
   );
-  const badgesPerTrack = Math.min(12, sampledEntries.length);
+  const theme = pageTheme();
+  if (trackCount === renderedWallRows
+    && badgesPerTrack === renderedWallBadges
+    && theme === renderedWallTheme) return;
 
-  for (let trackIndex = 0; trackIndex < 3; trackIndex += 1) {
+  badgeWall.replaceChildren();
+  badgeWall.style.setProperty('--composer-badge-wall-rows', String(trackCount));
+  const rowOffset = Math.max(4, Math.floor(badgesPerTrack / 2));
+  for (let trackIndex = 0; trackIndex < trackCount; trackIndex += 1) {
     const track = document.createElement('div');
     track.className = 'composer-badge-wall-track';
     track.dataset.direction = trackIndex % 2 ? 'reverse' : 'forward';
 
     const entries = Array.from({ length: badgesPerTrack }, (_, index) =>
-      sampledEntries[(index + trackIndex * 4) % sampledEntries.length]
+      badgeManifest[(index + trackIndex * rowOffset) % badgeManifest.length]
     );
-    for (let copyIndex = 0; copyIndex < 2; copyIndex += 1) {
-      const strip = document.createElement('div');
-      strip.className = 'composer-badge-wall-strip';
-      for (const entry of entries) {
-        const image = document.createElement('img');
-        image.src = badgeImageUrls(badgeDescriptor(entry))[pageTheme()];
-        image.alt = '';
-        image.setAttribute('aria-hidden', 'true');
-        image.decoding = 'async';
-        image.draggable = false;
-        strip.append(image);
-      }
-      track.append(strip);
+    const strip = document.createElement('div');
+    strip.className = 'composer-badge-wall-strip';
+    for (const entry of entries) {
+      const image = document.createElement('img');
+      image.src = badgeImageUrls(badgeDescriptor(entry))[theme];
+      image.alt = '';
+      image.setAttribute('aria-hidden', 'true');
+      image.decoding = 'async';
+      image.draggable = false;
+      strip.append(image);
     }
-
+    track.append(strip, strip.cloneNode(true));
     badgeWall.append(track);
   }
+
+  renderedWallRows = trackCount;
+  renderedWallBadges = badgesPerTrack;
+  renderedWallTheme = theme;
 }
 
 function sourceIdentity(item) {
@@ -369,7 +385,7 @@ function refreshThemeImages() {
 }
 
 function importErrorMessage(error) {
-  if (error === 'invalid-url') return 'Enter a public GitHub repository URL such as https://github.com/owner/repository.';
+  if (error === 'invalid-url') return 'Enter a Git repository URL such as https://github.com/owner/repository or https://git.example.com/owner/repository.';
   if (error === 'not-found') return 'Repository not found or private. You can still browse the catalog or add a live badge manually.';
   if (error === 'rate-limited') return 'GitHub API rate limit reached. You can still browse the catalog or add a live badge manually.';
   return 'Could not load this public repository. You can still browse the catalog or add a live badge manually.';
@@ -393,8 +409,23 @@ function startComposer() {
   repoImportForm.querySelector('button[type="submit"]').textContent = 'Suggest badges';
 }
 
+function validateRepositoryInput() {
+  const value = repoUrl.value.trim();
+  const parsedRepository = parseGitRepositoryUrl(value);
+  repoUrl.setCustomValidity(!value || parsedRepository
+    ? ''
+    : 'Enter a Git repository URL from GitHub, Codeberg, GitLab, Bitbucket or a Gitea/Forgejo instance.');
+  return parsedRepository;
+}
+
 async function analyzeRepository(event) {
   event.preventDefault();
+  const parsedRepository = validateRepositoryInput();
+  if (!parsedRepository) {
+    repoUrl.reportValidity();
+    return;
+  }
+
   startComposer();
   const submittedUrl = repoUrl.value.trim();
   const request = importGuard.begin(submittedUrl);
@@ -402,7 +433,12 @@ async function analyzeRepository(event) {
   recommendations = [];
   addLiveBadge.disabled = !liveType.value;
   renderSuggestions();
-  repoStatus.textContent = 'Analyzing public repository…';
+  if (parsedRepository.provider !== 'github') {
+    addLiveBadge.disabled = true;
+    repoStatus.textContent = 'Repository URL accepted. Automatic suggestions are available only for public GitHub repositories; browse the catalog to add badges for this forge.';
+    return;
+  }
+  repoStatus.textContent = 'Analyzing public GitHub repository…';
 
   const result = await fetchGitHubRepository(submittedUrl);
   if (!importGuard.isCurrent(request, repoUrl.value.trim())) return;
@@ -516,18 +552,27 @@ composerStartLink.addEventListener('click', (event) => {
 repoImportForm.addEventListener('submit', analyzeRepository);
 repoUrl.addEventListener('input', () => {
   const value = repoUrl.value.trim();
+  const parsedRepository = validateRepositoryInput();
   importGuard.invalidate(value);
   repository = null;
   recommendations = [];
   renderSuggestions();
-  addLiveBadge.disabled = !liveType.value;
-  repoStatus.textContent = value
-    ? 'Submit the updated repository URL to refresh suggestions.'
-    : 'Import is optional; the catalog below is ready to browse.';
+  addLiveBadge.disabled = !liveType.value || parsedRepository?.provider !== 'github';
+  if (!value) {
+    repoStatus.textContent = 'Import is optional; the catalog below is ready to browse.';
+  } else if (!parsedRepository) {
+    repoStatus.textContent = 'Enter a repository URL, not a website, profile or other page.';
+  } else if (parsedRepository.provider !== 'github') {
+    repoStatus.textContent = 'Repository URL format recognized. Automatic suggestions are available only for public GitHub repositories.';
+  } else {
+    repoStatus.textContent = 'Submit this repository URL to refresh suggestions.';
+  }
 });
 catalogSearch.addEventListener('input', renderCatalog);
 catalogCategory.addEventListener('change', renderCatalog);
-liveType.addEventListener('change', () => { addLiveBadge.disabled = !liveType.value; });
+liveType.addEventListener('change', () => {
+  addLiveBadge.disabled = !liveType.value || !parseGitHubRepositoryUrl(repoUrl.value);
+});
 addLiveBadge.addEventListener('click', addSelectedLiveBadge);
 alignment.addEventListener('change', renderPreviewAndSnippet);
 layout.addEventListener('change', renderPreviewAndSnippet);
@@ -587,6 +632,7 @@ editorDialog.addEventListener('cancel', closeEditor);
 editorDialog.addEventListener('close', closeEditor);
 $('editor-dialog-close').addEventListener('click', () => editorDialog.close());
 window.addEventListener('message', handleEditorMessage);
+window.addEventListener('resize', renderWelcomeBadgeWall);
 document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
   button.addEventListener('click', () => {});
 });

@@ -72,11 +72,11 @@
     <div class="composer-badge-wall" id="composer-badge-wall" aria-hidden="true"></div>
     <h1 id="composer-welcome-title">Everything starts with a README.</h1>
     <section class="panel composer-import" id="composer-import-panel">
-      <div class="panel-head">Start with a GitHub repository</div>
+      <div class="panel-head">Start with a Git repository</div>
       <form class="field" id="repo-import-form">
-        <label for="repo-url">Public GitHub repository URL</label>
+        <label for="repo-url">Git repository URL</label>
         <div class="composer-import-row">
-          <input id="repo-url" type="url" placeholder="https://github.com/owner/repository" autocomplete="url">
+          <input id="repo-url" type="url" placeholder="https://github.com/owner/repository" autocomplete="url" required>
           <button class="btn btn-primary" type="submit">Continue</button>
         </div>
         <p class="hint" id="repo-status" role="status" aria-live="polite">Import is optional; the catalog below is ready to browse.</p>
@@ -113,7 +113,7 @@
             <select id="live-type"></select>
             <button class="btn" type="button" id="add-live-badge" disabled>Add live badge</button>
           </div>
-          <span class="hint">Analyze a public repository first so the live badge points to the right owner and repository.</span>
+          <span class="hint">Live GitHub badges need a public GitHub repository; use the catalog to add badges for other Git forges.</span>
         </div>
       </section>
       <section class="panel composer-selection">

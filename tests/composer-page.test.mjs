@@ -49,6 +49,20 @@ test('Composer starts with a repository welcome and offers a manual route into t
   assert.match(js, /repoImportForm\.addEventListener\('submit',\s*analyzeRepository\)/);
 });
 
+test('repository input rejects non-forge addresses and accepts configured Git forge URLs', async () => {
+  const html = await read('composer.html');
+  const js = await read('assets/js/composer.js');
+
+  assert.match(html, /<label for="repo-url">Git repository URL<\/label>/);
+  assert.match(html, /<input id="repo-url" type="url"[^>]*required/);
+  assert.match(js, /parseGitRepositoryUrl/);
+  assert.match(js, /function validateRepositoryInput\(\)/);
+  assert.match(js, /repoUrl\.setCustomValidity/);
+  assert.match(js, /repoUrl\.reportValidity\(\)/);
+  assert.match(js, /if\s*\(parsedRepository\.provider !== 'github'\)/);
+  assert.match(js, /Automatic suggestions are available only for public GitHub repositories/);
+});
+
 test('welcome uses an animated wall of real catalog badges that respects reduced motion', async () => {
   const html = await read('composer.html');
   const js = await read('assets/js/composer.js');
@@ -70,6 +84,19 @@ test('reduced motion disables both travel directions on the badge wall', async (
   const reducedMotion = [...css.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?)\n\}/g)].at(-1)?.[1] || '';
 
   assert.match(reducedMotion, /\.composer-badge-wall-track\[data-direction="reverse"\]\s*\{[^}]*animation:\s*none/s);
+});
+
+test('badge wall fills the full welcome height with responsive rows on mobile and desktop', async () => {
+  const js = await read('assets/js/composer.js');
+  const css = await read('assets/css/style.css');
+
+  assert.match(js, /Math\.ceil\(composerWelcome\.clientHeight \/ BADGE_WALL_ROW_HEIGHT\) \+ 1/);
+  assert.match(js, /trackIndex < trackCount/);
+  assert.match(js, /Math\.ceil\(window\.innerWidth \/ BADGE_WALL_BADGE_WIDTH\)/);
+  assert.match(js, /window\.addEventListener\('resize',\s*renderWelcomeBadgeWall\)/);
+  assert.match(css, /grid-template-rows:\s*repeat\(var\(--composer-badge-wall-rows\),\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(css, /\.composer-badge-wall\s*\{[^}]*width:\s*100vw/s);
+  assert.doesNotMatch(css, /@media\s*\(max-width:\s*640px\)[\s\S]*?\.composer-badge-wall\s*\{[^}]*display:\s*none/s);
 });
 
 test('GitHub suggestions reuse catalog card styling and responsive columns', async () => {
@@ -130,7 +157,7 @@ test('public GitHub import has explicit loading, failure and no-match states wit
 
   assert.match(html, /id="repo-status"[^>]*role="status"[^>]*aria-live="polite"/);
   assert.match(js, /fetchGitHubRepository/);
-  assert.match(js, /Analyzing public repository/);
+  assert.match(js, /Analyzing public GitHub repository/);
   assert.match(js, /not-found/);
   assert.match(js, /rate-limited/);
   assert.match(js, /unavailable/);

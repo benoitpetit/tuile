@@ -51,6 +51,52 @@ test('GitHub repository URL parsing rejects unsafe hosts and non-repository path
   }
 });
 
+test('Git repository URLs recognize common forges and self-hosted Gitea repositories', () => {
+  const { parseGitRepositoryUrl } = implementation();
+  assert.equal(typeof parseGitRepositoryUrl, 'function');
+
+  assert.deepEqual(parseGitRepositoryUrl('https://codeberg.org/Acme/widget.git'), {
+    provider: 'codeberg',
+    owner: 'Acme',
+    repo: 'widget',
+    url: 'https://codeberg.org/Acme/widget'
+  });
+  assert.deepEqual(parseGitRepositoryUrl('https://gitlab.com/Acme/tools/widget'), {
+    provider: 'gitlab',
+    owner: 'Acme/tools',
+    repo: 'widget',
+    url: 'https://gitlab.com/Acme/tools/widget'
+  });
+  assert.deepEqual(parseGitRepositoryUrl('http://git.intra:3000/Acme/widget.git'), {
+    provider: 'self-hosted',
+    owner: 'Acme',
+    repo: 'widget',
+    url: 'http://git.intra:3000/Acme/widget'
+  });
+});
+
+test('Git repository URL parsing rejects non-repository pages and unsafe addresses', () => {
+  const { parseGitRepositoryUrl } = implementation();
+  assert.equal(typeof parseGitRepositoryUrl, 'function');
+
+  for (const input of [
+    'https://github.com',
+    'https://github.com/acme',
+    'https://github.com/acme/widget/tree/main',
+    'https://www.example.com',
+    'https://www.example.com/about/team',
+    'https://notgit.example.com/acme/widget',
+    'https://digit.example.com/acme/widget',
+    'https://docs.local/acme/widget',
+    'https://codeberg.org:8443/acme/widget',
+    'https://user:pass@git.intra/acme/widget',
+    'javascript:alert(1)',
+    'https://git.intra/acme%2Fteam/widget'
+  ]) {
+    assert.equal(parseGitRepositoryUrl(input), null, input);
+  }
+});
+
 test('malformed GitHub URL spellings and reserved pages are rejected before fetching', async () => {
   const { fetchGitHubRepository } = implementation();
   const rejected = [

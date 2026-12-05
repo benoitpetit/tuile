@@ -768,12 +768,12 @@ section[id] { scroll-margin-top: 78px; }
 }
 .composer-badge-wall {
   position: absolute; z-index: 0; inset: 0 auto 0 50%;
-  display: grid; align-content: space-evenly; width: 100vw; overflow: hidden;
-  transform: translateX(-50%); opacity: .22; pointer-events: none;
-  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  display: grid; grid-template-rows: repeat(var(--composer-badge-wall-rows), minmax(0, 1fr));
+  align-content: stretch; width: 100vw; overflow: hidden;
+  transform: translateX(-50%); opacity: .32; pointer-events: none;
 }
 .composer-badge-wall-track {
-  display: flex; width: max-content; will-change: transform;
+  display: flex; align-self: center; width: max-content; will-change: transform;
   animation: composer-badge-travel 88s linear infinite;
 }
 .composer-badge-wall-track[data-direction="reverse"] {
@@ -782,25 +782,26 @@ section[id] { scroll-margin-top: 78px; }
 .composer-badge-wall-track:nth-child(2) { animation-duration: 96s; }
 .composer-badge-wall-track:nth-child(2)[data-direction="reverse"] { animation-duration: 110s; }
 .composer-badge-wall-strip {
-  display: flex; flex: 0 0 auto; align-items: center; gap: clamp(20px, 3vw, 42px);
-  padding-inline: clamp(12px, 2vw, 30px);
+  display: flex; flex: 0 0 auto; align-items: center; gap: clamp(14px, 2vw, 28px);
+  padding-inline: clamp(10px, 1.5vw, 22px);
 }
 .composer-badge-wall-strip img {
-  display: block; width: auto; max-width: 128px; height: 26px; object-fit: contain;
-  filter: saturate(.78);
+  display: block; width: auto; max-width: 118px; height: 26px; object-fit: contain;
+  filter: saturate(1.05);
 }
 @keyframes composer-badge-travel { to { transform: translateX(-50%); } }
 @keyframes composer-badge-travel-reverse {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
 }
-html[data-theme="dark"] .composer-badge-wall { opacity: .34; }
+html[data-theme="dark"] .composer-badge-wall { opacity: .52; }
 .composer-welcome h1,
 .composer-welcome .composer-import,
 .composer-welcome .composer-start-link { position: relative; z-index: 1; }
 .composer-welcome h1 {
   margin: 0 0 22px; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.04;
   letter-spacing: -.055em; font-weight: 600;
+  text-shadow: 0 0 18px var(--paper), 0 1px 5px var(--paper);
 }
 .composer-welcome .composer-import { border: 0; background: transparent; }
 .composer-welcome .composer-import > .panel-head,
@@ -1145,6 +1146,8 @@ html.composer-embed .config-layout { padding: 8px 0 16px; }
 @media (max-width: 640px) {
   .composer-page { padding-top: 24px; }
   .composer-welcome { min-height: calc(100dvh - 86px); padding: 34px 0 48px; }
+  .composer-badge-wall-strip { gap: 14px; padding-inline: 8px; }
+  .composer-badge-wall-strip img { max-width: 108px; height: 24px; }
   .composer-import-row { flex-direction: column; }
   .composer-import-row .btn { width: 100%; }
   .composer-filter-row { grid-template-columns: 1fr; }
