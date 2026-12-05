@@ -97,6 +97,18 @@ test('Git repository URL parsing rejects non-repository pages and unsafe address
   }
 });
 
+test('Git repository URL parsing rejects reserved routes on self-hosted forges', () => {
+  const { parseGitRepositoryUrl } = implementation();
+
+  for (const input of [
+    'https://gitea.example.com/user/login',
+    'https://forgejo.example.com/explore/code',
+    'https://git.intra/api/v1'
+  ]) {
+    assert.equal(parseGitRepositoryUrl(input), null, input);
+  }
+});
+
 test('malformed GitHub URL spellings and reserved pages are rejected before fetching', async () => {
   const { fetchGitHubRepository } = implementation();
   const rejected = [

@@ -121,7 +121,7 @@ export function parseGitRepositoryUrl(input) {
     if (segments.includes('-') || RESERVED_FORGE_ROOT_PATHS.has(segments[0].toLowerCase())) return null;
   } else if (segments.length !== 2) {
     return null;
-  } else if (knownProvider && RESERVED_FORGE_ROOT_PATHS.has(segments[0].toLowerCase())) {
+  } else if (RESERVED_FORGE_ROOT_PATHS.has(segments[0].toLowerCase())) {
     return null;
   }
 
