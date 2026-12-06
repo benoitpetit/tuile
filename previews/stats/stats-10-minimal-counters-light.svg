@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="100" viewBox="0 0 960 100" role="img" aria-labelledby="gs-title gs-desc">
+<title id="gs-title">@benoitpetit — GitHub stats</title>
+<desc id="gs-desc">Followers, repositories and stars</desc>
+<style>@media(prefers-reduced-motion:reduce){.gs-anim{animation:none!important}}</style>
+<rect width="960" height="100" fill="#fbf7f3"/>
+<circle cx="930" cy="0" r="130" fill="#0ea5e9" fill-opacity=".08"/>
+<g transform="translate(12 36) scale(0.83)" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
+<text x="40" y="46" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#1d1b19">@benoitpetit</text>
+<text x="40" y="70" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12" fill="#6d645c">Open-source developer and maintainer</text>
+  <text x="470" y="52" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="30" font-weight="700" fill="#1d1b19">128</text><text x="470" y="74" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#6d645c">FOLLOWERS</text>
+  <text x="635" y="52" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="30" font-weight="700" fill="#1d1b19">48</text><text x="635" y="74" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#6d645c">REPOS</text>
+  <text x="800" y="52" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="30" font-weight="700" fill="#1d1b19">214</text><text x="800" y="74" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#6d645c">STARS</text>
+<rect x=".5" y=".5" width="959" height="99" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

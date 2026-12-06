@@ -69,7 +69,7 @@ export function mountLiveGallery({ id, entries, base, page, wide = false }) {
 
   function render() {
     const cards = filterLiveEntries(entries, filter, query).map((entry) => {
-      const { label, group, description, ...values } = entry;
+      const { label, group, description, previewDark, previewLight, ...values } = entry;
       const params = new URLSearchParams({ ...values, theme });
       const card = document.createElement('a');
       card.className = wide ? 'card' : 'badge-card';
@@ -80,7 +80,7 @@ export function mountLiveGallery({ id, entries, base, page, wide = false }) {
       const image = new Image();
       image.loading = 'lazy';
       image.alt = `${label} preview`;
-      image.src = `${base}?${params}`;
+      image.src = (theme === 'light' ? previewLight : previewDark) || `${base}?${params}`;
       preview.append(image);
       const body = document.createElement('div');
       body.className = wide ? 'card-body' : 'meta';

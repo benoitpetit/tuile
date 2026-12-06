@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="gc-title gc-desc">
+<title id="gc-title">Top repositories</title>
+<desc id="gc-desc">@benoitpetit · stars</desc>
+<defs></defs>
+<style>@media(prefers-reduced-motion:reduce){.gc-anim{animation:none!important}}</style>
+<rect width="960" height="200" fill="#0d1117"/>
+<circle cx="930" cy="0" r="170" fill="#e08a63" fill-opacity=".07"/>
+
+<text x="34" y="36" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#f3f6fa">Top repositories</text>
+<text x="34" y="60" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#93a1b3">@benoitpetit · stars</text>
+<text x="926" y="36" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">GITHUB / WATERFALL</text>
+  <line x1="40" y1="161" x2="920" y2="161" stroke="#32322f"/>
+  <rect x="86" y="80" width="84" height="80" rx="4" fill="#e08a63"/><text x="128" y="182" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93a1b3">orbit</text><text x="128" y="72" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" fill="#f3f6fa">163</text>
+  <line x1="216" y1="80" x2="262" y2="108" stroke="#32322f" stroke-dasharray="3 4"/><rect x="262" y="108" width="84" height="52" rx="4" fill="#f3bd75"/><text x="304" y="182" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93a1b3">pixel</text><text x="304" y="100" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" fill="#f3f6fa">105</text>
+  <line x1="392" y1="108" x2="438" y2="129" stroke="#32322f" stroke-dasharray="3 4"/><rect x="438" y="129" width="84" height="31" rx="4" fill="#38bdf8"/><text x="480" y="182" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93a1b3">relay</text><text x="480" y="121" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" fill="#f3f6fa">64</text>
+  <line x1="568" y1="129" x2="614" y2="137" stroke="#32322f" stroke-dasharray="3 4"/><rect x="614" y="137" width="84" height="23" rx="4" fill="#a78bfa"/><text x="656" y="182" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93a1b3">forge</text><text x="656" y="129" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" fill="#f3f6fa">46</text>
+  <line x1="744" y1="137" x2="790" y2="150" stroke="#32322f" stroke-dasharray="3 4"/><rect x="790" y="150" width="84" height="10" rx="4" fill="#f472b6"/><text x="832" y="182" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#93a1b3">canvas</text><text x="832" y="142" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="700" fill="#f3f6fa">20</text>
+
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

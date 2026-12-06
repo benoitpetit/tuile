@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="gc-title gc-desc">
+<title id="gc-title">Top repositories</title>
+<desc id="gc-desc">@octocat · stars</desc>
+<defs></defs>
+<style>@media(prefers-reduced-motion:reduce){.gc-anim{animation:none!important}}</style>
+<rect width="960" height="200" fill="#0d1117"/>
+<circle cx="930" cy="0" r="170" fill="#059669" fill-opacity=".07"/>
+
+<text x="34" y="36" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#f3f6fa">Top repositories</text>
+<text x="34" y="60" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#93a1b3">@octocat · stars</text>
+<text x="926" y="36" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">GITHUB / DONUT</text>
+  <rect x="24" y="72" width="912" height="104" rx="12" fill="#151b25" stroke="#32322f"/>
+  <circle cx="82" cy="124" r="36" fill="none" stroke="#059669" stroke-width="15" stroke-dasharray="87 139.2" stroke-dashoffset="0" transform="rotate(-90 82 124)"/><circle cx="82" cy="124" r="36" fill="none" stroke="#f3bd75" stroke-width="15" stroke-dasharray="59.58 166.61" stroke-dashoffset="-87" transform="rotate(-90 82 124)"/><circle cx="82" cy="124" r="36" fill="none" stroke="#38bdf8" stroke-width="15" stroke-dasharray="39.54 186.65" stroke-dashoffset="-146.58" transform="rotate(-90 82 124)"/><circle cx="82" cy="124" r="36" fill="none" stroke="#a78bfa" stroke-width="15" stroke-dasharray="24.25 201.94" stroke-dashoffset="-186.12" transform="rotate(-90 82 124)"/><circle cx="82" cy="124" r="36" fill="none" stroke="#f472b6" stroke-width="15" stroke-dasharray="15.82 210.38" stroke-dashoffset="-210.38" transform="rotate(-90 82 124)"/>
+  <circle cx="160" cy="88" r="4.5" fill="#059669"/><text x="174" y="92" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#f3f6fa">relay · 38%</text>
+  <circle cx="160" cy="106" r="4.5" fill="#f3bd75"/><text x="174" y="110" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#f3f6fa">atlas · 26%</text>
+  <circle cx="160" cy="124" r="4.5" fill="#38bdf8"/><text x="174" y="128" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#f3f6fa">forge · 17%</text>
+  <circle cx="160" cy="142" r="4.5" fill="#a78bfa"/><text x="174" y="146" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#f3f6fa">bento · 11%</text>
+  <circle cx="160" cy="160" r="4.5" fill="#f472b6"/><text x="174" y="164" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#f3f6fa">canvas · 7%</text>
+  <text x="916" y="120" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="34" font-weight="700" fill="#059669">429</text><text x="916" y="146" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#93a1b3">TOTAL</text>
+
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

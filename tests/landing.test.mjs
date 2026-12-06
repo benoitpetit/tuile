@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { STATUS_CATALOG } from '../assets/js/status-catalog.js';
 import { statusGalleryEntries } from '../assets/js/status-gallery-entries.js';
+import { CHART_MODELS, STATS_MODELS, STATUS_MODELS } from '../assets/js/gallery-models.js';
 import { statusTarget } from '../worker/src/status.js';
 
 const root = new URL('../', import.meta.url);
@@ -10,11 +11,6 @@ const read = (path) => readFile(new URL(path, root), 'utf8');
 
 function hashLinks(markup) {
   return [...markup.matchAll(/<a\b[^>]*href="#([^"]+)"/g)].map(([, id]) => id);
-}
-
-function exampleLabels(source, name) {
-  const block = source.match(new RegExp(`const ${name} = \\[([\\s\\S]*?)\\n\\];`))?.[1] ?? '';
-  return [...block.matchAll(/\blabel:\s*'([^']+)'/g)].map(([, label]) => label);
 }
 
 test('landing navigation follows the collection and section order', async () => {
@@ -126,16 +122,11 @@ test('status gallery preview targets are accepted by the live endpoint', () => {
   }
 });
 
-test('live example galleries have uniquely named models', async () => {
-  const [stats, charts, status] = await Promise.all([
-    read('assets/js/stats-catalog.js'),
-    read('assets/js/charts-catalog.js'),
-    read('assets/js/status-gallery-entries.js')
-  ]);
+test('live example galleries have uniquely named models', () => {
   const labelsByCollection = [
-    ['stats', exampleLabels(stats, 'EXAMPLES')],
-    ['charts', exampleLabels(charts, 'EXAMPLES')],
-    ['status', [...STATUS_CATALOG.map(({ name }) => name), ...exampleLabels(status, 'STATUS_VARIANTS')]]
+    ['stats', STATS_MODELS.map(({ label }) => label)],
+    ['charts', CHART_MODELS.map(({ label }) => label)],
+    ['status', STATUS_MODELS.map(({ label }) => label)]
   ];
 
   assert.deepEqual(labelsByCollection.map(([, labels]) => labels.length), [15, 15, STATUS_CATALOG.length + 5]);

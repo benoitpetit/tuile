@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" role="img" aria-labelledby="gc-title gc-desc">
+<title id="gc-title">Kent C. Dodds (@kentcdodds)</title>
+<desc id="gc-desc">GitHub profile stats</desc>
+<style>@media(prefers-reduced-motion:reduce){.gs-anim{animation:none!important}}</style>
+<rect width="480" height="200" fill="#0d1117"/>
+<circle cx="58" cy="56" r="28" fill="#e3b341" fill-opacity=".25"/>
+<text x="58" y="65" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="26" font-weight="700" fill="#e3b341">K</text>
+<text x="102" y="52" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#f3f6fa">@kentcdodds</text>
+<text x="102" y="74" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#93a1b3">Kent C. Dodds</text>
+<text x="28" y="116" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#93a1b3">Improving the world with quality software</text>
+<line x1="28" y1="126" x2="452" y2="126" stroke="#32322f"/>
+  <text x="28" y="146" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#93a1b3">FOLLOWERS</text><text x="452" y="146" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" font-weight="700" fill="#f3f6fa">37k</text>
+  <text x="28" y="166" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#93a1b3">REPOS</text><text x="452" y="166" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" font-weight="700" fill="#f3f6fa">430</text>
+  <text x="28" y="186" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#93a1b3">STARS</text><text x="452" y="186" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14" font-weight="700" fill="#f3f6fa">31k</text>
+<rect x=".5" y=".5" width="479" height="199" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

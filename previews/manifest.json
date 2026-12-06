@@ -1,0 +1,350 @@
+[
+  {
+    "collection": "charts",
+    "label": "Top repos · bars",
+    "dark": "previews/charts/charts-01-top-repos-bars-dark.svg",
+    "light": "previews/charts/charts-01-top-repos-bars-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Events · bars",
+    "dark": "previews/charts/charts-02-events-bars-dark.svg",
+    "light": "previews/charts/charts-02-events-bars-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Commits · line",
+    "dark": "previews/charts/charts-03-commits-line-dark.svg",
+    "light": "previews/charts/charts-03-commits-line-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Events · area",
+    "dark": "previews/charts/charts-04-events-area-dark.svg",
+    "light": "previews/charts/charts-04-events-area-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Languages · donut",
+    "dark": "previews/charts/charts-05-languages-donut-dark.svg",
+    "light": "previews/charts/charts-05-languages-donut-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Donut · violet",
+    "dark": "previews/charts/charts-06-donut-violet-dark.svg",
+    "light": "previews/charts/charts-06-donut-violet-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Repos · stacked",
+    "dark": "previews/charts/charts-07-repos-stacked-dark.svg",
+    "light": "previews/charts/charts-07-repos-stacked-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Repos · waterfall",
+    "dark": "previews/charts/charts-08-repos-waterfall-dark.svg",
+    "light": "previews/charts/charts-08-repos-waterfall-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Contributors",
+    "dark": "previews/charts/charts-09-contributors-dark.svg",
+    "light": "previews/charts/charts-09-contributors-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Serif chart",
+    "dark": "previews/charts/charts-10-serif-chart-dark.svg",
+    "light": "previews/charts/charts-10-serif-chart-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Animated · pulse",
+    "dark": "previews/charts/charts-11-animated-pulse-dark.svg",
+    "light": "previews/charts/charts-11-animated-pulse-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Commits · area",
+    "dark": "previews/charts/charts-12-commits-area-dark.svg",
+    "light": "previews/charts/charts-12-commits-area-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Languages · stacked",
+    "dark": "previews/charts/charts-13-languages-stacked-dark.svg",
+    "light": "previews/charts/charts-13-languages-stacked-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Contributors · donut",
+    "dark": "previews/charts/charts-14-contributors-donut-dark.svg",
+    "light": "previews/charts/charts-14-contributors-donut-light.svg"
+  },
+  {
+    "collection": "charts",
+    "label": "Repositories · donut",
+    "dark": "previews/charts/charts-15-repositories-donut-dark.svg",
+    "light": "previews/charts/charts-15-repositories-donut-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "benoitpetit · badge",
+    "dark": "previews/stats/stats-01-benoitpetit-badge-dark.svg",
+    "light": "previews/stats/stats-01-benoitpetit-badge-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "torvalds",
+    "dark": "previews/stats/stats-02-torvalds-dark.svg",
+    "light": "previews/stats/stats-02-torvalds-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "sindresorhus",
+    "dark": "previews/stats/stats-03-sindresorhus-dark.svg",
+    "light": "previews/stats/stats-03-sindresorhus-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "octocat",
+    "dark": "previews/stats/stats-04-octocat-dark.svg",
+    "light": "previews/stats/stats-04-octocat-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "gaearon",
+    "dark": "previews/stats/stats-05-gaearon-dark.svg",
+    "light": "previews/stats/stats-05-gaearon-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "yyx990803",
+    "dark": "previews/stats/stats-06-yyx990803-dark.svg",
+    "light": "previews/stats/stats-06-yyx990803-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "kentcdodds · card",
+    "dark": "previews/stats/stats-07-kentcdodds-card-dark.svg",
+    "light": "previews/stats/stats-07-kentcdodds-card-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "addyosmani · compact",
+    "dark": "previews/stats/stats-08-addyosmani-compact-dark.svg",
+    "light": "previews/stats/stats-08-addyosmani-compact-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "Serif header",
+    "dark": "previews/stats/stats-09-serif-header-dark.svg",
+    "light": "previews/stats/stats-09-serif-header-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "Minimal counters",
+    "dark": "previews/stats/stats-10-minimal-counters-dark.svg",
+    "light": "previews/stats/stats-10-minimal-counters-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "outline badge",
+    "dark": "previews/stats/stats-11-outline-badge-dark.svg",
+    "light": "previews/stats/stats-11-outline-badge-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "flat badge",
+    "dark": "previews/stats/stats-12-flat-badge-dark.svg",
+    "light": "previews/stats/stats-12-flat-badge-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "Custom metric labels",
+    "dark": "previews/stats/stats-13-custom-metric-labels-dark.svg",
+    "light": "previews/stats/stats-13-custom-metric-labels-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "Followers · custom label",
+    "dark": "previews/stats/stats-14-followers-custom-label-dark.svg",
+    "light": "previews/stats/stats-14-followers-custom-label-light.svg"
+  },
+  {
+    "collection": "stats",
+    "label": "Followers · soft badge",
+    "dark": "previews/stats/stats-15-followers-soft-badge-dark.svg",
+    "light": "previews/stats/stats-15-followers-soft-badge-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Build",
+    "dark": "previews/status/status-01-build-dark.svg",
+    "light": "previews/status/status-01-build-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Checks",
+    "dark": "previews/status/status-02-checks-dark.svg",
+    "light": "previews/status/status-02-checks-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Coverage",
+    "dark": "previews/status/status-03-coverage-dark.svg",
+    "light": "previews/status/status-03-coverage-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Deployment",
+    "dark": "previews/status/status-04-deployment-dark.svg",
+    "light": "previews/status/status-04-deployment-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Release",
+    "dark": "previews/status/status-05-release-dark.svg",
+    "light": "previews/status/status-05-release-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "GitHub status",
+    "dark": "previews/status/status-06-github-status-dark.svg",
+    "light": "previews/status/status-06-github-status-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Issues",
+    "dark": "previews/status/status-07-issues-dark.svg",
+    "light": "previews/status/status-07-issues-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Pull requests",
+    "dark": "previews/status/status-08-pull-requests-dark.svg",
+    "light": "previews/status/status-08-pull-requests-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Repository",
+    "dark": "previews/status/status-09-repository-dark.svg",
+    "light": "previews/status/status-09-repository-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "License",
+    "dark": "previews/status/status-10-license-dark.svg",
+    "light": "previews/status/status-10-license-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Stars",
+    "dark": "previews/status/status-11-stars-dark.svg",
+    "light": "previews/status/status-11-stars-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Forks",
+    "dark": "previews/status/status-12-forks-dark.svg",
+    "light": "previews/status/status-12-forks-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Contributors",
+    "dark": "previews/status/status-13-contributors-dark.svg",
+    "light": "previews/status/status-13-contributors-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Last commit",
+    "dark": "previews/status/status-14-last-commit-dark.svg",
+    "light": "previews/status/status-14-last-commit-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Package version",
+    "dark": "previews/status/status-15-package-version-dark.svg",
+    "light": "previews/status/status-15-package-version-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Uptime",
+    "dark": "previews/status/status-16-uptime-dark.svg",
+    "light": "previews/status/status-16-uptime-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "GitLab release",
+    "dark": "previews/status/status-17-gitlab-release-dark.svg",
+    "light": "previews/status/status-17-gitlab-release-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "GitLab issues",
+    "dark": "previews/status/status-18-gitlab-issues-dark.svg",
+    "light": "previews/status/status-18-gitlab-issues-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Gitea release",
+    "dark": "previews/status/status-19-gitea-release-dark.svg",
+    "light": "previews/status/status-19-gitea-release-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Jenkins build",
+    "dark": "previews/status/status-20-jenkins-build-dark.svg",
+    "light": "previews/status/status-20-jenkins-build-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "CircleCI pipeline",
+    "dark": "previews/status/status-21-circleci-pipeline-dark.svg",
+    "light": "previews/status/status-21-circleci-pipeline-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "NuGet version",
+    "dark": "previews/status/status-22-nuget-version-dark.svg",
+    "light": "previews/status/status-22-nuget-version-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Discord online",
+    "dark": "previews/status/status-23-discord-online-dark.svg",
+    "light": "previews/status/status-23-discord-online-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Build · inline",
+    "dark": "previews/status/status-24-build-inline-dark.svg",
+    "light": "previews/status/status-24-build-inline-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Checks · compact",
+    "dark": "previews/status/status-25-checks-compact-dark.svg",
+    "light": "previews/status/status-25-checks-compact-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Coverage · soft",
+    "dark": "previews/status/status-26-coverage-soft-dark.svg",
+    "light": "previews/status/status-26-coverage-soft-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "GitHub Pages deployment",
+    "dark": "previews/status/status-27-github-pages-deployment-dark.svg",
+    "light": "previews/status/status-27-github-pages-deployment-light.svg"
+  },
+  {
+    "collection": "status",
+    "label": "Pull request · octocat",
+    "dark": "previews/status/status-28-pull-request-octocat-dark.svg",
+    "light": "previews/status/status-28-pull-request-octocat-light.svg"
+  }
+]

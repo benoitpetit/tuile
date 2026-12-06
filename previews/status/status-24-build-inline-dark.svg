@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="34" viewBox="0 0 141 34" role="img" aria-labelledby="b19d5hky-t">
+<title id="b19d5hky-t">build: passing</title>
+<defs><clipPath id="b19d5hky-clip"><rect width="141" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.b19d5hky-anim{animation:none!important}}</style>
+<g clip-path="url(#b19d5hky-clip)">
+  <rect width="141" height="34" fill="#151b25"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#182638"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#3178c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#4087d5">build</text>
+  <text x="82.42" y="21.17" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.9" font-weight="700" letter-spacing="-.2" fill="#22c55e">passing</text>
+</g>
+<rect x=".5" y=".5" width="140" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

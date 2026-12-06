@@ -30,13 +30,17 @@ test('charts page offers line and donut styles', async () => {
 });
 
 test('homepage has a live chart catalog', async () => {
-  const html = await read('index.html');
-  const js = await read('assets/js/charts-catalog.js');
+  const [html, js, examples] = await Promise.all([
+    read('index.html'),
+    read('assets/js/charts-catalog.js'),
+    read('assets/js/charts-examples.js')
+  ]);
   assert.match(html, /id="charts-gallery"/);
   assert.match(html, /charts-catalog\.js/);
   assert.match(js, /CHART_BASE/);
-  assert.match(js, /top-repos/);
-  assert.match(js, /contributors/);
+  assert.match(js, /CHART_MODELS/);
+  assert.match(examples, /top-repos/);
+  assert.match(examples, /contributors/);
 });
 
 test('stats mobile preview is enlarged', async () => {

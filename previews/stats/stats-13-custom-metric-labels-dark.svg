@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="120" viewBox="0 0 960 120" role="img" aria-labelledby="gs-title gs-desc">
+<title id="gs-title">@benoitpetit — GitHub stats</title>
+<desc id="gs-desc">Followers, repositories and stars</desc>
+<style>@media(prefers-reduced-motion:reduce){.gs-anim{animation:none!important}}</style>
+<rect width="960" height="120" fill="#0d1117"/>
+<circle cx="920" cy="0" r="140" fill="#10b981" fill-opacity=".08"/>
+
+<text x="34" y="54" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="28" font-weight="700" fill="#f3f6fa">@benoitpetit</text>
+<text x="34" y="82" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#93a1b3">Open-source developer and maintainer</text>
+  <text x="470" y="56" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="30" font-weight="700" fill="#f3f6fa">128</text><text x="470" y="80" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#93a1b3">FANS</text>
+  <text x="635" y="56" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="30" font-weight="700" fill="#f3f6fa">48</text><text x="635" y="80" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#93a1b3">DEPOTS</text>
+  <text x="800" y="56" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="30" font-weight="700" fill="#f3f6fa">214</text><text x="800" y="80" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" letter-spacing="1.5" fill="#93a1b3">ETOILES</text>
+<rect x=".5" y=".5" width="959" height="119" rx="6" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

@@ -32,7 +32,7 @@ test('the landing page advertises the agent skill', async () => {
 });
 
 test('chart catalog examples are known to expose data', async () => {
-  const js = await read('assets/js/charts-catalog.js');
+  const js = await read('assets/js/charts-examples.js');
   assert.doesNotMatch(js, /sindresorhus\/sindresorhus/);
   assert.match(js, /repo: 'ky'/);
 });

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="gc-title gc-desc">
+<title id="gc-title">Top repositories</title>
+<desc id="gc-desc">@benoitpetit · stars</desc>
+<defs></defs>
+<style>@media(prefers-reduced-motion:reduce){.gc-anim{animation:none!important}}</style>
+<rect width="960" height="200" fill="#fbf7f3"/>
+<circle cx="930" cy="0" r="170" fill="#c2663f" fill-opacity=".07"/>
+
+<text x="34" y="36" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#1d1b19">Top repositories</text>
+<text x="34" y="60" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" fill="#6d645c">@benoitpetit · stars</text>
+<text x="926" y="36" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" letter-spacing="2" fill="#6d645c">GITHUB / BARS</text>
+  <text x="34" y="93" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d1b19">atlas</text><rect x="230" y="84" width="500" height="11" rx="4" fill="#c2663f"/><text x="738" y="93" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#6d645c">152</text>
+  <text x="34" y="111" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d1b19">bento</text><rect x="230" y="102" width="372" height="11" rx="4" fill="#e2a15e"/><text x="610" y="111" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#6d645c">113</text>
+  <text x="34" y="129" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d1b19">orbit</text><rect x="230" y="120" width="217" height="11" rx="4" fill="#38bdf8"/><text x="455" y="129" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#6d645c">66</text>
+  <text x="34" y="147" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d1b19">canvas</text><rect x="230" y="138" width="155" height="11" rx="4" fill="#a78bfa"/><text x="393" y="147" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#6d645c">47</text>
+  <text x="34" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" fill="#1d1b19">pixel</text><rect x="230" y="156" width="69" height="11" rx="4" fill="#f472b6"/><text x="307" y="165" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#6d645c">21</text>
+
+<rect x=".5" y=".5" width="959" height="199" rx="6" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>
