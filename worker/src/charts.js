@@ -107,8 +107,22 @@ export async function fetchChartData({ type, user, repo, env = {}, fetchImpl = f
   }
 
   if (type === 'top-repos') {
-    const repos = await requestJSON(fetchImpl, `/users/${login}/repos?sort=stars&per_page=10&type=owner`, env);
-    const own = (Array.isArray(repos) ? repos : []).filter((r) => !r.fork).slice(0, 5);
+    // L'API GitHub ne propose pas de tri par étoiles sur /users/{user}/repos :
+    // `sort=stars` est ignoré et renvoie l'ordre de création. On récupère donc
+    // les pages de 100 repos (jusqu'à 1000) et on trie côté worker.
+    const repos = [];
+    for (let page = 1; page <= 10; page++) {
+      const batch = await requestJSON(
+        fetchImpl, `/users/${login}/repos?per_page=100&page=${page}&type=owner`, env
+      );
+      if (!Array.isArray(batch)) break;
+      repos.push(...batch);
+      if (batch.length < 100) break;
+    }
+    const own = repos
+      .filter((r) => !r.fork)
+      .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0))
+      .slice(0, 5);
     return {
       title: 'Top repositories',
       subtitle: `@${login} · stars`,

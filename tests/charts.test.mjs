@@ -43,18 +43,37 @@ test('languages chart uses byte counts from the repository', async () => {
   assert.deepEqual(data.values, [9000, 1000]);
 });
 
-test('top-repos chart reads a profile repositories sorted by stars', async () => {
+test('top-repos chart sorts profile repositories by stars client-side', async () => {
   const fakeFetch = async (url) => {
-    assert.match(url, /sort=stars/);
+    assert.match(url, /per_page=100/);
+    assert.doesNotMatch(url, /sort=stars/);
     return response([
-      { name: 'alpha', stargazers_count: 120, fork: false },
-      { name: 'beta', stargazers_count: 30, fork: false },
-      { name: 'alpha-fork', stargazers_count: 90, fork: true }
+      { name: 'old-small', stargazers_count: 1, fork: false },
+      { name: 'star-red', stargazers_count: 120, fork: false },
+      { name: 'fork-big', stargazers_count: 900, fork: true },
+      { name: 'star-mid', stargazers_count: 30, fork: false }
     ]);
   };
   const data = await fetchChartData({ type: 'top-repos', user: 'octocat', fetchImpl: fakeFetch });
-  assert.deepEqual(data.labels, ['alpha', 'beta']);
-  assert.deepEqual(data.values, [120, 30]);
+  assert.deepEqual(data.labels, ['star-red', 'star-mid', 'old-small']);
+  assert.deepEqual(data.values, [120, 30, 1]);
+});
+
+test('top-repos chart reads every page so starred repos are not missed', async () => {
+  const urls = [];
+  const fakeFetch = async (url) => {
+    urls.push(url);
+    const page = Number(new URL(url).searchParams.get('page'));
+    if (page === 1) {
+      return response(Array.from({ length: 100 }, (_, i) => ({
+        name: `page1-${i}`, stargazers_count: i, fork: false
+      })));
+    }
+    return response([{ name: 'star-red', stargazers_count: 120, fork: false }]);
+  };
+  const data = await fetchChartData({ type: 'top-repos', user: 'octocat', fetchImpl: fakeFetch });
+  assert.deepEqual(data.labels, ['star-red', 'page1-99', 'page1-98', 'page1-97', 'page1-96']);
+  assert.equal(urls.length, 2);
 });
 
 test('events chart groups public events by day', async () => {
