@@ -159,8 +159,10 @@
         </div>
       </section>
 
-      <section class="panel composer-selection">
-        <div class="panel-head">Your README block <span class="composer-count" id="selection-count">0 badges</span></div>
+      <details class="panel composer-selection" id="composer-selection">
+        <summary class="panel-head composer-selection-summary">
+          Your README block <span class="composer-count" id="selection-count">0 badges</span>
+        </summary>
         <div class="composer-selected-content">
           <p class="composer-empty" id="selection-empty">Add badges from the catalog or analyze a public repository.</p>
           <ol class="composer-selected-list" id="selected-list" aria-label="Selected badges"></ol>
@@ -188,7 +190,7 @@
           <textarea id="composer-snippet" class="output-area" readonly spellcheck="false" aria-label="README badge snippet"></textarea>
           <button class="btn btn-primary" type="button" id="copy-snippet">Copy README snippet</button>
         </div>
-      </section>
+      </details>
     </div>
   </div>
 </main>

@@ -849,11 +849,24 @@ html[data-theme="dark"] .composer-welcome .composer-import-row input[type="url"]
 .composer-workspace { grid-area: workspace; display: grid; gap: 16px; min-width: 0; }
 .composer-output-rail {
   grid-area: rail; position: sticky; top: 78px; min-width: 0;
-  display: grid; align-content: start; gap: 12px;
-  max-height: calc(100dvh - 94px); overflow-y: auto; overscroll-behavior: contain;
-  scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "preview" "selection";
+  align-content: start; gap: 12px;
 }
 .composer-selection, .composer-preview-panel { min-width: 0; }
+.composer-selection-summary {
+  gap: 10px; cursor: pointer; list-style: none; user-select: none;
+}
+.composer-selection-summary::-webkit-details-marker { display: none; }
+.composer-selection-summary::after {
+  content: ''; flex: 0 0 7px; width: 7px; height: 7px; margin: -3px 2px 0 4px;
+  border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: rotate(45deg); transition: transform .15s;
+}
+.composer-selection[open] > .composer-selection-summary::after {
+  margin-top: 3px; transform: rotate(225deg);
+}
+.composer-selection-summary:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
 .composer-import-row { display: flex; align-items: stretch; gap: 8px; }
 .composer-import-row input[type="url"],
 .composer-import-row select,
@@ -1164,9 +1177,11 @@ html.composer-embed #composer-apply {
     grid-template-areas: "rail" "workspace";
     gap: 12px;
   }
-  .composer-output-rail {
-    top: 62px; z-index: 30; max-height: calc(100dvh - 74px);
-  }
+  .composer-output-rail { top: 62px; z-index: 30; }
+  .composer-output-rail:has(.composer-selection[open]) { position: static; }
+  .composer-preview-panel { grid-area: preview; position: sticky; top: 62px; z-index: 30; }
+  .composer-selection { grid-area: selection; }
+  .composer-selection-summary { position: sticky; top: 210px; z-index: 31; background: var(--panel); }
   .composer-preview-panel .composer-preview { height: 104px; min-height: 104px; padding: 10px; }
   .composer-catalog-grid { max-height: 420px; }
 }

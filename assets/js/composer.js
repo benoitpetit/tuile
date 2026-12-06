@@ -33,6 +33,7 @@ const addLiveBadge = $('add-live-badge');
 const selectionEmpty = $('selection-empty');
 const selectedList = $('selected-list');
 const selectionCount = $('selection-count');
+const selectionDisclosure = $('composer-selection');
 const alignment = $('alignment');
 const layout = $('layout');
 const composerPreview = $('composer-preview');
@@ -59,6 +60,9 @@ document.addEventListener('keydown', (event) => {
 }, true);
 repoUrl.addEventListener('focus', preventMobileRepositoryAutofocus);
 if (window.matchMedia('(max-width: 900px)').matches && document.activeElement === repoUrl) repoUrl.blur();
+if (selectionDisclosure && !window.matchMedia('(max-width: 900px)').matches) {
+  selectionDisclosure.open = true;
+}
 
 const GITHUB_REPOSITORY_STATUSES = STATUS_CATALOG.filter(({ type, source }) =>
   type !== 'service' && (source.includes('GitHub') || source.startsWith('Codecov'))
