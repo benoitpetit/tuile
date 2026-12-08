@@ -123,6 +123,8 @@ test('dynamic and endpoint routes render SVGs and JSON metadata', async () => {
     assert.equal(svg.status, 200);
     assert.match(await svg.text(), /<title[^>]*>badge: 1\.2\.3<\/title>/);
     assert.match(svg.headers.get('cache-control'), /max-age=300/);
+    assert.match(svg.headers.get('cache-control'), /s-maxage=300/);
+    assert.match(svg.headers.get('cache-control'), /stale-while-revalidate=60/);
 
     const json = await worker.fetch(new Request(`${base}&format=json`), {});
     assert.equal(json.headers.get('content-type'), 'application/json; charset=utf-8');
@@ -171,6 +173,8 @@ test('a private source URL yields a readable invalid badge', async () => {
     assert.equal(response.status, 200);
     assert.match(await response.text(), /invalid/);
     assert.match(response.headers.get('cache-control'), /max-age=60/);
+    assert.match(response.headers.get('cache-control'), /s-maxage=60/);
+    assert.match(response.headers.get('cache-control'), /stale-while-revalidate=60/);
   } finally {
     restore();
   }
@@ -183,6 +187,8 @@ test('cacheSeconds customises the response cache duration', async () => {
       'https://worker.test/badge/dynamic/json?url=https%3A%2F%2Fexample.com%2Fdata&query=%24.version&cacheSeconds=120'
     ), {});
     assert.match(response.headers.get('cache-control'), /max-age=120/);
+    assert.match(response.headers.get('cache-control'), /s-maxage=120/);
+    assert.match(response.headers.get('cache-control'), /stale-while-revalidate=60/);
   } finally {
     restore();
   }

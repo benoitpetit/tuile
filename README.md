@@ -145,7 +145,7 @@ The seven third-party providers need `user` and `repo` when applicable: `gitlab-
 
 The Docker pull and Coveralls coverage badge types are no longer offered: Docker Hub rate-limits Cloudflare egress IPs and still answers 429 even when authenticated, while Coveralls does not expose a public coverage API according to its official documentation. Neither badge could be reliable, so both types were removed. A third registry provider was retired for the same reason; see `skills/tuile/references/dynamic.md`.
 
-Use the **Preview possible states** section to compare appearances. The exported badge always uses the live source. `layout=split` colors the status segment; `layout=inline` colors its text. Both keep the status color when you set your own label (`title`), accent, icon, finish, font or motion. The configurator copies dark/light README snippets and a link that retains your settings; the package and uptime inputs come prefilled with example values, and an incomplete target previews a readable placeholder badge. Technical badge and header presets remain static and keep their original URLs.
+Use the **Preview possible states** section to compare appearances. The exported badge always uses the live source. The configurator starts on the committed `status-01-build` preview and loads live data only when you interact or click Live; a link that carries its settings opens live. `layout=split` colors the status segment; `layout=inline` colors its text. Both keep the status color when you set your own label (`title`), accent, icon, finish, font or motion. The configurator copies dark/light README snippets and a link that retains your settings; the package and uptime inputs come prefilled with example values, and an incomplete target previews a readable placeholder badge. Technical badge and header presets remain static and keep their original URLs.
 
 ```markdown
 ![Build](https://tuile-svg.devbyben.workers.dev/status?type=build&user=benoitpetit&repo=tuile&theme=dark)
@@ -225,6 +225,14 @@ Add `format=png` to `/badge`, `/badge/dynamic/*` or `/endpoint` to get a raster 
 ## Agent ready
 
 An AI agent can generate correct README snippets without inventing URLs. The portable skill lives in `skills/tuile/SKILL.md` (also linked from the landing page). Install it with `npx skills add benoitpetit/tuile`, or point your agent at the file directly. It documents the five URL families (static catalog, custom `/svg` hash, and the live `/stats`, `/chart`, `/status` and `/badge` endpoints), the `/badge/dynamic/*` and `/endpoint` source families, all 24 live status types including eight third-party providers, SVG and PNG output (`format=png`), shields.io-compatible styling (`style`, `labelColor`, `logoColor`, `color`/`messageColor`), the shared configuration options, the dark/light `<picture>` pattern and the common 404 traps.
+
+## Traffic and caching
+
+The configurators no longer call the Worker on page load. Stats, charts and status start on a committed dark/light SVG from `previews/` and load the live endpoint after the first interaction (or immediately when the link carries its settings or you click Live). The homepage galleries are entirely static.
+
+GitHub Pages caches immutable assets for a year with `immutable` via the root `_headers` file: `/previews/`, `/badges/`, `/assets/img/` and `/tiles/`. HTML, JavaScript and CSS revalidate on every load (`max-age=0, must-revalidate`), so deploys do not show stale interface code.
+
+The Worker now sends `s-maxage` and `stale-while-revalidate` alongside `max-age` for the live endpoints (`/stats`, `/chart`, `/status`, `/badge/dynamic` and `/endpoint`). The static custom-badge route `/svg?c=…` is immutable for one year with a one-day stale-while-revalidate window, because its config hash is content-addressed. If the Worker route does not already have a Cloudflare Cache Rule, enable caching on it so those headers are honored at the edge.
 
 ## Run locally
 

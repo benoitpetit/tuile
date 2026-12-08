@@ -99,6 +99,9 @@ function statusCacheTTL(state) {
   return Number.isFinite(ttl) && ttl > 0 ? Math.min(Math.floor(ttl), CACHE_TTL) : 30;
 }
 
+const cacheControl = (maxAge, { immutable = false, staleWhileRevalidate = 60 } = {}) =>
+  `public, max-age=${maxAge}, s-maxage=${maxAge}, stale-while-revalidate=${staleWhileRevalidate}${immutable ? ', immutable' : ''}`;
+
 async function cachedStatusState(key, fetchState) {
   const cached = await caches.default.match(key);
   if (cached) {
@@ -115,19 +118,19 @@ async function cachedStatusState(key, fetchState) {
   const response = new Response(JSON.stringify(state), {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': `public, max-age=${ttl}`
+      'Cache-Control': cacheControl(ttl)
     }
   });
   await caches.default.put(key, response);
   return state;
 }
 
-function imageResponse(svg, method, maxAge, extra = {}) {
+function imageResponse(svg, method, maxAge, extra = {}, options = {}) {
   return new Response(method === 'HEAD' ? null : svg, {
     status: 200,
     headers: {
       'Content-Type': 'image/svg+xml; charset=utf-8',
-      'Cache-Control': `public, max-age=${maxAge}`,
+      'Cache-Control': cacheControl(maxAge, options),
       'Access-Control-Allow-Origin': '*',
       ...extra
     }
@@ -157,7 +160,7 @@ async function renderedResponse(request, svg, params, maxAge, extra = {}) {
     status: 200,
     headers: {
       'Content-Type': 'image/png',
-      'Cache-Control': `public, max-age=${maxAge}`,
+      'Cache-Control': cacheControl(maxAge),
       'Access-Control-Allow-Origin': '*',
       ...extra
     }
@@ -313,7 +316,7 @@ async function dynamicResponse(request, url, kind) {
     status: 200,
     headers: {
       'Content-Type': contentType,
-      'Cache-Control': `public, max-age=${ttl}`,
+      'Cache-Control': cacheControl(ttl),
       'Access-Control-Allow-Origin': '*'
     }
   });
@@ -477,6 +480,6 @@ export default {
     const rendered = renderFromSearchParams(url.searchParams);
     if (!rendered) return textResponse('Invalid or missing configuration', 400);
 
-    return imageResponse(rendered.svg, request.method, 31536000);
+    return imageResponse(rendered.svg, request.method, 31536000, {}, { immutable: true, staleWhileRevalidate: 86400 });
   }
 };

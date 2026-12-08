@@ -63,6 +63,19 @@ createZoom({
   buttons: [...document.querySelectorAll('[data-zoom]')]
 });
 
+const STATIC_PREVIEW = {
+  dark: 'previews/status/status-01-build-dark.svg',
+  light: 'previews/status/status-01-build-light.svg',
+};
+const SHARE_KEYS = new Set(['type', 'user', 'repo', 'theme', 'finish', 'title', 'font',
+  'animation', 'accent', 'accent2', 'icon', 'speed', 'layout', 'workflow', 'branch',
+  'environment', 'pr', 'channel', 'package', 'registry', 'site', 'host', 'job', 'server']);
+const hasShareConfig = [...query.keys()].some((key) => SHARE_KEYS.has(key));
+const LIVE_DEBOUNCE_MS = 350;
+let previewMode = 'static';
+let liveTimer = 0;
+let liveRequest = 0;
+
 function paramsFor(theme) {
   return liveParams((key) => {
     if ($(key)?.closest('[hidden]')) return '';
@@ -79,10 +92,51 @@ function setStatus(message) {
     if (!el) continue;
     el.hidden = !message;
     if (message) el.textContent = message;
+    else el.textContent = '';
   }
 }
 
-function update() {
+function setPreviewMode(label) {
+  for (const id of ['preview-mode', 'mobile-preview-mode']) {
+    const el = $(id);
+    if (el) el.textContent = label;
+  }
+}
+
+function setStaticPreview() {
+  clearTimeout(liveTimer);
+  liveRequest++;
+  const images = [$('status-img'), $('mobile-status-img')].filter(Boolean);
+  const theme = $('theme').value === 'light' ? 'light' : 'dark';
+  previewMode = 'static';
+  setPreviewMode('Static preview');
+  setStatus(null);
+  images.forEach((img) => { img.src = STATIC_PREVIEW[theme]; });
+}
+
+function loadLivePreview(active) {
+  clearTimeout(liveTimer);
+  const requestId = ++liveRequest;
+  const images = [$('status-img'), $('mobile-status-img')].filter(Boolean);
+  previewMode = 'live';
+  setPreviewMode('Live preview');
+  setStatus('Loading…');
+  images.forEach((img) => {
+    img.onload = () => { if (requestId === liveRequest) setStatus(null); };
+    img.onerror = () => {
+      if (requestId !== liveRequest) return;
+      setStatus('Status preview unavailable.');
+    };
+    img.src = active;
+  });
+}
+
+function scheduleLivePreview(active) {
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => loadLivePreview(active), LIVE_DEBOUNCE_MS);
+}
+
+function update(options = {}) {
   const entry = STATUS_CATALOG.find(({ type }) => type === $('type').value);
   const labels = targetLabels(entry.type, normalizeGiteaHost($('host')?.value));
   $('owner-label').textContent = labels.owner;
@@ -131,18 +185,21 @@ function update() {
       images.forEach((img) => img.removeAttribute('src'));
     }
     for (const id of ['status-md', 'status-html', 'share-url']) $(id).value = '';
+    previewMode = 'static';
+    liveRequest++;
+    clearTimeout(liveTimer);
     return;
   }
   const dark = `${BASE}?${paramsFor('dark').toString()}`;
   const light = `${BASE}?${paramsFor('light').toString()}`;
   const previewURL = theme === 'light' ? light : dark;
-  images.forEach((img) => {
-    if (img.getAttribute('src') === previewURL) return;
-    setStatus('Loading…');
-    img.onload = () => setStatus(null);
-    img.onerror = () => setStatus('Status preview unavailable.');
-    img.src = previewURL;
-  });
+  const load = options.loadPreview ?? 'auto';
+  if (load === false) setStaticPreview();
+  else if (load === true) loadLivePreview(previewURL);
+  else {
+    if (previewMode === 'static') setStaticPreview();
+    scheduleLivePreview(previewURL);
+  }
 
   const subject = entry.type === 'package' || entry.type === 'nuget-version' ? params.get('package')
     : entry.type === 'uptime' ? site.replace(/^https:\/\//, '')
@@ -162,7 +219,7 @@ function update() {
 }
 
 for (const id of fields.filter((id) => id !== 'icon')) {
-  $(id).addEventListener('input', update);
+  $(id).addEventListener('input', () => update());
 }
 $('status-examples').parentElement.addEventListener('toggle', update);
 document.querySelectorAll('[data-copy]').forEach((btn) => {
@@ -185,4 +242,11 @@ if (composerApply) {
   });
 }
 
-update();
+document.querySelectorAll('[data-live-preview]').forEach((button) => {
+  button.addEventListener('click', () => {
+    if (previewMode === 'live') { setStatus(null); return; }
+    update({ loadPreview: true });
+  });
+});
+
+update({ loadPreview: hasShareConfig });

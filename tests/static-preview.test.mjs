@@ -18,6 +18,12 @@ const pages = [
     preview: 'previews/charts/charts-01-top-repos-bars',
     image: 'chart-img',
   },
+  {
+    page: 'status.html',
+    js: 'assets/js/status-page.js',
+    preview: 'previews/status/status-01-build',
+    image: 'status-img',
+  },
 ];
 
 test('stats and charts use a static preview by default and load live on interaction', async () => {
@@ -50,4 +56,21 @@ test('the static preview assets are the default 960x200 renders', async () => {
     assert.match(svg, /width="960" height="200"/, preview);
     assert.ok(svg.length > 1000, preview);
   }
+});
+
+test('the status static preview assets exist and are valid SVGs', async () => {
+  for (const theme of ['dark', 'light']) {
+    const preview = `previews/status/status-01-build-${theme}.svg`;
+    const svg = await read(preview);
+    assert.match(svg, /^<svg\b/, preview);
+    assert.ok(svg.length > 100, preview);
+  }
+});
+
+test('static assets use immutable caching and HTML revalidates in _headers', async () => {
+  const headers = await read('_headers');
+  assert.ok(headers.includes('/previews/*\n  Cache-Control: public, max-age=31536000, immutable'));
+  assert.ok(headers.includes('/badges/*\n  Cache-Control: public, max-age=31536000, immutable'));
+  assert.ok(headers.includes('/assets/img/*\n  Cache-Control: public, max-age=31536000, immutable'));
+  assert.ok(headers.includes('/*.html\n  Cache-Control: public, max-age=0, must-revalidate'));
 });

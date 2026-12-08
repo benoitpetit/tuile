@@ -46,6 +46,28 @@ test('a shared badge config renders as a valid SVG', () => {
   assert.match(rendered.svg, /<title[^>]*>DEVBYBEN\.FR<\/title>/);
 });
 
+test('the static /svg badge is immutable and one year at the edge', async () => {
+  const previousCaches = globalThis.caches;
+  globalThis.caches = { default: { async match() { return null; }, async put() {} } };
+  try {
+    const hash = badgeConfigToHash({
+      ...BADGE_DEFAULTS, label: 'DEVBYBEN.FR', icon: 'globe', accent: '#3178c6'
+    });
+    const response = await worker.fetch(
+      new Request(`https://worker.test/svg?c=${hash}&theme=dark`), {}
+    );
+    assert.equal(response.status, 200);
+    const cache = response.headers.get('cache-control');
+    assert.match(cache, /max-age=31536000/);
+    assert.match(cache, /s-maxage=31536000/);
+    assert.match(cache, /stale-while-revalidate=86400/);
+    assert.match(cache, /immutable/);
+  } finally {
+    if (previousCaches === undefined) delete globalThis.caches;
+    else globalThis.caches = previousCaches;
+  }
+});
+
 test('theme param overrides the stored theme for both types', () => {
   const tileHash = configToHash({ title: 'Mon projet', theme: 'dark' });
   const dark = renderFromSearchParams(new URLSearchParams({ c: tileHash, theme: 'dark' }));

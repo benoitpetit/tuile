@@ -114,16 +114,19 @@
 
   <div class="mobile-preview mobile-preview-stats">
     <div class="mobile-preview-head">
-      <span>Live preview</span>
-      <span class="zoom-controls">
-        <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
-        <span id="mobile-zoom-label">100%</span>
-        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <span id="mobile-preview-mode">Static preview</span>
+      <span class="preview-head-actions">
+        <button type="button" class="live-toggle" data-live-preview>Live</button>
+        <span class="zoom-controls">
+          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+          <span id="mobile-zoom-label">100%</span>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
       </span>
     </div>
     <div class="mobile-preview-frame">
       <p class="hint" id="mobile-preview-error" hidden></p>
-      <img id="mobile-status-img" alt="Status badge preview">
+      <img id="mobile-status-img" src="previews/status/status-01-build-dark.svg" alt="Status badge preview">
     </div>
   </div>
 
@@ -134,6 +137,7 @@
         <label for="type">Status type</label>
         <select id="type"></select>
         <span class="hint" id="status-source"></span>
+        <span class="hint">The preview starts from a static sample; moving the controls loads the live status.</span>
       </div>
       <div class="field field-row" id="repository-target">
         <div>
@@ -263,16 +267,19 @@
 
     <div class="panel preview-panel">
       <div class="panel-head">
-        <span>Live preview</span>
-        <span class="zoom-controls">
-          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
-          <span id="zoom-label">100%</span>
-          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <span id="preview-mode">Static preview</span>
+        <span class="preview-head-actions">
+          <button type="button" class="live-toggle" data-live-preview>Live</button>
+          <span class="zoom-controls">
+            <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+            <span id="zoom-label">100%</span>
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          </span>
         </span>
       </div>
       <div class="preview-stage" id="preview">
         <p class="hint" id="preview-error" hidden></p>
-        <img id="status-img" alt="Status badge preview" style="max-width:100%;height:auto">
+        <img id="status-img" src="previews/status/status-01-build-dark.svg" alt="Status badge preview" style="max-width:100%;height:auto">
       </div>
       <details class="status-samples">
         <summary>Preview possible states</summary>
