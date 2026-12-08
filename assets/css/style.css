@@ -1049,6 +1049,21 @@ html.composer-embed #composer-apply {
 .share-row input { flex: 1; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--muted); font-family: var(--mono); font-size: .66rem; }
 .share-row .btn { min-height: 32px; font-size: .64rem; }
 
+.local-worker-banner {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 7px 14px; background: var(--signal-soft); color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: .68rem;
+}
+.local-worker-banner a { color: var(--signal); }
+.local-worker-banner--warn {
+  flex-wrap: wrap; text-align: center; line-height: 1.4;
+  background: #fef3c7; color: #7c2d12;
+}
+.local-worker-banner--warn code {
+  padding: 1px 4px; border-radius: 4px; background: #fff7ed;
+}
+
 .toast {
   position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 12px);
   padding: 10px 14px; border-radius: var(--radius);

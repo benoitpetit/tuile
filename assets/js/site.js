@@ -1,16 +1,18 @@
 /** Comportements partagés entre les pages. */
 
+import { LOCAL_WORKER_BASE, localWorkerBlocked, localWorkerMode, publicBase, workerBase } from './worker-urls.js';
+
 /** URL publique de destination, même pendant le développement local. */
-export const PUBLIC_BASE = 'https://benoitpetit.github.io/tuile/';
+export const PUBLIC_BASE = publicBase();
 
 /** Service de rendu à la volée des configurations personnalisées (Worker Cloudflare). */
-export const SVG_BASE = 'https://tuile-svg.devbyben.workers.dev/svg';
+export const SVG_BASE = workerBase('/svg');
 
 /** Statistiques GitHub en direct, servies par le même Worker. */
-export const STATS_BASE = 'https://tuile-svg.devbyben.workers.dev/stats';
+export const STATS_BASE = workerBase('/stats');
 
 /** Graphiques d'activité et de données GitHub. */
-export const CHART_BASE = 'https://tuile-svg.devbyben.workers.dev/chart';
+export const CHART_BASE = workerBase('/chart');
 
 const root = document.documentElement;
 const systemTheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
@@ -30,6 +32,18 @@ export function setTheme(theme, persist = true) {
 
 const initialTheme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : systemTheme();
 setTheme(initialTheme, false);
+
+if (localWorkerBlocked() && document.body) {
+  const banner = document.createElement('div');
+  banner.className = 'local-worker-banner local-worker-banner--warn';
+  banner.innerHTML = 'Local mode blocked · this is not a local host. Public badge links use a fallback badge. Dynamic data needs the Worker. Remove <code>?local=1</code> or run <code>npm run dev:worker</code>.';
+  document.body.prepend(banner);
+} else if (localWorkerMode() && document.body) {
+  const banner = document.createElement('div');
+  banner.className = 'local-worker-banner';
+  banner.innerHTML = `Local worker mode · <a href="${LOCAL_WORKER_BASE}/" target="_blank" rel="noreferrer">${LOCAL_WORKER_BASE}</a> · generated links point here`;
+  document.body.prepend(banner);
+}
 
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if (!localStorage.getItem('tuile-theme')) setTheme(systemTheme(), false);

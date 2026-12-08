@@ -1,4 +1,6 @@
 // Shared by the collection, the configurator and the Worker.
+import { workerBase } from './worker-urls.js';
+
 export const STATUS_CATALOG = [
   { type: 'build', group: 'CI & quality', name: 'Build', source: 'GitHub Actions', fields: ['workflow', 'branch'],
     examples: { queued: 'waiting', requested: 'waiting', waiting: 'waiting', pending: 'waiting', building: 'active', passing: 'good', failing: 'bad', 'timed out': 'bad', 'startup failure': 'bad', 'action required': 'warning', stale: 'warning', cancelled: 'neutral', skipped: 'neutral', neutral: 'neutral', 'no runs': 'neutral' } },
@@ -56,7 +58,7 @@ export const STATUS_CATALOG = [
 
 export const STATUS_TYPES = STATUS_CATALOG.map(({ type }) => type);
 export const STATUS_GROUPS = [...new Set(STATUS_CATALOG.map(({ group }) => group))];
-export const STATUS_BASE = 'https://tuile-svg.devbyben.workers.dev/status';
+export const STATUS_BASE = workerBase('/status');
 
 const LIVE_EQUIVALENTS = {
   build: ['Build pending', 'Building', 'Queued', 'Failed', 'Cancelled', 'Scheduled', 'Build passing', 'In progress', 'All green'],

@@ -69,6 +69,7 @@ export const ICONS = {
   circle: '<circle cx="12" cy="12" r="8.5"/>',
   square: '<rect x="4" y="4" width="16" height="16" rx="2"/>',
   triangle: '<path d="M12 3.5 21 19.5H3L12 3.5Z"/>',
+  warning: '<path d="M12 3 21 20H3L12 3Z"/><path d="M12 9v5"/><path d="M12 17.5v.01"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
@@ -920,7 +921,7 @@ ${styleTag}
 }
 
 /* ================================================================== */
-/* Vignettes techniques — un seul système, trois finitions              */
+/* Vignettes techniques — un seul système, quatre finitions              */
 /* ================================================================== */
 
 export const BADGE_STYLES = ['chip', 'soft', 'outline', 'flat'];

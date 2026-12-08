@@ -232,13 +232,23 @@ npm run dev       # http://localhost:4173
 
 > ES modules and `fetch` require an HTTP server: don't open `index.html` by double-clicking it.
 
+To test against a local copy of the Worker (no calls to the production service), start it in a second terminal:
+
+```bash
+npm run dev:worker # http://127.0.0.1:8787
+```
+
+Then open any page with `&local=1`, for example `http://localhost:4173/configurator.html?mode=badge&local=1`. Generated links point to the local Worker and the local site instead of the production service.
+
+If `?local=1` is added manually to a production URL, local mode is blocked: the page falls back to the production Worker, and the configurator's public badge links use a static warning badge (`assets/fallback/local-mode-fallback.svg`) instead of a localhost URL. `npm run fallback:badge` regenerates that badge.
+
 ## Deploy on your own repository
 
 The included workflow `.github/workflows/deploy.yml` publishes the site on every push to `main`. In the repository settings, choose **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
 You can also enable Pages manually with **Source: Deploy from a branch**, `main` / `/(root)`.
 
-Links copied from the catalog are built from `PUBLIC_BASE` in `assets/js/site.js`. After a fork, change that single constant to your own Pages URL. The same approach works with Gitea Pages or GitLab Pages. The live services deploy separately with `npm run deploy:worker`.
+Links copied from the catalog are built from `publicBase()` in `assets/js/worker-urls.js`. After a fork or on a custom domain, update `PROD_PAGES_BASE` and the `benoitpetit.github.io` check in `publicBase()` to your own Pages URL. The same approach works with Gitea Pages or GitLab Pages. The live services deploy separately with `npm run deploy:worker`.
 
 ## Regenerate gallery previews
 
@@ -282,6 +292,8 @@ assets/js/presets.js       Header catalog (14 styles, 14 palettes)
 assets/js/status-catalog.js   Live status types shared by UI and Worker
 assets/js/status-design.js    Status tones and badge rendering
 assets/js/site.js          Theme, copy, download, public base URL
+assets/js/worker-urls.js   Production/local Worker base resolution
+assets/fallback/local-mode-fallback.svg  Static warning badge for blocked local mode
 assets/js/gallery.js       Catalog galleries
 assets/js/configurator.js  Configurator logic
 assets/js/*-page.js        stats / charts / status page logic
@@ -289,6 +301,7 @@ assets/js/live-options.js  Shared live URL parameters
 assets/js/brand-icons.js   Extracted simple-icons paths (generated)
 scripts/generate-icons.mjs    Extract simple-icons paths
 scripts/generate-presets.mjs  Generate static SVGs + manifests
+scripts/generate-fallback-badges.mjs  Generate the local-mode fallback badge
 scripts/generate-gallery-previews.mjs  Generate live-gallery previews
 scripts/audit-contrast.mjs    WCAG contrast audit of the catalog
 badges/                    Public badges + manifest.json

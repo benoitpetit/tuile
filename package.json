@@ -10,7 +10,9 @@
     "previews": "node scripts/generate-gallery-previews.mjs",
     "test": "node --test tests/*.test.mjs",
     "deploy:worker": "cd worker && wrangler deploy",
-    "dev": "python3 -m http.server 4173"
+    "dev": "python3 -m http.server 4173",
+    "dev:worker": "cd worker && npx -y wrangler@4.171.1 dev --port 8787 --local",
+    "fallback:badge": "node scripts/generate-fallback-badges.mjs"
   },
   "devDependencies": {
     "@cf-wasm/resvg": "^0.4.0",

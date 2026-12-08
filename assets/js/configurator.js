@@ -1,5 +1,6 @@
 import './site.js';
 import { copy, download, toast, PUBLIC_BASE, SVG_BASE } from './site.js';
+import { fallbackBadgeUrl, localWorkerBlocked } from './worker-urls.js';
 import {
   ICONS, DEFAULTS, BADGE_DEFAULTS, BADGE_STYLES, BADGE_ANIMATIONS,
   renderTile, renderBadge, configToHash, hashToConfig, badgeConfigToHash,
@@ -16,6 +17,7 @@ const mdOutput = $('markdown-output');
 const htmlOutput = $('html-output');
 const shareUrl = $('share-url');
 const searchParams = new URLSearchParams(location.search);
+const blockedLocal = localWorkerBlocked();
 const composerRequestId = searchParams.get('requestId') || '';
 const composerMode = searchParams.get('composer') === '1'
   && Boolean(composerRequestId)
@@ -265,11 +267,13 @@ function syncSnippetOptions() {
   const tab = document.querySelector('.tabs button[aria-selected="true"]')?.dataset.tab;
   $('snippet-options').hidden = tab === 'svg';
   $('host-field').hidden = snippetSource !== 'hosted';
-  $('snippet-hint').textContent = {
-    public: 'Public URL works in any README: the SVG is generated on the fly from your settings.',
-    hosted: 'Download the dark and light SVGs, commit them to your repository, then paste the folder URL above.',
-    inline: "Embedded SVG needs no hosting, but GitHub's Markdown sanitizer may strip data URIs."
-  }[snippetSource];
+  $('snippet-hint').textContent = blockedLocal && snippetSource === 'public'
+    ? 'Local mode is blocked on this host. Public badge links use a fallback badge: dynamic data needs the Worker. Remove ?local=1 or run npm run dev:worker.'
+    : {
+        public: 'Public URL works in any README: the SVG is generated on the fly from your settings.',
+        hosted: 'Download the dark and light SVGs, commit them to your repository, then paste the folder URL above.',
+        inline: "Embedded SVG needs no hosting, but GitHub's Markdown sanitizer may strip data URIs."
+      }[snippetSource];
   document.querySelectorAll('[data-source]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.source === snippetSource));
   });
@@ -296,19 +300,16 @@ function update() {
     : { darkSvg: '', lightSvg: '' };
   const snippets = buildSnippets({
     name,
-    alt: current.label || current.title,
+    alt: blockedLocal ? 'Local mode fallback: dynamic data needs the Worker' : (current.label || current.title),
     base: $('host-base').value,
-    publicDark: `${SVG_BASE}?${config}&theme=dark`,
-    publicLight: `${SVG_BASE}?${config}&theme=light`,
+    publicDark: blockedLocal ? fallbackBadgeUrl(PUBLIC_BASE) : `${SVG_BASE}?${config}&theme=dark`,
+    publicLight: blockedLocal ? fallbackBadgeUrl(PUBLIC_BASE) : `${SVG_BASE}?${config}&theme=light`,
     ...inlineSvgs,
     source: snippetSource
   });
   mdOutput.value = snippets.markdown;
   htmlOutput.value = snippets.html;
 
-  const url = PUBLIC_BASE + 'configurator.html' + (mode === 'badge' ? '?mode=badge' : '') + hash;
-  shareUrl.value = url;
-  shareUrl.scrollLeft = 0;
   const pageParams = new URLSearchParams(location.search);
   if (mode === 'badge') pageParams.set('mode', 'badge');
   else pageParams.delete('mode');
@@ -316,6 +317,10 @@ function update() {
     pageParams.set('composer', '1');
     pageParams.set('requestId', composerRequestId);
   }
+  const localMode = pageParams.get('local') === '1';
+  const url = PUBLIC_BASE + 'configurator.html' + (mode === 'badge' ? '?mode=badge' : '') + (localMode ? '&local=1' : '') + hash;
+  shareUrl.value = url;
+  shareUrl.scrollLeft = 0;
   const pageQuery = pageParams.toString();
   history.replaceState(null, '', (pageQuery ? `?${pageQuery}` : location.pathname) + hash);
   applyZoom();
