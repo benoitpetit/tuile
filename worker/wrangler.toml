@@ -2,6 +2,9 @@ name = "tuile-svg"
 main = "src/index.js"
 compatibility_date = "2026-12-02"
 
+[cache]
+enabled = true
+
 [observability]
 enabled = true
 

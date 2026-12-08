@@ -230,7 +230,7 @@ An AI agent can generate correct README snippets without inventing URLs. The por
 
 The configurators no longer call the Worker on page load. Stats, charts and status start on a committed dark/light SVG from `previews/` and load the live endpoint after the first interaction (or immediately when the link carries its settings or you click Live). The homepage galleries are entirely static. GitHub Pages serves the static files through its CDN (currently `max-age=600`).
 
-The Worker sends `s-maxage` and `stale-while-revalidate` alongside `max-age` for the live endpoints (`/stats`, `/chart`, `/status`, `/badge/dynamic` and `/endpoint`); its static `/svg?c=…` route is immutable for one year with a one-day stale-while-revalidate window because the config hash is content-addressed. If the Worker route has a Cloudflare Cache Rule, those headers are honored at the edge; if not, enable caching on the route.
+The Worker sends `s-maxage` and `stale-while-revalidate` alongside `max-age` for the live endpoints (`/stats`, `/chart`, `/status`, `/badge/dynamic` and `/endpoint`); its static `/svg?c=…` route is immutable for one year with a one-day stale-while-revalidate window because the config hash is content-addressed. Workers Cache is enabled with `[cache] enabled = true` in `worker/wrangler.toml`; Cloudflare zone-level Cache Rules do not apply to Workers, but Workers Cache reads these `Cache-Control` headers and serves hits at the edge.
 
 ## Run locally
 
