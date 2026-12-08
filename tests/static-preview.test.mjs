@@ -66,11 +66,3 @@ test('the status static preview assets exist and are valid SVGs', async () => {
     assert.ok(svg.length > 100, preview);
   }
 });
-
-test('static assets use immutable caching and HTML revalidates in _headers', async () => {
-  const headers = await read('_headers');
-  assert.ok(headers.includes('/previews/*\n  Cache-Control: public, max-age=31536000, immutable'));
-  assert.ok(headers.includes('/badges/*\n  Cache-Control: public, max-age=31536000, immutable'));
-  assert.ok(headers.includes('/assets/img/*\n  Cache-Control: public, max-age=31536000, immutable'));
-  assert.ok(headers.includes('/*.html\n  Cache-Control: public, max-age=0, must-revalidate'));
-});

@@ -228,11 +228,9 @@ An AI agent can generate correct README snippets without inventing URLs. The por
 
 ## Traffic and caching
 
-The configurators no longer call the Worker on page load. Stats, charts and status start on a committed dark/light SVG from `previews/` and load the live endpoint after the first interaction (or immediately when the link carries its settings or you click Live). The homepage galleries are entirely static.
+The configurators no longer call the Worker on page load. Stats, charts and status start on a committed dark/light SVG from `previews/` and load the live endpoint after the first interaction (or immediately when the link carries its settings or you click Live). The homepage galleries are entirely static. GitHub Pages serves the static files through its CDN (currently `max-age=600`).
 
-GitHub Pages caches immutable assets for a year with `immutable` via the root `_headers` file: `/previews/`, `/badges/`, `/assets/img/` and `/tiles/`. HTML, JavaScript and CSS revalidate on every load (`max-age=0, must-revalidate`), so deploys do not show stale interface code.
-
-The Worker now sends `s-maxage` and `stale-while-revalidate` alongside `max-age` for the live endpoints (`/stats`, `/chart`, `/status`, `/badge/dynamic` and `/endpoint`). The static custom-badge route `/svg?c=…` is immutable for one year with a one-day stale-while-revalidate window, because its config hash is content-addressed. If the Worker route does not already have a Cloudflare Cache Rule, enable caching on it so those headers are honored at the edge.
+The Worker sends `s-maxage` and `stale-while-revalidate` alongside `max-age` for the live endpoints (`/stats`, `/chart`, `/status`, `/badge/dynamic` and `/endpoint`); its static `/svg?c=…` route is immutable for one year with a one-day stale-while-revalidate window because the config hash is content-addressed. If the Worker route has a Cloudflare Cache Rule, those headers are honored at the edge; if not, enable caching on the route.
 
 ## Run locally
 
