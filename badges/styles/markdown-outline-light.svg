@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="b1xf0fuu-t">
+<title id="b1xf0fuu-t">Markdown</title>
+<defs><clipPath id="b1xf0fuu-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.b1xf0fuu-anim{animation:none!important}}</style>
+<g clip-path="url(#b1xf0fuu-clip)">
+  <rect width="107" height="34" fill="#ffffff"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e1e8f4"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#083fa1"><path d="M22.27 19.385H1.73A1.73 1.73 0 010 17.655V6.345a1.73 1.73 0 011.73-1.73h20.54A1.73 1.73 0 0124 6.345v11.308a1.73 1.73 0 01-1.73 1.731zM5.769 15.923v-4.5l2.308 2.885 2.307-2.885v4.5h2.308V8.078h-2.308l-2.307 2.885-2.308-2.885H3.46v7.847zM21.232 12h-2.309V8.077h-2.307V12h-2.308l3.461 4.039z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#083fa1">Markdown</text>
+  
+</g>
+<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="71" height="34" viewBox="0 0 71 34" role="img" aria-labelledby="b17smou0-t">
-<title id="b17smou0-t">npm</title>
-<defs><clipPath id="b17smou0-clip"><rect width="71" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b17smou0-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b17smou0-breath{animation:b17smou0-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b17smou0-anim{animation:none!important}}</style>
-<g clip-path="url(#b17smou0-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="71" height="34" viewBox="0 0 71 34" role="img" aria-labelledby="b4sevuf-t">
+<title id="b4sevuf-t">npm</title>
+<defs><clipPath id="b4sevuf-clip"><rect width="71" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b4sevuf-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b4sevuf-breath{animation:b4sevuf-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b4sevuf-anim{animation:none!important}}</style>
+<g clip-path="url(#b4sevuf-clip)">
   <rect width="71" height="34" fill="#151b25"/>
   
-    <g class="b17smou0-breath b17smou0-anim">
+    <g class="b4sevuf-breath b4sevuf-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#cb3837"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></g>
     </g>

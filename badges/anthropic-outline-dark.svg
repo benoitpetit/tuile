@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="brwd0yp-t">
-<title id="brwd0yp-t">Anthropic</title>
-<defs><clipPath id="brwd0yp-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes brwd0yp-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-268}}.brwd0yp-trace{stroke-dasharray:48.24 219.76;animation:brwd0yp-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.brwd0yp-anim{animation:none!important}}</style>
-<g clip-path="url(#brwd0yp-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="bf0hqn0-t">
+<title id="bf0hqn0-t">Anthropic</title>
+<defs><clipPath id="bf0hqn0-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bf0hqn0-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-268}}.bf0hqn0-trace{stroke-dasharray:48.24 219.76;animation:bf0hqn0-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bf0hqn0-anim{animation:none!important}}</style>
+<g clip-path="url(#bf0hqn0-clip)">
   <rect width="102" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#878787">Anthropic</text>
   
 </g>
-<rect x=".5" y=".5" width="101" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="48.24 219.76" class="brwd0yp-trace brwd0yp-anim"/>
+<rect x=".5" y=".5" width="101" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="48.24 219.76" class="bf0hqn0-trace bf0hqn0-anim"/>
 </svg>

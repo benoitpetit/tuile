@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="75" height="34" viewBox="0 0 75 34" role="img" aria-labelledby="bsfe040-t">
-<title id="bsfe040-t">htmx</title>
-<defs><clipPath id="bsfe040-clip"><rect width="75" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bsfe040-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-214}}.bsfe040-trace{stroke-dasharray:38.52 175.48;animation:bsfe040-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bsfe040-anim{animation:none!important}}</style>
-<g clip-path="url(#bsfe040-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="34" viewBox="0 0 75 34" role="img" aria-labelledby="b15rmf4v-t">
+<title id="b15rmf4v-t">htmx</title>
+<defs><clipPath id="b15rmf4v-clip"><rect width="75" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b15rmf4v-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-214}}.b15rmf4v-trace{stroke-dasharray:38.52 175.48;animation:b15rmf4v-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b15rmf4v-anim{animation:none!important}}</style>
+<g clip-path="url(#b15rmf4v-clip)">
   <rect width="75" height="34" fill="#3366cc"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">htmx</text>
   
 </g>
-<rect x=".5" y=".5" width="74" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="38.52 175.48" class="bsfe040-trace bsfe040-anim"/>
+<rect x=".5" y=".5" width="74" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="38.52 175.48" class="b15rmf4v-trace b15rmf4v-anim"/>
 </svg>

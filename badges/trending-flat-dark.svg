@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="b1ju7fe4-t">
-<title id="b1ju7fe4-t">Trending</title>
-<defs><clipPath id="b1ju7fe4-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1ju7fe4-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1ju7fe4-breath{animation:b1ju7fe4-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1ju7fe4-anim{animation:none!important}}</style>
-<g clip-path="url(#b1ju7fe4-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="b1l6q1jf-t">
+<title id="b1l6q1jf-t">Trending</title>
+<defs><clipPath id="b1l6q1jf-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1l6q1jf-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1l6q1jf-breath{animation:b1l6q1jf-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1l6q1jf-anim{animation:none!important}}</style>
+<g clip-path="url(#b1l6q1jf-clip)">
   <rect width="98" height="34" fill="#ec4899"/>
   
-    <g class="b1ju7fe4-breath b1ju7fe4-anim">
+    <g class="b1l6q1jf-breath b1l6q1jf-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#ce2a7b"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
     </g>

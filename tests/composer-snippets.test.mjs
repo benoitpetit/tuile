@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { badgeConfigToHash } from '../assets/js/tile-engine.js';
+import { BADGE_VARIANTS } from '../assets/js/badge-variants.js';
 import { STATUS_BASE } from '../assets/js/status-catalog.js';
 
 const originalBrowserGlobals = new Map(
@@ -60,6 +61,15 @@ test('configured badge image URLs use the real badge hash and explicit themes', 
     assert.equal(url.searchParams.get('c'), badgeConfigToHash(config));
     assert.equal(url.searchParams.get('theme'), theme);
   }
+});
+
+test('configured badge matching a catalog style uses the static variant', () => {
+  const { badgeImageUrls } = implementation();
+  const config = { ...BADGE_VARIANTS['c-flat'].config, style: 'soft' };
+  const urls = badgeImageUrls({ kind: 'configured-badge', config });
+
+  assert.equal(urls.dark, new URL('badges/styles/c-flat-soft-dark.svg', PUBLIC_BASE).href);
+  assert.equal(urls.light, new URL('badges/styles/c-flat-soft-light.svg', PUBLIC_BASE).href);
 });
 
 test('live status image URLs preserve supported parameters and set each theme', () => {

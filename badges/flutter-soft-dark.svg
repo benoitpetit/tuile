@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="btl9b22-t">
-<title id="btl9b22-t">Flutter</title>
-<defs><clipPath id="btl9b22-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes btl9b22-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.btl9b22-float{animation:btl9b22-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.btl9b22-anim{animation:none!important}}</style>
-<g clip-path="url(#btl9b22-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="b174zo25-t">
+<title id="b174zo25-t">Flutter</title>
+<defs><clipPath id="b174zo25-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b174zo25-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b174zo25-float{animation:b174zo25-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b174zo25-anim{animation:none!important}}</style>
+<g clip-path="url(#b174zo25-clip)">
   <rect width="84" height="34" fill="#222b39"/>
   
-    <g class="btl9b22-float btl9b22-anim">
+    <g class="b174zo25-float b174zo25-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1d3148"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#2a7ec3"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></g>
     </g>

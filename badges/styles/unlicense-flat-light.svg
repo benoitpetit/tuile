@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="34" viewBox="0 0 103 34" role="img" aria-labelledby="bg3c05l-t">
+<title id="bg3c05l-t">Unlicense</title>
+<defs><clipPath id="bg3c05l-clip"><rect width="103" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bg3c05l-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-270}}.bg3c05l-trace{stroke-dasharray:48.6 221.4;animation:bg3c05l-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bg3c05l-anim{animation:none!important}}</style>
+<g clip-path="url(#bg3c05l-clip)">
+  <rect width="103" height="34" fill="#6b7280"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#4d5462"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">Unlicense</text>
+  
+</g>
+<rect x=".5" y=".5" width="102" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="48.6 221.4" class="bg3c05l-trace bg3c05l-anim"/>
+</svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="b15euo11-t">
-<title id="b15euo11-t">Contribute</title>
-<defs><clipPath id="b15euo11-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b15euo11-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b15euo11-breath{animation:b15euo11-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b15euo11-anim{animation:none!important}}</style>
-<g clip-path="url(#b15euo11-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="b16ktcsw-t">
+<title id="b16ktcsw-t">Contribute</title>
+<defs><clipPath id="b16ktcsw-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b16ktcsw-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b16ktcsw-breath{animation:b16ktcsw-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b16ktcsw-anim{animation:none!important}}</style>
+<g clip-path="url(#b16ktcsw-clip)">
   <rect width="107" height="34" fill="#151b25"/>
   
-    <g class="b15euo11-breath b15euo11-anim">
+    <g class="b16ktcsw-breath b16ktcsw-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#8b5cf6"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><path d="M7 8v8M9.5 6.7c3.5.6 5 1.1 5 1.3"/></g>
     </g>

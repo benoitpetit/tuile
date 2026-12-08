@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="34" viewBox="0 0 120 34" role="img" aria-labelledby="bse3gw7-t">
-<title id="bse3gw7-t">Claude Code</title>
-<defs><clipPath id="bse3gw7-clip"><rect width="120" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bse3gw7-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bse3gw7-breath{animation:bse3gw7-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bse3gw7-anim{animation:none!important}}</style>
-<g clip-path="url(#bse3gw7-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="34" viewBox="0 0 120 34" role="img" aria-labelledby="bgwbl8m-t">
+<title id="bgwbl8m-t">Claude Code</title>
+<defs><clipPath id="bgwbl8m-clip"><rect width="120" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bgwbl8m-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bgwbl8m-breath{animation:bgwbl8m-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bgwbl8m-anim{animation:none!important}}</style>
+<g clip-path="url(#bgwbl8m-clip)">
   <rect width="120" height="34" fill="#151b25"/>
   
-    <g class="bse3gw7-breath bse3gw7-anim">
+    <g class="bgwbl8m-breath bgwbl8m-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d97757"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M21 10.5h3v3h-3v3h-1.5v3H18v-3h-1.5v3H15v-3H9v3H7.5v-3H6v3H4.5v-3H3v-3H0v-3h3v-6h18Zm-15 0h1.5v-3H6Zm10.5 0H18v-3h-1.5z"/></g>
     </g>

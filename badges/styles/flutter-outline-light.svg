@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="b1eqh52t-t">
+<title id="b1eqh52t-t">Flutter</title>
+<defs><clipPath id="b1eqh52t-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1eqh52t-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1eqh52t-float{animation:b1eqh52t-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1eqh52t-anim{animation:none!important}}</style>
+<g clip-path="url(#b1eqh52t-clip)">
+  <rect width="84" height="34" fill="#ffffff"/>
+  
+    <g class="b1eqh52t-float b1eqh52t-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e1ebf3"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#02569b"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#02569b">Flutter</text>
+  
+</g>
+<rect x=".5" y=".5" width="83" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

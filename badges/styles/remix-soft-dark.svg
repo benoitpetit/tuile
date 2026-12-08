@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="34" viewBox="0 0 81 34" role="img" aria-labelledby="bz6fo4y-t">
+<title id="bz6fo4y-t">Remix</title>
+<defs><clipPath id="bz6fo4y-clip"><rect width="81" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bz6fo4y-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.bz6fo4y-wobble{animation:bz6fo4y-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bz6fo4y-anim{animation:none!important}}</style>
+<g clip-path="url(#bz6fo4y-clip)">
+  <rect width="81" height="34" fill="#222b39"/>
+  
+    <g class="bz6fo4y-wobble bz6fo4y-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#40303a"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#e94d42"><path d="M21.511 18.508c.216 2.773.216 4.073.216 5.492H15.31c0-.309.006-.592.011-.878.018-.892.036-1.821-.109-3.698-.19-2.747-1.374-3.358-3.55-3.358H1.574v-5h10.396c2.748 0 4.122-.835 4.122-3.049 0-1.946-1.374-3.125-4.122-3.125H1.573V0h11.541c6.221 0 9.313 2.938 9.313 7.632 0 3.511-2.176 5.8-5.114 6.182 2.48.497 3.93 1.909 4.198 4.694ZM1.573 24v-3.727h6.784c1.133 0 1.379.84 1.379 1.342V24Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Remix</text>
+  
+</g>
+<rect x=".5" y=".5" width="80" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

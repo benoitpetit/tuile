@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="34" viewBox="0 0 100 34" role="img" aria-labelledby="b1m13h93-t">
-<title id="b1m13h93-t">Sponsors</title>
-<defs><clipPath id="b1m13h93-clip"><rect width="100" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1m13h93-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1m13h93-pulse{animation:b1m13h93-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1m13h93-anim{animation:none!important}}</style>
-<g clip-path="url(#b1m13h93-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="34" viewBox="0 0 100 34" role="img" aria-labelledby="b54hr1y-t">
+<title id="b54hr1y-t">Sponsors</title>
+<defs><clipPath id="b54hr1y-clip"><rect width="100" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b54hr1y-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b54hr1y-pulse{animation:b54hr1y-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b54hr1y-anim{animation:none!important}}</style>
+<g clip-path="url(#b54hr1y-clip)">
   <rect width="100" height="34" fill="#ec4899"/>
   
-    <g class="b1m13h93-pulse b1m13h93-anim">
+    <g class="b54hr1y-pulse b54hr1y-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#ce2a7b"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
     </g>

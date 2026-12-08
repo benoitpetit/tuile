@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="82" height="34" viewBox="0 0 82 34" role="img" aria-labelledby="b1ab30qf-t">
-<title id="b1ab30qf-t">Biome</title>
-<defs><clipPath id="b1ab30qf-clip"><rect width="82" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1ab30qf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1ab30qf-float{animation:b1ab30qf-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1ab30qf-anim{animation:none!important}}</style>
-<g clip-path="url(#b1ab30qf-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="34" viewBox="0 0 82 34" role="img" aria-labelledby="b18yw8gm-t">
+<title id="b18yw8gm-t">Biome</title>
+<defs><clipPath id="b18yw8gm-clip"><rect width="82" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b18yw8gm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b18yw8gm-float{animation:b18yw8gm-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b18yw8gm-anim{animation:none!important}}</style>
+<g clip-path="url(#b18yw8gm-clip)">
   <rect width="82" height="34" fill="#f6ede4"/>
   
-    <g class="b1ab30qf-float b1ab30qf-anim">
+    <g class="b18yw8gm-float b18yw8gm-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e0e2e7"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#3d82d7"><path d="m12 1.608-5.346 9.259a12.069 12.069 0 0 1 6.326-.219l1.807.426-1.7 7.208-1.809-.427c-2.224-.524-4.361.644-5.264 2.507l-1.672-.809c1.276-2.636 4.284-4.232 7.364-3.505l.847-3.592A10.211 10.211 0 0 0 0 22.392h24L12 1.608Z"/></g>
     </g>

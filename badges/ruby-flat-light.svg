@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="75" height="34" viewBox="0 0 75 34" role="img" aria-labelledby="bro36fm-t">
-<title id="bro36fm-t">Ruby</title>
-<defs><clipPath id="bro36fm-clip"><rect width="75" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bro36fm-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bro36fm-breath{animation:bro36fm-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bro36fm-anim{animation:none!important}}</style>
-<g clip-path="url(#bro36fm-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="34" viewBox="0 0 75 34" role="img" aria-labelledby="b1yc1lzp-t">
+<title id="b1yc1lzp-t">Ruby</title>
+<defs><clipPath id="b1yc1lzp-clip"><rect width="75" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1yc1lzp-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1yc1lzp-breath{animation:b1yc1lzp-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1yc1lzp-anim{animation:none!important}}</style>
+<g clip-path="url(#b1yc1lzp-clip)">
   <rect width="75" height="34" fill="#cc342d"/>
   
-    <g class="bro36fm-breath bro36fm-anim">
+    <g class="b1yc1lzp-breath b1yc1lzp-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#ae160f"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M20.156.083c3.033.525 3.893 2.598 3.829 4.77L24 4.822 22.635 22.71 4.89 23.926h.016C3.433 23.864.15 23.729 0 19.139l1.645-3 2.819 6.586.503 1.172 2.805-9.144-.03.007.016-.03 9.255 2.956-1.396-5.431-.99-3.9 8.82-.569-.615-.51L16.5 2.114 20.159.073l-.003.01zM0 19.089zM5.13 5.073c3.561-3.533 8.157-5.621 9.922-3.84 1.762 1.777-.105 6.105-3.673 9.636-3.563 3.532-8.103 5.734-9.864 3.957-1.766-1.777.045-6.217 3.612-9.75l.003-.003z"/></g>
     </g>

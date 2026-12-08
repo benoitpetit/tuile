@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="biosgxt-t">
-<title id="biosgxt-t">MPL 2.0</title>
-<defs><clipPath id="biosgxt-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes biosgxt-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-250}}.biosgxt-trace{stroke-dasharray:45 205;animation:biosgxt-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.biosgxt-anim{animation:none!important}}</style>
-<g clip-path="url(#biosgxt-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="bz6lfr0-t">
+<title id="bz6lfr0-t">MPL 2.0</title>
+<defs><clipPath id="bz6lfr0-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bz6lfr0-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-250}}.bz6lfr0-trace{stroke-dasharray:45 205;animation:bz6lfr0-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bz6lfr0-anim{animation:none!important}}</style>
+<g clip-path="url(#bz6lfr0-clip)">
   <rect width="93" height="34" fill="#4b9cd3"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">MPL 2.0</text>
   
 </g>
-<rect x=".5" y=".5" width="92" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="45 205" class="biosgxt-trace biosgxt-anim"/>
+<rect x=".5" y=".5" width="92" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="45 205" class="bz6lfr0-trace bz6lfr0-anim"/>
 </svg>

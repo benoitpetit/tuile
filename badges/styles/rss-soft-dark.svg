@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="b1uc60cz-t">
+<title id="b1uc60cz-t">RSS</title>
+<defs><clipPath id="b1uc60cz-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1uc60cz-spin{to{transform:rotate(360deg)}}.b1uc60cz-spin{animation:b1uc60cz-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1uc60cz-anim{animation:none!important}}</style>
+<g clip-path="url(#b1uc60cz-clip)">
+  <rect width="69" height="34" fill="#222b39"/>
+  
+    <g class="b1uc60cz-spin b1uc60cz-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#433d30"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffa500"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">RSS</text>
+  
+</g>
+<rect x=".5" y=".5" width="68" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

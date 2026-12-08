@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="bfns00g-t">
-<title id="bfns00g-t">Booting</title>
-<defs><clipPath id="bfns00g-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bfns00g-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bfns00g-pulse{animation:bfns00g-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bfns00g-anim{animation:none!important}}</style>
-<g clip-path="url(#bfns00g-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="b1ixxfkv-t">
+<title id="b1ixxfkv-t">Booting</title>
+<defs><clipPath id="b1ixxfkv-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1ixxfkv-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1ixxfkv-pulse{animation:b1ixxfkv-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1ixxfkv-anim{animation:none!important}}</style>
+<g clip-path="url(#b1ixxfkv-clip)">
   <rect width="90" height="34" fill="#222b39"/>
   
-    <g class="bfns00g-pulse bfns00g-anim">
+    <g class="b1ixxfkv-pulse b1ixxfkv-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#323255"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#9061fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
     </g>

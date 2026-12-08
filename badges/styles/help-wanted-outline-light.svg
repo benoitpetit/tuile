@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="34" viewBox="0 0 118 34" role="img" aria-labelledby="bkl10my-t">
+<title id="bkl10my-t">Help wanted</title>
+<defs><clipPath id="bkl10my-clip"><rect width="118" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bkl10my-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bkl10my-float{animation:bkl10my-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bkl10my-anim{animation:none!important}}</style>
+<g clip-path="url(#bkl10my-clip)">
+  <rect width="118" height="34" fill="#ffffff"/>
+  
+    <g class="bkl10my-float bkl10my-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#fef3e2"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#cd7600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4m0 1c3-2 5 2 8 0s5-2 6-1v10c-1-1-3-1-6 1s-5-2-8 0"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#b45d00">Help wanted</text>
+  
+</g>
+<rect x=".5" y=".5" width="117" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="bnln44v-t">
-<title id="bnln44v-t">Facebook</title>
-<defs><clipPath id="bnln44v-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bnln44v-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bnln44v-pulse{animation:bnln44v-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bnln44v-anim{animation:none!important}}</style>
-<g clip-path="url(#bnln44v-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="b48k3mm-t">
+<title id="b48k3mm-t">Facebook</title>
+<defs><clipPath id="b48k3mm-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b48k3mm-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b48k3mm-pulse{animation:b48k3mm-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b48k3mm-anim{animation:none!important}}</style>
+<g clip-path="url(#b48k3mm-clip)">
   <rect width="102" height="34" fill="#ffffff"/>
   
-    <g class="bnln44v-pulse bnln44v-anim">
+    <g class="b48k3mm-pulse b48k3mm-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e1edff"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#0866ff"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></g>
     </g>

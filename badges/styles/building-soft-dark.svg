@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="b1vcsi0c-t">
+<title id="b1vcsi0c-t">Building</title>
+<defs><clipPath id="b1vcsi0c-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1vcsi0c-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1vcsi0c-pulse{animation:b1vcsi0c-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1vcsi0c-anim{animation:none!important}}</style>
+<g clip-path="url(#b1vcsi0c-clip)">
+  <rect width="93" height="34" fill="#222b39"/>
+  
+    <g class="b1vcsi0c-pulse b1vcsi0c-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1f3d53"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Building</text>
+  
+</g>
+<rect x=".5" y=".5" width="92" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

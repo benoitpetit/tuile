@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="110" height="34" viewBox="0 0 110 34" role="img" aria-labelledby="bwy4hg8-t">
-<title id="bwy4hg8-t">Downloads</title>
-<defs><clipPath id="bwy4hg8-clip"><rect width="110" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bwy4hg8-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.bwy4hg8-wobble{animation:bwy4hg8-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bwy4hg8-anim{animation:none!important}}</style>
-<g clip-path="url(#bwy4hg8-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="34" viewBox="0 0 110 34" role="img" aria-labelledby="b6ty87r-t">
+<title id="b6ty87r-t">Downloads</title>
+<defs><clipPath id="b6ty87r-clip"><rect width="110" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b6ty87r-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b6ty87r-wobble{animation:b6ty87r-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b6ty87r-anim{animation:none!important}}</style>
+<g clip-path="url(#b6ty87r-clip)">
   <rect width="110" height="34" fill="#3b82f6"/>
   
-    <g class="bwy4hg8-wobble bwy4hg8-anim">
+    <g class="b6ty87r-wobble b6ty87r-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1d64d8"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></g>
     </g>

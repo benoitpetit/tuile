@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="byd69g0-t">
+<title id="byd69g0-t">YouTube</title>
+<defs><clipPath id="byd69g0-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes byd69g0-pulse{0%,100%{opacity:1}50%{opacity:.72}}.byd69g0-pulse{animation:byd69g0-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.byd69g0-anim{animation:none!important}}</style>
+<g clip-path="url(#byd69g0-clip)">
+  <rect width="98" height="34" fill="#f6ede4"/>
+  
+    <g class="byd69g0-pulse byd69g0-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f7c9c2"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#eb0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">YouTube</text>
+  
+</g>
+<rect x=".5" y=".5" width="97" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

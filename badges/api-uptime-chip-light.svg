@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="108" height="34" viewBox="0 0 108 34" role="img" aria-labelledby="bwcczco-t">
-<title id="bwcczco-t">API uptime</title>
-<defs><clipPath id="bwcczco-clip"><rect width="108" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bwcczco-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bwcczco-pulse{animation:bwcczco-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bwcczco-anim{animation:none!important}}</style>
-<g clip-path="url(#bwcczco-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="34" viewBox="0 0 108 34" role="img" aria-labelledby="b1tu5b3r-t">
+<title id="b1tu5b3r-t">API uptime</title>
+<defs><clipPath id="b1tu5b3r-clip"><rect width="108" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1tu5b3r-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1tu5b3r-pulse{animation:b1tu5b3r-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1tu5b3r-anim{animation:none!important}}</style>
+<g clip-path="url(#b1tu5b3r-clip)">
   <rect width="108" height="34" fill="#ffffff"/>
   
-    <g class="bwcczco-pulse bwcczco-anim">
+    <g class="b1tu5b3r-pulse b1tu5b3r-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#22c55e"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
     </g>

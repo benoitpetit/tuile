@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="117" height="34" viewBox="0 0 117 34" role="img" aria-labelledby="bpuij6p-t">
-<title id="bpuij6p-t">Vector store</title>
-<defs><clipPath id="bpuij6p-clip"><rect width="117" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bpuij6p-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bpuij6p-float{animation:bpuij6p-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bpuij6p-anim{animation:none!important}}</style>
-<g clip-path="url(#bpuij6p-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="34" viewBox="0 0 117 34" role="img" aria-labelledby="b1b1zmho-t">
+<title id="b1b1zmho-t">Vector store</title>
+<defs><clipPath id="b1b1zmho-clip"><rect width="117" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1b1zmho-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1b1zmho-float{animation:b1b1zmho-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1b1zmho-anim{animation:none!important}}</style>
+<g clip-path="url(#b1b1zmho-clip)">
   <rect width="117" height="34" fill="#222b39"/>
   
-    <g class="bpuij6p-float bpuij6p-anim">
+    <g class="b1b1zmho-float b1b1zmho-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#323255"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#9061fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></g>
     </g>

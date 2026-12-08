@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="34" viewBox="0 0 85 34" role="img" aria-labelledby="b1ak3fdv-t">
+<title id="b1ak3fdv-t">Prisma</title>
+<defs><clipPath id="b1ak3fdv-clip"><rect width="85" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1ak3fdv-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1ak3fdv-breath{animation:b1ak3fdv-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1ak3fdv-anim{animation:none!important}}</style>
+<g clip-path="url(#b1ak3fdv-clip)">
+  <rect width="85" height="34" fill="#f6ede4"/>
+  
+    <g class="b1ak3fdv-breath b1ak3fdv-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d8d2cd"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#2d3748"><path d="M21.8068 18.2848L13.5528.7565c-.207-.4382-.639-.7273-1.1286-.7541-.5023-.0293-.9523.213-1.2062.6253L2.266 15.1271c-.2773.4518-.2718 1.0091.0158 1.4555l4.3759 6.7786c.2608.4046.7127.6388 1.1823.6388.1332 0 .267-.0188.3987-.0577l12.7019-3.7568c.3891-.1151.7072-.3904.8737-.7553s.1633-.7828-.0075-1.1454zm-1.8481.7519L9.1814 22.2242c-.3292.0975-.6448-.1873-.5756-.5194l3.8501-18.4386c.072-.3448.5486-.3996.699-.0803l7.1288 15.138c.1344.2856-.019.6224-.325.7128z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Prisma</text>
+  
+</g>
+<rect x=".5" y=".5" width="84" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

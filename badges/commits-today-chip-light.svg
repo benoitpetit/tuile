@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="133" height="34" viewBox="0 0 133 34" role="img" aria-labelledby="bnv948-t">
-<title id="bnv948-t">Commits today</title>
-<defs><clipPath id="bnv948-clip"><rect width="133" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bnv948-spin{to{transform:rotate(360deg)}}.bnv948-spin{animation:bnv948-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bnv948-anim{animation:none!important}}</style>
-<g clip-path="url(#bnv948-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="133" height="34" viewBox="0 0 133 34" role="img" aria-labelledby="b1mf0k7b-t">
+<title id="b1mf0k7b-t">Commits today</title>
+<defs><clipPath id="b1mf0k7b-clip"><rect width="133" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1mf0k7b-spin{to{transform:rotate(360deg)}}.b1mf0k7b-spin{animation:b1mf0k7b-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1mf0k7b-anim{animation:none!important}}</style>
+<g clip-path="url(#b1mf0k7b-clip)">
   <rect width="133" height="34" fill="#ffffff"/>
   
-    <g class="bnv948-spin bnv948-anim">
+    <g class="b1mf0k7b-spin b1mf0k7b-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#6366f1"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></g>
     </g>

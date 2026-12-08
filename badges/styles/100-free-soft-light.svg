@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="34" viewBox="0 0 99 34" role="img" aria-labelledby="b1hzn3mi-t">
+<title id="b1hzn3mi-t">100% free</title>
+<defs><clipPath id="b1hzn3mi-clip"><rect width="99" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1hzn3mi-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-262}}.b1hzn3mi-trace{stroke-dasharray:47.16 214.84;animation:b1hzn3mi-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1hzn3mi-anim{animation:none!important}}</style>
+<g clip-path="url(#b1hzn3mi-clip)">
+  <rect width="99" height="34" fill="#f6ede4"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d4e5db"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#00907e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">100% free</text>
+  
+</g>
+<rect x=".5" y=".5" width="98" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="47.16 214.84" class="b1hzn3mi-trace b1hzn3mi-anim"/>
+</svg>

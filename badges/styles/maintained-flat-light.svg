@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b14lv8bv-t">
+<title id="b14lv8bv-t">Maintained</title>
+<defs><clipPath id="b14lv8bv-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b14lv8bv-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-282}}.b14lv8bv-trace{stroke-dasharray:50.76 231.24;animation:b14lv8bv-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b14lv8bv-anim{animation:none!important}}</style>
+<g clip-path="url(#b14lv8bv-clip)">
+  <rect width="109" height="34" fill="#22c55e"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#04a740"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Maintained</text>
+  
+</g>
+<rect x=".5" y=".5" width="108" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="50.76 231.24" class="b14lv8bv-trace b14lv8bv-anim"/>
+</svg>

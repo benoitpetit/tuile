@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="34" viewBox="0 0 80 34" role="img" aria-labelledby="b1dy3cgf-t">
-<title id="b1dy3cgf-t">HTML</title>
-<defs><clipPath id="b1dy3cgf-clip"><rect width="80" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1dy3cgf-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1dy3cgf-wobble{animation:b1dy3cgf-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1dy3cgf-anim{animation:none!important}}</style>
-<g clip-path="url(#b1dy3cgf-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="34" viewBox="0 0 80 34" role="img" aria-labelledby="b15psrzy-t">
+<title id="b15psrzy-t">HTML</title>
+<defs><clipPath id="b15psrzy-clip"><rect width="80" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b15psrzy-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b15psrzy-wobble{animation:b15psrzy-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b15psrzy-anim{animation:none!important}}</style>
+<g clip-path="url(#b15psrzy-clip)">
   <rect width="80" height="34" fill="#e34f26"/>
   
-    <g class="b1dy3cgf-wobble b1dy3cgf-anim">
+    <g class="b15psrzy-wobble b15psrzy-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#c53108"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></g>
     </g>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="b6eagcq-t">
+<title id="b6eagcq-t">Turborepo</title>
+<defs><clipPath id="b6eagcq-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b6eagcq-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-278}}.b6eagcq-trace{stroke-dasharray:50.04 227.96;animation:b6eagcq-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b6eagcq-anim{animation:none!important}}</style>
+<g clip-path="url(#b6eagcq-clip)">
+  <rect width="107" height="34" fill="#ff1e56"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e10038"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M11.9906 4.1957c-4.2998 0-7.7981 3.501-7.7981 7.8043s3.4983 7.8043 7.7981 7.8043c4.2999 0 7.7982-3.501 7.7982-7.8043s-3.4983-7.8043-7.7982-7.8043m0 11.843c-2.229 0-4.0356-1.8079-4.0356-4.0387s1.8065-4.0387 4.0356-4.0387S16.0262 9.7692 16.0262 12s-1.8065 4.0388-4.0356 4.0388m.6534-13.1249V0C18.9726.3386 24 5.5822 24 12s-5.0274 11.66-11.356 12v-2.9139c4.7167-.3372 8.4516-4.2814 8.4516-9.0861s-3.735-8.749-8.4516-9.0861M5.113 17.9586c-1.2502-1.4446-2.0562-3.2845-2.2-5.3046H0c.151 2.8266 1.2808 5.3917 3.051 7.3668l2.0606-2.0622zM11.3372 24v-2.9139c-2.02-.1439-3.8584-.949-5.3019-2.2018l-2.0606 2.0623c1.975 1.773 4.538 2.9022 7.361 3.0534z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Turborepo</text>
+  
+</g>
+<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="50.04 227.96" class="b6eagcq-trace b6eagcq-anim"/>
+</svg>

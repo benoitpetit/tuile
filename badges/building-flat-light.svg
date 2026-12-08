@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="b8gxc1k-t">
-<title id="b8gxc1k-t">Building</title>
-<defs><clipPath id="b8gxc1k-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b8gxc1k-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b8gxc1k-pulse{animation:b8gxc1k-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b8gxc1k-anim{animation:none!important}}</style>
-<g clip-path="url(#b8gxc1k-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="bnjnelz-t">
+<title id="bnjnelz-t">Building</title>
+<defs><clipPath id="bnjnelz-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bnjnelz-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bnjnelz-pulse{animation:bnjnelz-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bnjnelz-anim{animation:none!important}}</style>
+<g clip-path="url(#bnjnelz-clip)">
   <rect width="93" height="34" fill="#0ea5e9"/>
   
-    <g class="b8gxc1k-pulse b8gxc1k-anim">
+    <g class="bnjnelz-pulse bnjnelz-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#0087cb"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
     </g>

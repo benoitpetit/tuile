@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="b1adtin3-t">
-<title id="b1adtin3-t">Releases</title>
-<defs><clipPath id="b1adtin3-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1adtin3-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-260}}.b1adtin3-trace{stroke-dasharray:46.8 213.2;animation:b1adtin3-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1adtin3-anim{animation:none!important}}</style>
-<g clip-path="url(#b1adtin3-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="b9utlke-t">
+<title id="b9utlke-t">Releases</title>
+<defs><clipPath id="b9utlke-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b9utlke-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-260}}.b9utlke-trace{stroke-dasharray:46.8 213.2;animation:b9utlke-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b9utlke-anim{animation:none!important}}</style>
+<g clip-path="url(#b9utlke-clip)">
   <rect width="98" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#22c55e">Releases</text>
   
 </g>
-<rect x=".5" y=".5" width="97" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="46.8 213.2" class="b1adtin3-trace b1adtin3-anim"/>
+<rect x=".5" y=".5" width="97" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="46.8 213.2" class="b9utlke-trace b9utlke-anim"/>
 </svg>

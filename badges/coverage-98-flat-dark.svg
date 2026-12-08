@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="126" height="34" viewBox="0 0 126 34" role="img" aria-labelledby="b1gtabnb-t">
-<title id="b1gtabnb-t">Coverage 98%</title>
-<defs><clipPath id="b1gtabnb-clip"><rect width="126" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1gtabnb-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-316}}.b1gtabnb-trace{stroke-dasharray:56 260;animation:b1gtabnb-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1gtabnb-anim{animation:none!important}}</style>
-<g clip-path="url(#b1gtabnb-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="34" viewBox="0 0 126 34" role="img" aria-labelledby="b13aqjme-t">
+<title id="b13aqjme-t">Coverage 98%</title>
+<defs><clipPath id="b13aqjme-clip"><rect width="126" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b13aqjme-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-316}}.b13aqjme-trace{stroke-dasharray:56 260;animation:b13aqjme-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b13aqjme-anim{animation:none!important}}</style>
+<g clip-path="url(#b13aqjme-clip)">
   <rect width="126" height="34" fill="#0ea5e9"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Coverage 98%</text>
   
 </g>
-<rect x=".5" y=".5" width="125" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="56 260" class="b1gtabnb-trace b1gtabnb-anim"/>
+<rect x=".5" y=".5" width="125" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="56 260" class="b13aqjme-trace b13aqjme-anim"/>
 </svg>

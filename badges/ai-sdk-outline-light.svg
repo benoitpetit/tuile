@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="85" height="34" viewBox="0 0 85 34" role="img" aria-labelledby="b1p6id4l-t">
-<title id="b1p6id4l-t">AI SDK</title>
-<defs><clipPath id="b1p6id4l-clip"><rect width="85" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1p6id4l-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-234}}.b1p6id4l-trace{stroke-dasharray:42.12 191.88;animation:b1p6id4l-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1p6id4l-anim{animation:none!important}}</style>
-<g clip-path="url(#b1p6id4l-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="34" viewBox="0 0 85 34" role="img" aria-labelledby="bwdtk74-t">
+<title id="bwdtk74-t">AI SDK</title>
+<defs><clipPath id="bwdtk74-clip"><rect width="85" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bwdtk74-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-234}}.bwdtk74-trace{stroke-dasharray:42.12 191.88;animation:bwdtk74-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bwdtk74-anim{animation:none!important}}</style>
+<g clip-path="url(#bwdtk74-clip)">
   <rect width="85" height="34" fill="#ffffff"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#000000">AI SDK</text>
   
 </g>
-<rect x=".5" y=".5" width="84" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="42.12 191.88" class="b1p6id4l-trace b1p6id4l-anim"/>
+<rect x=".5" y=".5" width="84" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="42.12 191.88" class="bwdtk74-trace bwdtk74-anim"/>
 </svg>

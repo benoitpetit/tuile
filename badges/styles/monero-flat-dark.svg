@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="bwck2hi-t">
+<title id="bwck2hi-t">Monero</title>
+<defs><clipPath id="bwck2hi-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bwck2hi-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bwck2hi-breath{animation:bwck2hi-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bwck2hi-anim{animation:none!important}}</style>
+<g clip-path="url(#bwck2hi-clip)">
+  <rect width="90" height="34" fill="#ff6600"/>
+  
+    <g class="bwck2hi-breath bwck2hi-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e14800"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M12 0C5.365 0 0 5.373 0 12.015c0 1.335.228 2.607.618 3.81h3.577V5.729L12 13.545l7.805-7.815v10.095h3.577c.389-1.203.618-2.475.618-3.81C24 5.375 18.635 0 12 0zm-1.788 15.307l-3.417-3.421v6.351H1.758C3.87 21.689 7.678 24 12 24s8.162-2.311 10.245-5.764h-5.04v-6.351l-3.386 3.421-1.788 1.79-1.814-1.79h-.005z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Monero</text>
+  
+</g>
+<rect x=".5" y=".5" width="89" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

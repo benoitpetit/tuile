@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="34" viewBox="0 0 79 34" role="img" aria-labelledby="bsi267s-t">
+<title id="bsi267s-t">Qwen</title>
+<defs><clipPath id="bsi267s-clip"><rect width="79" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bsi267s-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bsi267s-float{animation:bsi267s-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bsi267s-anim{animation:none!important}}</style>
+<g clip-path="url(#bsi267s-clip)">
+  <rect width="79" height="34" fill="#ffffff"/>
+  
+    <g class="bsi267s-float bsi267s-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#6950ef"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Qwen</text>
+  
+</g>
+<rect x=".5" y=".5" width="78" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="110" height="34" viewBox="0 0 110 34" role="img" aria-labelledby="be556h0-t">
-<title id="be556h0-t">Lighthouse</title>
-<defs><clipPath id="be556h0-clip"><rect width="110" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes be556h0-pulse{0%,100%{opacity:1}50%{opacity:.72}}.be556h0-pulse{animation:be556h0-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.be556h0-anim{animation:none!important}}</style>
-<g clip-path="url(#be556h0-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="34" viewBox="0 0 110 34" role="img" aria-labelledby="blye4vn-t">
+<title id="blye4vn-t">Lighthouse</title>
+<defs><clipPath id="blye4vn-clip"><rect width="110" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes blye4vn-pulse{0%,100%{opacity:1}50%{opacity:.72}}.blye4vn-pulse{animation:blye4vn-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.blye4vn-anim{animation:none!important}}</style>
+<g clip-path="url(#blye4vn-clip)">
   <rect width="110" height="34" fill="#f44b21"/>
   
-    <g class="be556h0-pulse be556h0-anim">
+    <g class="blye4vn-pulse blye4vn-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d62d03"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
     </g>

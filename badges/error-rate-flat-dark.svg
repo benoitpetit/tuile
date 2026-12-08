@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="34" viewBox="0 0 100 34" role="img" aria-labelledby="b1hgjzek-t">
-<title id="b1hgjzek-t">Error rate</title>
-<defs><clipPath id="b1hgjzek-clip"><rect width="100" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1hgjzek-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1hgjzek-pulse{animation:b1hgjzek-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1hgjzek-anim{animation:none!important}}</style>
-<g clip-path="url(#b1hgjzek-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="34" viewBox="0 0 100 34" role="img" aria-labelledby="b13ytsxn-t">
+<title id="b13ytsxn-t">Error rate</title>
+<defs><clipPath id="b13ytsxn-clip"><rect width="100" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b13ytsxn-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b13ytsxn-pulse{animation:b13ytsxn-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b13ytsxn-anim{animation:none!important}}</style>
+<g clip-path="url(#b13ytsxn-clip)">
   <rect width="100" height="34" fill="#f43f5e"/>
   
-    <g class="b1hgjzek-pulse b1hgjzek-anim">
+    <g class="b13ytsxn-pulse b13ytsxn-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d62140"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>
     </g>

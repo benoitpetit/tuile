@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="34" viewBox="0 0 136 34" role="img" aria-labelledby="bwy6x3y-t">
+<title id="bwy6x3y-t">Good first issue</title>
+<defs><clipPath id="bwy6x3y-clip"><rect width="136" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bwy6x3y-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bwy6x3y-breath{animation:bwy6x3y-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bwy6x3y-anim{animation:none!important}}</style>
+<g clip-path="url(#bwy6x3y-clip)">
+  <rect width="136" height="34" fill="#22c55e"/>
+  
+    <g class="bwy6x3y-breath bwy6x3y-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#04a740"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 4.2 12.8a4.8 4.8 0 0 1 6.8-6.8l1 1 1-1a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Good first issue</text>
+  
+</g>
+<rect x=".5" y=".5" width="135" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

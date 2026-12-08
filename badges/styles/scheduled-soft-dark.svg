@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="b1ipy0lt-t">
+<title id="b1ipy0lt-t">Scheduled</title>
+<defs><clipPath id="b1ipy0lt-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1ipy0lt-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-278}}.b1ipy0lt-trace{stroke-dasharray:50.04 227.96;animation:b1ipy0lt-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1ipy0lt-anim{animation:none!important}}</style>
+<g clip-path="url(#b1ipy0lt-clip)">
+  <rect width="107" height="34" fill="#222b39"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#2c3455"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#6d70fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Scheduled</text>
+  
+</g>
+<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="50.04 227.96" class="b1ipy0lt-trace b1ipy0lt-anim"/>
+</svg>

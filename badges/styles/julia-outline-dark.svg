@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="73" height="34" viewBox="0 0 73 34" role="img" aria-labelledby="bosgr5e-t">
+<title id="bosgr5e-t">Julia</title>
+<defs><clipPath id="bosgr5e-clip"><rect width="73" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bosgr5e-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bosgr5e-float{animation:bosgr5e-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bosgr5e-anim{animation:none!important}}</style>
+<g clip-path="url(#bosgr5e-clip)">
+  <rect width="73" height="34" fill="#151b25"/>
+  
+    <g class="bosgr5e-float bosgr5e-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#242236"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#9558b2"><path d="M11.138 17.569a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0zm6.431-11.138a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0zM24 17.569a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#a96cc6">Julia</text>
+  
+</g>
+<rect x=".5" y=".5" width="72" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

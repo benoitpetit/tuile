@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="125" height="34" viewBox="0 0 125 34" role="img" aria-labelledby="bvm6t2b-t">
-<title id="bvm6t2b-t">Build pending</title>
-<defs><clipPath id="bvm6t2b-clip"><rect width="125" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bvm6t2b-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bvm6t2b-pulse{animation:bvm6t2b-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bvm6t2b-anim{animation:none!important}}</style>
-<g clip-path="url(#bvm6t2b-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="34" viewBox="0 0 125 34" role="img" aria-labelledby="bzbqble-t">
+<title id="bzbqble-t">Build pending</title>
+<defs><clipPath id="bzbqble-clip"><rect width="125" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bzbqble-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bzbqble-pulse{animation:bzbqble-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bzbqble-anim{animation:none!important}}</style>
+<g clip-path="url(#bzbqble-clip)">
   <rect width="125" height="34" fill="#151b25"/>
   
-    <g class="bvm6t2b-pulse bvm6t2b-anim">
+    <g class="bzbqble-pulse bzbqble-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f59e0b"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
     </g>

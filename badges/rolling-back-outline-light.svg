@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="117" height="34" viewBox="0 0 117 34" role="img" aria-labelledby="b1v4nt8v-t">
-<title id="b1v4nt8v-t">Rolling back</title>
-<defs><clipPath id="b1v4nt8v-clip"><rect width="117" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1v4nt8v-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1v4nt8v-pulse{animation:b1v4nt8v-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1v4nt8v-anim{animation:none!important}}</style>
-<g clip-path="url(#b1v4nt8v-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="34" viewBox="0 0 117 34" role="img" aria-labelledby="bd54uri-t">
+<title id="bd54uri-t">Rolling back</title>
+<defs><clipPath id="bd54uri-clip"><rect width="117" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bd54uri-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bd54uri-pulse{animation:bd54uri-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bd54uri-anim{animation:none!important}}</style>
+<g clip-path="url(#bd54uri-clip)">
   <rect width="117" height="34" fill="#ffffff"/>
   
-    <g class="b1v4nt8v-pulse b1v4nt8v-anim">
+    <g class="bd54uri-pulse bd54uri-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#feeee3"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#e55f02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><path d="M7 8v8M9.5 6.7c3.5.6 5 1.1 5 1.3"/></g>
     </g>

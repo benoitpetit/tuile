@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b1psvghj-t">
-<title id="b1psvghj-t">Newsletter</title>
-<defs><clipPath id="b1psvghj-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1psvghj-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1psvghj-wobble{animation:b1psvghj-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1psvghj-anim{animation:none!important}}</style>
-<g clip-path="url(#b1psvghj-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b1mgyhli-t">
+<title id="b1mgyhli-t">Newsletter</title>
+<defs><clipPath id="b1mgyhli-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1mgyhli-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1mgyhli-wobble{animation:b1mgyhli-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1mgyhli-anim{animation:none!important}}</style>
+<g clip-path="url(#b1mgyhli-clip)">
   <rect width="109" height="34" fill="#ffffff"/>
   
-    <g class="b1psvghj-wobble b1psvghj-anim">
+    <g class="b1mgyhli-wobble b1mgyhli-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f5ebfe"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g>
     </g>

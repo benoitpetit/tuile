@@ -357,12 +357,22 @@ const RAW = [
 
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const BADGES = RAW.map(([category, label, icon, accent, style, animation, suffix = '']) => ({
-  id: `${slug(label)}-${style}${suffix ? '-' + suffix : ''}`,
-  label,
-  category,
-  config: { label, icon, accent, style, animation }
-}));
+export const BADGES = RAW.map(([category, label, icon, accent, style, animation, suffix = '']) => {
+  const baseSlug = slug(label);
+  return {
+    id: `${baseSlug}-${style}${suffix ? '-' + suffix : ''}`,
+    slug: baseSlug,
+    suffix,
+    label,
+    category,
+    config: { label, icon, accent, style, animation }
+  };
+});
+
+/** ID d'une variante de style, en conservant le suffixe statique si présent. */
+export function badgeVariantId(badge, style) {
+  return `${badge.slug}-${style}${badge.suffix ? '-' + badge.suffix : ''}`;
+}
 
 export function badgeById(id) {
   return BADGES.find((b) => b.id === id) || null;

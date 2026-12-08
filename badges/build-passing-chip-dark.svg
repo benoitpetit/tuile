@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="123" height="34" viewBox="0 0 123 34" role="img" aria-labelledby="b1ku5ai-t">
-<title id="b1ku5ai-t">Build passing</title>
-<defs><clipPath id="b1ku5ai-clip"><rect width="123" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1ku5ai-spin{to{transform:rotate(360deg)}}.b1ku5ai-spin{animation:b1ku5ai-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1ku5ai-anim{animation:none!important}}</style>
-<g clip-path="url(#b1ku5ai-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="123" height="34" viewBox="0 0 123 34" role="img" aria-labelledby="b1bx0p8d-t">
+<title id="b1bx0p8d-t">Build passing</title>
+<defs><clipPath id="b1bx0p8d-clip"><rect width="123" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1bx0p8d-spin{to{transform:rotate(360deg)}}.b1bx0p8d-spin{animation:b1bx0p8d-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1bx0p8d-anim{animation:none!important}}</style>
+<g clip-path="url(#b1bx0p8d-clip)">
   <rect width="123" height="34" fill="#151b25"/>
   
-    <g class="b1ku5ai-spin b1ku5ai-anim">
+    <g class="b1bx0p8d-spin b1bx0p8d-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#22c55e"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v6c0 4.6 3 8 7.5 9.5 4.5-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></g>
     </g>

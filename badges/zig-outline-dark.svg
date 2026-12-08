@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="34" viewBox="0 0 64 34" role="img" aria-labelledby="bgy4br5-t">
-<title id="bgy4br5-t">Zig</title>
-<defs><clipPath id="bgy4br5-clip"><rect width="64" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bgy4br5-spin{to{transform:rotate(360deg)}}.bgy4br5-spin{animation:bgy4br5-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bgy4br5-anim{animation:none!important}}</style>
-<g clip-path="url(#bgy4br5-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="34" viewBox="0 0 64 34" role="img" aria-labelledby="ba1jum4-t">
+<title id="ba1jum4-t">Zig</title>
+<defs><clipPath id="ba1jum4-clip"><rect width="64" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes ba1jum4-spin{to{transform:rotate(360deg)}}.ba1jum4-spin{animation:ba1jum4-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.ba1jum4-anim{animation:none!important}}</style>
+<g clip-path="url(#ba1jum4-clip)">
   <rect width="64" height="34" fill="#151b25"/>
   
-    <g class="bgy4br5-spin bgy4br5-anim">
+    <g class="ba1jum4-spin ba1jum4-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#302b24"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#f7a41d"><path d="m23.53 1.02-7.686 3.45h-7.06l-2.98 3.452h7.173L.47 22.98l7.681-3.607h7.065v-.002l2.978-3.45-7.148-.001 12.482-14.9zM0 4.47v14.901h1.883l2.98-3.45H3.451v-8h.942l2.824-3.45H0zm22.117 0-2.98 3.608h1.412v7.844h-.942l-2.98 3.45H24V4.47h-1.883z"/></g>
     </g>

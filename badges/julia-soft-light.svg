@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="73" height="34" viewBox="0 0 73 34" role="img" aria-labelledby="btka5x3-t">
-<title id="btka5x3-t">Julia</title>
-<defs><clipPath id="btka5x3-clip"><rect width="73" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes btka5x3-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.btka5x3-float{animation:btka5x3-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.btka5x3-anim{animation:none!important}}</style>
-<g clip-path="url(#btka5x3-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="73" height="34" viewBox="0 0 73 34" role="img" aria-labelledby="bl3asie-t">
+<title id="bl3asie-t">Julia</title>
+<defs><clipPath id="bl3asie-clip"><rect width="73" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bl3asie-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bl3asie-float{animation:bl3asie-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bl3asie-anim{animation:none!important}}</style>
+<g clip-path="url(#bl3asie-clip)">
   <rect width="73" height="34" fill="#f6ede4"/>
   
-    <g class="btka5x3-float btka5x3-anim">
+    <g class="bl3asie-float bl3asie-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e7d7dc"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#9558b2"><path d="M11.138 17.569a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0zm6.431-11.138a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0zM24 17.569a5.569 5.569 0 1 1-11.138 0 5.569 5.569 0 1 1 11.138 0z"/></g>
     </g>

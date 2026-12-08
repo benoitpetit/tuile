@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="81" height="34" viewBox="0 0 81 34" role="img" aria-labelledby="bmtr9qb-t">
-<title id="bmtr9qb-t">Failed</title>
-<defs><clipPath id="bmtr9qb-clip"><rect width="81" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bmtr9qb-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bmtr9qb-pulse{animation:bmtr9qb-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bmtr9qb-anim{animation:none!important}}</style>
-<g clip-path="url(#bmtr9qb-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="81" height="34" viewBox="0 0 81 34" role="img" aria-labelledby="b1oh3t5e-t">
+<title id="b1oh3t5e-t">Failed</title>
+<defs><clipPath id="b1oh3t5e-clip"><rect width="81" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1oh3t5e-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1oh3t5e-pulse{animation:b1oh3t5e-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1oh3t5e-anim{animation:none!important}}</style>
+<g clip-path="url(#b1oh3t5e-clip)">
   <rect width="81" height="34" fill="#ef4444"/>
   
-    <g class="bmtr9qb-pulse bmtr9qb-anim">
+    <g class="b1oh3t5e-pulse b1oh3t5e-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d12626"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>
     </g>

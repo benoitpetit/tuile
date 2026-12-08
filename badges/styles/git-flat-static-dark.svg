@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="62" height="34" viewBox="0 0 62 34" role="img" aria-labelledby="b42n3q9-t">
+<title id="b42n3q9-t">Git</title>
+<defs><clipPath id="b42n3q9-clip"><rect width="62" height="34" rx="4"/></clipPath></defs>
+<style>@media(prefers-reduced-motion:reduce){.b42n3q9-anim{animation:none!important}}</style>
+<g clip-path="url(#b42n3q9-clip)">
+  <rect width="62" height="34" fill="#f05033"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d23215"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Git</text>
+  
+</g>
+<rect x=".5" y=".5" width="61" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

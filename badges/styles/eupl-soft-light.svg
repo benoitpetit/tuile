@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="34" viewBox="0 0 76 34" role="img" aria-labelledby="bd0bix3-t">
+<title id="bd0bix3-t">EUPL</title>
+<defs><clipPath id="bd0bix3-clip"><rect width="76" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bd0bix3-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-216}}.bd0bix3-trace{stroke-dasharray:38.88 177.12;animation:bd0bix3-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bd0bix3-anim{animation:none!important}}</style>
+<g clip-path="url(#bd0bix3-clip)">
+  <rect width="76" height="34" fill="#f6ede4"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d5d5e2"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">EUPL</text>
+  
+</g>
+<rect x=".5" y=".5" width="75" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="38.88 177.12" class="bd0bix3-trace bd0bix3-anim"/>
+</svg>

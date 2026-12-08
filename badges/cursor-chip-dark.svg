@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="85" height="34" viewBox="0 0 85 34" role="img" aria-labelledby="b1wp4kbx-t">
-<title id="b1wp4kbx-t">Cursor</title>
-<defs><clipPath id="b1wp4kbx-clip"><rect width="85" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1wp4kbx-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1wp4kbx-pulse{animation:b1wp4kbx-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1wp4kbx-anim{animation:none!important}}</style>
-<g clip-path="url(#b1wp4kbx-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="85" height="34" viewBox="0 0 85 34" role="img" aria-labelledby="b1n8kfns-t">
+<title id="b1n8kfns-t">Cursor</title>
+<defs><clipPath id="b1n8kfns-clip"><rect width="85" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1n8kfns-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1n8kfns-pulse{animation:b1n8kfns-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1n8kfns-anim{animation:none!important}}</style>
+<g clip-path="url(#b1n8kfns-clip)">
   <rect width="85" height="34" fill="#151b25"/>
   
-    <g class="b1wp4kbx-pulse b1wp4kbx-anim">
+    <g class="b1n8kfns-pulse b1n8kfns-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#000000"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></g>
     </g>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="b6k0288-t">
-<title id="b6k0288-t">RSS</title>
-<defs><clipPath id="b6k0288-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b6k0288-spin{to{transform:rotate(360deg)}}.b6k0288-spin{animation:b6k0288-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b6k0288-anim{animation:none!important}}</style>
-<g clip-path="url(#b6k0288-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="br1owkn-t">
+<title id="br1owkn-t">RSS</title>
+<defs><clipPath id="br1owkn-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes br1owkn-spin{to{transform:rotate(360deg)}}.br1owkn-spin{animation:br1owkn-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.br1owkn-anim{animation:none!important}}</style>
+<g clip-path="url(#br1owkn-clip)">
   <rect width="69" height="34" fill="#ffffff"/>
   
-    <g class="b6k0288-spin b6k0288-anim">
+    <g class="br1owkn-spin br1owkn-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#ffa500"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#101010"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z"/></g>
     </g>

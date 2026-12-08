@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="72" height="34" viewBox="0 0 72 34" role="img" aria-labelledby="bjap3cm-t">
-<title id="bjap3cm-t">New</title>
-<defs><clipPath id="bjap3cm-clip"><rect width="72" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bjap3cm-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-208}}.bjap3cm-trace{stroke-dasharray:37.44 170.56;animation:bjap3cm-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bjap3cm-anim{animation:none!important}}</style>
-<g clip-path="url(#bjap3cm-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="34" viewBox="0 0 72 34" role="img" aria-labelledby="bs26cdl-t">
+<title id="bs26cdl-t">New</title>
+<defs><clipPath id="bs26cdl-clip"><rect width="72" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bs26cdl-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-208}}.bs26cdl-trace{stroke-dasharray:37.44 170.56;animation:bs26cdl-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bs26cdl-anim{animation:none!important}}</style>
+<g clip-path="url(#bs26cdl-clip)">
   <rect width="72" height="34" fill="#f43f5e"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">New</text>
   
 </g>
-<rect x=".5" y=".5" width="71" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="37.44 170.56" class="bjap3cm-trace bjap3cm-anim"/>
+<rect x=".5" y=".5" width="71" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="37.44 170.56" class="bs26cdl-trace bs26cdl-anim"/>
 </svg>

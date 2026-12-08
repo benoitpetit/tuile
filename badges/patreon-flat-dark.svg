@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="91" height="34" viewBox="0 0 91 34" role="img" aria-labelledby="b1karq0k-t">
-<title id="b1karq0k-t">Patreon</title>
-<defs><clipPath id="b1karq0k-clip"><rect width="91" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1karq0k-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-246}}.b1karq0k-trace{stroke-dasharray:44.28 201.72;animation:b1karq0k-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1karq0k-anim{animation:none!important}}</style>
-<g clip-path="url(#b1karq0k-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="91" height="34" viewBox="0 0 91 34" role="img" aria-labelledby="bp1uxqb-t">
+<title id="bp1uxqb-t">Patreon</title>
+<defs><clipPath id="bp1uxqb-clip"><rect width="91" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bp1uxqb-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-246}}.bp1uxqb-trace{stroke-dasharray:44.28 201.72;animation:bp1uxqb-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bp1uxqb-anim{animation:none!important}}</style>
+<g clip-path="url(#bp1uxqb-clip)">
   <rect width="91" height="34" fill="#000000"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">Patreon</text>
   
 </g>
-<rect x=".5" y=".5" width="90" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="44.28 201.72" class="b1karq0k-trace b1karq0k-anim"/>
+<rect x=".5" y=".5" width="90" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="44.28 201.72" class="bp1uxqb-trace bp1uxqb-anim"/>
 </svg>

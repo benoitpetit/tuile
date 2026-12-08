@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="34" viewBox="0 0 124 34" role="img" aria-labelledby="balt5kh-t">
+<title id="balt5kh-t">BSD 2-Clause</title>
+<defs><clipPath id="balt5kh-clip"><rect width="124" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes balt5kh-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-312}}.balt5kh-trace{stroke-dasharray:56 256;animation:balt5kh-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.balt5kh-anim{animation:none!important}}</style>
+<g clip-path="url(#balt5kh-clip)">
+  <rect width="124" height="34" fill="#ffffff"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#efebf4"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#7d5ba6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#7d5ba6">BSD 2-Clause</text>
+  
+</g>
+<rect x=".5" y=".5" width="123" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="56 256" class="balt5kh-trace balt5kh-anim"/>
+</svg>

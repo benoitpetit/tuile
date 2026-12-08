@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="b3f52ba-t">
-<title id="b3f52ba-t">Vercel</title>
-<defs><clipPath id="b3f52ba-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b3f52ba-spin{to{transform:rotate(360deg)}}.b3f52ba-spin{animation:b3f52ba-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b3f52ba-anim{animation:none!important}}</style>
-<g clip-path="url(#b3f52ba-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="34" viewBox="0 0 84 34" role="img" aria-labelledby="b1oswfe1-t">
+<title id="b1oswfe1-t">Vercel</title>
+<defs><clipPath id="b1oswfe1-clip"><rect width="84" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1oswfe1-spin{to{transform:rotate(360deg)}}.b1oswfe1-spin{animation:b1oswfe1-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1oswfe1-anim{animation:none!important}}</style>
+<g clip-path="url(#b1oswfe1-clip)">
   <rect width="84" height="34" fill="#151b25"/>
   
-    <g class="b3f52ba-spin b3f52ba-anim">
+    <g class="b1oswfe1-spin b1oswfe1-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#000000"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="m12 1.608 12 20.784H0Z"/></g>
     </g>

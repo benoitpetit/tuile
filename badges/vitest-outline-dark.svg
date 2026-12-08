@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="79" height="34" viewBox="0 0 79 34" role="img" aria-labelledby="b4yt9oe-t">
-<title id="b4yt9oe-t">Vitest</title>
-<defs><clipPath id="b4yt9oe-clip"><rect width="79" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b4yt9oe-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b4yt9oe-pulse{animation:b4yt9oe-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b4yt9oe-anim{animation:none!important}}</style>
-<g clip-path="url(#b4yt9oe-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="34" viewBox="0 0 79 34" role="img" aria-labelledby="b1wosrcx-t">
+<title id="b1wosrcx-t">Vitest</title>
+<defs><clipPath id="b1wosrcx-clip"><rect width="79" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1wosrcx-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1wosrcx-pulse{animation:b1wosrcx-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1wosrcx-anim{animation:none!important}}</style>
+<g clip-path="url(#b1wosrcx-clip)">
   <rect width="79" height="34" fill="#151b25"/>
   
-    <g class="b4yt9oe-pulse b4yt9oe-anim">
+    <g class="b1wosrcx-pulse b1wosrcx-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#12362e"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#00ff74"><path d="M11.545 23.3a.613.613 0 0 1-.895.197L.252 15.936A.61.61 0 0 1 0 15.439V6.325c0-.502.569-.792.975-.497l6.358 4.624c.594.433 1.432.25 1.793-.39L14.393.7a.62.62 0 0 1 .535-.314h8.455a.613.613 0 0 1 .537.916z"/></g>
     </g>

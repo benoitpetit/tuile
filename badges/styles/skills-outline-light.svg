@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="34" viewBox="0 0 77 34" role="img" aria-labelledby="b1feq3gi-t">
+<title id="b1feq3gi-t">Skills</title>
+<defs><clipPath id="b1feq3gi-clip"><rect width="77" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1feq3gi-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1feq3gi-wobble{animation:b1feq3gi-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1feq3gi-anim{animation:none!important}}</style>
+<g clip-path="url(#b1feq3gi-clip)">
+  <rect width="77" height="34" fill="#ffffff"/>
+  
+    <g class="b1feq3gi-wobble b1feq3gi-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e3f6f4"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#009a88" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#008674">Skills</text>
+  
+</g>
+<rect x=".5" y=".5" width="76" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

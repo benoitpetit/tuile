@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="b1lx7sb7-t">
-<title id="b1lx7sb7-t">YouTube</title>
-<defs><clipPath id="b1lx7sb7-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1lx7sb7-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1lx7sb7-pulse{animation:b1lx7sb7-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1lx7sb7-anim{animation:none!important}}</style>
-<g clip-path="url(#b1lx7sb7-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="bl7cr2a-t">
+<title id="bl7cr2a-t">YouTube</title>
+<defs><clipPath id="bl7cr2a-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bl7cr2a-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bl7cr2a-pulse{animation:bl7cr2a-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bl7cr2a-anim{animation:none!important}}</style>
+<g clip-path="url(#bl7cr2a-clip)">
   <rect width="98" height="34" fill="#ffffff"/>
   
-    <g class="b1lx7sb7-pulse b1lx7sb7-anim">
+    <g class="bl7cr2a-pulse bl7cr2a-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#ff0000"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></g>
     </g>

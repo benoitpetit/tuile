@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="34" viewBox="0 0 100 34" role="img" aria-labelledby="b1t7zfb3-t">
-<title id="b1t7zfb3-t">Roadmap</title>
-<defs><clipPath id="b1t7zfb3-clip"><rect width="100" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1t7zfb3-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1t7zfb3-float{animation:b1t7zfb3-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1t7zfb3-anim{animation:none!important}}</style>
-<g clip-path="url(#b1t7zfb3-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="34" viewBox="0 0 100 34" role="img" aria-labelledby="b1405b9q-t">
+<title id="b1405b9q-t">Roadmap</title>
+<defs><clipPath id="b1405b9q-clip"><rect width="100" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1405b9q-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1405b9q-float{animation:b1405b9q-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1405b9q-anim{animation:none!important}}</style>
+<g clip-path="url(#b1405b9q-clip)">
   <rect width="100" height="34" fill="#151b25"/>
   
-    <g class="b1t7zfb3-float b1t7zfb3-anim">
+    <g class="b1405b9q-float b1405b9q-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#302b22"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
     </g>

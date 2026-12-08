@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="62" height="34" viewBox="0 0 62 34" role="img" aria-labelledby="bnd7p4m-t">
-<title id="bnd7p4m-t">Git</title>
-<defs><clipPath id="bnd7p4m-clip"><rect width="62" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bnd7p4m-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bnd7p4m-breath{animation:bnd7p4m-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bnd7p4m-anim{animation:none!important}}</style>
-<g clip-path="url(#bnd7p4m-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="62" height="34" viewBox="0 0 62 34" role="img" aria-labelledby="b1ynkcmh-t">
+<title id="b1ynkcmh-t">Git</title>
+<defs><clipPath id="b1ynkcmh-clip"><rect width="62" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1ynkcmh-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1ynkcmh-breath{animation:b1ynkcmh-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1ynkcmh-anim{animation:none!important}}</style>
+<g clip-path="url(#b1ynkcmh-clip)">
   <rect width="62" height="34" fill="#f05033"/>
   
-    <g class="bnd7p4m-breath bnd7p4m-anim">
+    <g class="b1ynkcmh-breath b1ynkcmh-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d23215"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></g>
     </g>

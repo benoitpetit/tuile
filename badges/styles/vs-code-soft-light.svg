@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="34" viewBox="0 0 96 34" role="img" aria-labelledby="bl5p1rk-t">
+<title id="bl5p1rk-t">VS Code</title>
+<defs><clipPath id="bl5p1rk-clip"><rect width="96" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bl5p1rk-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bl5p1rk-breath{animation:bl5p1rk-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bl5p1rk-anim{animation:none!important}}</style>
+<g clip-path="url(#bl5p1rk-clip)">
+  <rect width="96" height="34" fill="#f6ede4"/>
+  
+    <g class="bl5p1rk-breath bl5p1rk-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d1dce0"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#007acc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">VS Code</text>
+  
+</g>
+<rect x=".5" y=".5" width="95" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

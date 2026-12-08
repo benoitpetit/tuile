@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="101" height="34" viewBox="0 0 101 34" role="img" aria-labelledby="bdxb5gt-t">
-<title id="bdxb5gt-t">Watchers</title>
-<defs><clipPath id="bdxb5gt-clip"><rect width="101" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bdxb5gt-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bdxb5gt-breath{animation:bdxb5gt-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bdxb5gt-anim{animation:none!important}}</style>
-<g clip-path="url(#bdxb5gt-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="101" height="34" viewBox="0 0 101 34" role="img" aria-labelledby="bf1zgzs-t">
+<title id="bf1zgzs-t">Watchers</title>
+<defs><clipPath id="bf1zgzs-clip"><rect width="101" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bf1zgzs-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bf1zgzs-breath{animation:bf1zgzs-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bf1zgzs-anim{animation:none!important}}</style>
+<g clip-path="url(#bf1zgzs-clip)">
   <rect width="101" height="34" fill="#151b25"/>
   
-    <g class="bdxb5gt-breath bdxb5gt-anim">
+    <g class="bf1zgzs-breath bf1zgzs-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#64748b"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>
     </g>

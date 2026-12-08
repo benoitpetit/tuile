@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="b1q6ln9e-t">
-<title id="b1q6ln9e-t">Turborepo</title>
-<defs><clipPath id="b1q6ln9e-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1q6ln9e-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-278}}.b1q6ln9e-trace{stroke-dasharray:50.04 227.96;animation:b1q6ln9e-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1q6ln9e-anim{animation:none!important}}</style>
-<g clip-path="url(#b1q6ln9e-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="bgrsxr9-t">
+<title id="bgrsxr9-t">Turborepo</title>
+<defs><clipPath id="bgrsxr9-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bgrsxr9-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-278}}.bgrsxr9-trace{stroke-dasharray:50.04 227.96;animation:bgrsxr9-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bgrsxr9-anim{animation:none!important}}</style>
+<g clip-path="url(#bgrsxr9-clip)">
   <rect width="107" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ff1e56">Turborepo</text>
   
 </g>
-<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="50.04 227.96" class="b1q6ln9e-trace b1q6ln9e-anim"/>
+<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="50.04 227.96" class="bgrsxr9-trace bgrsxr9-anim"/>
 </svg>

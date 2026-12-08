@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="bpvjzh1-t">
+<title id="bpvjzh1-t">Changelog</title>
+<defs><clipPath id="bpvjzh1-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bpvjzh1-spin{to{transform:rotate(360deg)}}.bpvjzh1-spin{animation:bpvjzh1-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bpvjzh1-anim{animation:none!important}}</style>
+<g clip-path="url(#bpvjzh1-clip)">
+  <rect width="109" height="34" fill="#151b25"/>
+  
+    <g class="bpvjzh1-spin bpvjzh1-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1e2631"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#78889f">Changelog</text>
+  
+</g>
+<rect x=".5" y=".5" width="108" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="68" height="34" viewBox="0 0 68 34" role="img" aria-labelledby="buy0zaw-t">
-<title id="buy0zaw-t">MIT</title>
-<defs><clipPath id="buy0zaw-clip"><rect width="68" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes buy0zaw-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-200}}.buy0zaw-trace{stroke-dasharray:36 164;animation:buy0zaw-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.buy0zaw-anim{animation:none!important}}</style>
-<g clip-path="url(#buy0zaw-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="68" height="34" viewBox="0 0 68 34" role="img" aria-labelledby="bxgi9mf-t">
+<title id="bxgi9mf-t">MIT</title>
+<defs><clipPath id="bxgi9mf-clip"><rect width="68" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bxgi9mf-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-200}}.bxgi9mf-trace{stroke-dasharray:36 164;animation:bxgi9mf-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bxgi9mf-anim{animation:none!important}}</style>
+<g clip-path="url(#bxgi9mf-clip)">
   <rect width="68" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">MIT</text>
   
 </g>
-<rect x=".5" y=".5" width="67" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="36 164" class="buy0zaw-trace buy0zaw-anim"/>
+<rect x=".5" y=".5" width="67" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="36 164" class="bxgi9mf-trace bxgi9mf-anim"/>
 </svg>

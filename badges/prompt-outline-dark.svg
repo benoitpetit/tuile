@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="88" height="34" viewBox="0 0 88 34" role="img" aria-labelledby="b1y67o8l-t">
-<title id="b1y67o8l-t">Prompt</title>
-<defs><clipPath id="b1y67o8l-clip"><rect width="88" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1y67o8l-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-240}}.b1y67o8l-trace{stroke-dasharray:43.2 196.8;animation:b1y67o8l-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1y67o8l-anim{animation:none!important}}</style>
-<g clip-path="url(#b1y67o8l-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="34" viewBox="0 0 88 34" role="img" aria-labelledby="bhfzr40-t">
+<title id="bhfzr40-t">Prompt</title>
+<defs><clipPath id="bhfzr40-clip"><rect width="88" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bhfzr40-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-240}}.bhfzr40-trace{stroke-dasharray:43.2 196.8;animation:bhfzr40-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bhfzr40-anim{animation:none!important}}</style>
+<g clip-path="url(#bhfzr40-clip)">
   <rect width="88" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#3b82f6">Prompt</text>
   
 </g>
-<rect x=".5" y=".5" width="87" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="43.2 196.8" class="b1y67o8l-trace b1y67o8l-anim"/>
+<rect x=".5" y=".5" width="87" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="43.2 196.8" class="bhfzr40-trace bhfzr40-anim"/>
 </svg>

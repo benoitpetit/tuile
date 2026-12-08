@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="bwaxe1a-t">
+<title id="bwaxe1a-t">Facebook</title>
+<defs><clipPath id="bwaxe1a-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bwaxe1a-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bwaxe1a-pulse{animation:bwaxe1a-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bwaxe1a-anim{animation:none!important}}</style>
+<g clip-path="url(#bwaxe1a-clip)">
+  <rect width="102" height="34" fill="#222b39"/>
+  
+    <g class="bwaxe1a-pulse bwaxe1a-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1e3457"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#1c7aff"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Facebook</text>
+  
+</g>
+<rect x=".5" y=".5" width="101" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="77" height="34" viewBox="0 0 77 34" role="img" aria-labelledby="b1xcitmn-t">
-<title id="b1xcitmn-t">vLLM</title>
-<defs><clipPath id="b1xcitmn-clip"><rect width="77" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1xcitmn-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1xcitmn-pulse{animation:b1xcitmn-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1xcitmn-anim{animation:none!important}}</style>
-<g clip-path="url(#b1xcitmn-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="34" viewBox="0 0 77 34" role="img" aria-labelledby="b1n4t5la-t">
+<title id="b1n4t5la-t">vLLM</title>
+<defs><clipPath id="b1n4t5la-clip"><rect width="77" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1n4t5la-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1n4t5la-pulse{animation:b1n4t5la-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1n4t5la-anim{animation:none!important}}</style>
+<g clip-path="url(#b1n4t5la-clip)">
   <rect width="77" height="34" fill="#ffffff"/>
   
-    <g class="b1xcitmn-pulse b1xcitmn-anim">
+    <g class="b1n4t5la-pulse b1n4t5la-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#30a2ff"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#101010"><path d="m23.6 0-8.721 4.59L9.829 24h7.41zM9.83 24V5.142H.4Z"/></g>
     </g>

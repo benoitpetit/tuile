@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="bxfv41f-t">
-<title id="bxfv41f-t">Threads</title>
-<defs><clipPath id="bxfv41f-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bxfv41f-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-250}}.bxfv41f-trace{stroke-dasharray:45 205;animation:bxfv41f-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bxfv41f-anim{animation:none!important}}</style>
-<g clip-path="url(#bxfv41f-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="bh7f942-t">
+<title id="bh7f942-t">Threads</title>
+<defs><clipPath id="bh7f942-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bh7f942-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-250}}.bh7f942-trace{stroke-dasharray:45 205;animation:bh7f942-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bh7f942-anim{animation:none!important}}</style>
+<g clip-path="url(#bh7f942-clip)">
   <rect width="93" height="34" fill="#ffffff"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#000000">Threads</text>
   
 </g>
-<rect x=".5" y=".5" width="92" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="45 205" class="bxfv41f-trace bxfv41f-anim"/>
+<rect x=".5" y=".5" width="92" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="45 205" class="bh7f942-trace bh7f942-anim"/>
 </svg>

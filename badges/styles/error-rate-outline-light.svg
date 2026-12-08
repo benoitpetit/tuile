@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="34" viewBox="0 0 100 34" role="img" aria-labelledby="b3uch7e-t">
+<title id="b3uch7e-t">Error rate</title>
+<defs><clipPath id="b3uch7e-clip"><rect width="100" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b3uch7e-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b3uch7e-pulse{animation:b3uch7e-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b3uch7e-anim{animation:none!important}}</style>
+<g clip-path="url(#b3uch7e-clip)">
+  <rect width="100" height="34" fill="#ffffff"/>
+  
+    <g class="b3uch7e-pulse b3uch7e-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#fee8ec"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#e02b4a">Error rate</text>
+  
+</g>
+<rect x=".5" y=".5" width="99" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

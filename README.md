@@ -24,7 +24,7 @@ An open library of **technical badges** and **header tiles** in SVG for READMEs 
 
 ## What's inside
 
-- 310 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses, community projects, social networks and donations. They share one geometry and four finishes (surface, tinted, outline, solid), with 177 real brand logos from simple-icons in a dark and a light version. Badge categories: Languages, Frameworks, Tools, AI & Agents, Stats, Status, Licenses, Community, Social, Donations, Static.
+- 310 badges for languages, frameworks, tools, AI agents, GitHub statistics, build states, statuses, licenses, community projects, social networks and donations. They share one geometry and four finishes (surface, tinted, outline, solid). The catalog ships one default finish per badge; the other three are generated for every badge in `badges/styles/`. There are 177 real brand logos from simple-icons in a dark and a light version. Badge categories: Languages, Frameworks, Tools, AI & Agents, Stats, Status, Licenses, Community, Social, Donations, Static.
 - 175 header tiles in 14 styles (gradient, terminal, neon, paper, chips, orbit, progress, activity bars, traced outline, AI agent topology, metrics, build status, sparkline, contribution heatmap) and 14 colour palettes. All are 960 × 200 px with the same thin border, in a dark and a light version. Tile categories: Projects, Technologies, AI & Agents, Status, Data, Community, Social, Donations, Quotes.
 - **Live services** on a Cloudflare Worker: GitHub profile stats, data charts, status badges for builds, releases, packages and sites — all rendered server-side and cached.
 - A **configurator** for text, brand logos or a custom SVG path, colors, font, style and looping animations, with a live preview and dark/light snippets.
@@ -62,11 +62,13 @@ The **Copy Markdown** button on each card generates the second version directly.
 
 ### Custom badge from the configurator
 
-A custom configuration has no static file on GitHub Pages. Pick `Image source` before copying:
+Most custom configurations have no static file on GitHub Pages. Pick `Image source` before copying:
 
-- **Public URL** (default) — the snippet points to the tuile image service, a Cloudflare Worker that renders your exact configuration on the fly from the URL. Paste it straight into a README: it works like a catalog badge, in dark and light, with no file to host. The service lives in `worker/` (`npm run deploy:worker` after changing `SVG_BASE` in `assets/js/site.js`).
+- **Public URL** (default) — the snippet normally points to the tuile image service, a Cloudflare Worker that renders your exact configuration on the fly from the URL. When the configuration matches a catalog badge except for its finish, the configurator and Composer use the matching prebuilt SVG instead (default finish in `badges/`, the three alternates in `badges/styles/`), so changing only the finish does not call the Worker. Paste it straight into a README: it works like a catalog badge, in dark and light, with no file to host. The service lives in `worker/` (`npm run deploy:worker` after changing `SVG_BASE` in `assets/js/site.js`).
 - **Hosted file** — download the dark and light SVGs, commit them to your repository, then paste their folder URL in `Image folder URL` (leave it empty to reference files stored next to your README). Fully self-hosted, with no third-party URL to break.
 - **Embedded SVG** — the SVG is inlined as a data URI. Some Markdown renderers, including GitHub, strip data URIs, so prefer one of the two options above there.
+
+The static shortcut applies when the rest of the config matches a catalog badge: same label, icon, accent and animation, with the default sans font, empty message and no extra colors or speed change. Adding any of those dynamic values falls back to the Worker.
 
 The **Copy link** field is a shareable configuration link: opening it restores every setting in the editor. It uses the same encoded configuration as the public image URL.
 
@@ -269,7 +271,7 @@ The generator uses the Worker renderers with local demo data — no GitHub API c
    npm run presets
    ```
 
-3. The SVGs and `badges/manifest.json` are updated; SVGs removed from the catalog are deleted automatically. The README counts are test-enforced — keep them in sync.
+3. The default SVGs, the three alternate finishes in `badges/styles/`, `badges/manifest.json` and `assets/js/badge-variants.js` are updated; SVGs removed from the catalog are deleted automatically. The README counts are test-enforced — keep them in sync.
 
 Brand logos are extracted from `simple-icons` with `npm run icons` and committed to `assets/js/brand-icons.js`. LinkedIn is absent because simple-icons removed it for trademark reasons. The site has no runtime dependency.
 
@@ -286,8 +288,11 @@ assets/logo.png            Source logo artwork
 assets/logo-mark.png       Transparent mark in the header of all five pages
 favicon.ico                Multi-size favicon used by all five pages
 favicon.png                PNG favicon
-apple-touch-icon.png       iOS home-screen iconassets/js/tile-engine.js   SVG engine: renderBadge() + renderTile()
+apple-touch-icon.png       iOS home-screen icon
+assets/js/tile-engine.js   SVG engine: renderBadge() + renderTile()
 assets/js/badges.js        Badge catalog (11 categories)
+assets/js/badge-variants.js Generated style-variant mapping (4 finishes per badge)
+assets/js/badge-variant.js  Static-match helper used by the configurator/Composer
 assets/js/presets.js       Header catalog (14 styles, 14 palettes)
 assets/js/status-catalog.js   Live status types shared by UI and Worker
 assets/js/status-design.js    Status tones and badge rendering
@@ -300,11 +305,11 @@ assets/js/*-page.js        stats / charts / status page logic
 assets/js/live-options.js  Shared live URL parameters
 assets/js/brand-icons.js   Extracted simple-icons paths (generated)
 scripts/generate-icons.mjs    Extract simple-icons paths
-scripts/generate-presets.mjs  Generate static SVGs + manifests
+scripts/generate-presets.mjs  Generate static SVGs, style variants + manifests
 scripts/generate-fallback-badges.mjs  Generate the local-mode fallback badge
 scripts/generate-gallery-previews.mjs  Generate live-gallery previews
 scripts/audit-contrast.mjs    WCAG contrast audit of the catalog
-badges/                    Public badges + manifest.json
+badges/                    Public badges + manifest.json + badges/styles/ alternate finishes
 tiles/                     Public tiles + manifest.json
 previews/                  Static dark/light previews for the live galleries
 worker/                    Cloudflare Worker: stats, charts, status, custom SVGs

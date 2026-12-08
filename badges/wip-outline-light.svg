@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="bggyrhq-t">
-<title id="bggyrhq-t">WIP</title>
-<defs><clipPath id="bggyrhq-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bggyrhq-spin{to{transform:rotate(360deg)}}.bggyrhq-spin{animation:bggyrhq-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bggyrhq-anim{animation:none!important}}</style>
-<g clip-path="url(#bggyrhq-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="bxadxt-t">
+<title id="bxadxt-t">WIP</title>
+<defs><clipPath id="bxadxt-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bxadxt-spin{to{transform:rotate(360deg)}}.bxadxt-spin{animation:bxadxt-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bxadxt-anim{animation:none!important}}</style>
+<g clip-path="url(#bxadxt-clip)">
   <rect width="69" height="34" fill="#ffffff"/>
   
-    <g class="bggyrhq-spin bggyrhq-anim">
+    <g class="bxadxt-spin bxadxt-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#fef3e2"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#cd7600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5a5 5 0 0 1-6.4 6.4L6 20.5 3.5 18l7.6-7.6A5 5 0 0 1 17.5 4l-3 3 2.5 2.5 3-3Z"/></g>
     </g>

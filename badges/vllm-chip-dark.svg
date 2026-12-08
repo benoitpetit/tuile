@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="77" height="34" viewBox="0 0 77 34" role="img" aria-labelledby="bz4e2ip-t">
-<title id="bz4e2ip-t">vLLM</title>
-<defs><clipPath id="bz4e2ip-clip"><rect width="77" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bz4e2ip-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bz4e2ip-pulse{animation:bz4e2ip-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bz4e2ip-anim{animation:none!important}}</style>
-<g clip-path="url(#bz4e2ip-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="34" viewBox="0 0 77 34" role="img" aria-labelledby="b1eboz98-t">
+<title id="b1eboz98-t">vLLM</title>
+<defs><clipPath id="b1eboz98-clip"><rect width="77" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1eboz98-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1eboz98-pulse{animation:b1eboz98-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1eboz98-anim{animation:none!important}}</style>
+<g clip-path="url(#b1eboz98-clip)">
   <rect width="77" height="34" fill="#151b25"/>
   
-    <g class="bz4e2ip-pulse bz4e2ip-anim">
+    <g class="b1eboz98-pulse b1eboz98-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#30a2ff"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#101010"><path d="m23.6 0-8.721 4.59L9.829 24h7.41zM9.83 24V5.142H.4Z"/></g>
     </g>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="bgvjzbs-t">
+<title id="bgvjzbs-t">Fine-tuned</title>
+<defs><clipPath id="bgvjzbs-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bgvjzbs-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bgvjzbs-breath{animation:bgvjzbs-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bgvjzbs-anim{animation:none!important}}</style>
+<g clip-path="url(#bgvjzbs-clip)">
+  <rect width="107" height="34" fill="#f6ede4"/>
+  
+    <g class="bgvjzbs-breath bgvjzbs-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#d6e7d0"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#00932c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Fine-tuned</text>
+  
+</g>
+<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="124" height="34" viewBox="0 0 124 34" role="img" aria-labelledby="bbxg4o6-t">
-<title id="bbxg4o6-t">BSD 2-Clause</title>
-<defs><clipPath id="bbxg4o6-clip"><rect width="124" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bbxg4o6-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-312}}.bbxg4o6-trace{stroke-dasharray:56 256;animation:bbxg4o6-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bbxg4o6-anim{animation:none!important}}</style>
-<g clip-path="url(#bbxg4o6-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="34" viewBox="0 0 124 34" role="img" aria-labelledby="budc2yh-t">
+<title id="budc2yh-t">BSD 2-Clause</title>
+<defs><clipPath id="budc2yh-clip"><rect width="124" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes budc2yh-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-312}}.budc2yh-trace{stroke-dasharray:56 256;animation:budc2yh-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.budc2yh-anim{animation:none!important}}</style>
+<g clip-path="url(#budc2yh-clip)">
   <rect width="124" height="34" fill="#222b39"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">BSD 2-Clause</text>
   
 </g>
-<rect x=".5" y=".5" width="123" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="56 256" class="bbxg4o6-trace bbxg4o6-anim"/>
+<rect x=".5" y=".5" width="123" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="56 256" class="budc2yh-trace budc2yh-anim"/>
 </svg>

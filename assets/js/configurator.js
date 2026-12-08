@@ -8,6 +8,8 @@ import {
   BADGE_SIZE, HEADER_SIZE
 } from './tile-engine.js';
 import { BRAND_ICONS } from './brand-icons.js';
+import { BADGE_VARIANTS } from './badge-variants.js';
+import { findStaticVariant } from './badge-variant.js';
 import { buildSnippets } from './snippet.js';
 
 const $ = (id) => document.getElementById(id);
@@ -262,18 +264,27 @@ function syncOutputs() {
 const slug = (s) => String(s || 'tuile').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28) || 'tuile';
 
 let current = null;
+let activeStaticVariant = null;
+
+function snippetHintText() {
+  if (snippetSource === 'public' && activeStaticVariant) {
+    return `Public URL uses the built-in ${activeStaticVariant.style} SVG for ${activeStaticVariant.label} (no Worker call).`;
+  }
+  if (blockedLocal && snippetSource === 'public') {
+    return 'Local mode is blocked on this host. Public badge links use a fallback badge: dynamic data needs the Worker. Remove ?local=1 or run npm run dev:worker.';
+  }
+  return {
+    public: 'Public URL works in any README: the SVG is generated on the fly from your settings.',
+    hosted: 'Download the dark and light SVGs, commit them to your repository, then paste the folder URL above.',
+    inline: "Embedded SVG needs no hosting, but GitHub's Markdown sanitizer may strip data URIs."
+  }[snippetSource];
+}
 
 function syncSnippetOptions() {
   const tab = document.querySelector('.tabs button[aria-selected="true"]')?.dataset.tab;
   $('snippet-options').hidden = tab === 'svg';
   $('host-field').hidden = snippetSource !== 'hosted';
-  $('snippet-hint').textContent = blockedLocal && snippetSource === 'public'
-    ? 'Local mode is blocked on this host. Public badge links use a fallback badge: dynamic data needs the Worker. Remove ?local=1 or run npm run dev:worker.'
-    : {
-        public: 'Public URL works in any README: the SVG is generated on the fly from your settings.',
-        hosted: 'Download the dark and light SVGs, commit them to your repository, then paste the folder URL above.',
-        inline: "Embedded SVG needs no hosting, but GitHub's Markdown sanitizer may strip data URIs."
-      }[snippetSource];
+  $('snippet-hint').textContent = snippetHintText();
   document.querySelectorAll('[data-source]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.source === snippetSource));
   });
@@ -282,6 +293,7 @@ function syncSnippetOptions() {
 function update() {
   syncOutputs();
   current = readConfig();
+  activeStaticVariant = mode === 'badge' ? findStaticVariant(current, BADGE_VARIANTS) : null;
   const render = mode === 'badge' ? renderBadge : renderTile;
   const svg = render(current);
   for (const stage of document.querySelectorAll('.preview-stage, .mobile-preview-frame')) stage.dataset.previewTheme = current.theme;
@@ -300,10 +312,15 @@ function update() {
     : { darkSvg: '', lightSvg: '' };
   const snippets = buildSnippets({
     name,
-    alt: blockedLocal ? 'Local mode fallback: dynamic data needs the Worker' : (current.label || current.title),
+    alt: activeStaticVariant ? (current.label || current.title)
+      : blockedLocal ? 'Local mode fallback: dynamic data needs the Worker' : (current.label || current.title),
     base: $('host-base').value,
-    publicDark: blockedLocal ? fallbackBadgeUrl(PUBLIC_BASE) : `${SVG_BASE}?${config}&theme=dark`,
-    publicLight: blockedLocal ? fallbackBadgeUrl(PUBLIC_BASE) : `${SVG_BASE}?${config}&theme=light`,
+    publicDark: activeStaticVariant
+      ? `${PUBLIC_BASE}badges/${activeStaticVariant.dark}`
+      : blockedLocal ? fallbackBadgeUrl(PUBLIC_BASE) : `${SVG_BASE}?${config}&theme=dark`,
+    publicLight: activeStaticVariant
+      ? `${PUBLIC_BASE}badges/${activeStaticVariant.light}`
+      : blockedLocal ? fallbackBadgeUrl(PUBLIC_BASE) : `${SVG_BASE}?${config}&theme=light`,
     ...inlineSvgs,
     source: snippetSource
   });
@@ -324,6 +341,7 @@ function update() {
   const pageQuery = pageParams.toString();
   history.replaceState(null, '', (pageQuery ? `?${pageQuery}` : location.pathname) + hash);
   applyZoom();
+  syncSnippetOptions();
 }
 
 /* ---------- Événements ---------- */

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="bdrqmi1-t">
-<title id="bdrqmi1-t">Perplexity</title>
-<defs><clipPath id="bdrqmi1-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bdrqmi1-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-272}}.bdrqmi1-trace{stroke-dasharray:48.96 223.04;animation:bdrqmi1-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bdrqmi1-anim{animation:none!important}}</style>
-<g clip-path="url(#bdrqmi1-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b155n1ec-t">
+<title id="b155n1ec-t">Perplexity</title>
+<defs><clipPath id="b155n1ec-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b155n1ec-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-272}}.b155n1ec-trace{stroke-dasharray:48.96 223.04;animation:b155n1ec-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b155n1ec-anim{animation:none!important}}</style>
+<g clip-path="url(#b155n1ec-clip)">
   <rect width="104" height="34" fill="#ffffff"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#008196">Perplexity</text>
   
 </g>
-<rect x=".5" y=".5" width="103" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="48.96 223.04" class="bdrqmi1-trace bdrqmi1-anim"/>
+<rect x=".5" y=".5" width="103" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="48.96 223.04" class="b155n1ec-trace b155n1ec-anim"/>
 </svg>

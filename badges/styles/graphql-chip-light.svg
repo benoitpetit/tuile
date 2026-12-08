@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="97" height="34" viewBox="0 0 97 34" role="img" aria-labelledby="b1tsnzy-t">
+<title id="b1tsnzy-t">GraphQL</title>
+<defs><clipPath id="b1tsnzy-clip"><rect width="97" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1tsnzy-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1tsnzy-breath{animation:b1tsnzy-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1tsnzy-anim{animation:none!important}}</style>
+<g clip-path="url(#b1tsnzy-clip)">
+  <rect width="97" height="34" fill="#ffffff"/>
+  
+    <g class="b1tsnzy-breath b1tsnzy-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e10098"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M12.002 0a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.54 4.931a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm0 9.862a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm-8.54 4.931a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.276zm-8.542-4.93a2.138 2.138 0 1 0 0 4.276 2.138 2.138 0 1 0 0-4.277zm0-9.863a2.138 2.138 0 1 0 0 4.277 2.138 2.138 0 1 0 0-4.277zm8.542-3.378L2.953 6.777v10.448l9.049 5.224 9.047-5.224V6.777zm0 1.601 7.66 13.27H4.34zm-1.387.371L3.97 15.037V7.363zm2.774 0 6.646 3.838v7.674zM5.355 17.44h13.293l-6.646 3.836z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">GraphQL</text>
+  
+</g>
+<rect x=".5" y=".5" width="96" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

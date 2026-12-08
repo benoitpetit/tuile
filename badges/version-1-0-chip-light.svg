@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="110" height="34" viewBox="0 0 110 34" role="img" aria-labelledby="bibcrfw-t">
-<title id="bibcrfw-t">Version 1.0</title>
-<defs><clipPath id="bibcrfw-clip"><rect width="110" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bibcrfw-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-284}}.bibcrfw-trace{stroke-dasharray:51.12 232.88;animation:bibcrfw-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bibcrfw-anim{animation:none!important}}</style>
-<g clip-path="url(#bibcrfw-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="34" viewBox="0 0 110 34" role="img" aria-labelledby="b18l6u8b-t">
+<title id="b18l6u8b-t">Version 1.0</title>
+<defs><clipPath id="b18l6u8b-clip"><rect width="110" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b18l6u8b-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-284}}.b18l6u8b-trace{stroke-dasharray:51.12 232.88;animation:b18l6u8b-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b18l6u8b-anim{animation:none!important}}</style>
+<g clip-path="url(#b18l6u8b-clip)">
   <rect width="110" height="34" fill="#ffffff"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Version 1.0</text>
   
 </g>
-<rect x=".5" y=".5" width="109" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="51.12 232.88" class="bibcrfw-trace bibcrfw-anim"/>
+<rect x=".5" y=".5" width="109" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="51.12 232.88" class="b18l6u8b-trace b18l6u8b-anim"/>
 </svg>

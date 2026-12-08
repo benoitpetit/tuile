@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="118" height="34" viewBox="0 0 118 34" role="img" aria-labelledby="bflu1b9-t">
-<title id="bflu1b9-t">Contributors</title>
-<defs><clipPath id="bflu1b9-clip"><rect width="118" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bflu1b9-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bflu1b9-breath{animation:bflu1b9-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bflu1b9-anim{animation:none!important}}</style>
-<g clip-path="url(#bflu1b9-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="34" viewBox="0 0 118 34" role="img" aria-labelledby="bc3hhjk-t">
+<title id="bc3hhjk-t">Contributors</title>
+<defs><clipPath id="bc3hhjk-clip"><rect width="118" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bc3hhjk-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bc3hhjk-breath{animation:bc3hhjk-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bc3hhjk-anim{animation:none!important}}</style>
+<g clip-path="url(#bc3hhjk-clip)">
   <rect width="118" height="34" fill="#151b25"/>
   
-    <g class="bflu1b9-breath bflu1b9-anim">
+    <g class="bc3hhjk-breath bc3hhjk-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#0ea5e9"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
     </g>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="bav2fos-t">
-<title id="bav2fos-t">Neovim</title>
-<defs><clipPath id="bav2fos-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bav2fos-spin{to{transform:rotate(360deg)}}.bav2fos-spin{animation:bav2fos-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bav2fos-anim{animation:none!important}}</style>
-<g clip-path="url(#bav2fos-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="b1h45xmz-t">
+<title id="b1h45xmz-t">Neovim</title>
+<defs><clipPath id="b1h45xmz-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1h45xmz-spin{to{transform:rotate(360deg)}}.b1h45xmz-spin{animation:b1h45xmz-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1h45xmz-anim{animation:none!important}}</style>
+<g clip-path="url(#b1h45xmz-clip)">
   <rect width="90" height="34" fill="#57a143"/>
   
-    <g class="bav2fos-spin bav2fos-anim">
+    <g class="b1h45xmz-spin b1h45xmz-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#398325"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M2.214 4.954v13.615L7.655 24V10.314L3.312 3.845 2.214 4.954zm4.999 17.98l-4.557-4.548V5.136l.59-.596 3.967 5.908v12.485zm14.573-4.457l-.862.937-4.24-6.376V0l5.068 5.092.034 13.385zM7.431.001l12.998 19.835-3.637 3.637L3.787 3.683 7.43 0z"/></g>
     </g>

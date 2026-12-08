@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="77" height="34" viewBox="0 0 77 34" role="img" aria-labelledby="b4a4a3f-t">
-<title id="b4a4a3f-t">Skills</title>
-<defs><clipPath id="b4a4a3f-clip"><rect width="77" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b4a4a3f-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b4a4a3f-wobble{animation:b4a4a3f-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b4a4a3f-anim{animation:none!important}}</style>
-<g clip-path="url(#b4a4a3f-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="34" viewBox="0 0 77 34" role="img" aria-labelledby="b1ms1i2i-t">
+<title id="b1ms1i2i-t">Skills</title>
+<defs><clipPath id="b1ms1i2i-clip"><rect width="77" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1ms1i2i-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1ms1i2i-wobble{animation:b1ms1i2i-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1ms1i2i-anim{animation:none!important}}</style>
+<g clip-path="url(#b1ms1i2i-clip)">
   <rect width="77" height="34" fill="#222b39"/>
   
-    <g class="b4a4a3f-wobble b4a4a3f-anim">
+    <g class="b1ms1i2i-wobble b1ms1i2i-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#204049"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
     </g>

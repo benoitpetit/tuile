@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="101" height="34" viewBox="0 0 101 34" role="img" aria-labelledby="bvnjys5-t">
-<title id="bvnjys5-t">Live stats</title>
-<defs><clipPath id="bvnjys5-clip"><rect width="101" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bvnjys5-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bvnjys5-breath{animation:bvnjys5-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bvnjys5-anim{animation:none!important}}</style>
-<g clip-path="url(#bvnjys5-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="101" height="34" viewBox="0 0 101 34" role="img" aria-labelledby="b180pnds-t">
+<title id="b180pnds-t">Live stats</title>
+<defs><clipPath id="b180pnds-clip"><rect width="101" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b180pnds-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b180pnds-breath{animation:b180pnds-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b180pnds-anim{animation:none!important}}</style>
+<g clip-path="url(#b180pnds-clip)">
   <rect width="101" height="34" fill="#ffffff"/>
   
-    <g class="bvnjys5-breath bvnjys5-anim">
+    <g class="b180pnds-breath b180pnds-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#14b8a6"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18M6 17V9m6 8V4m6 13v-6"/></g>
     </g>

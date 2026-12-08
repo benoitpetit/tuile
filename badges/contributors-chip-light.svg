@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="118" height="34" viewBox="0 0 118 34" role="img" aria-labelledby="btlg60j-t">
-<title id="btlg60j-t">Contributors</title>
-<defs><clipPath id="btlg60j-clip"><rect width="118" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes btlg60j-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.btlg60j-breath{animation:btlg60j-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.btlg60j-anim{animation:none!important}}</style>
-<g clip-path="url(#btlg60j-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="34" viewBox="0 0 118 34" role="img" aria-labelledby="b4koheq-t">
+<title id="b4koheq-t">Contributors</title>
+<defs><clipPath id="b4koheq-clip"><rect width="118" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b4koheq-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b4koheq-breath{animation:b4koheq-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b4koheq-anim{animation:none!important}}</style>
+<g clip-path="url(#b4koheq-clip)">
   <rect width="118" height="34" fill="#ffffff"/>
   
-    <g class="btlg60j-breath btlg60j-anim">
+    <g class="b4koheq-breath b4koheq-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#0ea5e9"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
     </g>

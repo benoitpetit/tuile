@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b11fyb8f-t">
-<title id="b11fyb8f-t">Deploying</title>
-<defs><clipPath id="b11fyb8f-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b11fyb8f-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b11fyb8f-pulse{animation:b11fyb8f-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b11fyb8f-anim{animation:none!important}}</style>
-<g clip-path="url(#b11fyb8f-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b1r76mni-t">
+<title id="b1r76mni-t">Deploying</title>
+<defs><clipPath id="b1r76mni-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1r76mni-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1r76mni-pulse{animation:b1r76mni-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1r76mni-anim{animation:none!important}}</style>
+<g clip-path="url(#b1r76mni-clip)">
   <rect width="104" height="34" fill="#f6ede4"/>
   
-    <g class="b11fyb8f-pulse b11fyb8f-anim">
+    <g class="b1r76mni-pulse b1r76mni-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e6d7e7"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4.5 4.5 0 0 0 .3-9A6 6 0 0 0 6 10.2 4 4 0 0 0 7 18Z"/></g>
     </g>

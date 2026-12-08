@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="bpxe5d1-t">
-<title id="bpxe5d1-t">Perl</title>
-<defs><clipPath id="bpxe5d1-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bpxe5d1-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-202}}.bpxe5d1-trace{stroke-dasharray:36.36 165.64;animation:bpxe5d1-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bpxe5d1-anim{animation:none!important}}</style>
-<g clip-path="url(#bpxe5d1-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="bd27r80-t">
+<title id="bd27r80-t">Perl</title>
+<defs><clipPath id="bd27r80-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bd27r80-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-202}}.bd27r80-trace{stroke-dasharray:36.36 165.64;animation:bd27r80-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bd27r80-anim{animation:none!important}}</style>
+<g clip-path="url(#bd27r80-clip)">
   <rect width="69" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Perl</text>
   
 </g>
-<rect x=".5" y=".5" width="68" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="36.36 165.64" class="bpxe5d1-trace bpxe5d1-anim"/>
+<rect x=".5" y=".5" width="68" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="36.36 165.64" class="bd27r80-trace bd27r80-anim"/>
 </svg>

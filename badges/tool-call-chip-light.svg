@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="95" height="34" viewBox="0 0 95 34" role="img" aria-labelledby="b1n3966v-t">
-<title id="b1n3966v-t">Tool call</title>
-<defs><clipPath id="b1n3966v-clip"><rect width="95" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1n3966v-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1n3966v-pulse{animation:b1n3966v-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1n3966v-anim{animation:none!important}}</style>
-<g clip-path="url(#b1n3966v-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="95" height="34" viewBox="0 0 95 34" role="img" aria-labelledby="b1oq9i2e-t">
+<title id="b1oq9i2e-t">Tool call</title>
+<defs><clipPath id="b1oq9i2e-clip"><rect width="95" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1oq9i2e-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1oq9i2e-pulse{animation:b1oq9i2e-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1oq9i2e-anim{animation:none!important}}</style>
+<g clip-path="url(#b1oq9i2e-clip)">
   <rect width="95" height="34" fill="#ffffff"/>
   
-    <g class="b1n3966v-pulse b1n3966v-anim">
+    <g class="b1oq9i2e-pulse b1oq9i2e-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f59e0b"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
     </g>

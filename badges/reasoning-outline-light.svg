@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="106" height="34" viewBox="0 0 106 34" role="img" aria-labelledby="bvcofr1-t">
-<title id="bvcofr1-t">Reasoning</title>
-<defs><clipPath id="bvcofr1-clip"><rect width="106" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bvcofr1-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-276}}.bvcofr1-trace{stroke-dasharray:49.68 226.32;animation:bvcofr1-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bvcofr1-anim{animation:none!important}}</style>
-<g clip-path="url(#bvcofr1-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="34" viewBox="0 0 106 34" role="img" aria-labelledby="bgfluns-t">
+<title id="bgfluns-t">Reasoning</title>
+<defs><clipPath id="bgfluns-clip"><rect width="106" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bgfluns-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-276}}.bgfluns-trace{stroke-dasharray:49.68 226.32;animation:bgfluns-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bgfluns-anim{animation:none!important}}</style>
+<g clip-path="url(#bgfluns-clip)">
   <rect width="106" height="34" fill="#ffffff"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#0078bc">Reasoning</text>
   
 </g>
-<rect x=".5" y=".5" width="105" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="49.68 226.32" class="bvcofr1-trace bvcofr1-anim"/>
+<rect x=".5" y=".5" width="105" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="49.68 226.32" class="bgfluns-trace bgfluns-anim"/>
 </svg>

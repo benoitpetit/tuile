@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b16aba9-t">
-<title id="b16aba9-t">Newsletter</title>
-<defs><clipPath id="b16aba9-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b16aba9-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b16aba9-wobble{animation:b16aba9-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b16aba9-anim{animation:none!important}}</style>
-<g clip-path="url(#b16aba9-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="109" height="34" viewBox="0 0 109 34" role="img" aria-labelledby="b8ct9y4-t">
+<title id="b8ct9y4-t">Newsletter</title>
+<defs><clipPath id="b8ct9y4-clip"><rect width="109" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b8ct9y4-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b8ct9y4-wobble{animation:b8ct9y4-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b8ct9y4-anim{animation:none!important}}</style>
+<g clip-path="url(#b8ct9y4-clip)">
   <rect width="109" height="34" fill="#151b25"/>
   
-    <g class="b16aba9-wobble b16aba9-anim">
+    <g class="b8ct9y4-wobble b8ct9y4-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#27223e"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g>
     </g>

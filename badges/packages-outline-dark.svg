@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="b23kznz-t">
-<title id="b23kznz-t">Packages</title>
-<defs><clipPath id="b23kznz-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b23kznz-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b23kznz-wobble{animation:b23kznz-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b23kznz-anim{animation:none!important}}</style>
-<g clip-path="url(#b23kznz-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="b99hs3i-t">
+<title id="b99hs3i-t">Packages</title>
+<defs><clipPath id="b99hs3i-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b99hs3i-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b99hs3i-wobble{animation:b99hs3i-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b99hs3i-anim{animation:none!important}}</style>
+<g clip-path="url(#b99hs3i-clip)">
   <rect width="102" height="34" fill="#151b25"/>
   
-    <g class="b23kznz-wobble b23kznz-anim">
+    <g class="b99hs3i-wobble b99hs3i-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1a273e"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6"/></g>
     </g>

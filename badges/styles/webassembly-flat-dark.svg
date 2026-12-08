@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="34" viewBox="0 0 130 34" role="img" aria-labelledby="b1krntf9-t">
+<title id="b1krntf9-t">WebAssembly</title>
+<defs><clipPath id="b1krntf9-clip"><rect width="130" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1krntf9-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1krntf9-breath{animation:b1krntf9-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1krntf9-anim{animation:none!important}}</style>
+<g clip-path="url(#b1krntf9-clip)">
+  <rect width="130" height="34" fill="#654ff0"/>
+  
+    <g class="b1krntf9-breath b1krntf9-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#4731d2"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M14.745,0c0,0.042,0,0.085,0,0.129c0,1.52-1.232,2.752-2.752,2.752c-1.52,0-2.752-1.232-2.752-2.752 c0-0.045,0-0.087,0-0.129H0v24h24V0H14.745z M11.454,21.431l-1.169-5.783h-0.02l-1.264,5.783H7.39l-1.824-8.497h1.59l1.088,5.783 h0.02l1.311-5.783h1.487l1.177,5.854h0.02l1.242-5.854h1.561l-2.027,8.497H11.454z M20.209,21.431l-0.542-1.891h-2.861l-0.417,1.891 h-1.59l2.056-8.497h2.509l2.5,8.497H20.209z M17.812,15.028l-0.694,3.118h2.159l-0.796-3.118H17.812z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">WebAssembly</text>
+  
+</g>
+<rect x=".5" y=".5" width="129" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

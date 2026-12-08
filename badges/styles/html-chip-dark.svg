@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="34" viewBox="0 0 80 34" role="img" aria-labelledby="b1r1s9yl-t">
+<title id="b1r1s9yl-t">HTML</title>
+<defs><clipPath id="b1r1s9yl-clip"><rect width="80" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1r1s9yl-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1r1s9yl-wobble{animation:b1r1s9yl-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1r1s9yl-anim{animation:none!important}}</style>
+<g clip-path="url(#b1r1s9yl-clip)">
+  <rect width="80" height="34" fill="#151b25"/>
+  
+    <g class="b1r1s9yl-wobble b1r1s9yl-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e34f26"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">HTML</text>
+  
+</g>
+<rect x=".5" y=".5" width="79" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

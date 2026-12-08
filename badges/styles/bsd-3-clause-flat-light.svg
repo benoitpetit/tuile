@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="34" viewBox="0 0 125 34" role="img" aria-labelledby="b1n6p3gf-t">
+<title id="b1n6p3gf-t">BSD 3-Clause</title>
+<defs><clipPath id="b1n6p3gf-clip"><rect width="125" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1n6p3gf-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-314}}.b1n6p3gf-trace{stroke-dasharray:56 258;animation:b1n6p3gf-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1n6p3gf-anim{animation:none!important}}</style>
+<g clip-path="url(#b1n6p3gf-clip)">
+  <rect width="125" height="34" fill="#7d5ba6"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#5f3d88"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">BSD 3-Clause</text>
+  
+</g>
+<rect x=".5" y=".5" width="124" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="56 258" class="b1n6p3gf-trace b1n6p3gf-anim"/>
+</svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="97" height="34" viewBox="0 0 97 34" role="img" aria-labelledby="b19noo9o-t">
-<title id="b19noo9o-t">Commits</title>
-<defs><clipPath id="b19noo9o-clip"><rect width="97" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b19noo9o-spin{to{transform:rotate(360deg)}}.b19noo9o-spin{animation:b19noo9o-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b19noo9o-anim{animation:none!important}}</style>
-<g clip-path="url(#b19noo9o-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="97" height="34" viewBox="0 0 97 34" role="img" aria-labelledby="b1mjvftn-t">
+<title id="b1mjvftn-t">Commits</title>
+<defs><clipPath id="b1mjvftn-clip"><rect width="97" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1mjvftn-spin{to{transform:rotate(360deg)}}.b1mjvftn-spin{animation:b1mjvftn-spin 9s linear infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1mjvftn-anim{animation:none!important}}</style>
+<g clip-path="url(#b1mjvftn-clip)">
   <rect width="97" height="34" fill="#ffffff"/>
   
-    <g class="b19noo9o-spin b19noo9o-anim">
+    <g class="b1mjvftn-spin b1mjvftn-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#64748b"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16"/></g>
     </g>

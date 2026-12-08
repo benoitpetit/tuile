@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="34" viewBox="0 0 75 34" role="img" aria-labelledby="bp0yi8d-t">
+<title id="bp0yi8d-t">Qwik</title>
+<defs><clipPath id="bp0yi8d-clip"><rect width="75" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bp0yi8d-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bp0yi8d-pulse{animation:bp0yi8d-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bp0yi8d-anim{animation:none!important}}</style>
+<g clip-path="url(#bp0yi8d-clip)">
+  <rect width="75" height="34" fill="#ac7ef4"/>
+  
+    <g class="bp0yi8d-pulse bp0yi8d-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#8e60d6"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M7.5469 0a2.957 2.957 0 0 0-2.5606 1.4785L.5332 9.1915a2.957 2.957 0 0 0 0 2.957l4.4531 7.7128A2.955 2.955 0 0 0 7.547 21.338H12l8.5938 2.6484c.2409.0742.4512-.1782.3359-.4023l-1.916-3.7227 4.4531-7.7129a2.957 2.957 0 0 0 0-2.957l-4.4531-7.7129A2.957 2.957 0 0 0 16.453 0zm0 .7656L17.7324 10.67l-1.8965 1.8985.5782 7.5332L6.2676 10.67l2.371-2.373z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Qwik</text>
+  
+</g>
+<rect x=".5" y=".5" width="74" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

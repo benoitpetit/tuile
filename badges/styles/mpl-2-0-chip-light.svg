@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="93" height="34" viewBox="0 0 93 34" role="img" aria-labelledby="bof0k7p-t">
+<title id="bof0k7p-t">MPL 2.0</title>
+<defs><clipPath id="bof0k7p-clip"><rect width="93" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bof0k7p-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-250}}.bof0k7p-trace{stroke-dasharray:45 205;animation:bof0k7p-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bof0k7p-anim{animation:none!important}}</style>
+<g clip-path="url(#bof0k7p-clip)">
+  <rect width="93" height="34" fill="#ffffff"/>
+  
+    <g>
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#4b9cd3"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C9.5 4.7 6.5 4 3 4v15c3.5 0 6.5.7 9 2.5 2.5-1.8 5.5-2.5 9-2.5V4c-3.5 0-6.5.7-9 2.5Z"/><path d="M12 6.5v15"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">MPL 2.0</text>
+  
+</g>
+<rect x=".5" y=".5" width="92" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="45 205" class="bof0k7p-trace bof0k7p-anim"/>
+</svg>

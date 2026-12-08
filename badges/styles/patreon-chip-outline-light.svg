@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="91" height="34" viewBox="0 0 91 34" role="img" aria-labelledby="b5v5fux-t">
+<title id="b5v5fux-t">Patreon</title>
+<defs><clipPath id="b5v5fux-clip"><rect width="91" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b5v5fux-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b5v5fux-breath{animation:b5v5fux-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b5v5fux-anim{animation:none!important}}</style>
+<g clip-path="url(#b5v5fux-clip)">
+  <rect width="91" height="34" fill="#ffffff"/>
+  
+    <g class="b5v5fux-breath b5v5fux-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e0e0e0"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#000000"><path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#000000">Patreon</text>
+  
+</g>
+<rect x=".5" y=".5" width="90" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

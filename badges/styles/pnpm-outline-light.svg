@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="78" height="34" viewBox="0 0 78 34" role="img" aria-labelledby="b4in8bi-t">
+<title id="b4in8bi-t">pnpm</title>
+<defs><clipPath id="b4in8bi-clip"><rect width="78" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b4in8bi-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b4in8bi-wobble{animation:b4in8bi-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b4in8bi-anim{animation:none!important}}</style>
+<g clip-path="url(#b4in8bi-clip)">
+  <rect width="78" height="34" fill="#ffffff"/>
+  
+    <g class="b4in8bi-wobble b4in8bi-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#fef5e0"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#c77b00"><path d="M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM2 2h3.5v3.5H2zm8.25 0h3.498v3.5H10.25zm8.25 0H22v3.5h-3.5zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zm2 2H22v3.5h-3.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ae6200">pnpm</text>
+  
+</g>
+<rect x=".5" y=".5" width="77" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

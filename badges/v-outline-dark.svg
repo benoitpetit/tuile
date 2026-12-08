@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="54" height="34" viewBox="0 0 54 34" role="img" aria-labelledby="bw2nfte-t">
-<title id="bw2nfte-t">V</title>
-<defs><clipPath id="bw2nfte-clip"><rect width="54" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bw2nfte-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-172}}.bw2nfte-trace{stroke-dasharray:30.96 141.04;animation:bw2nfte-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bw2nfte-anim{animation:none!important}}</style>
-<g clip-path="url(#bw2nfte-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="54" height="34" viewBox="0 0 54 34" role="img" aria-labelledby="booixat-t">
+<title id="booixat-t">V</title>
+<defs><clipPath id="booixat-clip"><rect width="54" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes booixat-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-172}}.booixat-trace{stroke-dasharray:30.96 141.04;animation:booixat-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.booixat-anim{animation:none!important}}</style>
+<g clip-path="url(#booixat-clip)">
   <rect width="54" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#5d87bf">V</text>
   
 </g>
-<rect x=".5" y=".5" width="53" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="30.96 141.04" class="bw2nfte-trace bw2nfte-anim"/>
+<rect x=".5" y=".5" width="53" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="30.96 141.04" class="booixat-trace booixat-anim"/>
 </svg>

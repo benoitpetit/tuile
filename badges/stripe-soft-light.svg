@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="34" viewBox="0 0 80 34" role="img" aria-labelledby="bba8ioh-t">
-<title id="bba8ioh-t">Stripe</title>
-<defs><clipPath id="bba8ioh-clip"><rect width="80" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bba8ioh-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.bba8ioh-wobble{animation:bba8ioh-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bba8ioh-anim{animation:none!important}}</style>
-<g clip-path="url(#bba8ioh-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="34" viewBox="0 0 80 34" role="img" aria-labelledby="bs6cbzg-t">
+<title id="bs6cbzg-t">Stripe</title>
+<defs><clipPath id="bs6cbzg-clip"><rect width="80" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bs6cbzg-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.bs6cbzg-wobble{animation:bs6cbzg-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bs6cbzg-anim{animation:none!important}}</style>
+<g clip-path="url(#bs6cbzg-clip)">
   <rect width="80" height="34" fill="#f6ede4"/>
   
-    <g class="bba8ioh-wobble bba8ioh-anim">
+    <g class="bs6cbzg-wobble bs6cbzg-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e0d7e8"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#635bff"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.594-7.305h.003z"/></g>
     </g>

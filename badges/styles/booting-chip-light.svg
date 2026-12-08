@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="b16sjqyp-t">
+<title id="b16sjqyp-t">Booting</title>
+<defs><clipPath id="b16sjqyp-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b16sjqyp-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b16sjqyp-pulse{animation:b16sjqyp-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b16sjqyp-anim{animation:none!important}}</style>
+<g clip-path="url(#b16sjqyp-clip)">
+  <rect width="90" height="34" fill="#ffffff"/>
+  
+    <g class="b16sjqyp-pulse b16sjqyp-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#8b5cf6"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 5 13h6l-1.5 8.5L19 11h-6l.5-8.5Z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Booting</text>
+  
+</g>
+<rect x=".5" y=".5" width="89" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

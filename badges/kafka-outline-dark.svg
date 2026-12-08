@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="79" height="34" viewBox="0 0 79 34" role="img" aria-labelledby="b1wjm8d7-t">
-<title id="b1wjm8d7-t">Kafka</title>
-<defs><clipPath id="b1wjm8d7-clip"><rect width="79" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1wjm8d7-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-222}}.b1wjm8d7-trace{stroke-dasharray:39.96 182.04;animation:b1wjm8d7-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1wjm8d7-anim{animation:none!important}}</style>
-<g clip-path="url(#b1wjm8d7-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="34" viewBox="0 0 79 34" role="img" aria-labelledby="b1r6u3qy-t">
+<title id="b1r6u3qy-t">Kafka</title>
+<defs><clipPath id="b1r6u3qy-clip"><rect width="79" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1r6u3qy-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-222}}.b1r6u3qy-trace{stroke-dasharray:39.96 182.04;animation:b1r6u3qy-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.b1r6u3qy-anim{animation:none!important}}</style>
+<g clip-path="url(#b1r6u3qy-clip)">
   <rect width="79" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#878384">Kafka</text>
   
 </g>
-<rect x=".5" y=".5" width="78" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="39.96 182.04" class="b1wjm8d7-trace b1wjm8d7-anim"/>
+<rect x=".5" y=".5" width="78" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="39.96 182.04" class="b1r6u3qy-trace b1r6u3qy-anim"/>
 </svg>

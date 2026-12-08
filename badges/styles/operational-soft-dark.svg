@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="113" height="34" viewBox="0 0 113 34" role="img" aria-labelledby="b1ggnwx6-t">
+<title id="b1ggnwx6-t">Operational</title>
+<defs><clipPath id="b1ggnwx6-clip"><rect width="113" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1ggnwx6-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1ggnwx6-pulse{animation:b1ggnwx6-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1ggnwx6-anim{animation:none!important}}</style>
+<g clip-path="url(#b1ggnwx6-clip)">
+  <rect width="113" height="34" fill="#222b39"/>
+  
+    <g class="b1ggnwx6-pulse b1ggnwx6-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#22423f"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Operational</text>
+  
+</g>
+<rect x=".5" y=".5" width="112" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

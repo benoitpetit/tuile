@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="79" height="34" viewBox="0 0 79 34" role="img" aria-labelledby="bccuhtd-t">
-<title id="bccuhtd-t">Qwen</title>
-<defs><clipPath id="bccuhtd-clip"><rect width="79" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bccuhtd-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bccuhtd-float{animation:bccuhtd-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bccuhtd-anim{animation:none!important}}</style>
-<g clip-path="url(#bccuhtd-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="79" height="34" viewBox="0 0 79 34" role="img" aria-labelledby="bwhy4cs-t">
+<title id="bwhy4cs-t">Qwen</title>
+<defs><clipPath id="bwhy4cs-clip"><rect width="79" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bwhy4cs-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bwhy4cs-float{animation:bwhy4cs-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bwhy4cs-anim{animation:none!important}}</style>
+<g clip-path="url(#bwhy4cs-clip)">
   <rect width="79" height="34" fill="#222b39"/>
   
-    <g class="bccuhtd-float bccuhtd-anim">
+    <g class="bwhy4cs-float bwhy4cs-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#2d3154"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#7d64ff"><path d="M23.919 14.545 20.817 9.17l1.47-2.544a.56.56 0 0 0 0-.566l-1.633-2.83a.57.57 0 0 0-.49-.283h-6.207L12.487.402a.57.57 0 0 0-.49-.284H8.732a.56.56 0 0 0-.49.284L5.139 5.775h-2.94a.56.56 0 0 0-.49.284L.077 8.887a.56.56 0 0 0 0 .567L3.18 14.83l-1.47 2.545a.56.56 0 0 0 0 .566l1.634 2.83a.57.57 0 0 0 .49.283h6.205l1.47 2.545a.57.57 0 0 0 .49.284h3.266a.57.57 0 0 0 .49-.284l3.104-5.375h2.94a.57.57 0 0 0 .49-.283l1.634-2.828a.55.55 0 0 0-.004-.568M8.733.686l1.634 2.828-1.634 2.828H21.8L20.164 9.17H7.425L5.63 6.06Zm1.306 19.801-6.205-.002 1.634-2.83h3.265L2.201 6.344h3.267q3.182 5.517 6.367 11.032zm10.124-5.66L18.53 12l-6.532 11.315-1.634-2.83c2.129-3.673 4.25-7.351 6.373-11.028h3.592l3.102 5.374z"/></g>
     </g>

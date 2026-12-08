@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="34" viewBox="0 0 138 34" role="img" aria-labelledby="by5qajg-t">
+<title id="by5qajg-t">Open Collective</title>
+<defs><clipPath id="by5qajg-clip"><rect width="138" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes by5qajg-pulse{0%,100%{opacity:1}50%{opacity:.72}}.by5qajg-pulse{animation:by5qajg-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.by5qajg-anim{animation:none!important}}</style>
+<g clip-path="url(#by5qajg-clip)">
+  <rect width="138" height="34" fill="#151b25"/>
+  
+    <g class="by5qajg-pulse by5qajg-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#222d3e"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#7fadf2"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12c2.54 0 4.894-.79 6.834-2.135l-3.107-3.109a7.715 7.715 0 1 1 0-13.512l3.107-3.109A11.943 11.943 0 0 0 12 0zm9.865 5.166l-3.109 3.107A7.67 7.67 0 0 1 19.715 12a7.682 7.682 0 0 1-.959 3.727l3.109 3.107A11.943 11.943 0 0 0 24 12c0-2.54-.79-4.894-2.135-6.834z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#7fadf2">Open Collective</text>
+  
+</g>
+<rect x=".5" y=".5" width="137" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="145" height="34" viewBox="0 0 145 34" role="img" aria-labelledby="b1jda7xe-t">
+<title id="b1jda7xe-t">Cloudflare Pages</title>
+<defs><clipPath id="b1jda7xe-clip"><rect width="145" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1jda7xe-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1jda7xe-float{animation:b1jda7xe-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1jda7xe-anim{animation:none!important}}</style>
+<g clip-path="url(#b1jda7xe-clip)">
+  <rect width="145" height="34" fill="#151b25"/>
+  
+    <g class="b1jda7xe-float b1jda7xe-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f6821f"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#101010"><path d="M10.715 14.32H5.442l-.64-1.203L13.673 0l1.397.579-1.752 9.112h5.24l.648 1.192L10.719 24l-1.412-.54ZM4.091 5.448a.5787.5787 0 1 1 0-1.1574.5787.5787 0 0 1 0 1.1574zm1.543 0a.5787.5787 0 1 1 0-1.1574.5787.5787 0 0 1 0 1.1574zm1.544 0a.5787.5787 0 1 1 0-1.1574.5787.5787 0 0 1 0 1.1574zm8.657-2.7h5.424l.772.771v16.975l-.772.772h-7.392l.374-.579h6.779l.432-.432V3.758l-.432-.432h-4.676l-.552 2.85h-.59l.529-2.877.108-.552ZM2.74 21.265l-.772-.772V3.518l.772-.771h7.677l-.386.579H2.98l-.432.432v16.496l.432.432h5.586l-.092.579zm1.157-1.93h3.28l-.116.58h-3.55l-.192-.193v-3.473l.578 1.158zm13.117 0 .579.58H14.7l.385-.58z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#f3f6fa">Cloudflare Pages</text>
+  
+</g>
+<rect x=".5" y=".5" width="144" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

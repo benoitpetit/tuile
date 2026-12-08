@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="78" height="34" viewBox="0 0 78 34" role="img" aria-labelledby="b12z8cvr-t">
-<title id="b12z8cvr-t">pnpm</title>
-<defs><clipPath id="b12z8cvr-clip"><rect width="78" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b12z8cvr-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b12z8cvr-wobble{animation:b12z8cvr-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b12z8cvr-anim{animation:none!important}}</style>
-<g clip-path="url(#b12z8cvr-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="78" height="34" viewBox="0 0 78 34" role="img" aria-labelledby="boy9tp2-t">
+<title id="boy9tp2-t">pnpm</title>
+<defs><clipPath id="boy9tp2-clip"><rect width="78" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes boy9tp2-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.boy9tp2-wobble{animation:boy9tp2-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.boy9tp2-anim{animation:none!important}}</style>
+<g clip-path="url(#boy9tp2-clip)">
   <rect width="78" height="34" fill="#222b39"/>
   
-    <g class="b12z8cvr-wobble b12z8cvr-anim">
+    <g class="boy9tp2-wobble boy9tp2-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#423f30"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#f9ad00"><path d="M0 0v7.5h7.5V0zm8.25 0v7.5h7.498V0zm8.25 0v7.5H24V0zM2 2h3.5v3.5H2zm8.25 0h3.498v3.5H10.25zm8.25 0H22v3.5h-3.5zM8.25 8.25v7.5h7.498v-7.5zm8.25 0v7.5H24v-7.5zm2 2H22v3.5h-3.5zM0 16.5V24h7.5v-7.5zm8.25 0V24h7.498v-7.5zm8.25 0V24H24v-7.5z"/></g>
     </g>

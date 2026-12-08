@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="123" height="34" viewBox="0 0 123 34" role="img" aria-labelledby="b610mcq-t">
-<title id="b610mcq-t">Elasticsearch</title>
-<defs><clipPath id="b610mcq-clip"><rect width="123" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b610mcq-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b610mcq-pulse{animation:b610mcq-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b610mcq-anim{animation:none!important}}</style>
-<g clip-path="url(#b610mcq-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="123" height="34" viewBox="0 0 123 34" role="img" aria-labelledby="bxwn4nx-t">
+<title id="bxwn4nx-t">Elasticsearch</title>
+<defs><clipPath id="bxwn4nx-clip"><rect width="123" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bxwn4nx-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bxwn4nx-pulse{animation:bxwn4nx-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bxwn4nx-anim{animation:none!important}}</style>
+<g clip-path="url(#bxwn4nx-clip)">
   <rect width="123" height="34" fill="#005571"/>
   
-    <g class="b610mcq-pulse b610mcq-anim">
+    <g class="bxwn4nx-pulse bxwn4nx-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#003753"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M13.394 0C8.683 0 4.609 2.716 2.644 6.667h15.641a4.77 4.77 0 0 0 3.073-1.11c.446-.375.864-.785 1.247-1.243l.001-.002A11.974 11.974 0 0 0 13.394 0zM1.804 8.889a12.009 12.009 0 0 0 0 6.222h14.7a3.111 3.111 0 1 0 0-6.222zm.84 8.444C4.61 21.283 8.684 24 13.395 24c3.701 0 7.011-1.677 9.212-4.312l-.001-.002a9.958 9.958 0 0 0-1.247-1.243 4.77 4.77 0 0 0-3.073-1.11z"/></g>
     </g>

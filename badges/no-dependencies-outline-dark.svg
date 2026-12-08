@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="146" height="34" viewBox="0 0 146 34" role="img" aria-labelledby="beb6pdf-t">
-<title id="beb6pdf-t">No dependencies</title>
-<defs><clipPath id="beb6pdf-clip"><rect width="146" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes beb6pdf-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-356}}.beb6pdf-trace{stroke-dasharray:56 300;animation:beb6pdf-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.beb6pdf-anim{animation:none!important}}</style>
-<g clip-path="url(#beb6pdf-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="34" viewBox="0 0 146 34" role="img" aria-labelledby="baybq1u-t">
+<title id="baybq1u-t">No dependencies</title>
+<defs><clipPath id="baybq1u-clip"><rect width="146" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes baybq1u-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-356}}.baybq1u-trace{stroke-dasharray:56 300;animation:baybq1u-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.baybq1u-anim{animation:none!important}}</style>
+<g clip-path="url(#baybq1u-clip)">
   <rect width="146" height="34" fill="#151b25"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#78889f">No dependencies</text>
   
 </g>
-<rect x=".5" y=".5" width="145" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="56 300" class="beb6pdf-trace beb6pdf-anim"/>
+<rect x=".5" y=".5" width="145" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1" stroke-dasharray="56 300" class="baybq1u-trace baybq1u-anim"/>
 </svg>

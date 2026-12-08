@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="34" viewBox="0 0 80 34" role="img" aria-labelledby="b110vaw5-t">
-<title id="b110vaw5-t">Agent</title>
-<defs><clipPath id="b110vaw5-clip"><rect width="80" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b110vaw5-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b110vaw5-float{animation:b110vaw5-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b110vaw5-anim{animation:none!important}}</style>
-<g clip-path="url(#b110vaw5-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="34" viewBox="0 0 80 34" role="img" aria-labelledby="bb0vjkg-t">
+<title id="bb0vjkg-t">Agent</title>
+<defs><clipPath id="bb0vjkg-clip"><rect width="80" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bb0vjkg-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bb0vjkg-float{animation:bb0vjkg-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bb0vjkg-anim{animation:none!important}}</style>
+<g clip-path="url(#bb0vjkg-clip)">
   <rect width="80" height="34" fill="#151b25"/>
   
-    <g class="b110vaw5-float b110vaw5-anim">
+    <g class="bb0vjkg-float bb0vjkg-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#ec4899"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><path d="M7 8v8M9.5 6.7c3.5.6 5 1.1 5 1.3"/></g>
     </g>

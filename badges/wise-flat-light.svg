@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="74" height="34" viewBox="0 0 74 34" role="img" aria-labelledby="bq2d5qd-t">
-<title id="bq2d5qd-t">Wise</title>
-<defs><clipPath id="bq2d5qd-clip"><rect width="74" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bq2d5qd-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-212}}.bq2d5qd-trace{stroke-dasharray:38.16 173.84;animation:bq2d5qd-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bq2d5qd-anim{animation:none!important}}</style>
-<g clip-path="url(#bq2d5qd-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="74" height="34" viewBox="0 0 74 34" role="img" aria-labelledby="bepsbu8-t">
+<title id="bepsbu8-t">Wise</title>
+<defs><clipPath id="bepsbu8-clip"><rect width="74" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bepsbu8-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-212}}.bepsbu8-trace{stroke-dasharray:38.16 173.84;animation:bepsbu8-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bepsbu8-anim{animation:none!important}}</style>
+<g clip-path="url(#bepsbu8-clip)">
   <rect width="74" height="34" fill="#9fe870"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Wise</text>
   
 </g>
-<rect x=".5" y=".5" width="73" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="38.16 173.84" class="bq2d5qd-trace bq2d5qd-anim"/>
+<rect x=".5" y=".5" width="73" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="38.16 173.84" class="bepsbu8-trace bepsbu8-anim"/>
 </svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="89" height="34" viewBox="0 0 89 34" role="img" aria-labelledby="blq908w-t">
+<title id="blq908w-t">Ansible</title>
+<defs><clipPath id="blq908w-clip"><rect width="89" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes blq908w-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.blq908w-wobble{animation:blq908w-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.blq908w-anim{animation:none!important}}</style>
+<g clip-path="url(#blq908w-clip)">
+  <rect width="89" height="34" fill="#151b25"/>
+  
+    <g class="blq908w-wobble blq908w-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#2f1821"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ee0000"><path d="M10.617 11.473l4.686 3.695-3.102-7.662zM12 0C5.371 0 0 5.371 0 12s5.371 12 12 12 12-5.371 12-12S18.629 0 12 0zm5.797 17.305c-.011.471-.403.842-.875.83-.236 0-.416-.09-.664-.293l-6.19-5-2.079 5.203H6.191L11.438 5.44c.124-.314.427-.52.764-.506.326-.014.63.189.742.506l4.774 11.494c.045.111.08.234.08.348-.001.009-.001.009-.001.023z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ff2323">Ansible</text>
+  
+</g>
+<rect x=".5" y=".5" width="88" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

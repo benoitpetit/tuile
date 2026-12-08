@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="143" height="34" viewBox="0 0 143 34" role="img" aria-labelledby="bl2wgdw-t">
+<title id="bl2wgdw-t">GitHub Sponsors</title>
+<defs><clipPath id="bl2wgdw-clip"><rect width="143" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bl2wgdw-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bl2wgdw-breath{animation:bl2wgdw-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bl2wgdw-anim{animation:none!important}}</style>
+<g clip-path="url(#bl2wgdw-clip)">
+  <rect width="143" height="34" fill="#ffffff"/>
+  
+    <g class="bl2wgdw-breath bl2wgdw-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#fce9f5"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#e545a5"><path d="M17.625 1.499c-2.32 0-4.354 1.203-5.625 3.03-1.271-1.827-3.305-3.03-5.625-3.03C3.129 1.499 0 4.253 0 8.249c0 4.275 3.068 7.847 5.828 10.227a33.14 33.14 0 0 0 5.616 3.876l.028.017.008.003-.001.003c.163.085.342.126.521.125.179.001.358-.041.521-.125l-.001-.003.008-.003.028-.017a33.14 33.14 0 0 0 5.616-3.876C20.932 16.096 24 12.524 24 8.249c0-3.996-3.129-6.75-6.375-6.75zm-.919 15.275a30.766 30.766 0 0 1-4.703 3.316l-.004-.002-.004.002a30.955 30.955 0 0 1-4.703-3.316c-2.677-2.307-5.047-5.298-5.047-8.523 0-2.754 2.121-4.5 4.125-4.5 2.06 0 3.914 1.479 4.544 3.684.143.495.596.797 1.086.796.49.001.943-.302 1.085-.796.63-2.205 2.484-3.684 4.544-3.684 2.004 0 4.125 1.746 4.125 4.5 0 3.225-2.37 6.216-5.048 8.523z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#d13191">GitHub Sponsors</text>
+  
+</g>
+<rect x=".5" y=".5" width="142" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="b10ibxbi-t">
+<title id="b10ibxbi-t">Contribute</title>
+<defs><clipPath id="b10ibxbi-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b10ibxbi-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b10ibxbi-breath{animation:b10ibxbi-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b10ibxbi-anim{animation:none!important}}</style>
+<g clip-path="url(#b10ibxbi-clip)">
+  <rect width="107" height="34" fill="#151b25"/>
+  
+    <g class="b10ibxbi-breath b10ibxbi-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#23233e"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><path d="M7 8v8M9.5 6.7c3.5.6 5 1.1 5 1.3"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#9566ff">Contribute</text>
+  
+</g>
+<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

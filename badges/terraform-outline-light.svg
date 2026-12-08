@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b5lebch-t">
-<title id="b5lebch-t">Terraform</title>
-<defs><clipPath id="b5lebch-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b5lebch-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b5lebch-pulse{animation:b5lebch-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b5lebch-anim{animation:none!important}}</style>
-<g clip-path="url(#b5lebch-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="34" viewBox="0 0 104 34" role="img" aria-labelledby="b1cwy8cs-t">
+<title id="b1cwy8cs-t">Terraform</title>
+<defs><clipPath id="b1cwy8cs-clip"><rect width="104" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1cwy8cs-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1cwy8cs-pulse{animation:b1cwy8cs-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1cwy8cs-anim{animation:none!important}}</style>
+<g clip-path="url(#b1cwy8cs-clip)">
   <rect width="104" height="34" fill="#ffffff"/>
   
-    <g class="b5lebch-pulse b5lebch-anim">
+    <g class="b1cwy8cs-pulse b1cwy8cs-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#efe8f7"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#7b42bc"><path d="M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"/></g>
     </g>

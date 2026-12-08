@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="114" height="34" viewBox="0 0 114 34" role="img" aria-labelledby="b1snboaa-t">
-<title id="b1snboaa-t">Forks today</title>
-<defs><clipPath id="b1snboaa-clip"><rect width="114" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1snboaa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1snboaa-float{animation:b1snboaa-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1snboaa-anim{animation:none!important}}</style>
-<g clip-path="url(#b1snboaa-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="34" viewBox="0 0 114 34" role="img" aria-labelledby="b6r071x-t">
+<title id="b6r071x-t">Forks today</title>
+<defs><clipPath id="b6r071x-clip"><rect width="114" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b6r071x-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b6r071x-float{animation:b6r071x-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b6r071x-anim{animation:none!important}}</style>
+<g clip-path="url(#b6r071x-clip)">
   <rect width="114" height="34" fill="#f6ede4"/>
   
-    <g class="b1snboaa-float b1snboaa-anim">
+    <g class="b6r071x-float b6r071x-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#e6d7e7"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5.5" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="7" cy="18.5" r="2.5"/><path d="M7 8v8M9.5 6.7c3.5.6 5 1.1 5 1.3"/></g>
     </g>

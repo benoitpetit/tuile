@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="99" height="34" viewBox="0 0 99 34" role="img" aria-labelledby="b1sjfx6s-t">
-<title id="b1sjfx6s-t">Substack</title>
-<defs><clipPath id="b1sjfx6s-clip"><rect width="99" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1sjfx6s-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b1sjfx6s-wobble{animation:b1sjfx6s-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1sjfx6s-anim{animation:none!important}}</style>
-<g clip-path="url(#b1sjfx6s-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="34" viewBox="0 0 99 34" role="img" aria-labelledby="b180v6r7-t">
+<title id="b180v6r7-t">Substack</title>
+<defs><clipPath id="b180v6r7-clip"><rect width="99" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b180v6r7-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.b180v6r7-wobble{animation:b180v6r7-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b180v6r7-anim{animation:none!important}}</style>
+<g clip-path="url(#b180v6r7-clip)">
   <rect width="99" height="34" fill="#ffffff"/>
   
-    <g class="b1sjfx6s-wobble b1sjfx6s-anim">
+    <g class="b180v6r7-wobble b180v6r7-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#ffede3"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#f0580a"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></g>
     </g>

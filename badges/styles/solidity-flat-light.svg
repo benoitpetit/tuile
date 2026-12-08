@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="89" height="34" viewBox="0 0 89 34" role="img" aria-labelledby="bnybc4r-t">
+<title id="bnybc4r-t">Solidity</title>
+<defs><clipPath id="bnybc4r-clip"><rect width="89" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bnybc4r-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bnybc4r-breath{animation:bnybc4r-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bnybc4r-anim{animation:none!important}}</style>
+<g clip-path="url(#bnybc4r-clip)">
+  <rect width="89" height="34" fill="#363636"/>
+  
+    <g class="bnybc4r-breath bnybc4r-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#181818"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M4.409 6.608L7.981.255l3.572 6.353H4.409zM8.411 0l3.569 6.348L15.552 0H8.411zm4.036 17.392l3.572 6.354 3.575-6.354h-7.147zm-.608-10.284h-7.43l3.715 6.605 3.715-6.605zm.428-.25h7.428L15.982.255l-3.715 6.603zM15.589 24l-3.569-6.349L8.448 24h7.141zm-3.856-6.858H4.306l3.712 6.603 3.715-6.603zm.428-.25h7.433l-3.718-6.605-3.715 6.605z"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">Solidity</text>
+  
+</g>
+<rect x=".5" y=".5" width="88" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1"/>
+</svg>

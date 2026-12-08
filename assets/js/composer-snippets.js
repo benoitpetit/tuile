@@ -1,4 +1,6 @@
 import { badgeConfigToHash } from './tile-engine.js';
+import { BADGE_VARIANTS } from './badge-variants.js';
+import { findStaticVariant } from './badge-variant.js';
 import { PUBLIC_BASE, SVG_BASE } from './site.js';
 import { STATUS_BASE, STATUS_TYPES } from './status-catalog.js';
 
@@ -69,6 +71,13 @@ export function badgeImageUrls(item) {
     };
   }
   if (item.kind === 'configured-badge') {
+    const variant = findStaticVariant(item.config, BADGE_VARIANTS);
+    if (variant) {
+      return {
+        dark: new URL(`badges/${variant.dark}`, PUBLIC_BASE).href,
+        light: new URL(`badges/${variant.light}`, PUBLIC_BASE).href
+      };
+    }
     return {
       dark: configuredImageUrl(item.config, 'dark'),
       light: configuredImageUrl(item.config, 'light')

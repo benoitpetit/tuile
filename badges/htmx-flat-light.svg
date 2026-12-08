@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="75" height="34" viewBox="0 0 75 34" role="img" aria-labelledby="bwgnpvs-t">
-<title id="bwgnpvs-t">htmx</title>
-<defs><clipPath id="bwgnpvs-clip"><rect width="75" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bwgnpvs-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-214}}.bwgnpvs-trace{stroke-dasharray:38.52 175.48;animation:bwgnpvs-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bwgnpvs-anim{animation:none!important}}</style>
-<g clip-path="url(#bwgnpvs-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="75" height="34" viewBox="0 0 75 34" role="img" aria-labelledby="btvbrdz-t">
+<title id="btvbrdz-t">htmx</title>
+<defs><clipPath id="btvbrdz-clip"><rect width="75" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes btvbrdz-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-214}}.btvbrdz-trace{stroke-dasharray:38.52 175.48;animation:btvbrdz-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.btvbrdz-anim{animation:none!important}}</style>
+<g clip-path="url(#btvbrdz-clip)">
   <rect width="75" height="34" fill="#3366cc"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#ffffff">htmx</text>
   
 </g>
-<rect x=".5" y=".5" width="74" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="38.52 175.48" class="bwgnpvs-trace bwgnpvs-anim"/>
+<rect x=".5" y=".5" width="74" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="38.52 175.48" class="btvbrdz-trace btvbrdz-anim"/>
 </svg>

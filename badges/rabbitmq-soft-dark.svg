@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="b1y5lms6-t">
-<title id="b1y5lms6-t">RabbitMQ</title>
-<defs><clipPath id="b1y5lms6-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1y5lms6-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.b1y5lms6-float{animation:b1y5lms6-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1y5lms6-anim{animation:none!important}}</style>
-<g clip-path="url(#b1y5lms6-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="34" viewBox="0 0 102 34" role="img" aria-labelledby="bzje15-t">
+<title id="bzje15-t">RabbitMQ</title>
+<defs><clipPath id="bzje15-clip"><rect width="102" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bzje15-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bzje15-float{animation:bzje15-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bzje15-anim{animation:none!important}}</style>
+<g clip-path="url(#bzje15-clip)">
   <rect width="102" height="34" fill="#222b39"/>
   
-    <g class="b1y5lms6-float b1y5lms6-anim">
+    <g class="bzje15-float bzje15-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#433430"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ff6600"><path d="M23.035 9.601h-7.677a.956.956 0 01-.962-.962V.962a.956.956 0 00-.962-.956H10.56a.956.956 0 00-.962.956V8.64a.956.956 0 01-.962.962H5.762a.956.956 0 01-.961-.962V.962A.956.956 0 003.839 0H.959a.956.956 0 00-.956.962v22.076A.956.956 0 00.965 24h22.07a.956.956 0 00.962-.962V10.58a.956.956 0 00-.962-.98zm-3.86 8.152a1.437 1.437 0 01-1.437 1.443h-1.924a1.437 1.437 0 01-1.436-1.443v-1.917a1.437 1.437 0 011.436-1.443h1.924a1.437 1.437 0 011.437 1.443z"/></g>
     </g>

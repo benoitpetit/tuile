@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="34" viewBox="0 0 112 34" role="img" aria-labelledby="beiu3k7-t">
+<title id="beiu3k7-t">Bundle size</title>
+<defs><clipPath id="beiu3k7-clip"><rect width="112" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes beiu3k7-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.beiu3k7-wobble{animation:beiu3k7-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.beiu3k7-anim{animation:none!important}}</style>
+<g clip-path="url(#beiu3k7-clip)">
+  <rect width="112" height="34" fill="#151b25"/>
+  
+    <g class="beiu3k7-wobble beiu3k7-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#23233e"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9M7.5 5.2l9 4.6"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#9566ff">Bundle size</text>
+  
+</g>
+<rect x=".5" y=".5" width="111" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="bopc6xp-t">
-<title id="bopc6xp-t">LangChain</title>
-<defs><clipPath id="bopc6xp-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bopc6xp-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-278}}.bopc6xp-trace{stroke-dasharray:50.04 227.96;animation:bopc6xp-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bopc6xp-anim{animation:none!important}}</style>
-<g clip-path="url(#bopc6xp-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="34" viewBox="0 0 107 34" role="img" aria-labelledby="bl8nkbc-t">
+<title id="bl8nkbc-t">LangChain</title>
+<defs><clipPath id="bl8nkbc-clip"><rect width="107" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bl8nkbc-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-278}}.bl8nkbc-trace{stroke-dasharray:50.04 227.96;animation:bl8nkbc-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bl8nkbc-anim{animation:none!important}}</style>
+<g clip-path="url(#bl8nkbc-clip)">
   <rect width="107" height="34" fill="#ffffff"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">LangChain</text>
   
 </g>
-<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="50.04 227.96" class="bopc6xp-trace bopc6xp-anim"/>
+<rect x=".5" y=".5" width="106" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="50.04 227.96" class="bl8nkbc-trace bl8nkbc-anim"/>
 </svg>

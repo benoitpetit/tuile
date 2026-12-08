@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="76" height="34" viewBox="0 0 76 34" role="img" aria-labelledby="bkf4h3r-t">
-<title id="bkf4h3r-t">Helm</title>
-<defs><clipPath id="bkf4h3r-clip"><rect width="76" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bkf4h3r-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-216}}.bkf4h3r-trace{stroke-dasharray:38.88 177.12;animation:bkf4h3r-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.bkf4h3r-anim{animation:none!important}}</style>
-<g clip-path="url(#bkf4h3r-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="34" viewBox="0 0 76 34" role="img" aria-labelledby="byoc6u-t">
+<title id="byoc6u-t">Helm</title>
+<defs><clipPath id="byoc6u-clip"><rect width="76" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes byoc6u-trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-216}}.byoc6u-trace{stroke-dasharray:38.88 177.12;animation:byoc6u-trace 3.2s linear infinite}@media(prefers-reduced-motion:reduce){.byoc6u-anim{animation:none!important}}</style>
+<g clip-path="url(#byoc6u-clip)">
   <rect width="76" height="34" fill="#f6ede4"/>
   
     <g>
@@ -12,5 +12,5 @@
   <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#1d1b19">Helm</text>
   
 </g>
-<rect x=".5" y=".5" width="75" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="38.88 177.12" class="bkf4h3r-trace bkf4h3r-anim"/>
+<rect x=".5" y=".5" width="75" height="33" rx="4" fill="none" stroke="#d4d4ce" stroke-width="1" stroke-dasharray="38.88 177.12" class="byoc6u-trace byoc6u-anim"/>
 </svg>

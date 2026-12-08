@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="34" viewBox="0 0 120 34" role="img" aria-labelledby="bmjqoaa-t">
-<title id="bmjqoaa-t">Maintenance</title>
-<defs><clipPath id="bmjqoaa-clip"><rect width="120" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bmjqoaa-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bmjqoaa-pulse{animation:bmjqoaa-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bmjqoaa-anim{animation:none!important}}</style>
-<g clip-path="url(#bmjqoaa-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="34" viewBox="0 0 120 34" role="img" aria-labelledby="b1ca09kl-t">
+<title id="b1ca09kl-t">Maintenance</title>
+<defs><clipPath id="b1ca09kl-clip"><rect width="120" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1ca09kl-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1ca09kl-pulse{animation:b1ca09kl-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1ca09kl-anim{animation:none!important}}</style>
+<g clip-path="url(#b1ca09kl-clip)">
   <rect width="120" height="34" fill="#f6ede4"/>
   
-    <g class="bmjqoaa-pulse bmjqoaa-anim">
+    <g class="b1ca09kl-pulse b1ca09kl-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f6e1c3"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#c36c00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6.5a5 5 0 0 1-6.4 6.4L6 20.5 3.5 18l7.6-7.6A5 5 0 0 1 17.5 4l-3 3 2.5 2.5 3-3Z"/></g>
     </g>

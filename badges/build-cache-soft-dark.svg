@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="113" height="34" viewBox="0 0 113 34" role="img" aria-labelledby="bxn569c-t">
-<title id="bxn569c-t">Build cache</title>
-<defs><clipPath id="bxn569c-clip"><rect width="113" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bxn569c-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bxn569c-float{animation:bxn569c-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bxn569c-anim{animation:none!important}}</style>
-<g clip-path="url(#bxn569c-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="113" height="34" viewBox="0 0 113 34" role="img" aria-labelledby="bj0bhdr-t">
+<title id="bj0bhdr-t">Build cache</title>
+<defs><clipPath id="bj0bhdr-clip"><rect width="113" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bj0bhdr-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bj0bhdr-float{animation:bj0bhdr-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bj0bhdr-anim{animation:none!important}}</style>
+<g clip-path="url(#bj0bhdr-clip)">
   <rect width="113" height="34" fill="#222b39"/>
   
-    <g class="bxn569c-float bxn569c-anim">
+    <g class="bj0bhdr-float bj0bhdr-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#2c3455"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#6d70fb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></g>
     </g>

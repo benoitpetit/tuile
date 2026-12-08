@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="92" height="34" viewBox="0 0 92 34" role="img" aria-labelledby="b1roy1r1-t">
-<title id="b1roy1r1-t">Blocked</title>
-<defs><clipPath id="b1roy1r1-clip"><rect width="92" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1roy1r1-pulse{0%,100%{opacity:1}50%{opacity:.72}}.b1roy1r1-pulse{animation:b1roy1r1-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.b1roy1r1-anim{animation:none!important}}</style>
-<g clip-path="url(#b1roy1r1-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="92" height="34" viewBox="0 0 92 34" role="img" aria-labelledby="bdwskpk-t">
+<title id="bdwskpk-t">Blocked</title>
+<defs><clipPath id="bdwskpk-clip"><rect width="92" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bdwskpk-pulse{0%,100%{opacity:1}50%{opacity:.72}}.bdwskpk-pulse{animation:bdwskpk-pulse 2s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.bdwskpk-anim{animation:none!important}}</style>
+<g clip-path="url(#bdwskpk-clip)">
   <rect width="92" height="34" fill="#151b25"/>
   
-    <g class="b1roy1r1-pulse b1roy1r1-anim">
+    <g class="bdwskpk-pulse bdwskpk-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#2d1b29"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#e11d48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>
     </g>

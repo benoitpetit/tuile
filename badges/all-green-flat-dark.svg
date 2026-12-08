@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="beolyrp-t">
-<title id="beolyrp-t">All green</title>
-<defs><clipPath id="beolyrp-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes beolyrp-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.beolyrp-breath{animation:beolyrp-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.beolyrp-anim{animation:none!important}}</style>
-<g clip-path="url(#beolyrp-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="34" viewBox="0 0 98 34" role="img" aria-labelledby="bw0voc0-t">
+<title id="bw0voc0-t">All green</title>
+<defs><clipPath id="bw0voc0-clip"><rect width="98" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bw0voc0-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.bw0voc0-breath{animation:bw0voc0-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bw0voc0-anim{animation:none!important}}</style>
+<g clip-path="url(#bw0voc0-clip)">
   <rect width="98" height="34" fill="#16a34a"/>
   
-    <g class="beolyrp-breath beolyrp-anim">
+    <g class="bw0voc0-breath bw0voc0-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#00852c"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></g>
     </g>

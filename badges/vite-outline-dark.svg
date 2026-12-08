@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="bf7hjld-t">
-<title id="bf7hjld-t">Vite</title>
-<defs><clipPath id="bf7hjld-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes bf7hjld-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bf7hjld-float{animation:bf7hjld-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bf7hjld-anim{animation:none!important}}</style>
-<g clip-path="url(#bf7hjld-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="69" height="34" viewBox="0 0 69 34" role="img" aria-labelledby="bjj7vik-t">
+<title id="bjj7vik-t">Vite</title>
+<defs><clipPath id="bjj7vik-clip"><rect width="69" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bjj7vik-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}.bjj7vik-float{animation:bjj7vik-float 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bjj7vik-anim{animation:none!important}}</style>
+<g clip-path="url(#bjj7vik-clip)">
   <rect width="69" height="34" fill="#151b25"/>
   
-    <g class="bf7hjld-float bf7hjld-anim">
+    <g class="bjj7vik-float bjj7vik-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#1e253f"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#646cff"><path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"/></g>
     </g>

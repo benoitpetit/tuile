@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="b1rjf61c-t">
-<title id="b1rjf61c-t">Monero</title>
-<defs><clipPath id="b1rjf61c-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b1rjf61c-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1rjf61c-breath{animation:b1rjf61c-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1rjf61c-anim{animation:none!important}}</style>
-<g clip-path="url(#b1rjf61c-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="b14xpgf3-t">
+<title id="b14xpgf3-t">Monero</title>
+<defs><clipPath id="b14xpgf3-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b14xpgf3-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b14xpgf3-breath{animation:b14xpgf3-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b14xpgf3-anim{animation:none!important}}</style>
+<g clip-path="url(#b14xpgf3-clip)">
   <rect width="90" height="34" fill="#f6ede4"/>
   
-    <g class="b1rjf61c-breath b1rjf61c-anim">
+    <g class="b14xpgf3-breath b14xpgf3-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#f7d9c2"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#e14800"><path d="M12 0C5.365 0 0 5.373 0 12.015c0 1.335.228 2.607.618 3.81h3.577V5.729L12 13.545l7.805-7.815v10.095h3.577c.389-1.203.618-2.475.618-3.81C24 5.375 18.635 0 12 0zm-1.788 15.307l-3.417-3.421v6.351H1.758C3.87 21.689 7.678 24 12 24s8.162-2.311 10.245-5.764h-5.04v-6.351l-3.386 3.421-1.788 1.79-1.814-1.79h-.005z"/></g>
     </g>

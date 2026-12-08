@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="b14kfvcw-t">
-<title id="b14kfvcw-t">FastAPI</title>
-<defs><clipPath id="b14kfvcw-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
-<style>@keyframes b14kfvcw-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b14kfvcw-breath{animation:b14kfvcw-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b14kfvcw-anim{animation:none!important}}</style>
-<g clip-path="url(#b14kfvcw-clip)">
+<svg xmlns="http://www.w3.org/2000/svg" width="90" height="34" viewBox="0 0 90 34" role="img" aria-labelledby="b1kgpx4f-t">
+<title id="b1kgpx4f-t">FastAPI</title>
+<defs><clipPath id="b1kgpx4f-clip"><rect width="90" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes b1kgpx4f-breath{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.9}}.b1kgpx4f-breath{animation:b1kgpx4f-breath 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.b1kgpx4f-anim{animation:none!important}}</style>
+<g clip-path="url(#b1kgpx4f-clip)">
   <rect width="90" height="34" fill="#009688"/>
   
-    <g class="b14kfvcw-breath b14kfvcw-anim">
+    <g class="b1kgpx4f-breath b1kgpx4f-anim">
       <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#00786a"/>
       <g transform="translate(11.74 10.04) scale(0.58)" fill="#ffffff"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></g>
     </g>

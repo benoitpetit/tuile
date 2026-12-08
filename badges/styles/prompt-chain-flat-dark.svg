@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="34" viewBox="0 0 122 34" role="img" aria-labelledby="bxhhdq4-t">
+<title id="bxhhdq4-t">Prompt chain</title>
+<defs><clipPath id="bxhhdq4-clip"><rect width="122" height="34" rx="4"/></clipPath></defs>
+<style>@keyframes bxhhdq4-wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}.bxhhdq4-wobble{animation:bxhhdq4-wobble 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@media(prefers-reduced-motion:reduce){.bxhhdq4-anim{animation:none!important}}</style>
+<g clip-path="url(#bxhhdq4-clip)">
+  <rect width="122" height="34" fill="#a855f7"/>
+  
+    <g class="bxhhdq4-wobble bxhhdq4-anim">
+      <rect x="7.48" y="5.78" width="22.44" height="22.44" rx="4.49" fill="#8a37d9"/>
+      <g transform="translate(11.74 10.04) scale(0.58)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 1 0-5.7-5.7L11 7"/><path d="M14 10.5a4 4 0 0 0-5.7 0L6 12.8a4 4 0 1 0 5.7 5.7l1.3-1.3"/></g>
+    </g>
+  <text x="36.72" y="21.17" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.9" font-weight="600" letter-spacing="-.2" fill="#101010">Prompt chain</text>
+  
+</g>
+<rect x=".5" y=".5" width="121" height="33" rx="4" fill="none" stroke="#32322f" stroke-width="1"/>
+</svg>
