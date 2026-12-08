@@ -31,6 +31,18 @@ createZoom({
   buttons: [...document.querySelectorAll('[data-zoom]')]
 });
 
+const STATIC_PREVIEW = {
+  dark: 'previews/charts/charts-01-top-repos-bars-dark.svg',
+  light: 'previews/charts/charts-01-top-repos-bars-light.svg',
+};
+const SHARE_KEYS = new Set(['type', 'style', 'user', 'repo', 'theme', 'title',
+  'subtitle', 'chips', 'font', 'animation', 'accent', 'accent2', 'icon', 'speed']);
+const hasShareConfig = [...query.keys()].some((key) => SHARE_KEYS.has(key));
+const LIVE_DEBOUNCE_MS = 350;
+let previewMode = 'static';
+let liveTimer = 0;
+let liveRequest = 0;
+
 const REPO_TYPES = ['activity', 'languages', 'contributors'];
 const SERIES_TYPES = ['activity', 'events'];
 
@@ -52,7 +64,52 @@ function setStatus(message) {
   }
 }
 
-function update() {
+function setPreviewMode(label) {
+  for (const id of ['preview-mode', 'mobile-preview-mode']) {
+    const el = $(id);
+    if (el) el.textContent = label;
+  }
+}
+
+function setStaticPreview() {
+  clearTimeout(liveTimer);
+  liveRequest++;
+  const images = [$('chart-img'), $('mobile-chart-img')].filter(Boolean);
+  const theme = $('theme').value === 'light' ? 'light' : 'dark';
+  previewMode = 'static';
+  setPreviewMode('Static preview');
+  setStatus(null);
+  images.forEach((img) => { img.src = STATIC_PREVIEW[theme]; });
+}
+
+function loadLivePreview(active) {
+  clearTimeout(liveTimer);
+  const requestId = ++liveRequest;
+  const images = [$('chart-img'), $('mobile-chart-img')].filter(Boolean);
+  previewMode = 'live';
+  setPreviewMode('Live preview');
+  setStatus('Loading…');
+  images.forEach((img) => {
+    let tries = 0;
+    img.onload = () => { if (requestId === liveRequest) setStatus(null); };
+    img.onerror = () => {
+      if (requestId !== liveRequest) return;
+      if (tries++ < 2) {
+        img.src = `${active}&retry=${Date.now()}-${tries}`;
+        return;
+      }
+      setStatus('No data available for this chart.');
+    };
+    img.src = active;
+  });
+}
+
+function scheduleLivePreview(active) {
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(() => loadLivePreview(active), LIVE_DEBOUNCE_MS);
+}
+
+function update(options = {}) {
   const type = $('type').value;
   const user = $('user').value.trim().replace(/^@/, '');
   const repo = REPO_TYPES.includes(type) ? $('repo').value.trim() : '';
@@ -71,6 +128,9 @@ function update() {
   if (!/^[A-Za-z0-9-]{1,39}$/.test(user) || (REPO_TYPES.includes(type) && !/^[A-Za-z0-9._-]{1,100}$/.test(repo))) {
     setStatus('Enter a valid username and repository.');
     images.forEach((img) => img.removeAttribute('src'));
+    previewMode = 'static';
+    liveRequest++;
+    clearTimeout(liveTimer);
     return;
   }
 
@@ -79,19 +139,13 @@ function update() {
   const theme = $('theme').value;
   const active = theme === 'light' ? light : dark;
   for (const stage of document.querySelectorAll('.preview-stage, .mobile-preview-frame')) stage.dataset.previewTheme = theme;
-  setStatus('Loading…');
-  images.forEach((img) => {
-    let tries = 0;
-    img.onload = () => setStatus(null);
-    img.onerror = () => {
-      if (tries++ < 2) {
-        img.src = `${active}&retry=${Date.now()}-${tries}`;
-        return;
-      }
-      setStatus('No data available for this chart.');
-    };
-    img.src = active;
-  });
+  const load = options.loadPreview ?? 'auto';
+  if (load === false) setStaticPreview();
+  else if (load === true) loadLivePreview(active);
+  else {
+    if (previewMode === 'static') setStaticPreview();
+    scheduleLivePreview(active);
+  }
 
   const snippets = buildSnippets({
     name: repo ? `${user}-${repo}-${type}` : `${user}-${type}`,
@@ -107,12 +161,22 @@ function update() {
 
 for (const id of ['type', 'style', 'user', 'repo', 'theme', 'title', 'subtitle',
   'chips', 'font', 'animation', 'accent', 'accent2', 'icon', 'speed']) {
-  $(id)?.addEventListener('input', update);
-  $(id)?.addEventListener('change', update);
+  $(id)?.addEventListener('input', () => update());
+  $(id)?.addEventListener('change', () => update());
 }
 
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   btn.addEventListener('click', () => copy($(btn.dataset.copy).value, 'Copied!'));
 });
 
-update();
+document.querySelectorAll('[data-live-preview]').forEach((button) => {
+  button.addEventListener('click', () => {
+    if (previewMode === 'live') {
+      setStatus(null);
+      return;
+    }
+    update({ loadPreview: true });
+  });
+});
+
+update({ loadPreview: hasShareConfig });

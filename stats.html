@@ -110,16 +110,19 @@
 
   <div class="mobile-preview mobile-preview-stats">
     <div class="mobile-preview-head">
-      <span>Live preview</span>
-      <span class="zoom-controls">
-        <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
-        <span id="mobile-zoom-label">100%</span>
-        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <span id="mobile-preview-mode">Static preview</span>
+      <span class="preview-head-actions">
+        <button type="button" class="live-toggle" data-live-preview>Live</button>
+        <span class="zoom-controls">
+          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+          <span id="mobile-zoom-label">100%</span>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
       </span>
     </div>
     <div class="mobile-preview-frame">
       <p class="hint" id="mobile-preview-error" hidden></p>
-      <img id="mobile-stats-img" alt="GitHub stats preview">
+      <img id="mobile-stats-img" src="previews/stats/stats-feature-tile-dark.svg" alt="GitHub stats preview">
     </div>
   </div>
 
@@ -129,7 +132,7 @@
       <div class="field">
         <label for="user">GitHub username</label>
         <input id="user" type="text" maxlength="39" value="benoitpetit" placeholder="octocat" autocomplete="off">
-        <span class="hint">Public profiles only. The image is generated on the fly and cached for one hour.</span>
+        <span class="hint">Public profiles only. The preview starts from a static sample; moving the controls loads the live image (cached for one hour).</span>
       </div>
       <div class="field field-row">
         <div>
@@ -216,16 +219,19 @@
 
     <div class="panel preview-panel">
       <div class="panel-head">
-        <span>Live preview</span>
-        <span class="zoom-controls">
-          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
-          <span id="zoom-label">100%</span>
-          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <span id="preview-mode">Static preview</span>
+        <span class="preview-head-actions">
+          <button type="button" class="live-toggle" data-live-preview>Live</button>
+          <span class="zoom-controls">
+            <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+            <span id="zoom-label">100%</span>
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          </span>
         </span>
       </div>
       <div class="preview-stage" id="preview">
         <p class="hint" id="preview-error" hidden></p>
-        <img id="stats-img" alt="GitHub stats preview" style="max-width:100%;height:auto">
+        <img id="stats-img" src="previews/stats/stats-feature-tile-dark.svg" alt="GitHub stats preview" style="max-width:100%;height:auto">
       </div>
       <div class="output-wrap">
         <textarea class="output-area" id="stats-md" readonly spellcheck="false" aria-label="Markdown snippet"></textarea>

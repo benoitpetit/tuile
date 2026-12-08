@@ -110,16 +110,19 @@
 
   <div class="mobile-preview mobile-preview-stats">
     <div class="mobile-preview-head">
-      <span>Live preview</span>
-      <span class="zoom-controls">
-        <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
-        <span id="mobile-zoom-label">100%</span>
-        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <span id="mobile-preview-mode">Static preview</span>
+      <span class="preview-head-actions">
+        <button type="button" class="live-toggle" data-live-preview>Live</button>
+        <span class="zoom-controls">
+          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+          <span id="mobile-zoom-label">100%</span>
+          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        </span>
       </span>
     </div>
     <div class="mobile-preview-frame">
       <p class="hint" id="mobile-preview-error" hidden></p>
-      <img id="mobile-chart-img" alt="GitHub chart preview">
+      <img id="mobile-chart-img" src="previews/charts/charts-01-top-repos-bars-dark.svg" alt="GitHub chart preview">
     </div>
   </div>
 
@@ -212,22 +215,25 @@
         <span class="hint">Click an icon to use it. Brand logos set the accent color automatically.</span>
       </div>
       <div class="field">
-        <span class="hint">Data comes from the public GitHub API, cached for one hour. Charts follow the reader's color scheme in the copied snippet.</span>
+        <span class="hint">The preview starts from a static sample; moving the controls loads the live chart from the public GitHub API (cached for one hour). Charts follow the reader's color scheme in the copied snippet.</span>
       </div>
     </div>
 
     <div class="panel preview-panel">
       <div class="panel-head">
-        <span>Live preview</span>
-        <span class="zoom-controls">
-          <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
-          <span id="zoom-label">100%</span>
-          <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+        <span id="preview-mode">Static preview</span>
+        <span class="preview-head-actions">
+          <button type="button" class="live-toggle" data-live-preview>Live</button>
+          <span class="zoom-controls">
+            <button type="button" data-zoom="out" aria-label="Zoom out">-</button>
+            <span id="zoom-label">100%</span>
+            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+          </span>
         </span>
       </div>
       <div class="preview-stage" id="preview">
         <p class="hint" id="preview-error" hidden></p>
-        <img id="chart-img" alt="GitHub chart preview" style="max-width:100%;height:auto">
+        <img id="chart-img" src="previews/charts/charts-01-top-repos-bars-dark.svg" alt="GitHub chart preview" style="max-width:100%;height:auto">
       </div>
       <div class="output-wrap">
         <textarea class="output-area" id="chart-md" readonly spellcheck="false" aria-label="Markdown snippet"></textarea>

@@ -687,6 +687,14 @@ section[id] { scroll-margin-top: 78px; }
 .zoom-controls button:disabled { opacity: .35; cursor: not-allowed; }
 .zoom-controls > span { min-width: 38px; text-align: center; }
 
+.preview-head-actions { display: inline-flex; align-items: center; gap: 8px; }
+.live-toggle {
+  border: 1px solid var(--line); background: transparent; color: var(--muted);
+  border-radius: 2px; padding: 3px 7px; cursor: pointer;
+  font-family: var(--mono); font-size: .6rem; letter-spacing: .06em; text-transform: uppercase;
+}
+.live-toggle:hover { color: var(--ink); border-color: var(--ink); }
+
 .mode-switch { display: flex; gap: 0; padding: 12px 12px 0; }
 .mode-switch button {
   flex: 1; height: 34px;

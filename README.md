@@ -74,7 +74,7 @@ The **Copy link** field is a shareable configuration link: opening it restores e
 
 ## Live GitHub stats
 
-The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any public GitHub profile into a header tile or a badge showing followers, repositories and total stars. A live catalog of example profiles is also on the [homepage](https://benoitpetit.github.io/tuile/#stats). The Worker calls the GitHub API server-side — an SVG loaded as an image cannot do it itself — and caches each result for one hour. The homepage gallery uses committed static previews with demo numbers, so browsing it never calls the Worker; opening a card or the stats configurator uses the live endpoint.
+The [stats page](https://benoitpetit.github.io/tuile/stats.html) turns any public GitHub profile into a header tile or a badge showing followers, repositories and total stars. A live catalog of example profiles is also on the [homepage](https://benoitpetit.github.io/tuile/#stats). The Worker calls the GitHub API server-side — an SVG loaded as an image cannot do it itself — and caches each result for one hour. The homepage gallery uses committed static previews with demo numbers, so browsing it never calls the Worker. The stats configurator also starts on a committed static preview and loads the live endpoint only when you interact or click Live.
 
 ```markdown
 <p align="center">
@@ -103,7 +103,7 @@ The [charts page](https://benoitpetit.github.io/tuile/charts.html) renders repos
 ![Languages](https://tuile-svg.devbyben.workers.dev/chart?type=languages&user=benoitpetit&repo=tuile&theme=dark)
 ```
 
-Six visual styles are available with `style=bars` (default), `style=line` and `style=area` (time series: activity and events), `style=donut`, `style=stacked` and `style=waterfall` (breakdowns: languages, top repositories and contributors). Incompatible styles fall back to bars. A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts); its cards use committed static previews with demo series, while the chart configurator calls the live endpoint. Results are cached for one hour; GitHub endpoints that return `202` while computing are retried with backoff and fall back to `/stats/participation` when needed.
+Six visual styles are available with `style=bars` (default), `style=line` and `style=area` (time series: activity and events), `style=donut`, `style=stacked` and `style=waterfall` (breakdowns: languages, top repositories and contributors). Incompatible styles fall back to bars. A live gallery of examples is on the [homepage](https://benoitpetit.github.io/tuile/#charts); its cards use committed static previews with demo series, while the chart configurator starts on a static preview and calls the live endpoint when you interact or click Live. Results are cached for one hour; GitHub endpoints that return `202` while computing are retried with backoff and fall back to `/stats/participation` when needed.
 
 ## Live status badges
 
@@ -260,7 +260,7 @@ The stats, charts and status collections on the homepage load committed dark/lig
 npm run previews
 ```
 
-The generator uses the Worker renderers with local demo data — no GitHub API call. Stale SVGs are deleted automatically. The configurators remain live: opening a card or editing a page calls the Worker.
+The generator uses the Worker renderers with local demo data — no GitHub API call. Stale SVGs are deleted automatically. The configurators start on a committed static preview and call the Worker only when you interact or click Live.
 
 ## Add a badge to the catalog
 
